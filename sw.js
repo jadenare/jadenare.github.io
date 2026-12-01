@@ -1,9 +1,13 @@
-/* JADE NARE 종합 계산기 — 서비스워커 */
-const VER = 'jn-suite-v17';
+/* JADE NARE 4.5 오프라인 아틀리에 — 서비스워커 (오프라인 셸) */
+const VER = 'jn-suite-v45';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
+  './assets/guide-bracelet.jpg',
+  './assets/guide-ring.jpg',
+  './assets/guide-bangle.jpg',
+  './assets/guide-bangle-circ.jpg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',

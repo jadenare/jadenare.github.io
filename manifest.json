@@ -1,7 +1,7 @@
 {
-  "name": "옥조각 창작소 종합 계산기",
+  "name": "JADE NARE — 옥·비취 오프라인 아틀리에",
   "short_name": "JADE NARE",
-  "description": "비취 가격 · 비즈팔찌 · 반지 치수 계산기",
+  "description": "비취 가격·치수(비즈·뱅글·반지)·비중 계산, 한·중 용어사전 193, 금 24K/18K/14K·환율. 서버 없이 오프라인 동작.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -9,7 +9,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f6f1e6",
-  "theme_color": "#f6f1e6",
+  "theme_color": "#12463a",
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -31,5 +31,9 @@
     }
   ],
   "id": "./",
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "categories": [
+    "utilities",
+    "lifestyle"
+  ]
 }
