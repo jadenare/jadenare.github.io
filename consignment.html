@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#123B32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="위탁관리">
+<title>위탁관리 · 판매내역</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#F1F4F2; --card:#FFFFFF; --ink:#14201C; --sub:#6C7B76; --line:#E3EAE7;
+  --jade:#1F6F5C; --jade-2:#2C8C72; --jade-soft:#E7F2EE; --amber:#B57C1F; --amber-soft:#FBF1DC;
+  --red:#C0512F; --red-soft:#FBEDE7; --shadow:0 1px 2px rgba(20,40,32,.04), 0 8px 24px rgba(20,40,32,.06);
+  --radius:18px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--bg); color:var(--ink)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+#app{max-width:520px; margin:0 auto; background:var(--bg); min-height:100vh}
+
+/* ===== 상단 바 (sticky) ===== */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  background:linear-gradient(180deg,#123B32 0%, #17493C 100%);
+  color:#fff; padding:calc(14px + env(safe-area-inset-top)) 18px 14px;
+  border-radius:0 0 22px 22px;
+}
+ .topbar .brand{display:flex; align-items:center; gap:10px}
+.tlogo{
+  width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;letter-spacing:-.5px
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt b{font-size:15px;letter-spacing:-.3px}
+.brand-txt span{font-size:11.5px;opacity:.72;margin-top:2px}
+.topbar .month{margin-left:auto;font-size:12px;background:rgba(255,255,255,.12);padding:6px 11px;border-radius:20px}
+
+/* ===== 공통 ===== */
+main{padding:14px 14px 6px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; margin-bottom:12px}
+.sec-title{display:flex;align-items:center;gap:8px; font-size:13px; font-weight:700; color:var(--sub); margin:16px 4px 8px; letter-spacing:-.2px}
+.sec-title .sp{flex:1}
+.muted{color:var(--sub)}
+.tiny{font-size:12px}
+.hr{height:1px;background:var(--line);margin:12px 0}
+.row{display:flex;align-items:center;gap:10px}
+.row.wrap{flex-wrap:wrap}
+.spacer{flex:1}
+.num{font-variant-numeric:tabular-nums; letter-spacing:-.5px}
+.big{font-size:27px;font-weight:800;letter-spacing:-1.2px}
+.mid{font-size:18px;font-weight:700;letter-spacing:-.6px}
+.badge{font-size:11px;padding:3px 8px;border-radius:8px;font-weight:700;white-space:nowrap}
+.badge.ok{background:var(--jade-soft);color:var(--jade)}
+.badge.warn{background:var(--amber-soft);color:var(--amber)}
+.badge.bad{background:var(--red-soft);color:var(--red)}
+.btn{
+  appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:.15s transform,.15s background
+}
+.btn:active{transform:scale(.975)}
+.btn.primary{background:var(--jade);border-color:var(--jade);color:#fff}
+.btn.ghost{background:var(--jade-soft);border-color:transparent;color:var(--jade)}
+.btn.danger{background:#fff;border-color:#F0D3C8;color:var(--red)}
+.btn.block{width:100%;padding:15px}
+.btn.sm{padding:8px 11px;font-size:12.5px;border-radius:10px}
+.input{
+  width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:15px;
+  font-family:inherit;background:#FBFCFB;color:var(--ink);outline:none;font-variant-numeric:tabular-nums
+}
+.input:focus{border-color:#A9CFC1; background:#fff; box-shadow:0 0 0 3px rgba(44,140,114,.07)}
+.lbl{font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px;display:block}
+.field{margin-bottom:12px}
+.hint{font-size:11.5px;color:var(--sub);margin-top:6px;line-height:1.4}
+.chip-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:20px;padding:8px 13px;font-size:12.5px;font-weight:600;font-family:inherit}
+.chip.on{background:var(--jade);border-color:var(--jade);color:#fff}
+.empty{text-align:center;padding:34px 10px;color:var(--sub);font-size:13px;line-height:1.7}
+
+/* ===== 홈 ===== */
+.hero{background:linear-gradient(150deg,#17503F 0%, #1E6A55 62%, #2A8568 100%);color:#fff;border-radius:22px;padding:18px 18px 16px;box-shadow:0 12px 26px rgba(23,80,63,.22)}
+.hero .k{font-size:12px;opacity:.78;letter-spacing:-.2px}
+.hero .v{font-size:34px;font-weight:800;letter-spacing:-1.6px;margin-top:2px;line-height:1.1}
+.hero .v small{font-size:15px;font-weight:600;opacity:.8;margin-left:4px;letter-spacing:0}
+.hero .split{display:flex;gap:8px;margin-top:14px}
+.hero .split div{flex:1;background:rgba(255,255,255,.1);border-radius:12px;padding:9px 11px}
+.hero .split div span{display:block;font-size:11px;opacity:.76}
+.hero .split div b{font-size:15px;letter-spacing:-.5px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow)}
+.stat span.k{display:block;font-size:11.5px;color:var(--sub);font-weight:600}
+.stat b{font-size:20px;letter-spacing:-.8px;display:block;margin-top:3px}
+.stat i{font-style:normal;font-size:11px;color:var(--sub)}
+.quick{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:12px}
+.quick button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink);font-family:inherit;box-shadow:var(--shadow)}
+.quick button svg{width:20px;height:20px;color:var(--jade)}
+
+/* ===== 리스트 ===== */
+.item{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0;padding-bottom:2px}
+.thumb{width:46px;height:46px;border-radius:12px;background:var(--jade-soft);flex:0 0 auto;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#9FBDB2;font-size:15px;font-weight:700}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.grow{flex:1;min-width:0}
+.nm{font-size:14.5px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:12px;color:var(--sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt{text-align:right;flex:0 0 auto}
+.amt b{font-size:14px;font-weight:700;letter-spacing:-.4px}
+.amt span{display:block;font-size:11px;color:var(--sub)}
+.bar{height:5px;border-radius:4px;background:#EDF1EF;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--jade-2);transition:width .3s}
+.bar i.warn{background:#D8A03A}
+.bar i.bad{background:#D0684A}
+
+/* ===== 판매 ===== */
+.selector{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;border:1px dashed #C7D6D1;background:#FBFCFB;font-family:inherit;text-align:left}
+.selector.on{border:1px solid var(--jade);background:var(--jade-soft)}
+.selector .chev{font-size:11.5px;font-weight:700;color:var(--jade);white-space:nowrap;margin-left:auto}
+.selector:active{transform:scale(.99)}
+.picklist2{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.picklist{display:flex;flex-direction:column;gap:7px;max-height:246px;overflow-y:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
+.pick{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#FBFCFB;border-radius:13px;padding:10px 11px;text-align:left;font-family:inherit;width:100%;min-height:62px}
+.pick.on{border-color:var(--jade);background:var(--jade-soft)}
+.pick .nm{font-size:13.5px}
+.pick .tag{font-size:11px;color:var(--sub)}
+.pick .st{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--jade);white-space:nowrap}
+.pick .st.zero{color:var(--red)}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#FBFCFB}
+.stepper button{width:46px;height:50px;border:0;background:transparent;font-size:20px;color:var(--jade);font-weight:700;font-family:inherit}
+.stepper input{flex:1;border:0;text-align:center;font-size:19px;font-weight:800;background:transparent;outline:none;font-variant-numeric:tabular-nums;width:100%}
+.calc{background:var(--jade-soft);border-radius:14px;padding:13px 14px}
+.calc .line{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#356053;padding:3px 0}
+.calc .line b{font-size:14px;color:#14483A;letter-spacing:-.4px}
+.calc .line.total{border-top:1px dashed rgba(31,111,92,.3);margin-top:6px;padding-top:8px}
+.calc .line.total b{font-size:19px;color:var(--jade);letter-spacing:-.8px}
+
+/* ===== 내역 ===== */
+.seg{display:flex;gap:4px;background:#E7EDEA;border-radius:14px;padding:4px;margin-bottom:12px}
+.seg-btn{flex:1;border:0;background:transparent;border-radius:11px;padding:9px 4px;font-family:inherit;font-size:13px;font-weight:700;color:#6C7B76;display:flex;flex-direction:column;align-items:center;gap:1px}
+.seg-btn span{font-size:10.5px;font-weight:600;opacity:.75}
+.seg-btn.on{background:#fff;color:var(--jade);box-shadow:0 1px 3px rgba(20,40,32,.08)}
+.flag-ok{font-size:10.5px;font-weight:700;color:var(--jade);background:var(--jade-soft);padding:1px 6px;border-radius:6px;margin-left:4px}
+.flag-due{font-size:10.5px;font-weight:700;color:var(--red);background:var(--red-soft);padding:1px 6px;border-radius:6px;margin-left:4px}
+.date-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.date-head{display:flex;align-items:baseline;gap:8px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.date-head b{font-size:14.5px;letter-spacing:-.3px}
+.date-head span{font-size:11.5px;color:var(--sub)}
+.date-head .tot{margin-left:auto;font-size:15px;font-weight:800;color:var(--jade);letter-spacing:-.5px}
+.srow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #F0F3F2}
+.srow:last-child{border-bottom:0}
+.srow .n{flex:1;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .q{font-size:11.5px;color:var(--sub);white-space:nowrap}
+.srow .a{font-size:13px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.icon-btn{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;padding:0;color:var(--sub)}
+.icon-btn svg{width:15px;height:15px}
+
+/* ===== 하단 탭 ===== */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:7px 6px calc(6px + env(safe-area-inset-bottom));
+  display:flex;justify-content:center
+}
+.tabbar-in{display:flex;width:100%;max-width:520px}
+.tab{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 4px;color:#9DA9A4;font-family:inherit}
+.tab svg{width:22px;height:22px;stroke-width:1.8}
+.tab span{font-size:11px;font-weight:700;letter-spacing:-.2px}
+.tab.on{color:var(--jade)}
+.tab.on svg{stroke-width:2.2}
+
+/* ===== 시트/모달 ===== */
+.sheet-bg{position:fixed;inset:0;background:rgba(14,28,24,.42);z-index:60;opacity:0;pointer-events:none;transition:opacity .22s}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:520px;margin:0 auto;
+  background:#fff;border-radius:24px 24px 0 0;
+  transform:translateY(104%);transition:transform .28s cubic-bezier(.3,.9,.35,1);
+  max-height:92vh;display:flex;flex-direction:column
+}
+.sheet.on{transform:translateY(0)}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.sheet-head b{font-size:16px;letter-spacing:-.5px}
+.sheet-body{padding:16px 18px calc(22px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheet-x{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:#F0F3F2;color:var(--sub);font-size:16px;line-height:1}
+.toast{
+  position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  background:#14201C;color:#fff;font-size:13px;padding:11px 16px;border-radius:12px;z-index:80;
+  opacity:0;transition:.25s;pointer-events:none;max-width:86%;text-align:center;line-height:1.4
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.bigphoto{width:100%;height:170px;border-radius:14px;background:var(--jade-soft);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#9FBDB2;font-size:12px;margin-bottom:12px}
+.bigphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.kv{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid #F2F5F4}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--sub)}
+.kv b{letter-spacing:-.3px}
+.fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-top:8px}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+.hidden{display:none}
+.warnbox{background:var(--amber-soft);color:#7A5312;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="tlogo">위탁</div>
+      <div class="brand-txt"><b id="shopName">나래 위탁관리</b><span>제품단가 · 재고 · 정산금</span></div>
+      <div class="month" id="topMonth"></div>
+    </div>
+  </header>
+  <main id="view"></main>
+  <nav class="tabbar"><div class="tabbar-in" id="tabs"></div></nav>
+</div>
+<div class="sheet-bg" id="sheetBg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="photoInput" accept="image/*" class="hidden" onchange="onPhotoPick(event)">
+<script>
+/* ================= 시드 데이터 (원본 엑셀 10-23) ================= */
+const SEED = {"products":[{"name":"나종과테下 반지","settlePrice":3000,"receipts":[{"date":"2026-09-06","qty":32,"note":""},{"date":"2026-09-06","qty":79,"note":""},{"date":"2026-09-06","qty":40,"note":""}],"salePrice":8000},{"name":"두종묵취 반지","settlePrice":8000,"receipts":[{"date":"2026-09-13","qty":40,"note":""}],"salePrice":13000},{"name":"빙종과테上 반지","settlePrice":7000,"receipts":[{"date":"2026-09-20","qty":39,"note":""},{"date":"2026-09-20","qty":101,"note":""},{"date":"2026-09-20","qty":45,"note":""}],"salePrice":13000},{"name":"나빙오계 반지","settlePrice":24000,"receipts":[{"date":"2026-09-24","qty":23,"note":""}],"salePrice":30000},{"name":"과테사각中 반지","settlePrice":5000,"receipts":[{"date":"2026-09-25","qty":73,"note":""}],"salePrice":11000},{"name":"세나 백반지","settlePrice":8000,"receipts":[{"date":"2026-09-26","qty":69,"note":""},{"date":"2026-09-26","qty":130,"note":""}],"salePrice":14000},{"name":"나종 백반지","settlePrice":4000,"receipts":[{"date":"2026-09-27","qty":72,"note":""}],"salePrice":0},{"name":"세나 녹반지","settlePrice":24000,"receipts":[{"date":"2026-10-09","qty":21,"note":""}],"salePrice":0},{"name":"세나평안구","settlePrice":20000,"receipts":[{"date":"2026-10-10","qty":20,"note":""}],"salePrice":0},{"name":"두종비휴","settlePrice":3000,"receipts":[{"date":"2026-10-11","qty":27,"note":""}],"salePrice":8000},{"name":"나종팔찌 9mm","settlePrice":5000,"receipts":[{"date":"2026-10-17","qty":5,"note":""}],"salePrice":0},{"name":"나화팔찌 3mm","settlePrice":20000,"receipts":[{"date":"","qty":19,"note":""}],"salePrice":28000},{"name":"나화팔찌 5mm","settlePrice":30000,"receipts":[{"date":"","qty":10,"note":""}],"salePrice":0},{"name":"화전옥팔찌","settlePrice":40000,"receipts":[{"date":"","qty":5,"note":""}],"salePrice":0},{"name":"세나무사패","settlePrice":8000,"receipts":[{"date":"","qty":12,"note":""}],"salePrice":13000},{"name":"묵취 반지 (반구형)","settlePrice":12000,"receipts":[{"date":"","qty":30,"note":""}],"salePrice":17000},{"name":"벽옥 반지","settlePrice":12000,"receipts":[{"date":"","qty":30,"note":""}],"salePrice":0},{"name":"마노 뱅글","settlePrice":8000,"receipts":[{"date":"","qty":18,"note":""}],"salePrice":0},{"name":"과테 용반지","settlePrice":30000,"receipts":[{"date":"","qty":5,"note":""}],"salePrice":0},{"name":"나종 비휴","settlePrice":7000,"receipts":[{"date":"","qty":50,"note":""}],"salePrice":0}],"sales":[{"date":"2026-09-06","name":"나종과테下 반지","qty":11,"salePrice":8000,"settlePrice":3000},{"date":"2026-09-06","name":"두종묵취 반지","qty":2,"salePrice":13000,"settlePrice":8000},{"date":"2026-09-06","name":"나빙오계 반지","qty":1,"salePrice":30000,"settlePrice":24000},{"date":"2026-09-13","name":"나화팔찌 3mm","qty":2,"salePrice":28000,"settlePrice":20000},{"date":"2026-09-13","name":"빙종과테上 반지","qty":3,"salePrice":13000,"settlePrice":7000},{"date":"2026-09-13","name":"나종과테下 반지","qty":10,"salePrice":8000,"settlePrice":3000},{"date":"2026-09-13","name":"두종비휴","qty":1,"salePrice":8000,"settlePrice":3000},{"date":"2026-09-13","name":"나빙오계 반지","qty":1,"salePrice":30000,"settlePrice":24000},{"date":"2026-09-20","name":"나종과테下 반지","qty":3,"salePrice":8000,"settlePrice":3000},{"date":"2026-09-20","name":"과테사각中 반지","qty":2,"salePrice":12000,"settlePrice":5000},{"date":"2026-09-20","name":"두종비휴","qty":1,"salePrice":8000,"settlePrice":3000},{"date":"2026-09-20","name":"두종묵취 반지","qty":1,"salePrice":13000,"settlePrice":8000},{"date":"2026-09-20","name":"빙종과테上 반지","qty":7,"salePrice":14000,"settlePrice":7000},{"date":"2026-09-20","name":"세나무사패","qty":1,"salePrice":13000,"settlePrice":8000},{"date":"2026-09-24","name":"두종비휴","qty":5,"salePrice":8000,"settlePrice":3000},{"date":"2026-09-24","name":"빙종과테上 반지","qty":5,"salePrice":13000,"settlePrice":7000},{"date":"2026-09-24","name":"나화팔찌 3mm","qty":1,"salePrice":28000,"settlePrice":20000},{"date":"2026-09-24","name":"나종과테下 반지","qty":1,"salePrice":8000,"settlePrice":3000},{"date":"2026-09-24","name":"과테사각中 반지","qty":1,"salePrice":12000,"settlePrice":5000},{"date":"2026-09-25","name":"나종과테下 반지","qty":1,"salePrice":8000,"settlePrice":3000},{"date":"2026-09-26","name":"과테사각中 반지","qty":1,"salePrice":12000,"settlePrice":5000},{"date":"2026-09-26","name":"나종과테下 반지","qty":2,"salePrice":8000,"settlePrice":3000},{"date":"2026-09-26","name":"나빙오계 반지","qty":1,"salePrice":30000,"settlePrice":24000},{"date":"2026-09-27","name":"두종비휴","qty":2,"salePrice":8000,"settlePrice":3000},{"date":"2026-09-27","name":"빙종과테上 반지","qty":2,"salePrice":13000,"settlePrice":7000},{"date":"2026-09-27","name":"세나 백반지","qty":1,"salePrice":14000,"settlePrice":8000},{"date":"2026-09-27","name":"과테사각中 반지","qty":4,"salePrice":12000,"settlePrice":5000},{"date":"2026-10-03","name":"두종비휴","qty":1,"salePrice":8000,"settlePrice":3000},{"date":"2026-10-03","name":"과테사각中 반지","qty":2,"salePrice":11000,"settlePrice":5000},{"date":"2026-10-03","name":"빙종과테上 반지","qty":6,"salePrice":13000,"settlePrice":7000},{"date":"2026-10-03","name":"나빙오계 반지","qty":1,"salePrice":30000,"settlePrice":24000},{"date":"2026-10-04","name":"빙종과테上 반지","qty":2,"salePrice":13000,"settlePrice":7000},{"date":"2026-10-04","name":"과테사각中 반지","qty":1,"salePrice":11000,"settlePrice":5000},{"date":"2026-10-04","name":"나종과테下 반지","qty":4,"salePrice":8000,"settlePrice":3000},{"date":"2026-10-05","name":"빙종과테上 반지","qty":2,"salePrice":13000,"settlePrice":7000},{"date":"2026-10-09","name":"빙종과테上 반지","qty":1,"salePrice":13000,"settlePrice":7000},{"date":"2026-10-09","name":"과테사각中 반지","qty":4,"salePrice":11000,"settlePrice":5000},{"date":"2026-10-09","name":"나빙오계 반지","qty":2,"salePrice":30000,"settlePrice":24000},{"date":"2026-10-10","name":"나빙오계 반지","qty":1,"salePrice":30000,"settlePrice":24000},{"date":"2026-10-10","name":"과테사각中 반지","qty":1,"salePrice":11000,"settlePrice":5000},{"date":"2026-10-10","name":"빙종과테上 반지","qty":1,"salePrice":13000,"settlePrice":7000},{"date":"2026-10-11","name":"과테사각中 반지","qty":3,"salePrice":11000,"settlePrice":5000},{"date":"2026-10-11","name":"두종비휴","qty":1,"salePrice":8000,"settlePrice":3000},{"date":"2026-10-11","name":"빙종과테上 반지","qty":3,"salePrice":13000,"settlePrice":7000},{"date":"2026-10-11","name":"세나무사패","qty":2,"salePrice":13000,"settlePrice":8000},{"date":"2026-10-17","name":"세나무사패","qty":2,"salePrice":13000,"settlePrice":8000},{"date":"2026-10-17","name":"빙종과테上 반지","qty":5,"salePrice":13000,"settlePrice":7000},{"date":"2026-10-17","name":"과테사각中 반지","qty":2,"salePrice":11000,"settlePrice":5000},{"date":"2026-10-17","name":"나빙오계 반지","qty":1,"salePrice":30000,"settlePrice":24000},{"date":"2026-10-17","name":"묵취 반지 (반구형)","qty":1,"salePrice":17000,"settlePrice":12000}]};
+
+/* ================= 유틸 ================= */
+const pad2 = n => String(n).padStart(2, '0');
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); };
+const fmt = n => (Math.round(Number(n) || 0)).toLocaleString('ko-KR');
+const num = v => { const n = Number(String(v).replace(/[^0-9.-]/g, '')); return isNaN(n) ? 0 : n; };
+const uid = p => p + Math.random().toString(36).slice(2, 7) + Date.now().toString(36).slice(-4);
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const ym = d => String(d || '').slice(0, 7);
+const dLabel = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? `${Number(m[2])}월 ${Number(m[3])}일` : (d || '-'); };
+const mdLabel = d => { const s = String(d || ''); return s.length >= 10 ? s.slice(5).replace('-', '.') : (s || '-'); };
+const ymdLabel = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? `${m[1]}.${m[2]}.${m[3]}` : (d || '-'); };
+
+/* ================= 상태 ================= */
+const STORE_KEY = 'narai_consign_v1';
+let S = null;
+let PHOTOS = new Map();
+const UI = {
+  view: 'home',
+  sale: { date: todayStr(), pid: null, qty: 1, amt: 0, memo: '', query: '', settleDate: '' },
+  stockQuery: '', stockSort: 'stock',
+  historyMonth: 'all',
+  historyMonth2: 'unsettled',
+  historyMode: 'sale',
+  photoTarget: null
+};
+
+function seedState() {
+  const products = SEED.products.map((p, i) => ({
+    id: 'p' + (i + 1),
+    name: p.name,
+    cost: p.settlePrice || 0,
+    receipts: (p.receipts || []).map((r, j) => ({ id: 'r' + (i+1) + '_' + j, date: r.date || '', qty: r.qty, note: j === 0 ? '최초 위탁' : (r.note || '') })),
+    memo: '',
+    createdAt: (p.receipts && p.receipts[0] && p.receipts[0].date) || ''
+  }));
+  const byName = {};
+  products.forEach(p => byName[p.name] = p.id);
+  const sales = SEED.sales.map((s, i) => ({
+    id: 's' + (i + 1),
+    date: s.date,
+    productId: byName[s.name],
+    qty: s.qty,
+    costPrice: s.settlePrice || 0,
+    settleAmount: s.qty * (s.salePrice || 0),
+    settleDate: s.date,
+    memo: ''
+  }));
+  return { products, sales, shop: '나래 위탁관리', version: 3 };
+}
+
+/* 구버전 데이터(정산단가/판매단가) → 새 구조(원가/정산금) 로 변환 */
+function migrate(o) {
+  (o.products || []).forEach(p => {
+    if (p.cost == undefined) p.cost = p.settlePrice || 0;
+    p.cost = Number(p.cost) || 0;
+    (p.receipts || []).forEach(r => { r.qty = Number(r.qty) || 0; });
+    delete p.settlePrice; delete p.salePrice;
+  });
+  (o.sales || []).forEach(s => {
+    if (s.costPrice == undefined) s.costPrice = s.settlePrice || 0;
+    if (s.settleAmount == undefined) s.settleAmount = s.qty * (s.salePrice || 0);
+    if (s.settleAmount == undefined || s.settleAmount === 0) s.settleAmount = s.qty * (s.settlePrice || 0);
+    if (!('settleDate' in s)) s.settleDate = s.date;
+    s.qty = Math.max(1, Number(s.qty) || 1);
+    s.costPrice = Number(s.costPrice) || 0;
+    s.settleAmount = Number(s.settleAmount) || 0;
+    s.settleUnit = (Number(s.settleUnit) > 0) ? Number(s.settleUnit) : Math.round(s.settleAmount / s.qty);
+    delete s.salePrice; delete s.settlePrice;
+  });
+  o.version = 3;
+  return o;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const o = JSON.parse(raw);
+      if (o && o.products) return migrate(o);
+    }
+  } catch (e) {}
+  const s = seedState();
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {}
+  return s;
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
+  catch (e) { toast('저장 공간이 부족해요. 사진을 줄이거나 백업 후 정리해주세요.'); }
+}
+
+/* ================= 사진 저장소 (IndexedDB) ================= */
+let dbPromise = null;
+function getDB() {
+  if (!dbPromise) {
+    dbPromise = new Promise((res, rej) => {
+      if (!('indexedDB' in window)) return rej(new Error('no idb'));
+      const req = indexedDB.open('narai_photos', 1);
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('p')) req.result.createObjectStore('p'); };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  }
+  return dbPromise;
+}
+async function photoLoadAll() {
+  try {
+    const db = await getDB();
+    await new Promise((res, rej) => {
+      const tx = db.transaction('p', 'readonly');
+      const rq = tx.objectStore('p').openCursor();
+      rq.onsuccess = () => {
+        const c = rq.result;
+        if (c) { PHOTOS.set(c.key, c.value); c.continue(); } else res();
+      };
+      rq.onerror = () => rej(rq.error);
+    });
+  } catch (e) { console.warn('사진 저장소를 열 수 없습니다', e); }
+}
+async function photoPut(id, dataUrl) {
+  PHOTOS.set(id, dataUrl);
+  try { const db = await getDB(); const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').put(dataUrl, id); }
+  catch (e) { toast('이 브라우저에서는 사진이 임시로만 유지됩니다'); }
+}
+async function photoRemove(id) {
+  PHOTOS.delete(id);
+  try { const db = await getDB(); const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').delete(id); } catch (e) {}
+}
+
+/* ================= 계산 ================= */
+function costOf(s) { return (Number(s.qty) || 0) * (Number(s.costPrice) || 0); }
+function unitOf(s) {
+  const u = Number(s.settleUnit);
+  if (isFinite(u) && u > 0) return u;
+  const q = Math.max(1, Number(s.qty) || 1);
+  return Math.round((Number(s.settleAmount) || 0) / q);
+}
+function pStats(p) {
+  const inQty = (p.receipts || []).reduce((a, r) => a + (Number(r.qty) || 0), 0);
+  const list = S.sales.filter(s => s.productId === p.id).sort((a, b) => a.date < b.date ? 1 : -1);
+  const soldQty = list.reduce((a, s) => a + (Number(s.qty) || 0), 0);
+  const costTotal = list.reduce((a, s) => a + costOf(s), 0);
+  const settle = list.reduce((a, s) => a + (s.settleAmount || 0), 0);
+  const settleDone = list.filter(s => s.settleDate).reduce((a, s) => a + (s.settleAmount || 0), 0);
+  const settleDue = settle - settleDone;
+  const stock = inQty - soldQty;
+  const rate = inQty > 0 ? stock / inQty : 0;
+  const lastDate = list.length ? list[0].date : '';
+  return { inQty, soldQty, stock, rate, costTotal, settle, settleDone, settleDue, margin: settle - costTotal, lastDate, sales: list };
+}
+function totals(filter) {
+  const rows = filter ? S.sales.filter(filter) : S.sales.slice();
+  const settle = rows.reduce((a, s) => a + (s.settleAmount || 0), 0);
+  const cost = rows.reduce((a, s) => a + costOf(s), 0);
+  const qty = rows.reduce((a, s) => a + (Number(s.qty) || 0), 0);
+  return { settle, cost, margin: settle - cost, qty, count: rows.length };
+}
+function monthTotals(m) { return totals(s => ym(s.date) === m); }
+function settleTotals(filter) {
+  const rows = S.sales.filter(filter);
+  const amount = rows.reduce((a, s) => a + (Number(s.settleAmount) || 0), 0);
+  const qty = rows.reduce((a, s) => a + (Number(s.qty) || 0), 0);
+  return { amount, qty, count: rows.length };
+}
+function pendingTotals() { return settleTotals(s => !s.settleDate); }
+function settleMonthKeys() {
+  const set = new Set(S.sales.filter(s => s.settleDate && ym(s.settleDate)).map(s => ym(s.settleDate)));
+  return [...set].sort((a, b) => a < b ? 1 : -1);
+}
+function monthKeys() {
+  const set = new Set(S.sales.map(s => ym(s.date)).filter(Boolean));
+  S.sales.forEach(s => { if (ym(s.date)) set.add(ym(s.date)); });
+  return [...set].sort((a, b) => a < b ? 1 : -1);
+}
+function productById(id) { return S.products.find(p => p.id === id); }
+function rateClass(r) { return r >= 0.5 ? '' : (r >= 0.2 ? 'warn' : 'bad'); }
+
+/* ================= 셸 ================= */
+const viewEl = document.getElementById('view');
+const tabsEl = document.getElementById('tabs');
+const sheetEl = document.getElementById('sheet');
+const sheetBg = document.getElementById('sheetBg');
+const toastEl = document.getElementById('toast');
+
+const ICON = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6"/><path d="M6.5 9.8V20h11V9.8"/><path d="M10 20v-5h4v5"/></svg>',
+  sale: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6v8.8M8 12h8"/></svg>',
+  stock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 8.2 12 4l8.4 4.2v7.6L12 20 3.6 15.8z"/><path d="M3.6 8.2 12 12.4l8.4-4.2"/><path d="M12 12.4V20"/></svg>',
+  history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.4v2.6M12 17.9v2.7M3.4 12h2.6M17.9 12h2.7M5.8 5.8l1.9 1.9M16.4 16.4l1.9 1.9M18.2 5.8l-1.9 1.9M7.6 16.4l-1.9 1.9"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.6h6V7M6.5 7l.9 13h9.2l.9-13"/></svg>',
+  camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.4-2h7.2L20 8v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.6l4 3.6 4-3.6"/><path d="M5 19h14"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4.5M8.2 8.2 12 4.4l3.8 3.8"/><path d="M5 13v7h14v-7"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h9a5 5 0 1 1 0 10H7"/><path d="M4 9l4-4M4 9l4 4"/></svg>'
+};
+
+const TAB_LIST = [
+  { id: 'home', label: '홈', icon: 'home' },
+  { id: 'sale', label: '판매등록', icon: 'sale' },
+  { id: 'stock', label: '재고', icon: 'stock' },
+  { id: 'history', label: '판매·정산', icon: 'history' },
+  { id: 'more', label: '더보기', icon: 'more' }
+];
+
+function renderTabs() {
+  tabsEl.innerHTML = TAB_LIST.map(t =>
+    `<button class="tab ${UI.view === t.id ? 'on' : ''}" data-act="tab" data-id="${t.id}">${ICON[t.icon]}<span>${t.label}</span></button>`
+  ).join('');
+}
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toastEl.classList.remove('on'), 2200);
+}
+
+function go(view) {
+  UI.view = view;
+  renderTabs();
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+function render() {
+  document.getElementById('shopName').textContent = S.shop || '나래 위탁관리';
+  document.getElementById('topMonth').textContent = (() => {
+    let m = ym(todayStr());
+    if (UI.view === 'history') {
+      if ((UI.historyMode || 'sale') === 'settle') {
+        if (/^\d{4}-\d{2}$/.test(UI.historyMonth2 || '')) m = UI.historyMonth2;
+      } else if (UI.historyMonth !== 'all') m = UI.historyMonth;
+    }
+    return m.replace('-', '.');
+  })();
+  const fn = { home: renderHome, sale: renderSale, stock: renderStock, history: renderHistory, more: renderMore }[UI.view];
+  viewEl.innerHTML = fn();
+  if (UI.view === 'sale') drawSaleBody();
+  renderTabs();
+}
+
+/* ================= 홈 ================= */
+function renderHome() {
+  const thisMonth = ym(todayStr());
+  const mt = totals(s => ym(s.date) === thisMonth);
+  const all = totals(null);
+  const stockSum = S.products.reduce((a, p) => a + Math.max(0, pStats(p).stock), 0);
+  const pend = pendingTotals();
+  const low = S.products.filter(p => { const st = pStats(p); return st.stock <= 0 || st.rate < 0.2; });
+  const recent = S.sales.slice().sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 5);
+
+  const recentHtml = recent.length ? recent.map(s => {
+    const p = productById(s.productId);
+    return `<div class="item" data-act="detail" data-id="${s.productId}">
+      <div class="thumb">${PHOTOS.has(s.productId) ? `<img src="${PHOTOS.get(s.productId)}" alt="">` : `<span>${esc((p ? p.name : '?').slice(0,1))}</span>`}</div>
+      <div class="grow"><div class="nm"><span>${esc(p ? p.name : '(삭제된 품목)')}</span></div>
+        <div class="sub"><span>${ymdLabel(s.date)} · ${s.qty}개 · ${s.settleDate ? '보냄 ' + mdLabel(s.settleDate) : '<b style="color:#C0512F">안 보냄</b>'}</span></div></div>
+      <div class="amt"><b><span>${fmt(s.settleAmount)}</span></b><span>정산금</span></div>
+    </div>`;
+  }).join('') : `<div class="empty">판매 기록이 없습니다.</div>`;
+
+  const lowHtml = low.length ? `<div class="card" style="padding:14px 16px">
+      <div class="row" style="margin-bottom:6px"><b style="font-size:13px"><span>재고 부족 알림</span></b><span class="spacer"></span><span class="badge bad">${low.length}개 품목</span></div>
+      ${low.slice(0, 6).map(p => { const st = pStats(p); return `<div class="row" style="padding:5px 0" data-act="detail" data-id="${p.id}">
+        <span class="nm grow" style="font-size:13px">${esc(p.name)}</span>
+        <span class="badge ${st.stock <= 0 ? 'bad' : 'warn'}">${st.stock <= 0 ? '품절' : '잔고 ' + st.stock + '개'}</span>
+      </div>`; }).join('')}
+    </div>` : '';
+
+  return `
+  <div class="hero">
+    <div class="k">${thisMonth.replace('-', '년 ')}월 정산금</div>
+    <div class="v num">${fmt(mt.settle)}<small>원</small></div>
+    <div class="split">
+      <div><span>원가(제품단가)</span><b class="num">${fmt(mt.cost)}</b></div>
+      <div><span>원가 대비 추가</span><b class="num">${fmt(mt.margin)}</b></div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat" data-act="tab" data-id="stock"><span class="k">현재 총 재고</span><b class="num">${fmt(stockSum)}<span style="font-size:12px;font-weight:600"> 개</span></b><i>진행 품목 ${S.products.length}종</i></div>
+    <div class="stat" data-act="goSettle"><span class="k">아직 안 보낸 정산금</span><b class="num" style="color:${pend.amount ? 'var(--red)' : 'inherit'}">${fmt(pend.amount)}</b><i>${pend.amount ? pend.count + '건 남음' : '모두 보냈음'}</i></div>
+    <div class="stat"><span class="k">이번 달 판매수량</span><b class="num">${fmt(mt.qty)}<span style="font-size:12px;font-weight:600"> 개</span></b><i>${mt.count}건 거래</i></div>
+    <div class="stat"><span class="k">누적 정산금</span><b class="num">${fmt(all.settle)}</b><i>원가 ${fmt(all.cost)}원</i></div>
+  </div>
+
+  ${lowHtml}
+
+  <div class="sec-title"><span>최근 판매</span><span class="sp"></span><button class="btn sm" data-act="tab" data-id="history">전체보기</button></div>
+  <div class="card" style="padding:6px 16px 8px">${recentHtml}</div>
+  `;
+}
+
+/* ================= 판매 등록 ================= */
+function selectedLine(p) {
+  return `<div class="thumb">${PHOTOS.has(p.id) ? `<img src="${PHOTOS.get(p.id)}" alt="">` : `<span>${esc(p.name.slice(0, 1))}</span>`}</div>
+    <div class="grow"><div class="nm"><span>${esc(p.name)}</span></div>
+      <div class="sub"><span>원가 ${fmt(p.cost)} · 재고 ${fmt(pStats(p).stock)}</span></div></div>`;
+}
+
+function renderSale() {
+  const p = productById(UI.sale.pid);
+  const body = p
+    ? `<button class="selector on" data-act="openPicker">${selectedLine(p)}<span class="chev">변경 ›</span></button>`
+    : `<button class="selector" data-act="openPicker">
+        <div class="thumb" style="background:#EFF3F1;color:#B6C4BF">＋</div>
+        <div class="grow"><div class="nm"><span>품목 선택</span></div></div>
+        <span class="chev">선택 ›</span>
+      </button>`;
+  return `
+  <div class="card">
+    <div class="row" style="gap:10px">
+      <div style="flex:1"><label class="lbl">판매일</label>
+        <input class="input" type="date" value="${UI.sale.date}" onchange="UI.sale.date=this.value"></div>
+      <div style="flex:1"><label class="lbl">보낸 날짜</label>
+        <input class="input" type="date" value="${UI.sale.settleDate}" onchange="UI.sale.settleDate=this.value"></div>
+    </div>
+    <div class="row" style="gap:7px;margin-top:8px">
+      <button class="chip ${UI.sale.settleDate ? '' : 'on'}" data-act="settleMode" data-id="pending">아직 안 보냄</button>
+      <button class="chip ${UI.sale.settleDate ? 'on' : ''}" data-act="settleMode" data-id="today">오늘 보냄</button>
+    </div>
+    <div class="hr"></div>
+    <label class="lbl">판매 품목</label>
+    ${body}
+  </div>
+  <div id="saleBody"></div>
+  <div id="todayPanel">${todayPanelHtml()}</div>`;
+}
+
+function todayPanelHtml() {
+  const t = todayStr();
+  const rows = S.sales.filter(s => s.date === t);
+  if (!rows.length) {
+    return `<div class="card" style="padding:16px;text-align:center">
+      <div class="lbl" style="margin:0 0 6px;text-align:center">오늘(${mdLabel(t)}) 판매</div>
+      <div class="hint" style="margin:0">오늘 판매 기록이 없습니다.</div></div>`;
+  }
+  const rev = rows.reduce((a, s) => a + (s.settleAmount || 0), 0);
+  const cost = rows.reduce((a, s) => a + costOf(s), 0);
+  const lines = rows.map(s => {
+    const p = productById(s.productId);
+    return `<div class="kv"><span>${esc(p ? p.name : '(삭제된 품목)')} · ${s.qty}개${s.settleDate ? '' : ' · <b style="color:var(--red)">미송금</b>'}</span><b class="num">${fmt(s.settleAmount)}원</b></div>`;
+  }).join('');
+  return `<div class="card">
+    <div class="row" style="margin-bottom:8px"><b style="font-size:14px">오늘(${mdLabel(t)}) 판매 ${rows.length}건</b>
+      <span class="spacer"></span><span class="tiny muted">정산금 <b class="num" style="color:var(--jade)">${fmt(rev)}원</b></span></div>
+    ${lines}
+    <div class="kv" style="border:0;padding-bottom:0"><span>원가 합계</span><b class="num" style="color:#B57C1F">${fmt(cost)}원</b></div>
+  </div>`;
+}
+
+/* --- 품목 선택 시트 --- */
+function pickerRows() {
+  const q = UI.sale.query.trim().toLowerCase();
+  const items = S.products.filter(p => !q || p.name.toLowerCase().includes(q));
+  if (!items.length) {
+    return `<div class="empty" style="padding:24px 10px">${q ? '검색 결과가 없어요.' : '등록된 품목이 없어요.'}<br>아래 <b>새 품목 추가</b>로 등록하세요.</div>`;
+  }
+  return items.map(p => {
+    const st = pStats(p);
+    return `<button class="pick ${UI.sale.pid === p.id ? 'on' : ''}" data-act="pick" data-id="${p.id}">
+      <div class="thumb">${PHOTOS.has(p.id) ? `<img src="${PHOTOS.get(p.id)}" alt="">` : `<span>${esc(p.name.slice(0, 1))}</span>`}</div>
+      <div class="grow">
+        <div class="nm"><span>${esc(p.name)}</span></div>
+        <div class="sub"><span>원가 ${fmt(p.cost)}</span></div>
+      </div>
+      <div class="st ${st.stock <= 0 ? 'zero' : ''}">${st.stock <= 0 ? '품절' : '재고 ' + fmt(st.stock)}</div>
+    </button>`;
+  }).join('');
+}
+
+function openPicker() {
+  openSheet('판매 품목 선택', `
+    <input class="input" id="pickSearch" placeholder="품목명 검색" value="${esc(UI.sale.query)}"
+      oninput="onPickSearch(this.value)" autocomplete="off">
+    <div id="pickSheetList" class="picklist2">${pickerRows()}</div>
+    <button class="btn ghost block" style="margin-top:14px" data-act="newProduct">+ 새 품목 추가</button>
+  `);
+  setTimeout(() => { const el = document.getElementById('pickSearch'); if (el) el.focus(); }, 250);
+}
+
+function onPickSearch(v) {
+  UI.sale.query = v;
+  const box = document.getElementById('pickSheetList');
+  if (box) box.innerHTML = pickerRows();
+}
+
+function onPick(id) {
+  const p = productById(id);
+  if (!p) return;
+  UI.sale.pid = id;
+  UI.sale.qty = 1;
+  UI.sale.amt = p.cost || 0;
+  UI.sale.amtTouched = false;
+  UI.sale.query = '';
+  closeSheet();
+  render();
+  toast(p.name + ' 선택');
+  const body = document.getElementById('saleBody');
+  if (body) setTimeout(() => body.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+}
+
+function drawSaleBody() {
+  const box = document.getElementById('saleBody');
+  if (!box) return;
+  const p = productById(UI.sale.pid);
+  if (!p) { box.innerHTML = ''; return; }
+  const st = pStats(p);
+  box.innerHTML = `
+  <div class="card">
+    <div class="row" style="margin-bottom:12px">
+      <div class="grow"><div class="nm"><span>${esc(p.name)}</span></div>
+        <div class="sub"><span>원가 ${fmt(p.cost)} · 현재고 ${fmt(st.stock)}개</span></div></div>
+      <span class="badge ok">${fmt(st.stock)}개</span>
+    </div>
+
+    <label class="lbl">판매수량</label>
+    <div class="stepper">
+      <button type="button" onclick="stepQty(-1)">−</button>
+      <input id="qtyInput" type="number" inputmode="numeric" min="1" value="${UI.sale.qty}" oninput="onQty(this.value)">
+      <button type="button" onclick="stepQty(1)">+</button>
+    </div>
+
+    <label class="lbl" style="margin-top:14px">보낼 정산 단가 (1개 기준)</label>
+    <input class="input" id="amtInput" type="number" inputmode="numeric" placeholder="0"
+      value="${UI.sale.amt || ''}" oninput="onAmt(this.value)">
+    <div class="row" style="gap:7px;margin-top:8px">
+      <button class="chip" type="button" data-act="amtCost" id="amtCostChip">원가 그대로 ${fmt(p.cost || 0)}원</button>
+    </div>
+
+    <div class="calc" style="margin-top:12px" id="saleCalc">${calcHtml(p, st)}</div>
+    <div id="stockWarn"></div>
+
+    <button class="btn primary block" style="margin-top:14px" onclick="saveSale()">판매 저장</button>
+  </div>`;
+  updateCalc();
+}
+
+function fmtCalc(p, st) {
+  const q = Math.max(1, UI.sale.qty || 1);
+  const unit = UI.sale.amt || 0;
+  const amt = unit * q;
+  const cost = (p.cost || 0) * q;
+  const margin = amt - cost;
+  const after = st.stock - q;
+  return `
+    <div class="line"><span>원가 (${fmt(p.cost)} × ${fmt(q)})</span><b class="num">${fmt(cost)}원</b></div>
+    <div class="line"><span>보낼 정산 단가 × ${fmt(q)}</span><b class="num" style="color:#6C7B76">${fmt(unit)} × ${fmt(q)}개</b></div>
+    <div class="line total"><span>보낼 정산금</span><b class="num">${fmt(amt)}원</b></div>
+    <div class="line"><span>원가 대비 추가</span><b class="num" style="color:${amt < cost ? 'var(--red)' : 'var(--jade)'}">${amt < cost ? '−' : ''}${fmt(Math.abs(margin))}원</b></div>
+    <div class="line"><span>송금</span><b style="font-size:13px;color:${UI.sale.settleDate ? '#14483A' : '#B57C1F'}">${UI.sale.settleDate ? mdLabel(UI.sale.settleDate) + ' 보냄' : '아직 안 보냄'}</b></div>
+    <div class="line" style="color:#6C7B76"><span>판매 후 재고</span><b style="font-size:13px;color:${after < 0 ? '#C0512F' : '#14483A'}">${fmt(st.stock)} → ${fmt(after)}개</b></div>`;
+}
+const calcHtml = fmtCalc;
+
+function updateCalc() {
+  const p = productById(UI.sale.pid);
+  if (!p) return;
+  const st = pStats(p);
+  const calcEl = document.getElementById('saleCalc');
+  if (calcEl) calcEl.innerHTML = fmtCalc(p, st);
+  const q = Math.max(1, UI.sale.qty || 1);
+  const chipEl = document.getElementById('amtCostChip');
+  if (chipEl) chipEl.textContent = '원가 그대로 ' + fmt(p.cost || 0) + '원';
+  const warnEl = document.getElementById('stockWarn');
+  if (warnEl) warnEl.innerHTML = (st.stock - q < 0)
+    ? `<div class="warnbox">재고(${fmt(st.stock)}개)보다 많이 입력했어요. 저장은 되지만 잔고가 마이너스로 표시됩니다.</div>` : '';
+}
+
+function stepQty(d) {
+  const next = Math.max(1, (UI.sale.qty || 1) + d);
+  UI.sale.qty = next;
+  const inp = document.getElementById('qtyInput');
+  if (inp) inp.value = next;
+  updateCalc();
+}
+function onQty(v) {
+  UI.sale.qty = Math.max(1, num(v));
+  updateCalc();
+}
+function onAmt(v) { UI.sale.amt = num(v); updateCalc(); }
+function fillCost() {
+  const p = productById(UI.sale.pid); if (!p) return;
+  UI.sale.amt = p.cost || 0;
+  const ai = document.getElementById('amtInput'); if (ai) ai.value = UI.sale.amt;
+  updateCalc();
+}
+
+let __saving = false;
+function saveSale() {
+  if (__saving) return; __saving = true; setTimeout(() => { __saving = false; }, 700);
+  const p = productById(UI.sale.pid);
+  if (!p) { __saving = false; return toast('품목을 먼저 선택해주세요'); }
+  const qty = Math.max(1, Math.floor(UI.sale.qty || 1));
+  const unit = num(document.getElementById('amtInput').value);
+  if (unit <= 0) { __saving = false; return toast('보낼 정산 단가를 입력해주세요'); }
+  const amt = unit * qty;
+  const settleDate = UI.sale.settleDate || '';
+  S.sales.push({ id: uid('s'), date: UI.sale.date || todayStr(), settleDate, productId: p.id, qty, costPrice: p.cost || 0, settleUnit: unit, settleAmount: amt, memo: '' });
+  save();
+  const st = pStats(p);
+  toast(`${p.name} ${qty}개 저장 · 정산금 ${fmt(amt)}원`);
+  UI.sale.qty = 1;
+  UI.sale.amt = p.cost || 0;
+  render();
+}
+
+/* ================= 품목·재고 ================= */
+function sortedProducts() {
+  const q = UI.stockQuery.trim().toLowerCase();
+  let list = S.products.filter(p => !q || p.name.toLowerCase().includes(q));
+  if (UI.stockSort === 'stock') list.sort((a, b) => pStats(a).stock - pStats(b).stock);
+  else if (UI.stockSort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+  else list.sort((a, b) => (pStats(b).lastDate || '').localeCompare(pStats(a).lastDate || ''));
+  return list;
+}
+
+function renderStock() {
+  const list = sortedProducts();
+  const totalStock = S.products.reduce((a, p) => a + pStats(p).stock, 0);
+  const rows = list.map(p => {
+    const st = pStats(p);
+    const cls = rateClass(st.rate);
+    const badge = st.stock <= 0 ? `<span class="badge bad">품절</span>`
+      : st.rate < 0.2 ? `<span class="badge bad">부족</span>`
+      : '';
+    return stockRowHtml(p, badge);
+  }).join('');
+
+  return `
+  <div class="card" style="padding:13px 16px">
+    <div class="row"><b style="font-size:14px"><span>전체 ${S.products.length}종</span></b><span class="spacer"></span><span class="tiny muted">총 재고 <b class="num">${fmt(totalStock)}</b>개</span></div>
+  </div>
+
+  <div class="row" style="gap:8px;margin-bottom:10px">
+    <input class="input" placeholder="품목명 검색" value="${esc(UI.stockQuery)}" oninput="onStockSearch(this.value)" style="flex:1">
+    <button class="btn primary" data-act="newProduct" style="flex:0 0 auto">+ 품목</button>
+  </div>
+  <div class="chip-row" style="margin-bottom:6px">
+    <button class="chip ${UI.stockSort==='stock'?'on':''}" data-act="sort" data-id="stock">재고 적은 순</button>
+    <button class="chip ${UI.stockSort==='recent'?'on':''}" data-act="sort" data-id="recent">최근 판매 순</button>
+    <button class="chip ${UI.stockSort==='name'?'on':''}" data-act="sort" data-id="name">이름 순</button>
+  </div>
+  <div class="card" style="padding:4px 16px 8px" id="stockList">${rows || `<div class="empty">품목이 없어요. <b>+ 품목</b>으로 추가하세요.</div>`}</div>`;
+}
+
+function stockRowHtml(p, badge) {
+  const st = pStats(p), cls = rateClass(st.rate);
+  const b = (badge === undefined) ? (st.stock <= 0 ? `<span class="badge bad">품절</span>` : (st.rate < 0.2 ? `<span class="badge bad">부족</span>` : '')) : badge;
+  return `<div class="item" data-act="detail" data-id="${p.id}">
+    <div class="thumb">${PHOTOS.has(p.id) ? `<img src="${PHOTOS.get(p.id)}" alt="">` : `<span>${esc(p.name.slice(0,1))}</span>`}</div>
+    <div class="grow">
+      <div class="row" style="gap:6px"><span class="nm">${esc(p.name)}</span>${b}</div>
+      <div class="sub"><span>원가 ${fmt(p.cost)} · 위탁 ${fmt(st.inQty)}개 · 판매 ${fmt(st.soldQty)}개</span></div>
+      <div class="bar"><i class="${cls}" style="width:${Math.max(2, Math.min(100, st.rate * 100)).toFixed(1)}%"></i></div>
+    </div>
+    <div class="amt"><b><span>${fmt(st.stock)}</span></b><span>잔고</span></div>
+  </div>`;
+}
+function onStockSearch(v) {
+  UI.stockQuery = v;
+  const box = document.getElementById('stockList');
+  if (!box) return;
+  const rows = sortedProducts().map(p => stockRowHtml(p)).join('');
+  box.innerHTML = rows || `<div class="empty">검색 결과가 없어요.</div>`;
+}
+
+/* ================= 판매내역 · 정산내역 ================= */
+function saleModeHtml() {
+  const months = monthKeys();
+  const m = UI.historyMonth;
+  const rows = S.sales.filter(s => m === 'all' || ym(s.date) === m);
+  const t = totals(s => m === 'all' || ym(s.date) === m);
+  const pend = rows.filter(s => !s.settleDate).length;
+
+  const groups = {};
+  rows.forEach(s => { (groups[s.date] = groups[s.date] || []).push(s); });
+  const dates = Object.keys(groups).sort((a, b) => b < a ? -1 : 1);
+
+  const cards = dates.map(d => {
+    const list = groups[d].slice().sort((a, b) => a.id < b.id ? -1 : 1);
+    const dayTot = list.reduce((a, s) => a + (s.settleAmount || 0), 0);
+    const dayQty = list.reduce((a, s) => a + s.qty, 0);
+    const lines = list.map(s => {
+      const p = productById(s.productId);
+      const flag = s.settleDate
+        ? `<span class="flag-ok">보냄 ${mdLabel(s.settleDate)}</span>`
+        : `<span class="flag-due">미송금</span>`;
+      return `<div class="srow">
+        <div class="grow" data-act="editSale" data-id="${s.id}" style="min-width:0">
+          <div class="n"><span>${esc(p ? p.name : '(삭제된 품목)')}</span> ${flag}</div>
+          <div class="q"><span>${s.qty}개 · 원가 ${fmt(costOf(s))}</span></div>
+        </div>
+        <div class="a num"><span>${fmt(s.settleAmount)}</span></div>
+        <button class="icon-btn" data-act="delSale" data-id="${s.id}">${ICON.trash}</button>
+      </div>`;
+    }).join('');
+    return `<div class="date-card">
+      <div class="date-head"><b>${dLabel(d)}</b><span>${list.length}건 · ${fmt(dayQty)}개</span><span class="tot num">${fmt(dayTot)}원</span></div>
+      ${lines}
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="chip-row" style="margin-bottom:12px">
+    <button class="chip ${m==='all'?'on':''}" data-act="month" data-id="all">전체</button>
+    ${months.map(k => `<button class="chip ${m===k?'on':''}" data-act="month" data-id="${k}">${k.replace('-', '.')}</button>`).join('')}
+  </div>
+  <div class="card">
+    <div class="row">
+      <div style="flex:1"><span class="lbl">정산금</span><b class="mid num">${fmt(t.settle)}원</b></div>
+      <div style="flex:1"><span class="lbl">원가</span><b class="mid num">${fmt(t.cost)}원</b></div>
+      <div style="flex:1"><span class="lbl">원가 대비 추가</span><b class="mid num" style="color:var(--jade)">${fmt(t.margin)}원</b></div>
+    </div>
+    <div class="hint">${t.count}건 · ${fmt(t.qty)}개${pend ? ' · 미송금 ' + pend + '건' : ''}</div>
+  </div>
+  ${cards || `<div class="empty">해당 기간의 판매내역이 없어요.</div>`}
+`;
+}
+
+function settleModeHtml() {
+  const m = UI.historyMonth2 || 'unsettled';
+  const allPending = S.sales.filter(s => !s.settleDate);
+  const pendTot = pendingTotals();
+  const months = settleMonthKeys();
+
+  let rows, sum;
+  if (m === 'unsettled') { rows = allPending; sum = settleTotals(s => !s.settleDate); }
+  else if (m === 'all') { rows = S.sales.filter(s => s.settleDate); sum = settleTotals(s => !!s.settleDate); }
+  else { rows = S.sales.filter(s => s.settleDate && ym(s.settleDate) === m); sum = settleTotals(s => s.settleDate && ym(s.settleDate) === m); }
+
+  const groups = {};
+  rows.forEach(s => { const k = s.settleDate || 'PENDING'; (groups[k] = groups[k] || []).push(s); });
+  const keys = Object.keys(groups).sort((a, b) => {
+    if (a === 'PENDING') return -1;
+    if (b === 'PENDING') return 1;
+    return b < a ? -1 : 1;
+  });
+
+  const cards = keys.map(k => {
+    const list = groups[k].slice().sort((a, b) => (a.settleDate || a.date) < (b.settleDate || b.date) ? 1 : -1);
+    const amount = list.reduce((a, s) => a + (s.settleAmount || 0), 0);
+    const head = k === 'PENDING'
+      ? `<b style="color:var(--red)">미송금</b><span>${list.length}건 · 판매일 기준</span><span class="tot num" style="color:var(--red)">${fmt(amount)}원</span>`
+      : `<b>${dLabel(k)} 정산</b><span>${list.length}건</span><span class="tot num">${fmt(amount)}원</span>`;
+    const lines = list.map(s => {
+      const p = productById(s.productId);
+      return `<div class="srow">
+        <div class="grow" data-act="editSale" data-id="${s.id}" style="min-width:0">
+          <div class="n"><span>${esc(p ? p.name : '(삭제된 품목)')}</span></div>
+          <div class="q"><span>판매 ${mdLabel(s.date)} · ${s.qty}개 · 원가 ${fmt(costOf(s))}</span></div>
+        </div>
+        <div class="a num"><span>${fmt(s.settleAmount)}</span></div>
+        ${k === 'PENDING'
+          ? `<button class="btn sm ghost" data-act="settleOne" data-id="${s.id}">보냄</button>`
+          : `<button class="icon-btn" data-act="unsettleOne" data-id="${s.id}" title="정산 취소">${ICON.undo}</button>`}
+      </div>`;
+    }).join('');
+    return `<div class="date-card">
+      <div class="date-head">${head}</div>
+      ${lines}
+      ${k === 'PENDING' ? `<div style="padding-top:10px"><button class="btn ghost block" data-act="settleGroup" data-id="PENDING">이 목록 전체 오늘 보냄</button></div>` : ''}
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="card" style="padding:14px 16px">
+    <div class="row">
+      <div class="grow"><span class="lbl" style="margin-bottom:2px">보낼 정산금 (미송금)</span>
+        <b class="mid num" style="color:${pendTot.amount ? 'var(--red)' : 'var(--jade)'}">${fmt(pendTot.amount)}원</b></div>
+      <div style="text-align:right"><span class="lbl" style="margin-bottom:2px">보낸 정산금(전체)</span>
+        <b class="mid num">${fmt(settleTotals(s => !!s.settleDate).amount)}원</b></div>
+    </div>
+    ${pendTot.amount ? `<button class="btn primary block" style="margin-top:12px" data-act="settleNow">미송금 ${pendTot.count}건 오늘 보낸 것으로 처리</button>` : `<div class="hint" style="margin-top:8px">미송금 건이 없습니다.</div>`}
+  </div>
+
+  <div class="chip-row" style="margin:4px 0 12px">
+    <button class="chip ${m==='unsettled'?'on':''}" data-act="settleMonth" data-id="unsettled">미송금${allPending.length ? ' ' + allPending.length : ''}</button>
+    <button class="chip ${m==='all'?'on':''}" data-act="settleMonth" data-id="all">전체</button>
+    ${months.map(k => `<button class="chip ${m===k?'on':''}" data-act="settleMonth" data-id="${k}">${k.replace('-', '.')}</button>`).join('')}
+  </div>
+
+  <div class="card" style="padding:12px 16px">
+    <div class="row"><span class="lbl" style="margin:0">${m === 'unsettled' ? '미송금 합계' : (m === 'all' ? '송금 완료 합계' : m.replace('-', '.') + ' 정산 합계')}</span>
+      <span class="spacer"></span><b class="mid num">${fmt(sum.amount)}원</b></div>
+    <div class="hint">${sum.count}건</div>
+  </div>
+
+  ${cards || `<div class="empty">${m === 'unsettled' ? '미송금 건이 없습니다.' : '해당 조건의 정산 내역이 없어요.'}
+      ${m === 'unsettled' && S.sales.length ? '<div style="margin-top:10px"><button class="btn ghost" data-act="settleMonth" data-id="all">보낸 전체 내역 보기</button></div>' : ''}</div>`}
+`;
+}
+
+function renderHistory() {
+  const mode = UI.historyMode || 'sale';
+  const seg = `
+  <div class="seg">
+    <button class="seg-btn ${mode === 'sale' ? 'on' : ''}" data-act="historyMode" data-id="sale">판매내역<span>판매일 기준</span></button>
+    <button class="seg-btn ${mode === 'settle' ? 'on' : ''}" data-act="historyMode" data-id="settle">정산내역<span>보낸 날짜 기준</span></button>
+  </div>`;
+  return seg + (mode === 'sale' ? saleModeHtml() : settleModeHtml());
+}
+
+function settleOne(sid) {
+  const s = S.sales.find(x => x.id === sid); if (!s) return;
+  s.settleDate = todayStr(); UI.historyMonth2 = 'all'; save(); render(); toast('오늘 보낸 것으로 기록했어요');
+}
+function unsettleOne(sid) {
+  const s = S.sales.find(x => x.id === sid); if (!s) return;
+  s.settleDate = ''; save(); render(); toast('보냄 기록을 취소했어요');
+}
+function settleGroup(key) {
+  const rows = key === 'PENDING'
+    ? S.sales.filter(s => !s.settleDate)
+    : S.sales.filter(s => s.settleDate === key);
+  if (!rows.length) return;
+  confirmSheet('오늘 보낸 것으로 처리할까요?', `${rows.length}건 · ${fmt(rows.reduce((a, s) => a + (s.settleAmount || 0), 0))}원을 오늘(${ymdLabel(todayStr())}) 날짜로 기록합니다.`, () => {
+    rows.forEach(s => s.settleDate = todayStr());
+    UI.historyMonth2 = 'all';
+    save(); render(); toast('오늘 보낸 것으로 기록했어요');
+  });
+}
+function settleNow() {
+  const rows = S.sales.filter(s => !s.settleDate);
+  if (!rows.length) return toast('미송금 건이 없습니다');
+  confirmSheet('오늘 보낸 것으로 처리', `미송금 ${rows.length}건을 오늘(${ymdLabel(todayStr())}) 날짜로 기록합니다.`, () => {
+    rows.forEach(s => s.settleDate = todayStr());
+    UI.historyMonth2 = 'all';
+    save(); render(); toast('오늘 보낸 것으로 기록했어요');
+  });
+}
+
+/* ================= 설정·공유 ================= */
+function renderMore() {
+  const photoCount = S.products.filter(p => PHOTOS.has(p.id)).length;
+  const sizeKB = Math.round((localStorage.getItem(STORE_KEY) || '').length / 1024);
+  return `
+  <div class="card">
+    <div class="field" style="margin-bottom:0">
+      <label class="lbl">상호명</label>
+      <input class="input" value="${esc(S.shop || '')}" onchange="S.shop=this.value.trim()||'나래 위탁관리';save();render()">
+    </div>
+  </div>
+
+  <div class="sec-title"><span>데이터</span></div>
+  <div class="card">
+    <div class="kv"><span>저장 위치</span><b>이 기기 브라우저 (서버 전송 없음)</b></div>
+    <div class="kv"><span>품목 / 판매기록</span><b>${S.products.length}종 / ${S.sales.length}건</b></div>
+    <div class="kv"><span>사진 저장</span><b>${photoCount}장 (기기 내부 DB)</b></div>
+    <div class="kv"><span>현재 데이터 크기</span><b>약 ${sizeKB} KB</b></div>
+    <div class="hint">브라우저 데이터를 삭제하면 앱 데이터도 사라집니다.</div>
+  </div>
+
+  <div class="sec-title"><span>엑셀 · 백업 · 공유</span></div>
+  <div class="card" style="padding:8px 16px 14px">
+    <div class="row" style="padding:9px 0" data-act="exportExcel">
+      <div class="thumb" style="width:36px;height:36px;background:var(--jade-soft)">${ICON.dl}</div>
+      <div class="grow"><div class="nm"><span>엑셀 파일 내보내기</span></div><div class="sub"><span>판매내역 · 정산내역 · 제품관리 · 월별 요약 (4시트)</span></div></div>
+      <span style="color:var(--sub);font-size:18px">›</span>
+    </div>
+    <div class="row" style="padding:9px 0;border-top:1px solid var(--line)" data-act="shareBackup">
+      <div class="thumb" style="width:36px;height:36px;background:var(--jade-soft)">${ICON.share}</div>
+      <div class="grow"><div class="nm"><span>다른 사람에게 보내기</span></div><div class="sub"><span>백업 파일(.json) 공유 — 사진 제외</span></div></div>
+      <span style="color:var(--sub);font-size:18px">›</span>
+    </div>
+    <div class="row" style="padding:9px 0;border-top:1px solid var(--line)" data-act="shareSummary">
+      <div class="thumb" style="width:36px;height:36px;background:var(--jade-soft)">${ICON.history}</div>
+      <div class="grow"><div class="nm"><span>오늘·이번 달 요약 복사</span></div><div class="sub"><span>카톡·문자로 바로 보낼 수 있는 정산금 요약</span></div></div>
+      <span style="color:var(--sub);font-size:18px">›</span>
+    </div>
+    <div class="row" style="padding:9px 0;border-top:1px solid var(--line)" data-act="shareCode">
+      <div class="thumb" style="width:36px;height:36px;background:var(--jade-soft)">${ICON.edit}</div>
+      <div class="grow"><div class="nm"><span>공유 코드 복사</span></div><div class="sub"><span>메신저로 짧게 주고받기 (사진 제외)</span></div></div>
+      <span style="color:var(--sub);font-size:18px">›</span>
+    </div>
+    <div class="row" style="padding:9px 0;border-top:1px solid var(--line)" data-act="importData">
+      <div class="thumb" style="width:36px;height:36px;background:var(--amber-soft);color:var(--amber)">${ICON.stock}</div>
+      <div class="grow"><div class="nm"><span>데이터 가져오기</span></div><div class="sub"><span>백업 파일 또는 공유 코드로 병합</span></div></div>
+      <span style="color:var(--sub);font-size:18px">›</span>
+    </div>
+  </div>
+
+  <div class="sec-title"><span>관리</span></div>
+  <div class="card" style="padding:8px 16px 14px">
+    <div class="row" style="padding:9px 0" data-act="resetSeed">
+      <div class="grow"><div class="nm"><span>원본 엑셀 데이터로 되돌리기</span></div><div class="sub"><span>10-23 기준 20품목 · 50건 판매</span></div></div>
+      <span style="color:var(--sub);font-size:18px">›</span>
+    </div>
+    <div class="row" style="padding:9px 0;border-top:1px solid var(--line)" data-act="clearAll">
+      <div class="grow"><div class="nm" style="color:var(--red)"><span>전체 데이터 삭제</span></div><div class="sub"><span>되돌릴 수 없습니다</span></div></div>
+      <span style="color:var(--sub);font-size:18px">›</span>
+    </div>
+  </div>
+
+  <div class="hint" style="text-align:center;margin:14px 0 22px">위탁관리 · 오프라인 단일 파일 앱<br>데이터는 이 기기에만 저장됩니다.</div>`;
+}
+
+/* ================= 상세 시트 ================= */
+function openSheet(title, bodyHtml) {
+  sheetEl.innerHTML = `<div class="sheet-head"><b>${esc(title)}</b><button class="sheet-x" onclick="closeSheet()">✕</button></div><div class="sheet-body">${bodyHtml}</div>`;
+  sheetEl.classList.add('on');
+  sheetBg.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet() {
+  sheetEl.classList.remove('on');
+  sheetBg.classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+function openDetail(pid) {
+  const p = productById(pid);
+  if (!p) return;
+  UI.photoTarget = pid;
+  const st = pStats(p);
+  const cls = rateClass(st.rate);
+  const receipts = (p.receipts || []).map(r => `<div class="kv"><span>${ymdLabel(r.date) || '날짜 미지정'}${r.note ? ' · ' + esc(r.note) : ''}</span><b>+${fmt(r.qty)}개</b></div>`).join('') || `<div class="kv"><span>등록된 위탁 내역이 없어요</span><b>-</b></div>`;
+  const sales = st.sales.slice(0, 12).map(s => `<div class="kv" data-act="editSale" data-id="${s.id}"><span>${ymdLabel(s.date)} · ${s.qty}개${s.settleDate ? '' : ' · <b style="color:var(--red)">미송금</b>'}</span><b>${fmt(s.settleAmount)}원</b></div>`).join('') || `<div class="kv"><span>아직 판매 없음</span><b>-</b></div>`;
+
+  const body = `
+    <div class="bigphoto" data-act="photo" data-id="${p.id}">
+      ${PHOTOS.has(p.id) ? `<img src="${PHOTOS.get(p.id)}" alt="">` : `<div style="display:flex;flex-direction:column;align-items:center;gap:6px">${ICON.camera}<span>사진 추가</span></div>`}
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <div class="grow"><div class="nm" style="font-size:17px"><span>${esc(p.name)}</span></div>
+        <div class="sub"><span>${st.stock <= 0 ? '품절' : '잔고율 ' + Math.round(st.rate * 100) + '%'}</span></div></div>
+      <button class="icon-btn" data-act="photo" data-id="${p.id}">${ICON.camera}</button>
+      <button class="icon-btn" data-act="editProduct" data-id="${p.id}">${ICON.edit}</button>
+    </div>
+
+    <div class="fieldset">
+      <div class="kv"><span>현재고</span><b>${fmt(st.stock)}개 / 위탁 ${fmt(st.inQty)}개</b></div>
+      <div class="bar" style="margin:8px 0 12px"><i class="${cls}" style="width:${Math.max(2, Math.min(100, st.rate*100)).toFixed(1)}%"></i></div>
+      <div class="kv"><span>제품단가(원가)</span><b>${fmt(p.cost)}원</b></div>
+      <div class="kv"><span>누적 판매</span><b>${fmt(st.soldQty)}개</b></div>
+      <div class="kv"><span>누적 정산금</span><b>${fmt(st.settle)}원</b></div>
+      <div class="kv"><span>보낸 금액</span><b>${fmt(st.settleDone)}원</b></div>
+      <div class="kv"><span>미송금</span><b style="color:${st.settleDue ? 'var(--red)' : 'inherit'}">${fmt(st.settleDue)}원</b></div>
+      <div class="kv"><span>원가 대비 추가 누계</span><b style="color:var(--jade)">${fmt(st.margin)}원</b></div>
+    </div>
+
+    <div class="row" style="gap:8px;margin-top:12px">
+      <button class="btn ghost" style="flex:1" data-act="restock" data-id="${p.id}">위탁 추가</button>
+      <button class="btn primary" style="flex:1" data-act="quicksale" data-id="${p.id}">판매 등록</button>
+    </div>
+
+    <div class="sec-title" style="margin-left:0"><span>위탁(입고) 내역</span></div>
+    <div class="fieldset" style="margin-top:0">${receipts}</div>
+
+    <div class="sec-title" style="margin-left:0"><span>이 품목 판매내역</span></div>
+    <div class="fieldset" style="margin-top:0">${sales}</div>
+
+    <button class="btn danger block" style="margin-top:14px" data-act="delProduct" data-id="${p.id}">품목 삭제</button>
+  `;
+  openSheet('품목 상세', body);
+}
+
+/* ================= 폼 ================= */
+function productForm(p) {
+  const isNew = !p;
+  const cur = p || { name: '', cost: 0 };
+  openSheet(isNew ? '새 품목 추가' : '품목 수정', `
+    <div class="field"><label class="lbl">품목명</label>
+      <input class="input" id="fName" value="${esc(cur.name)}" placeholder="예) 나종과테下 반지"></div>
+    <div class="field" style="margin-top:12px"><label class="lbl">제품단가(원가)</label>
+      <input class="input" id="fCost" type="number" inputmode="numeric" value="${cur.cost || ''}" placeholder="예) 8000"></div>
+    ${isNew ? `
+    <div class="row" style="gap:10px;margin-top:12px">
+      <div style="flex:1"><label class="lbl">위탁수량</label><input class="input" id="fQty" type="number" inputmode="numeric" value="" placeholder="0"></div>
+      <div style="flex:1"><label class="lbl">납품일</label><input class="input" id="fDate" type="date" value="${todayStr()}"></div>
+    </div>` : ''}
+    <div class="field" style="margin-top:12px"><label class="lbl">메모 (선택)</label>
+      <input class="input" id="fMemo" value="${esc(p ? (p.memo || '') : '')}" placeholder="재질·사이즈 등"></div>
+    <button class="btn primary block" onclick="saveProductForm('${p ? p.id : ''}')">${isNew ? '품목 저장' : '수정 저장'}</button>
+  `);
+}
+
+function saveProductForm(pid) {
+  const name = document.getElementById('fName').value.trim();
+  if (!name) return toast('품목명을 입력해주세요');
+  const cost = num(document.getElementById('fCost').value);
+  const memo = document.getElementById('fMemo').value.trim();
+  if (pid) {
+    const p = productById(pid);
+    p.name = name; p.cost = cost; p.memo = memo;
+  } else {
+    const qty = num(document.getElementById('fQty').value);
+    const date = document.getElementById('fDate').value || todayStr();
+    S.products.push({ id: uid('p'), name, cost, memo, createdAt: date,
+      receipts: qty > 0 ? [{ id: uid('r'), date, qty, note: '최초 위탁' }] : [] });
+  }
+  save(); closeSheet(); render(); toast(pid ? '수정했어요' : '품목을 추가했어요');
+}
+
+function restockForm(pid) {
+  openSheet('위탁 추가', `
+
+    <div class="row" style="gap:10px">
+      <div style="flex:1"><label class="lbl">추가 수량</label><input class="input" id="rQty" type="number" inputmode="numeric" placeholder="0"></div>
+      <div style="flex:1"><label class="lbl">납품일</label><input class="input" id="rDate" type="date" value="${todayStr()}"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label class="lbl">메모 (선택)</label><input class="input" id="rNote" placeholder="예) 2차 납품"></div>
+    <button class="btn primary block" onclick="saveRestock('${pid}')">추가하기</button>
+  `);
+}
+function saveRestock(pid) {
+  const p = productById(pid); if (!p) return;
+  const qty = num(document.getElementById('rQty').value);
+  if (qty <= 0) return toast('수량을 입력해주세요');
+  p.receipts = p.receipts || [];
+  p.receipts.push({ id: uid('r'), date: document.getElementById('rDate').value || todayStr(), qty, note: document.getElementById('rNote').value.trim() });
+  save(); closeSheet(); render(); toast('위탁 ' + fmt(qty) + '개를 추가했어요');
+}
+
+function editSaleForm(sid) {
+  const s = S.sales.find(x => x.id === sid); if (!s) return;
+  const p = productById(s.productId);
+  openSheet('판매 수정', `
+    <div class="hint" style="margin-bottom:12px">${esc(p ? p.name : '(삭제된 품목)')} · 원가 ${fmt(s.costPrice)}</div>
+    <div class="row" style="gap:10px">
+      <div style="flex:1"><label class="lbl">판매일</label><input class="input" id="eDate" type="date" value="${s.date}"></div>
+      <div style="flex:1"><label class="lbl">수량</label><input class="input" id="eQty" type="number" inputmode="numeric" value="${s.qty}"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label class="lbl">보낼 정산 단가 (1개 기준)</label>
+      <input class="input" id="eAmt" type="number" inputmode="numeric" value="${unitOf(s) || ''}" oninput="editSaleTotals()"></div>
+    <div class="hint" id="eTot" style="margin-top:8px"></div>
+    <div class="field" style="margin-top:12px">
+      <label class="lbl">보낸 날짜</label>
+      <div class="row" style="gap:8px">
+        <input class="input" id="eSettle" type="date" value="${s.settleDate || ''}" style="flex:1">
+        <button class="btn sm" style="flex:0 0 auto" onclick="document.getElementById('eSettle').value=''">안 보냄</button>
+        <button class="btn sm ghost" style="flex:0 0 auto" onclick="document.getElementById('eSettle').value='${todayStr()}'">오늘</button>
+      </div>
+    </div>
+    <button class="btn primary block" style="margin-top:16px" onclick="saveSaleEdit('${sid}')">저장</button>
+    <button class="btn danger block" style="margin-top:8px" onclick="deleteSale('${sid}',true)">이 기록 삭제</button>
+  `);
+  editSaleTotals();
+}
+function editSaleTotals() {
+  const el = document.getElementById('eTot'); if (!el) return;
+  const q = Math.max(1, num(document.getElementById('eQty').value));
+  const u = num(document.getElementById('eAmt').value);
+  el.textContent = '보낼 정산금 합계 ' + fmt(u * q) + '원 (' + fmt(u) + ' × ' + fmt(q) + ')';
+}
+function saveSaleEdit(sid) {
+  const s = S.sales.find(x => x.id === sid); if (!s) return;
+  const u = num(document.getElementById('eAmt').value);
+  if (u <= 0) return toast('보낼 정산 단가를 입력해주세요');
+  s.date = document.getElementById('eDate').value || s.date;
+  s.qty = Math.max(1, num(document.getElementById('eQty').value));
+  s.settleUnit = u;
+  s.settleAmount = s.settleUnit * s.qty;
+  s.settleDate = document.getElementById('eSettle').value || '';
+  save(); closeSheet(); render(); toast('수정했어요');
+}
+
+/* ================= 사진 ================= */
+function onPhotoPick(e) {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const pid = UI.photoTarget;
+  if (!pid) { toast('품목을 먼저 열어주세요'); return; }
+  compressImage(file).then(async dataUrl => {
+    await photoPut(pid, dataUrl);
+    const p = productById(pid);
+    render();
+    if (p) { openDetail(pid); } else { closeSheet(); }
+    toast('사진을 저장했어요');
+  }).catch(() => toast('사진을 읽을 수 없어요'));
+}
+function compressImage(file, maxSide = 1080) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onerror = rej;
+    fr.onload = () => {
+      const img = new Image();
+      img.onerror = rej;
+      img.onload = () => {
+        const sc = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', 0.75));
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function pickPhoto(pid) { UI.photoTarget = pid; document.getElementById('photoInput').click(); }
+
+/* ================= 엑셀 라이터 (외부 라이브러리 없이 zip 직접 생성) ================= */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return t;
+})();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+const TE = new TextEncoder();
+function zipStore(files) {
+  const parts = [], central = [];
+  let offset = 0;
+  for (const f of files) {
+    const nameB = TE.encode(f.name), dataB = TE.encode(f.data), crc = crc32(dataB);
+    const lh = new Uint8Array(30 + nameB.length), dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true); dv.setUint16(10, 0, true); dv.setUint16(12, 0x21, true);
+    dv.setUint32(14, crc, true); dv.setUint32(18, dataB.length, true); dv.setUint32(22, dataB.length, true);
+    dv.setUint16(26, nameB.length, true); dv.setUint16(28, 0, true);
+    lh.set(nameB, 30);
+    parts.push(lh, dataB);
+    const ch = new Uint8Array(46 + nameB.length), dv2 = new DataView(ch.buffer);
+    dv2.setUint32(0, 0x02014b50, true); dv2.setUint16(4, 20, true); dv2.setUint16(6, 20, true);
+    dv2.setUint16(8, 0x0800, true); dv2.setUint16(10, 0, true); dv2.setUint16(12, 0, true);
+    dv2.setUint16(14, 0x21, true); dv2.setUint32(16, crc, true); dv2.setUint32(20, dataB.length, true);
+    dv2.setUint32(24, dataB.length, true); dv2.setUint16(28, nameB.length, true); dv2.setUint16(30, 0, true);
+    dv2.setUint16(32, 0, true); dv2.setUint16(34, 0, true); dv2.setUint16(36, 0, true);
+    dv2.setUint32(38, 0, true); dv2.setUint32(42, offset, true);
+    ch.set(nameB, 46);
+    central.push(ch);
+    offset += lh.length + dataB.length;
+  }
+  const cdSize = central.reduce((a, b) => a + b.length, 0);
+  const eocd = new Uint8Array(22), dv3 = new DataView(eocd.buffer);
+  dv3.setUint32(0, 0x06054b50, true); dv3.setUint16(4, 0, true); dv3.setUint16(6, 0, true);
+  dv3.setUint16(8, files.length, true); dv3.setUint16(10, files.length, true);
+  dv3.setUint32(12, cdSize, true); dv3.setUint32(16, offset, true); dv3.setUint16(20, 0, true);
+  return new Blob([...parts, ...central, eocd], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function xesc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function colName(n) { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
+const XL_STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0"/></numFmts>
+<fonts count="4">
+<font><sz val="10"/><name val="맑은 고딕"/></font>
+<font><b/><sz val="10"/><color rgb="FF1F6F5C"/><name val="맑은 고딕"/></font>
+<font><b/><sz val="12"/><color rgb="FF123B32"/><name val="맑은 고딕"/></font>
+<font><sz val="9"/><color rgb="FF8A9691"/><name val="맑은 고딕"/></font>
+</fonts>
+<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFE7F2EE"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>
+<border><left/><right/><top style="thin"><color rgb="FFD8E1DD"/></top><bottom style="thin"><color rgb="FFD8E1DD"/></bottom><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="5">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="10" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+function sheetXml(rows, widths, freezeRow) {
+  const maxCols = Math.max(1, Math.max(...rows.map(r => r.length)));
+  const ref = 'A1:' + colName(maxCols) + Math.max(1, rows.length);
+  let xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="${ref}"/>
+<sheetViews><sheetView workbookViewId="0">${freezeRow ? `<pane ySplit="${freezeRow}" topLeftCell="A${freezeRow + 1}" activePane="bottomLeft" state="frozen"/>` : ''}</sheetView></sheetViews>
+<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>`;
+  rows.forEach((row, ri) => {
+    xml += `<row r="${ri + 1}">`;
+    row.forEach((cell, ci) => {
+      if (cell == null) return;
+      const r = colName(ci + 1) + (ri + 1), s = cell.s ? ` s="${cell.s}"` : '';
+      if (cell.t === 'n') xml += `<c r="${r}"${s}><v>${cell.v}</v></c>`;
+      else xml += `<c r="${r}" t="inlineStr"${s}><is><t xml:space="preserve">${xesc(cell.v)}</t></is></c>`;
+    });
+    xml += '</row>';
+  });
+  return xml + '</sheetData></worksheet>';
+}
+function buildXlsx(sheets) {
+  const files = [
+    { name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
+    { name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${xesc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', data: XL_STYLES },
+    ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXml(s.rows, s.widths, s.freeze || 1) }))
+  ];
+  return zipStore(files);
+}
+
+/* ================= 엑셀 내보내기 ================= */
+function buildExportSheets() {
+  const H = v => ({ t: 's', v, s: 2 });
+  const Ss = v => ({ t: 's', v });
+  const N = (v, s) => ({ t: 'n', v: Number(v) || 0, s });
+  const money = v => N(v, 1);
+
+  const rows1 = [['판매일','제품명','판매수량','제품단가(원가)','원가소계','보낼 정산금','원가 대비 추가','보낸 날짜','송금구분','일계(정산금)'].map(H)];
+  const sorted = S.sales.slice().sort((a, b) => a.date.localeCompare(b.date));
+  let curDate = '', batch = [];
+  const flush = () => {
+    if (!batch.length) return;
+    const dayTotal = batch.reduce((a, r) => a + (r.settleAmount || 0), 0);
+    batch.forEach((s, i) => {
+      const p = productById(s.productId);
+      rows1.push([
+        Ss(s.date), Ss(p ? p.name : '(삭제된 품목)'), N(s.qty),
+        money(s.costPrice), money(costOf(s)),
+        money(s.settleAmount), money((s.settleAmount || 0) - costOf(s)),
+        Ss(s.settleDate || ''), Ss(s.settleDate ? '송금완료' : '미송금'),
+        i === batch.length - 1 ? money(dayTotal) : null
+      ]);
+    });
+    batch = [];
+  };
+  sorted.forEach(s => {
+    if (s.date !== curDate) { flush(); curDate = s.date; }
+    batch.push(s);
+  });
+  flush();
+
+  const rows2 = [['보낸 날짜','판매일','제품명','수량','보낼 정산금','원가소계','원가 대비 추가','구분'].map(H)];
+  const settled = S.sales.filter(s => s.settleDate).sort((a, b) => a.settleDate.localeCompare(b.settleDate));
+  let curS = '', sBatch = [];
+  const flushS = () => {
+    if (!sBatch.length) return;
+    const dayTotal = sBatch.reduce((a, r) => a + (r.settleAmount || 0), 0);
+    sBatch.forEach((s, i) => {
+      const p = productById(s.productId);
+      rows2.push([
+        Ss(s.settleDate), Ss(s.date), Ss(p ? p.name : '(삭제된 품목)'), N(s.qty),
+        money(s.settleAmount), money(costOf(s)), money((s.settleAmount || 0) - costOf(s)),
+        i === sBatch.length - 1 ? Ss('일계 ' + fmt(dayTotal)) : Ss('')
+      ]);
+    });
+    sBatch = [];
+  };
+  settled.forEach(s => {
+    if (s.settleDate !== curS) { flushS(); curS = s.settleDate; }
+    sBatch.push(s);
+  });
+  flushS();
+  const pend = S.sales.filter(s => !s.settleDate);
+  if (pend.length) {
+    const total = pend.reduce((a, s) => a + (s.settleAmount || 0), 0);
+    const pCost = pend.reduce((a, s) => a + costOf(s), 0);
+    rows2.push([Ss('미송금'), Ss(''), Ss('소계 ' + pend.length + '건'), N(pend.reduce((a, s) => a + s.qty, 0)),
+      money(total), money(pCost), money(total - pCost), Ss('미송금')]);
+    pend.sort((a, b) => a.date.localeCompare(b.date)).forEach(s => {
+      const p = productById(s.productId);
+      rows2.push([Ss(''), Ss(s.date), Ss(p ? p.name : '(삭제된 품목)'), N(s.qty),
+        money(s.settleAmount), money(costOf(s)), money((s.settleAmount || 0) - costOf(s)), Ss('미송금')]);
+    });
+  }
+
+  const rows3 = [['제품명','제품단가','위탁수량','현재고','잔고율','최초 납품일','판매 누계','정산금 누계','보낸 금액','미송금','추가 위탁 내역','사진'].map(H)];
+  S.products.forEach(p => {
+    const st = pStats(p);
+    const first = (p.receipts || []).map(r => r.date).filter(Boolean).sort()[0] || '';
+    const adds = (p.receipts || []).filter(r => r.note !== '최초 위탁' && r.qty).map(r => '+' + r.qty).join(' ');
+    rows3.push([Ss(p.name), money(p.cost), N(st.inQty), N(st.stock), { t: 'n', v: Math.max(0, Math.min(1, st.rate)), s: 3 },
+      Ss(first), money(st.soldQty), money(st.settle), money(st.settleDone), money(st.settleDue), Ss(adds), Ss(PHOTOS.has(p.id) ? 'O' : '')]);
+  });
+
+  const rows4 = [['월','판매수량','원가소계','보낼 정산금','원가 대비 추가','판매 건수','송금 건수'].map(H)];
+  const months = [...new Set([...monthKeys(), ...settleMonthKeys()])].sort();
+  months.forEach(m => {
+    const t = totals(x => ym(x.date) === m);
+    const s = settleTotals(x => x.settleDate && ym(x.settleDate) === m);
+    rows4.push([Ss(m), N(t.qty), money(t.cost), money(t.settle), money(t.margin), N(t.count), N(s.count)]);
+  });
+
+  return [
+    { name: '판매내역', rows: rows1, widths: [12, 26, 9, 13, 12, 12, 11, 12, 10, 13] },
+    { name: '정산내역', rows: rows2, widths: [12, 12, 26, 8, 12, 12, 11, 12] },
+    { name: '제품관리 및 결산', rows: rows3, widths: [26, 11, 9, 9, 9, 13, 11, 13, 12, 12, 16, 6] },
+    { name: '월별 요약', rows: rows4, widths: [10, 11, 13, 13, 11, 9, 9] }
+  ];
+}
+
+async function exportExcel(shareMode) {
+  try {
+    const blob = buildXlsx(buildExportSheets());
+    const name = '위탁관리_판매내역_' + todayStr() + '.xlsx';
+    if (shareMode && navigator.canShare) {
+      const f = new File([blob], name, { type: blob.type });
+      if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: '위탁관리 엑셀' }); return; }
+    }
+    downloadBlob(blob, name);
+    toast('엑셀 파일을 저장했어요');
+  } catch (e) { console.error(e); toast('엑셀 생성에 실패했어요'); }
+}
+
+function downloadBlob(blob, name) {
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+/* ================= 백업 · 공유 · 가져오기 ================= */
+const toB64 = s => { const b = new TextEncoder().encode(s); let bin = ''; b.forEach(x => bin += String.fromCharCode(x)); return btoa(bin); };
+const fromB64 = s => { const bin = atob(s); const b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return new TextDecoder().decode(b); };
+
+function payload() {
+  return { app: 'narai-consign', version: 1, exportedAt: new Date().toISOString(), shop: S.shop, products: S.products, sales: S.sales };
+}
+
+async function shareBackup() {
+  const json = JSON.stringify(payload());
+  const blob = new Blob([json], { type: 'application/json' });
+  const name = '위탁관리_백업_' + todayStr() + '.json';
+  if (navigator.canShare) {
+    const f = new File([blob], name, { type: 'application/json' });
+    if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: '위탁관리 백업' }); return; } catch (e) {} }
+  }
+  downloadBlob(blob, name);
+  toast('백업 파일을 저장했어요');
+}
+
+function shareCode() {
+  const code = toB64(JSON.stringify(payload()));
+  openSheet('공유 코드', `
+    <div class="hint" style="margin-bottom:10px">이 코드를 복사해 상대에게 보내면, 상대 앱의 <b>데이터 가져오기</b>에서 붙여넣어 그대로 합칠 수 있어요. (사진은 포함되지 않습니다)</div>
+    <textarea class="input" id="codeArea" rows="7" style="font-size:11px;line-height:1.4">${esc(code)}</textarea>
+    <button class="btn primary block" style="margin-top:12px" onclick="copyCode()">코드 복사</button>
+    <div class="hint">코드 길이 ${code.length}자 · 상대방은 [설정 → 데이터 가져오기]에서 붙여넣기</div>
+  `);
+}
+function copyCode() {
+  const ta = document.getElementById('codeArea');
+  ta.select();
+  try {
+    navigator.clipboard.writeText(ta.value).then(() => toast('복사했어요'), () => toast('길게 눌러 직접 복사해주세요'));
+  } catch (e) { toast('길게 눌러 직접 복사해주세요'); }
+}
+
+function shareSummary() {
+  const t = todayStr(), m = ym(t);
+  const day = totals(s => s.date === t);
+  const mt = monthTotals(m);
+  const stockSum = S.products.reduce((a, p) => a + Math.max(0, pStats(p).stock), 0);
+  const low = S.products.filter(p => { const st = pStats(p); return st.stock <= 0 || st.rate < 0.2; })
+    .map(p => p.name + '(' + pStats(p).stock + ')');
+  const lines2 = [
+    '[' + (S.shop || '나래 위탁관리') + '] ' + ymdLabel(t) + ' 정산 요약',
+    '· 오늘 판매 ' + day.count + '건 · 정산금 ' + fmt(day.settle) + '원',
+    '· 이번 달 누계: ' + mt.count + '건 · 정산금 ' + fmt(mt.settle) + '원',
+    '· 미송금: ' + (pendingTotals().amount ? pendingTotals().count + '건 ' + fmt(pendingTotals().amount) + '원' : '없음'),
+    '· 현재 총 재고 ' + fmt(stockSum) + '개 (' + S.products.length + '종)',
+    low.length ? '· 재고 부족: ' + low.join(', ') : '· 재고 부족 품목 없음'
+  ];
+  const text = lines2.join('\n');
+  openSheet('요약 복사', `<div class="hint" style="margin-bottom:10px">아래 내용을 복사해 문자·카톡으로 보내세요.</div>
+    <textarea class="input" id="sumArea" rows="9" style="font-size:12.5px;line-height:1.6">${esc(text)}</textarea>
+    <button class="btn primary block" style="margin-top:12px" onclick="copySummary()">복사하기</button>`);
+}
+function copySummary() {
+  const ta = document.getElementById('sumArea');
+  ta.select();
+  try { navigator.clipboard.writeText(ta.value).then(() => toast('복사했어요'), () => toast('길게 눌러 직접 복사해주세요')); }
+  catch (e) { toast('길게 눌러 직접 복사해주세요'); }
+}
+
+function importDialog() {
+  openSheet('데이터 가져오기', `
+    <div class="hint" style="margin-bottom:12px">백업 파일(.json)을 고르거나, 공유 코드를 아래에 붙여넣으세요.</div>
+    <input type="file" accept=".json,application/json" class="input" style="padding:9px" onchange="onImportFile(event)">
+    <div class="field" style="margin-top:12px"><label class="lbl">공유 코드</label>
+      <textarea class="input" id="importArea" rows="5" style="font-size:11px" placeholder="여기에 붙여넣기"></textarea></div>
+    <div class="row" style="gap:8px">
+      <button class="btn ghost" style="flex:1" onclick="doImport('merge')">기존 데이터와 합치기</button>
+      <button class="btn" style="flex:1" onclick="doImport('replace')">덮어쓰기</button>
+    </div>
+    <div class="hint">합치기는 같은 품목명은 하나로 묶고, 중복 판매기록은 건너뜁니다.</div>
+  `);
+}
+function onImportFile(e) {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => { document.getElementById('importArea').value = String(fr.result); toast('파일을 읽었어요. 아래 버튼으로 적용하세요'); };
+  fr.readAsText(f);
+}
+function doImport(mode) {
+  const raw = (document.getElementById('importArea').value || '').trim();
+  if (!raw) return toast('파일 또는 코드를 넣어주세요');
+  let obj;
+  try { obj = JSON.parse(raw); }
+  catch (e) {
+    try { obj = JSON.parse(fromB64(raw.replace(/\s/g, ''))); }
+    catch (e2) { return toast('형식이 맞지 않아요'); }
+  }
+  if (!obj || !obj.products) return toast('위탁관리 데이터가 아니에요');
+  if (mode === 'replace') {
+    (obj.sales || []).forEach(s => { if (!('settleDate' in s)) s.settleDate = ''; });
+    S = migrate({ shop: obj.shop || S.shop, products: obj.products, sales: obj.sales || [], version: 3 });
+  } else {
+    const nameToId = {};
+    S.products.forEach(p => nameToId[p.name] = p.id);
+    (obj.products || []).forEach(ip => {
+      let exist = S.products.find(p => p.name === ip.name);
+      if (!exist) {
+        exist = { id: uid('p'), name: ip.name, cost: ip.cost || 0, memo: ip.memo || '', createdAt: ip.createdAt || '', receipts: [] };
+        S.products.push(exist);
+      }
+      nameToId[exist.name] = exist.id;
+      (ip.receipts || []).forEach(r => {
+        const dup = (exist.receipts || []).some(x => (x.date || '') === (r.date || '') && x.qty === r.qty);
+        if (!dup) exist.receipts.push({ id: uid('r'), date: r.date || '', qty: r.qty, note: r.note || '' });
+      });
+    });
+    (obj.sales || []).forEach(is => {
+      const ip = (obj.products || []).find(p => p.id === is.productId);
+      const pname = ip ? ip.name : is.productName;
+      const pid = nameToId[pname] || is.productId;
+      if (!pid) return;
+      const qv = Math.max(1, Number(is.qty) || 1);
+      const dup = S.sales.some(x => x.date === is.date && x.productId === pid && Number(x.qty) === qv && (Number(x.settleAmount) || 0) === (Number(is.settleAmount) || 0));
+      if (!dup) S.sales.push({ id: uid('s'), date: is.date, settleDate: is.settleDate || '', productId: pid, qty: qv, costPrice: is.costPrice || 0, settleUnit: is.settleUnit != null ? is.settleUnit : Math.round((Number(is.settleAmount) || 0) / qv), settleAmount: Number(is.settleAmount) || 0, memo: is.memo || '' });
+    });
+  }
+  save(); closeSheet(); render(); toast('데이터를 반영했어요');
+}
+
+/* ================= 액션 ================= */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  const act = t.dataset.act, id = t.dataset.id;
+  switch (act) {
+    case 'tab': go(id); break;
+    case 'pick': onPick(id); break;
+    case 'openPicker': openPicker(); break;
+    case 'amtCost': fillCost(); break;
+    case 'detail': openDetail(id); break;
+    case 'photo': pickPhoto(id); break;
+    case 'newProduct': productForm(null); break;
+    case 'editProduct': productForm(productById(id)); break;
+    case 'restock': restockForm(id); break;
+    case 'quicksale': { const pp = productById(id); if (!pp) break; UI.sale = { date: UI.sale.date, pid: id, qty: 1, amt: pp.cost || 0, memo: '', query: '', settleDate: UI.sale.settleDate || '' }; closeSheet(); go('sale'); break; }
+    case 'editSale': editSaleForm(id); break;
+    case 'delSale': {
+      const s = S.sales.find(x => x.id === id); if (!s) break;
+      const p = productById(s.productId);
+      confirmSheet('판매 기록을 삭제할까요?', `${ymdLabel(s.date)} · ${p ? p.name : ''} ${s.qty}개 · ${fmt(s.settleAmount)}원`, () => deleteSale(id, false));
+      break;
+    }
+    case 'delProduct': deleteProduct(id); break;
+    case 'sort': UI.stockSort = id; render(); break;
+    case 'settleMode': UI.sale.settleDate = id === 'pending' ? '' : todayStr(); render(); if (UI.sale.pid) { const b=document.getElementById('saleBody'); if (b) setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'center'}),0); } break;
+    case 'settleNow': settleNow(); break;
+    case 'historyMode': UI.historyMode = id; render(); break;
+    case 'goSettle': UI.historyMode = 'settle'; UI.historyMonth2 = 'unsettled'; go('history'); break;
+    case 'settleMonth': UI.historyMonth2 = id; render(); break;
+    case 'settleGroup': settleGroup(id); break;
+    case 'settleOne': settleOne(id); break;
+    case 'unsettleOne': unsettleOne(id); break;
+    case 'month': UI.historyMonth = id; render(); break;
+    case 'exportExcel': exportExcel(true); break;
+    case 'shareBackup': shareBackup(); break;
+    case 'shareCode': shareCode(); break;
+    case 'shareSummary': shareSummary(); break;
+    case 'importData': importDialog(); break;
+    case 'resetSeed': confirmSheet('원본 엑셀 데이터로 되돌릴까요?', '지금 입력한 내용은 모두 사라지고 10-23 기준 데이터로 초기화됩니다.', () => {
+      S = seedState(); save(); render(); toast('초기화했어요');
+    }); break;
+    case 'clearAll': confirmSheet('전체 데이터를 삭제할까요?', '품목·판매기록이 모두 삭제됩니다. 되돌릴 수 없습니다.', () => {
+      S = { shop: S.shop, products: [], sales: [], version: 1 }; save(); render(); toast('삭제했어요');
+    }); break;
+  }
+});
+
+function confirmSheet(title, msg, onOk) {
+  window.__confirm = onOk;
+  openSheet(title, `<div class="hint" style="margin-bottom:16px">${esc(msg)}</div>
+    <div class="row" style="gap:8px"><button class="btn" style="flex:1" onclick="closeSheet()">취소</button>
+    <button class="btn primary" style="flex:1" onclick="var f=window.__confirm;closeSheet();f&&f()">확인</button></div>`);
+}
+
+function deleteSale(sid, fromSheet) {
+  const idx = S.sales.findIndex(s => s.id === sid);
+  if (idx < 0) return;
+  const s = S.sales[idx];
+  S.sales.splice(idx, 1); save();
+  if (fromSheet) closeSheet();
+  render(); toast('판매 기록을 삭제했어요');
+}
+function deleteProduct(pid) {
+  const p = productById(pid); if (!p) return;
+  confirmSheet('품목을 삭제할까요?', `"${p.name}" 품목이 목록에서 사라집니다. 판매기록은 남습니다.`, () => {
+    S.products = S.products.filter(x => x.id !== pid);
+    if (UI.photoTarget === pid) UI.photoTarget = null;
+    if (UI.sale.pid === pid) UI.sale.pid = null;
+    photoRemove(pid); save(); render(); toast('삭제했어요');
+  });
+}
+
+/* ================= 시작 ================= */
+(async function init() {
+  S = loadState();
+  await photoLoadAll();
+  render();
+})();
+</script>
+</body>
+</html>
