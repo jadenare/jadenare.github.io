@@ -75,6 +75,10 @@ h2{font-size:15px;margin:0;display:flex;align-items:center;gap:8px;}
 .ac-prev{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 .ac-prev .code{background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 10px;font-weight:700;letter-spacing:.03em;font-size:13px;color:#1f332b;}
 .ac-prev .sub{color:var(--sub);font-size:11.5px;}
+.notes4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1;}
+.notes4 .nt{display:flex;flex-direction:column;gap:3px;}
+.notes4 .nt i{font-style:normal;font-size:10.5px;color:var(--sub);}
+.notes4 input{border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:12px;font-family:inherit;background:#fff;min-width:0;text-align:center;color:var(--ink);}
 .inp-code.ro{background:#f1f4f1;color:#2f5247;}
 .slot.over{outline:2px dashed var(--accent);outline-offset:-3px;}
 .slot-add{width:100%;height:100%;border:none;background:transparent;color:#a9b0aa;cursor:pointer;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:inherit;}
@@ -116,7 +120,7 @@ h2{font-size:15px;margin:0;display:flex;align-items:center;gap:8px;}
 
 .labels4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1;}
 .labels4 input{border:1px solid var(--line);border-radius:8px;padding:6px;font-size:12px;font-family:inherit;background:#fcfcfb;min-width:0;text-align:center;color:var(--ink);}
-.fname{background:#f4f3ee;border-radius:6px;padding:3px 8px;font-size:12px;color:#2c3730;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fname{background:#f4f3ee;border-radius:6px;padding:3px 8px;font-size:12px;color:#2c3730;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;}
 .export-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
 .barwrap{display:flex;align-items:center;gap:10px;margin-top:12px;}
 .barwrap[hidden]{display:none;}
@@ -229,6 +233,14 @@ details.help li b{color:var(--accent);}
           <label class="chk-item"><input type="checkbox" id="chkSize"> 치수</label>
           <label class="chk-item"><input type="checkbox" id="chkBrand"> 추가 문구</label>
         </div>
+        <div class="row"><span>중앙 주석</span>
+          <div class="notes4">
+            <div class="nt"><i>1 앞면</i><input type="text" id="ntFront" placeholder="앞"></div>
+            <div class="nt"><i>2 뒷면</i><input type="text" id="ntBack" placeholder="뒤"></div>
+            <div class="nt"><i>3 투광</i><input type="text" id="ntLight" placeholder="투광"></div>
+            <div class="nt"><i>4 디테일</i><input type="text" id="ntDetail" placeholder="디테일"></div>
+          </div>
+        </div>
         <div class="row"><span>추가 문구</span><input type="text" id="inpBrand" placeholder="예: 천연 컬러스톤 / A등급"></div>
         <div class="row"><span>치수 단위</span><input type="text" id="inpUnit" placeholder="mm" style="flex:0 0 90px"></div>
         <div class="row"><span>위치</span>
@@ -320,7 +332,7 @@ details.help li b{color:var(--accent);}
     <ol>
       <li><b>사진 업로드</b> — 제품당 3장 또는 4장 기준으로 자동 묶입니다. 첫 칸이 앞면(대표)입니다.</li>
       <li><b>코드 · 치수 입력</b> — 제품명·알파벳·시작 번호만 넣으면 001부터 자동으로 번호가 붙습니다. 치수는 카드마다 따로 입력합니다.</li>
-      <li><b>워터마크 설정</b> — 위치·크기·스타일을 정하고, 넣을 사진(1앞면·2뒷면·3투광·4디테일)을 체크합니다. 기본은 네 칸 모두.</li>
+      <li><b>워터마크 설정</b> — 한 줄을 세 구역으로 나눠 <b>왼쪽=코드 · 가운데=중앙 주석 · 오른쪽=치수</b>를 넣습니다. 중앙 주석은 1앞면·2뒷면·3투광·4디테일 칸마다 따로 정할 수 있고, 모든 제품의 같은 칸에 똑같이 적용됩니다.</li>
       <li><b>저장</b> — 코드_접미사.jpg 형태로 ZIP에 담깁니다. (예: RING-A-001_front.jpg / _back.jpg / _light.jpg)</li>
     </ol>
   </details>
@@ -368,6 +380,7 @@ var DEF = {
   labels:{front:'front', back:'back', light:'light', detail:'detail'},
   outFormat:'jpeg', quality:90, maxWidth:'1600',
   wmSlots:{front:true, back:true, light:true, detail:true},
+  slotNotes:{front:'앞', back:'뒤', light:'투광', detail:'디테일'},
   autoCode:{on:true, name:'', letter:'A', start:1, pad:3, sep:'-'}
 };
 var S = (function(){
@@ -379,6 +392,7 @@ var S = (function(){
       Object.keys(s).forEach(function(k){ if(o[k] !== undefined) s[k] = o[k]; });
       s.labels = Object.assign({}, DEF.labels, o.labels || {});
       s.wmSlots = Object.assign({}, DEF.wmSlots, o.wmSlots || {});
+      s.slotNotes = Object.assign({}, DEF.slotNotes, o.slotNotes || {});
       s.autoCode = Object.assign({}, DEF.autoCode, o.autoCode || {});
       if(o.wmSlots === undefined && o.wmOnlyMain !== undefined){
         var allOn = !o.wmOnlyMain;
@@ -543,15 +557,6 @@ function sizeText(p){
   }
   return s;
 }
-function buildLines(p, idx){
-  var out = [];
-  var code = (effectiveCode(p, idx) || '').trim();
-  if(S.showCode) out.push({t: code ? code.toUpperCase() : '', w: 700, k: 1});
-  if(S.showSize) out.push({t: sizeText(p), w: 500, k: 0.62});
-  if(S.showBrand) out.push({t: (S.brand || '').trim(), w: 500, k: 0.55});
-  return out.filter(function(l){ return l.t; });
-}
-
 /* ==================== 렌더 ==================== */
 function slotHTML(p, s){
   var pid = p.slots[s.key];
@@ -635,66 +640,103 @@ function movePhoto(a, b){
 function fontStr(px, weight){
   return weight + ' ' + px.toFixed(2) + 'px "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif';
 }
-function drawWM(ctx, W, H, p){
-  var lines = buildLines(p, products.indexOf(p));
-  if(!lines.length) return;
+function isLightHex(hex){
+  var h = (hex || '#ffffff').replace('#', '');
+  if(h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var r = parseInt(h.substr(0, 2), 16) || 0;
+  var g = parseInt(h.substr(2, 2), 16) || 0;
+  var b = parseInt(h.substr(4, 2), 16) || 0;
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 140;
+}
+function drawWM(ctx, W, H, p, slotKey){
+  var idx = products.indexOf(p);
+  var code = S.showCode ? ((effectiveCode(p, idx) || '').trim().toUpperCase()) : '';
+  var size = S.showSize ? sizeText(p) : '';
+  var note = ((S.slotNotes || {})[slotKey] || '').trim();
+  var brand = S.showBrand ? (S.brand || '').trim() : '';
+  if(!code && !size && !note && !brand) return;
+
   var base = W * (S.fontSize || 4.6) / 100;
-  var sizes = lines.map(function(l){ return base * l.k; });
-  var measure = function(sz){
-    var m = 0;
-    lines.forEach(function(l, i){
-      ctx.font = fontStr(sz[i], l.w);
-      m = Math.max(m, ctx.measureText(l.t).width);
-    });
-    return m;
-  };
-  var lim = W * 0.88;
-  var m0 = measure(sizes);
-  if(m0 > lim){ var kk = lim / m0; sizes = sizes.map(function(s){ return s * kk; }); }
-  var gap = sizes[0] * 0.16;
-  var blockH = sizes.reduce(function(a, s){ return a + s * 1.15; }, 0) + gap * (lines.length - 1);
-  var mg = Math.max(8, W * (S.padding || 3.4) / 100);
-  var right = S.position.indexOf('right') > -1;
-  var center = S.position.indexOf('center') > -1;
+  var marginX = Math.max(8, W * (S.padding || 3.4) / 100);
+  var avail = Math.max(1, W - marginX * 2);
+  var fCode = base, fNote = base * 0.92, fSize = base * 0.74, fBrand = base * 0.56;
+  var wCode = 0, wNote = 0, wSize = 0;
+
+  if(code){ ctx.font = fontStr(fCode, 700); wCode = ctx.measureText(code).width; }
+  if(note){ ctx.font = fontStr(fNote, 600); wNote = ctx.measureText(note).width; }
+
+  var cw = avail * 0.33, nw = avail * 0.30, sw = avail * 0.28;
+  if(code && wCode > cw){ fCode *= cw / wCode; }
+  if(note && wNote > nw){ fNote *= nw / wNote; }
+  if(size){
+    ctx.font = fontStr(fSize, 500);
+    wSize = ctx.measureText(size).width;
+    if(wSize > sw) fSize *= sw / wSize;
+  }
+
+  var centerH = (note ? fNote * 1.25 : 0) + (brand ? fBrand * 1.25 : 0);
+  var blockH = Math.max(code ? fCode * 1.2 : 0, size ? fSize * 1.2 : 0, centerH);
+  var padY = base * 0.42;
+  var cy, bandTop = 0, bandH = 0;
   var top = S.position.indexOf('top') === 0;
-  var color = S.textColor || '#ffffff';
 
   if(S.style === 'band'){
-    var padY = sizes[0] * 0.42;
-    var padX = Math.max(mg, sizes[0] * 0.6);
-    var bh = Math.min(H, blockH + padY * 2);
-    var by = top ? 0 : H - bh;
+    bandH = Math.min(H, blockH + padY * 2);
+    bandTop = top ? 0 : H - bandH;
     ctx.fillStyle = 'rgba(0,0,0,' + ((S.opacity || 0) / 100) + ')';
-    ctx.fillRect(0, by, W, bh);
-    var y = by + padY;
-    lines.forEach(function(l, i){
-      var px = sizes[i];
-      ctx.font = fontStr(px, l.w);
-      ctx.textBaseline = 'top';
-      var tw = ctx.measureText(l.t).width;
-      var x = center ? (W - tw) / 2 : (right ? W - padX - tw : padX);
-      ctx.fillStyle = color;
-      ctx.fillText(l.t, x, y);
-      y += px * 1.15 + gap;
-    });
+    ctx.fillRect(0, bandTop, W, bandH);
+    cy = bandTop + bandH / 2;
   } else {
-    var y2 = top ? mg : H - mg - blockH;
-    lines.forEach(function(l, i){
-      var px = sizes[i];
-      ctx.font = fontStr(px, l.w);
-      ctx.textBaseline = 'top';
-      var tw = ctx.measureText(l.t).width;
-      var x = center ? (W - tw) / 2 : (right ? W - mg - tw : mg);
-      ctx.shadowColor = 'rgba(0,0,0,0.55)';
-      ctx.shadowBlur = px * 0.4;
-      ctx.shadowOffsetY = px * 0.08;
-      ctx.fillStyle = color;
-      ctx.fillText(l.t, x, y2);
+    var mgV = Math.max(marginX, base * 0.3);
+    cy = top ? (mgV + blockH / 2) : (H - mgV - blockH / 2);
+  }
+
+  var color = S.textColor || '#ffffff';
+  var plain = S.style !== 'band';
+  var strokeColor = isLightHex(color) ? 'rgba(0,0,0,0.62)' : 'rgba(255,255,255,0.75)';
+  ctx.fillStyle = color;
+  ctx.textBaseline = 'middle';
+
+  var paint = function(t, x, y, align, px){
+    ctx.textAlign = align;
+    if(plain){
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = px * 0.25;
+      ctx.shadowOffsetY = px * 0.05;
+      ctx.lineWidth = Math.max(1, px * 0.2);
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = strokeColor;
+      ctx.strokeText(t, x, y);
+    }
+    ctx.fillText(t, x, y);
+    if(plain){
+      ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 0;
-      y2 += px * 1.15 + gap;
-    });
+    }
+  };
+
+  if(code){
+    ctx.font = fontStr(fCode, 700);
+    paint(code, marginX, cy, 'left', fCode);
   }
+  if(note || brand){
+    var cy0 = cy - centerH / 2;
+    if(note){
+      ctx.font = fontStr(fNote, 600);
+      paint(note, W / 2, cy0 + fNote * 0.62, 'center', fNote);
+    }
+    if(brand){
+      ctx.font = fontStr(fBrand, 500);
+      paint(brand, W / 2, cy0 + (note ? fNote * 1.25 : 0) + fBrand * 0.62, 'center', fBrand);
+    }
+  }
+  if(size){
+    ctx.font = fontStr(fSize, 500);
+    paint(size, W - marginX, cy, 'right', fSize);
+  }
+
+  ctx.textAlign = 'left';
 }
 
 /* ==================== 미리보기 ==================== */
@@ -761,7 +803,7 @@ function drawPreview(){
   getImg(ph).then(function(img){
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(img, 0, 0, W, H);
-    if(prod && wmKey) drawWM(ctx, W, H, prod);
+    if(prod && wmKey) drawWM(ctx, W, H, prod, wmKey);
   });
 }
 function updateFname(){
@@ -834,7 +876,7 @@ function renderOne(ph, p, slot){
     var ctx = c.getContext('2d');
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(img, 0, 0, W, H);
-    if(S.wmSlots && S.wmSlots[slot.key]) drawWM(ctx, W, H, p);
+    if(S.wmSlots && S.wmSlots[slot.key]) drawWM(ctx, W, H, p, slot.key);
     var mime = S.outFormat === 'png' ? 'image/png' : (S.outFormat === 'webp' ? 'image/webp' : 'image/jpeg');
     var q = Number(S.quality || 90) / 100;
     return new Promise(function(res, rej){
@@ -1133,6 +1175,10 @@ function syncControls(){
   $('chkWmBack').checked = !!(S.wmSlots && S.wmSlots.back);
   $('chkWmLight').checked = !!(S.wmSlots && S.wmSlots.light);
   $('chkWmDetail').checked = !!(S.wmSlots && S.wmSlots.detail);
+  $('ntFront').value = S.slotNotes.front || '';
+  $('ntBack').value = S.slotNotes.back || '';
+  $('ntLight').value = S.slotNotes.light || '';
+  $('ntDetail').value = S.slotNotes.detail || '';
   $('acOn').checked = !!S.autoCode.on;
   $('acName').value = S.autoCode.name || '';
   $('acLetter').value = S.autoCode.letter || '';
@@ -1173,6 +1219,12 @@ function bindControls(){
     $('chkWm' + k).addEventListener('change', function(e){
       S.wmSlots[k.toLowerCase()] = e.target.checked;
       upd(); renderProducts();
+    });
+  });
+  ['Front','Back','Light','Detail'].forEach(function(k){
+    $('nt' + k).addEventListener('input', function(e){
+      S.slotNotes[k.toLowerCase()] = e.target.value;
+      saveS(); schedulePreview();
     });
   });
   $('acOn').addEventListener('change', function(e){
