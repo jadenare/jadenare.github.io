@@ -87,6 +87,8 @@ main{padding:14px 14px 6px}
 
 /* ===== 홈 ===== */
 .hero{background:linear-gradient(150deg,#17503F 0%, #1E6A55 62%, #2A8568 100%);color:#fff;border-radius:22px;padding:18px 18px 16px;box-shadow:0 12px 26px rgba(23,80,63,.22)}
+.hero .seller-line{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;opacity:.92;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;margin-bottom:8px}
+.hero .seller-line b{font-weight:800}
 .hero .k{font-size:12px;opacity:.78;letter-spacing:-.2px}
 .hero .v{font-size:34px;font-weight:800;letter-spacing:-1.6px;margin-top:2px;line-height:1.1}
 .hero .v small{font-size:15px;font-weight:600;opacity:.8;margin-left:4px;letter-spacing:0}
@@ -276,11 +278,12 @@ function seedState() {
     settleDate: s.date,
     memo: ''
   }));
-  return { products, sales, shop: '나래 위탁관리', version: 3 };
+  return { products, sales, shop: '나래 위탁관리', seller: '', version: 3 };
 }
 
 /* 구버전 데이터(정산단가/판매단가) → 새 구조(원가/정산금) 로 변환 */
 function migrate(o) {
+  if (typeof o.seller !== 'string') o.seller = '';
   (o.products || []).forEach(p => {
     if (p.cost == undefined) p.cost = p.settlePrice || 0;
     p.cost = Number(p.cost) || 0;
@@ -501,6 +504,7 @@ function renderHome() {
 
   return `
   <div class="hero">
+    ${S.seller ? `<div class="seller-line">판매자 <b>${esc(S.seller)}</b></div>` : ''}
     <div class="k">${thisMonth.replace('-', '년 ')}월 정산금</div>
     <div class="v num">${fmt(mt.settle)}<small>원</small></div>
     <div class="split">
@@ -972,6 +976,10 @@ function renderMore() {
       <label class="lbl">상호명</label>
       <input class="input" value="${esc(S.shop || '')}" onchange="S.shop=this.value.trim()||'나래 위탁관리';save();render()">
     </div>
+    <div class="field" style="margin-top:12px;margin-bottom:0">
+      <label class="lbl">판매자명</label>
+      <input class="input" id="sellerInput" value="${esc(S.seller || '')}" placeholder="예) 김나래" onchange="S.seller=this.value.trim();save();render()">
+    </div>
   </div>
 
   <div class="sec-title"><span>데이터</span></div>
@@ -1437,7 +1445,7 @@ const toB64 = s => { const b = new TextEncoder().encode(s); let bin = ''; b.forE
 const fromB64 = s => { const bin = atob(s); const b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return new TextDecoder().decode(b); };
 
 function payload() {
-  return { app: 'narai-consign', version: 1, exportedAt: new Date().toISOString(), shop: S.shop, products: S.products, sales: S.sales };
+  return { app: 'narai-consign', version: 1, exportedAt: new Date().toISOString(), shop: S.shop, seller: S.seller || '', products: S.products, sales: S.sales };
 }
 
 async function shareBackup() {
@@ -1528,8 +1536,9 @@ function doImport(mode) {
   if (!obj || !obj.products) return toast('위탁관리 데이터가 아니에요');
   if (mode === 'replace') {
     (obj.sales || []).forEach(s => { if (!('settleDate' in s)) s.settleDate = ''; });
-    S = migrate({ shop: obj.shop || S.shop, products: obj.products, sales: obj.sales || [], version: 3 });
+    S = migrate({ shop: obj.shop || S.shop, seller: obj.seller != null ? obj.seller : (S.seller || ''), products: obj.products, sales: obj.sales || [], version: 3 });
   } else {
+    if (obj.seller && !S.seller) S.seller = obj.seller;
     const nameToId = {};
     S.products.forEach(p => nameToId[p.name] = p.id);
     (obj.products || []).forEach(ip => {
@@ -1600,7 +1609,7 @@ document.addEventListener('click', e => {
       S = seedState(); save(); render(); toast('초기화했어요');
     }); break;
     case 'clearAll': confirmSheet('전체 데이터를 삭제할까요?', '품목·판매기록이 모두 삭제됩니다. 되돌릴 수 없습니다.', () => {
-      S = { shop: S.shop, products: [], sales: [], version: 1 }; save(); render(); toast('삭제했어요');
+      S = { shop: S.shop, seller: S.seller || '', products: [], sales: [], version: 3 }; save(); render(); toast('삭제했어요');
     }); break;
   }
 });
