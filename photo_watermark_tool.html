@@ -59,7 +59,7 @@ h2{font-size:15px;margin:0;display:flex;align-items:center;gap:8px;}
 .pdel{border:none;background:#f4f1ef;color:#9a918c;border-radius:8px;width:26px;height:26px;cursor:pointer;flex:none;font-family:inherit;}
 .pdel:hover{background:#eceae4;}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
-.slot{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#f4f3ee;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
+.slot{position:relative;aspect-ratio:1/1;max-height:210px;border-radius:10px;overflow:hidden;background:#f4f3ee;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
 .slot.has{cursor:grab;}
 .slot img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;}
 .slot-tag{position:absolute;top:3px;left:3px;font-size:10px;background:rgba(255,255,255,.92);border-radius:5px;padding:1px 4px;color:#41504a;font-weight:600;pointer-events:none;display:flex;gap:3px;align-items:center;}
@@ -174,6 +174,8 @@ details.help li b{color:var(--accent);}
       <h2><span class="step">1</span>사진 업로드</h2>
       <div class="segwrap">
         <span>제품당</span>
+        <button type="button" class="seg" data-g="1">1장</button>
+        <button type="button" class="seg" data-g="2">2장</button>
         <button type="button" class="seg" data-g="3">3장</button>
         <button type="button" class="seg" data-g="4">4장</button>
         <span>으로 묶기</span>
@@ -182,7 +184,7 @@ details.help li b{color:var(--accent);}
     <div id="drop" class="drop">
       <span class="big">⬆</span>
       <p class="t">사진을 끌어다 놓거나 클릭해서 선택하세요</p>
-      <p class="d">선택한 순서대로 <b>앞면 → 뒷면 → 투광 → 디테일</b> 순으로 한 제품에 배치됩니다. 여러 장 한 번에 선택 가능.</p>
+      <p class="d">선택한 순서대로 <b>앞면 → 뒷면 → 투광 → 디테일</b> 순으로 한 제품에 배치됩니다. 한 장씩 여러 번 올려도 앞 제품의 빈 칸부터 채웁니다.</p>
     </div>
     <p class="hint">HEIC 파일은 브라우저에서 열리지 않을 수 있습니다. JPG로 변환 후 올려 주세요.</p>
   </section>
@@ -195,6 +197,7 @@ details.help li b{color:var(--accent);}
         <span id="dupBadge" class="badge" hidden></span>
         <span id="summary" class="pill">제품 0개</span>
         <button type="button" id="addProd" class="btn ghost sm">＋ 빈 제품</button>
+        <button type="button" id="regroup" class="btn ghost sm">묶음 다시</button>
         <button type="button" id="clearAll" class="btn ghost sm">전체 삭제</button>
       </div>
     </div>
@@ -331,7 +334,7 @@ details.help li b{color:var(--accent);}
   <details class="help">
     <summary>사용 방법 / 작업 순서</summary>
     <ol>
-      <li><b>사진 업로드</b> — 제품당 3장 또는 4장 기준으로 자동 묶입니다. 첫 칸이 앞면(대표)입니다.</li>
+      <li><b>사진 업로드</b> — 제품당 1·2·3·4장 중 선택해 자동 묶습니다. 한 장씩 여러 번 올려도 앞 제품의 빈 칸부터 채워집니다. 첫 칸이 앞면(대표)입니다.</li><li><b>묶음 다시</b> — 사진 수 기준을 바꾼 뒤 [묶음 다시]를 누르면 이미 올린 사진도 새 기준으로 다시 묶입니다(코드·치수는 순서대로 유지).</li>
       <li><b>코드 · 치수 입력</b> — 제품명·알파벳·시작 번호만 넣으면 001부터 자동으로 번호가 붙습니다. 치수는 카드마다 따로 입력합니다.</li>
       <li><b>워터마크 설정</b> — 한 줄을 세 구역으로 나눠 <b>왼쪽=코드 · 가운데=중앙 주석 · 오른쪽=치수</b>를 넣습니다. 중앙 주석은 1앞면·2뒷면·3투광·4디테일 칸마다 따로 정할 수 있고, 모든 제품의 같은 칸에 똑같이 적용됩니다.</li>
       <li><b>저장</b> — 코드_접미사.jpg 형태로 ZIP에 담깁니다. (예: RING-A-001_front.jpg / _back.jpg / _light.jpg)</li>
@@ -474,6 +477,42 @@ function getImg(ph){
   });
 }
 /* ==================== 제품 조작 ==================== */
+function groupLimit(){
+  return Math.max(1, Math.min(4, Number(S.groupSize) || 3));
+}
+function slotEndIndex(p){
+  var last = 0;
+  SLOTS.forEach(function(s, i){ if(p.slots[s.key]) last = i; });
+  return last;
+}
+function slotCount(p){
+  var g = groupLimit();
+  var cap = Math.max(g, slotEndIndex(p) + 1, Number(p.slotCap) || 0);
+  return Math.max(1, Math.min(4, cap));
+}
+function allPhotosInOrder(){
+  var flat = [];
+  products.forEach(function(p){
+    SLOTS.forEach(function(s){ if(p.slots[s.key]) flat.push(p.slots[s.key]); });
+  });
+  return flat;
+}
+function regroupAll(silent){
+  var flat = allPhotosInOrder();
+  if(!flat.length){ products.forEach(function(p){ p.slots = {front:null, back:null, light:null, detail:null}; }); renderProducts(); schedulePreview(); return 0; }
+  var sizes = products.map(function(p){ return p.size; });
+  var g = groupLimit(), i = 0, cnt = 0;
+  products.length = 0;
+  while(i < flat.length){
+    var p = newProduct();
+    p.size = sizes[cnt] || '';
+    for(var k = 0; k < g && i < flat.length; k++){ p.slots[SLOTS[k].key] = flat[i]; i++; }
+    products.push(p); cnt++;
+  }
+  renderProducts(); schedulePreview();
+  if(!silent) toast('제품당 ' + g + '장 기준으로 ' + cnt + '개 제품으로 다시 묶었습니다');
+  return cnt;
+}
 function newProduct(){
   return {id:uid(), code:'', size:'', slots:{front:null, back:null, light:null, detail:null}};
 }
@@ -491,16 +530,23 @@ function handleFiles(files){
   });
   chain.then(function(){
     if(!added.length){ toast('사진을 읽지 못했습니다 (HEIC 형식은 JPG로 변환 필요)'); return; }
-    var g = S.groupSize || 3, i = 0, cnt = 0;
+    var g = groupLimit(), i = 0, created = 0;
     while(i < added.length){
-      var p = newProduct();
-      for(var k=0; k<g && i<added.length; k++){
-        p.slots[SLOTS[k].key] = added[i].id; i++;
+      var target = null;
+      for(var j = products.length - 1; j >= 0; j--){
+        var p = products[j], free = 0;
+        for(var k = 0; k < g; k++){ if(!p.slots[SLOTS[k].key]) free++; }
+        if(free > 0){ target = p; break; }
       }
-      products.push(p); cnt++;
+      if(!target){ target = newProduct(); products.push(target); created++; }
+      for(var k2 = 0; k2 < g && i < added.length; k2++){
+        var key = SLOTS[k2].key;
+        if(target.slots[key]) continue;
+        target.slots[key] = added[i].id; i++;
+      }
     }
     renderProducts(); schedulePreview();
-    toast(added.length + '장 업로드 · 제품 ' + cnt + '개 생성');
+    toast(added.length + '장 업로드 · 제품 ' + created + '개 추가 (제품당 ' + g + '장 기준)');
   });
 }
 
@@ -586,7 +632,8 @@ function metaText(p){
   return n + '장 · ' + first;
 }
 function cardHTML(p, idx){
-  var slots = SLOTS.map(function(s){ return slotHTML(p, s); }).join('');
+  var n = slotCount(p);
+  var slots = SLOTS.slice(0, n).map(function(s){ return slotHTML(p, s); }).join('');
   return '<article class="pcard" data-prod="' + p.id + '">'
     + '<header>'
     + '<span class="pnum">#' + (idx + 1) + '</span>'
@@ -594,8 +641,9 @@ function cardHTML(p, idx){
     + '<input class="inp-size" data-field="size" data-prod="' + p.id + '" placeholder="치수 예: 35×18×6" value="' + esc(p.size) + '">'
     + '<button type="button" class="pdel" data-act="delprod" data-prod="' + p.id + '" title="제품 삭제">✕</button>'
     + '</header>'
-    + '<div class="slots">' + slots + '</div>'
+    + '<div class="slots" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' + slots + '</div>'
     + '<footer><span class="meta">' + esc(metaText(p)) + '</span>'
+    + (n < 4 ? '<button type="button" class="btn ghost sm" data-act="addslot" data-prod="' + p.id + '">＋ 칸</button>' : '')
     + '<button type="button" class="btn sm" data-act="dlprod" data-prod="' + p.id + '">이 제품만</button>'
     + '</footer></article>';
 }
@@ -1043,10 +1091,24 @@ function bindUpload(){
   });
   document.querySelectorAll('.seg').forEach(function(b){
     b.addEventListener('click', function(){
+      var prev = groupLimit();
       S.groupSize = Number(b.dataset.g);
       saveS();
       document.querySelectorAll('.seg').forEach(function(x){ x.classList.toggle('active', x === b); });
-      toast('제품당 ' + S.groupSize + '장 기준으로 묶습니다 (다음 업로드부터 적용)');
+      var total = allPhotosInOrder().length;
+      if(!total){
+        toast('제품당 ' + groupLimit() + '장 기준으로 묶습니다');
+        return;
+      }
+      if(groupLimit() === prev){
+        toast('제품당 ' + groupLimit() + '장 기준입니다');
+        return;
+      }
+      if(confirm('올린 사진 ' + total + '장도 제품당 ' + groupLimit() + '장 기준으로 다시 묶을까요?\n(확인 = 지금 다시 묶기 · 취소 = 다음 업로드부터 적용)')){
+        regroupAll();
+      } else {
+        toast('다음 업로드부터 ' + groupLimit() + '장 기준으로 묶습니다');
+      }
     });
   });
 }
@@ -1082,6 +1144,11 @@ function bindProducts(){
       if(act === 'add'){
         pendingSlot = {prod: pid, slot: btn.dataset.slot};
         $('slotInput').click();
+        return;
+      }
+      if(act === 'addslot' && p){
+        p.slotCap = Math.min(4, slotCount(p) + 1);
+        renderProducts(); schedulePreview();
         return;
       }
       if(act === 'delprod' && p){
@@ -1326,6 +1393,13 @@ function init(){
       store.clear();
       imgCache.clear();
       renderProducts(); schedulePreview();
+    }
+  });
+  $('regroup').addEventListener('click', function(){
+    var total = allPhotosInOrder().length;
+    if(!total){ toast('묶을 사진이 없습니다'); return; }
+    if(confirm('사진 ' + total + '장을 제품당 ' + groupLimit() + '장 기준으로 다시 묶을까요? 코드·치수는 순서대로 유지됩니다.')){
+      regroupAll();
     }
   });
   $('expAll').addEventListener('click', function(){ exportZip(products, null); });

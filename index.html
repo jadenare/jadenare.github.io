@@ -2671,6 +2671,343 @@ body.dark .v-price .option-btn:disabled.active{
   border-color:#8aa696!important;
 }
 
+
+/* ==================================================================
+   JADE NARE 4.7 · 화면 치수 측정 (prefix: sm)
+   기존 paper / jade / gold 디자인 언어에 맞춘 실측 도구
+   ================================================================== */
+#view-screen .jnx{min-height:0;}
+#view-screen .jnx-wrap{padding:8px 12px 10px;max-width:880px;}
+.sm .sm-card{padding:8px 10px 6px;margin:0;}
+.sm .sm-head{margin:0 0 4px;align-items:center;}
+.sm .sm-head .jnx-badge{width:22px;height:22px;font-size:9px;}
+.sm .sm-head h3{font-size:13px;line-height:1.25;}
+
+.sm .sm-stage{
+  position:relative;height:clamp(200px,calc(100dvh - 340px),650px);min-height:200px;
+  border-radius:14px;overflow:hidden;
+  background:
+    linear-gradient(rgba(63,125,95,.045) 1px,transparent 1px) 0 0/100% 24px,
+    linear-gradient(90deg,rgba(63,125,95,.045) 1px,transparent 1px) 0 0/24px 100%,
+    #fbf8f0;
+  border:1px solid rgba(21,43,37,.12);
+}
+.sm #cv{display:block;width:100%;height:100%;touch-action:none;}
+.sm .sm-stage-hint{
+  position:absolute;left:50%;transform:translateX(-50%);top:10px;
+  font-size:11px;color:var(--ink-soft);background:rgba(255,253,247,.9);
+  padding:5px 12px;border-radius:999px;white-space:nowrap;
+  pointer-events:none;transition:opacity .5s;border:1px solid rgba(21,43,37,.1);
+}
+.sm .sm-stage-hint.hide{opacity:0;}
+.sm .sm-calib-status{
+  display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 10px 9px 12px;
+  border:1px dashed rgba(63,125,95,.28);border-radius:11px;
+  background:rgba(63,125,95,.045);
+}
+.sm .sm-calib-status.need{
+  border-color:rgba(160,64,48,.3);background:rgba(253,243,241,.7);
+}
+.sm .sm-calib-status .st{flex:1;min-width:0;}
+.sm .sm-calib-status .st b{
+  display:block;font-size:11.5px;font-weight:700;color:var(--jade-deep);line-height:1.35;
+}
+.sm .sm-calib-status .st span{
+  display:block;margin-top:2px;font-size:10.5px;line-height:1.5;color:var(--ink-soft);
+  overflow-wrap:anywhere;
+}
+.sm .sm-calib-status.need .st b{color:#8d3f31;}
+.sm .sm-calib-status button{
+  flex:none;border:1px solid rgba(63,125,95,.3);border-radius:9px;
+  background:rgba(63,125,95,.09);color:var(--jade-deep);
+  font-family:inherit;font-size:11.5px;font-weight:700;padding:7px 11px;
+}
+.sm .sm-calib-status.need button{background:#a04030;border-color:#a04030;color:#fff8f5;}
+body.dark .sm .sm-calib-status{background:rgba(142,211,177,.06);border-color:#33443b;}
+body.dark .sm .sm-calib-status.need{background:rgba(160,64,48,.12);border-color:rgba(224,112,94,.45);}
+body.dark .sm .sm-calib-status .st b{color:#8ed3b1;}
+body.dark .sm .sm-calib-status.need .st b{color:#f2b8ac;}
+body.dark .sm .sm-calib-status button{background:#18211d;border-color:#33443b;color:#dff0e7;}
+body.dark .sm .sm-calib-status.need button{background:#a04030;border-color:#a04030;color:#fff8f5;}
+
+.sm .sm-sub{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;
+}
+.sm .sm-chips{display:flex;gap:4px;background:rgba(63,125,95,.06);border:1px solid rgba(21,43,37,.1);border-radius:10px;padding:3px;}
+.sm .sm-chips button{
+  appearance:none;border:0;background:transparent;color:var(--ink-soft);
+  font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;font-family:inherit;
+}
+.sm .sm-chips button.on{background:linear-gradient(150deg,#2f6a51,#1b3a30);color:#f4ecd6;box-shadow:0 2px 6px rgba(21,43,37,.14);}
+.sm .sm-lock{
+  border:1px solid rgba(63,125,95,.24);background:rgba(63,125,95,.07);
+  color:var(--jade-deep);font-size:11.5px;font-weight:700;padding:7px 13px;
+  border-radius:9px;font-family:inherit;
+}
+.sm .sm-lock.on{background:var(--jade-deep);color:#f4ecd6;border-color:var(--jade-deep);}
+.sm .sm-calib-entry{
+  flex:none;display:flex;align-items:center;gap:6px;margin-left:auto;padding:0;border:0;
+  background:transparent;font-family:inherit;text-align:right;cursor:pointer;
+}
+.sm .sm-calib-copy{display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:0;}
+.sm .sm-calib-copy b{display:block;font-size:11px;font-weight:700;line-height:1.2;color:var(--jade-deep);}
+.sm .sm-calib-copy i{display:block;font-style:normal;font-size:9px;line-height:1.25;color:var(--ink-soft);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;}
+.sm .sm-calib-entry.warn .sm-calib-copy b{color:#a04030;}
+.sm .sm-calib-entry.warn .sm-calib-copy i{color:#a04030;}
+.sm .sm-gear{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:9px;
+  border:1px solid rgba(63,125,95,.26);background:rgba(63,125,95,.06);
+  color:var(--jade-deep);font-size:16px;line-height:1;font-family:inherit;position:relative;
+}
+.sm .sm-gear.warn{
+  background:#a04030;border-color:#a04030;color:#fff8f5;
+  box-shadow:0 2px 8px rgba(160,64,48,.28);
+}
+.sm .sm-gear.warn::after{
+  content:"";position:absolute;top:-2px;right:-2px;width:7px;height:7px;
+  border-radius:50%;background:#ffb4a4;box-shadow:0 0 5px rgba(255,120,100,.7);
+}
+
+.sm .sm-toolbar{display:flex;align-items:center;gap:5px;margin-top:4px;flex-wrap:wrap;}
+.sm .sm-toolbar .sm-lock{margin-left:auto;padding:6px 10px;font-size:10.5px;}
+.sm .sm-toolbar .sm-chips button{padding:4px 8px;font-size:10.5px;}
+.sm .sm-dim{
+  margin-top:4px;padding:3px 8px 1px;border:1px solid rgba(21,43,37,.12);
+  border-radius:11px;background:rgba(255,253,247,.55);
+}
+.sm .sm-dim-top{display:flex;align-items:center;gap:5px;}
+.sm .sm-dim-top .lbl{width:30px;font-size:11px;color:var(--ink-soft);flex:none;}
+.sm .sm-dim-top .stp{width:28px;height:28px;border-radius:8px;font-size:15px;}
+.sm .sm-dim-top .num{height:28px;font-size:15px;}
+.sm .sm-dim-top .unit{width:26px;font-size:10.5px;}
+.sm .sm-dim-range{display:flex;align-items:center;gap:8px;margin-top:2px;padding:0;border:0;background:transparent;}
+.sm .sm-dim-range .bg-range{flex:1;height:18px;margin:0;}
+body.dark .sm .sm-dim{background:rgba(15,22,19,.5);border-color:#33443b;}
+.sm .sm-unit-row{display:flex;justify-content:flex-end;margin-bottom:9px;}
+.sm .rows{display:flex;flex-direction:column;gap:7px;}
+.sm .row{display:flex;align-items:center;gap:6px;}
+.sm .lbl{width:34px;font-size:12px;color:var(--ink-soft);flex:none;}
+.sm .stp{
+  flex:none;width:34px;height:34px;border-radius:9px;
+  border:1px solid rgba(63,125,95,.22);background:rgba(63,125,95,.07);
+  color:var(--jade-deep);font-size:16px;line-height:1;font-family:inherit;padding:0;
+}
+.sm .num{
+  flex:1 1 auto;min-width:0;width:100%;height:34px;text-align:center;
+  background:#fffdf7;border:1px solid rgba(21,43,37,.16);
+  border-radius:9px;color:var(--ink);font-size:16px;font-weight:700;
+  font-family:inherit;font-variant-numeric:tabular-nums;padding:0 6px;
+  -webkit-user-select:text;user-select:text;
+}
+.sm .num:focus{outline:none;border-color:rgba(63,125,95,.6);background:#fffdf7;box-shadow:0 0 0 3px rgba(63,125,95,.1);}
+.sm .num:disabled{color:rgba(58,85,75,.42);}
+.sm .unit{flex:none;width:30px;font-size:11.5px;color:var(--ink-soft);}
+.sm .sm-meta{font-size:11.5px;line-height:1.6;color:var(--ink-soft);padding-top:4px;font-variant-numeric:tabular-nums;}
+.sm .sm-meta b{color:var(--jade-deep);font-weight:700;}
+.sm .sm-fine-btn{margin-top:11px;justify-content:space-between;padding:9px 12px;font-size:11.5px;}
+.sm .sm-fine-btn .ar{font-size:12px;line-height:1;transition:transform .18s ease;}
+.sm .sm-fine-btn[aria-expanded="true"] .ar{transform:rotate(180deg);}
+.sm .sm-fine{margin-top:9px;padding:11px 11px 3px;border:1px dashed rgba(63,125,95,.24);border-radius:11px;background:rgba(63,125,95,.035);}
+.sm .sm-fine[hidden]{display:none;}
+.sm .sm-fine .jnx-label{margin:0 0 5px;font-size:10px;}
+.sm .sm-fine .jnx-row{margin-bottom:10px;}
+.sm .sm-fine .jnx-row.bg-range-row{padding:0 11px;}
+.sm .sm-fine .bg-range{flex:1;}
+.sm .sm-fine .val{flex:none;min-width:52px;text-align:right;font-family:var(--serif);font-size:14px;font-weight:800;color:var(--jade-deep);font-variant-numeric:tabular-nums;}
+.sm .sm-fine-note{margin:1px 0 9px;font-size:10.5px;line-height:1.55;color:var(--ink-soft);}
+body.dark .sm .sm-fine{background:rgba(142,211,177,.045);border-color:#33443b;}
+body.dark .sm .sm-fine .val{color:#8ed3b1;}
+.sm .sm-tip{margin-top:10px;font-size:11px;line-height:1.6;color:var(--ink-soft);opacity:.86;}
+
+/* ---------- 화면 보정 시트 ---------- */
+.sm-sheet{
+  position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;overflow:auto;
+  background:var(--paper);height:100vh;height:100dvh;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
+}
+.sm-sheet[hidden]{display:none;}
+body.dark .sm-sheet{background:#0f1613;}
+.sm-sheet-in{max-width:600px;width:100%;margin:0 auto;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;}
+.sm-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.sm-sheet-head h2{margin:0;font-family:var(--serif);font-size:16px;font-weight:800;color:var(--ink);}
+.sm-sheet-head button{
+  border:1px solid rgba(21,43,37,.14);background:#fffdf7;color:var(--jade-deep);
+  font-size:12px;padding:7px 12px;border-radius:9px;font-family:inherit;font-weight:600;
+}
+body.dark .sm-sheet-head button{background:#18211d;color:#dff0e7;border-color:#33443b;}
+.sm-tip{margin:0 0 10px;font-size:11.5px;line-height:1.6;color:var(--ink-soft);}
+.sm-tip b{color:var(--jade-deep);}
+body.dark .sm-tip b{color:#8ed3b1;}
+.sm-ref-chips{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:8px;}
+.sm-ref-chips button{
+  flex:none;border:1px solid rgba(21,43,37,.14);background:#fffdf7;
+  color:var(--ink-soft);font-size:11.5px;padding:7px 11px;border-radius:999px;font-family:inherit;white-space:nowrap;
+}
+.sm-ref-chips button.on{background:linear-gradient(150deg,#2f6a51,#1b3a30);color:#f4ecd6;border-color:#2f6a51;}
+body.dark .sm-ref-chips button{background:#18211d;color:#cfe0d7;border-color:#33443b;}
+body.dark .sm-ref-chips button.on{background:linear-gradient(150deg,#3a7358,#2b5c46);color:#fffaf0;border-color:#8ec3a6;}
+.sm-custom-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.sm-custom-row[hidden]{display:none;}
+.sm-custom-row span{font-size:11.5px;color:var(--ink-soft);}
+.sm-custom-row input{
+  width:92px;height:32px;text-align:center;border-radius:9px;
+  border:1px solid rgba(21,43,37,.16);background:#fffdf7;
+  color:var(--ink);font-size:15px;font-weight:700;font-family:inherit;
+}
+body.dark .sm-custom-row input{background:#0f1613;color:#e9f1ec;border-color:#33443b;}
+.sm-calib-stage{
+  position:relative;flex:1 1 auto;min-height:180px;margin:4px 0 10px;
+  border-radius:14px;overflow:hidden;
+  background:
+    linear-gradient(rgba(63,125,95,.06) 1px,transparent 1px) 0 0/100% 24px,
+    linear-gradient(90deg,rgba(63,125,95,.06) 1px,transparent 1px) 0 0/24px 100%,
+    #fbf8f0;
+  border:1px solid rgba(21,43,37,.12);
+}
+body.dark .sm-calib-stage{background:
+  linear-gradient(rgba(142,211,177,.08) 1px,transparent 1px) 0 0/100% 24px,
+  linear-gradient(90deg,rgba(142,211,177,.08) 1px,transparent 1px) 0 0/24px 100%,
+  #0b1320;border-color:#33443b;}
+.sm-vline{position:absolute;top:0;bottom:0;width:64px;margin-left:-32px;touch-action:none;}
+.sm-vline::before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;
+  background:var(--jade);box-shadow:0 0 10px rgba(63,125,95,.55);
+}
+body.dark .sm-vline::before{background:#8ed3b1;box-shadow:0 0 10px rgba(142,211,177,.6);}
+.sm-vline .grip{
+  position:absolute;left:50%;width:30px;height:30px;margin-left:-15px;
+  border-radius:50%;background:#fffdf7;border:2px solid var(--jade);box-shadow:0 0 0 4px rgba(63,125,95,.08);
+}
+body.dark .sm-vline .grip{background:#0f1613;border-color:#8ed3b1;box-shadow:0 0 0 4px rgba(142,211,177,.1);}
+.sm-vline .grip.t{top:8px;}
+.sm-vline .grip.b{bottom:8px;}
+.sm-gap-line{position:absolute;height:1px;background:rgba(63,125,95,.4);left:0;right:0;}
+.sm-calib-info{font-size:11.5px;color:var(--ink-soft);margin-bottom:8px;font-variant-numeric:tabular-nums;}
+.sm-calib-info b{color:var(--jade-deep);}
+body.dark .sm-calib-info b{color:#8ed3b1;}
+.sm-range-row{margin:0 0 12px;padding:0 12px;}
+.sm-range{width:100%;margin:0;accent-color:#3f7d5f;}
+body.dark .sm-range::-webkit-slider-thumb{background:#8ed3b1;border-color:#0f1613;}
+body.dark .sm-range::-moz-range-thumb{background:#8ed3b1;border-color:#0f1613;}
+.sm-sheet-foot{display:flex;gap:8px;}
+.sm-sheet-foot button{
+  flex:1 1 auto;height:44px;border-radius:12px;font-family:inherit;
+  font-size:13.5px;font-weight:700;border:1px solid rgba(63,125,95,.26);
+  background:rgba(63,125,95,.07);color:var(--jade-deep);
+}
+.sm-sheet-foot button.primary{background:linear-gradient(150deg,#2f6a51,#1b3a30);border-color:#2f6a51;color:#f4ecd6;}
+.sm-ppi-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.sm-ppi-row span{font-size:11.5px;color:var(--ink-soft);}
+.sm-ppi-row input{
+  width:88px;height:31px;text-align:center;border-radius:9px;
+  border:1px solid rgba(21,43,37,.16);background:#fffdf7;
+  color:var(--ink);font-size:13px;font-family:inherit;
+}
+body.dark .sm-ppi-row input{background:#0f1613;color:#e9f1ec;border-color:#33443b;}
+.sm-ppi-row button{
+  border:1px solid rgba(63,125,95,.24);background:rgba(63,125,95,.08);
+  color:var(--jade-deep);font-size:11.5px;padding:6px 10px;border-radius:9px;font-family:inherit;
+}
+
+/* ---------- 야간 ---------- */
+body.dark .sm .sm-stage{background:
+  linear-gradient(rgba(142,211,177,.06) 1px,transparent 1px) 0 0/100% 24px,
+  linear-gradient(90deg,rgba(142,211,177,.06) 1px,transparent 1px) 0 0/24px 100%,
+  #0b1320;border-color:#33443b;}
+body.dark .sm .sm-stage-hint{background:rgba(15,22,19,.92);color:#cfe0d7;border-color:#33443b;}
+body.dark .sm .sm-chips{background:#18211d;border-color:#33443b;}
+body.dark .sm .sm-chips button{color:#cfe0d7;}
+body.dark .sm .sm-chips button.on{background:linear-gradient(150deg,#3a7358,#2b5c46);color:#fffaf0;}
+body.dark .sm .sm-lock{background:#18211d;color:#cfe0d7;border-color:#33443b;}
+body.dark .sm .sm-lock.on{background:#3a7358;color:#fffaf0;border-color:#8ec3a6;}
+body.dark .sm .sm-gear{background:#18211d;color:#8ed3b1;border-color:#33443b;}
+body.dark .sm .sm-calib-copy b{color:#8ed3b1;}
+body.dark .sm .sm-calib-entry.warn .sm-calib-copy b,
+body.dark .sm .sm-calib-entry.warn .sm-calib-copy i{color:#f2b8ac;}
+body.dark .sm .sm-gear.warn{background:#a04030;border-color:#a04030;color:#fff8f5;box-shadow:0 2px 8px rgba(0,0,0,.35);}
+body.dark .sm .stp{background:#18211d;color:#8ed3b1;border-color:#33443b;}
+body.dark .sm .num{background:#0f1613;color:#e9f1ec;border-color:#33443b;}
+body.dark .sm .num:focus{background:#13201a;border-color:#8ec3a6;box-shadow:0 0 0 3px rgba(142,211,177,.1);}
+body.dark .sm .sm-meta b{color:#8ed3b1;}
+
+@media (max-width:360px){
+  .sm .sm-stage{height:clamp(220px,calc(100dvh - 355px),42vh);min-height:220px;}
+  .sm .sm-chips button{padding:6px 9px;font-size:11px;}
+}
+body.sm-sheet-open{overflow:hidden;}
+
+
+/* 4.9 : 한 화면 측정 · 카드 높이 축소 */
+.sm .sm-calib-status{display:none!important;}
+.sm .rows{gap:0;}
+.sm .sm-meta{margin-top:3px;padding-top:1px;font-size:clamp(9px,1.4vw,10.5px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media (max-width:380px){
+  .sm .sm-stage{height:clamp(200px,calc(100dvh - 355px),560px);}
+  .sm .sm-toolbar{gap:4px;}
+  .sm .sm-toolbar .sm-chips button{padding:5px 7px;font-size:10.5px;}
+}
+
+
+/* 4.13 : 워드마크 · 구분선 · 연한 녹색 서브타이틀 */
+.home .hero{padding:30px 0 28px!important;text-align:center;}
+.home .wordmark{
+  display:block!important;margin:0!important;padding:0!important;
+  font-family:var(--serif);font-size:30px!important;font-weight:800!important;
+  color:#14261f!important;letter-spacing:.14em!important;text-indent:.14em!important;line-height:1.15;
+}
+.home .hero-rule{width:150px;height:2px;border-radius:2px;margin:14px auto 15px;background:linear-gradient(90deg,rgba(169,138,82,.05),rgba(169,138,82,.8) 20%,rgba(169,138,82,.8) 80%,rgba(169,138,82,.05));}
+.home .hero h1{
+  font-family:var(--serif);font-size:18px!important;font-weight:600!important;
+  color:#5b9a78!important;line-height:1.4!important;letter-spacing:.015em!important;
+  white-space:nowrap;margin:0!important;
+}
+.home .hero h1 .t1{color:#5b9a78;}
+.home .hero h1 .dot{color:#a98a52;font-weight:400;margin:0 8px;}
+.home .hero h1 .accent{color:#6faa89;}
+body.dark .home .wordmark{color:#eef5ef!important;}
+body.dark .home .hero h1,body.dark .home .hero h1 .t1{color:#a6d7bb!important;}
+body.dark .home .hero h1 .accent{color:#8ec7a9!important;}
+
+/* ================= 4.9 홈 : 10칸 한 화면 ================= */
+.home{
+  min-height:100dvh!important;height:100dvh;box-sizing:border-box;
+  display:flex!important;flex-direction:column;
+}
+.home .hero,.home .market,.home .links,.home .home-foot{flex:0 0 auto;}
+.home .hsec{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;margin-top:4px!important;}
+.home .hgrid{
+  flex:1 1 auto;height:100%;min-height:0;max-height:430px;
+  grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;
+}
+.home .hcard{height:auto!important;min-height:0;overflow:hidden;padding:8px!important;gap:4px!important;flex-direction:column!important;justify-content:center!important;text-align:center!important;}
+.home .hcard .ic{width:68px!important;height:68px!important;border-radius:12px!important;}
+.home .hcard .ic svg{width:34px!important;height:34px!important;}
+.home .hcard .ic{flex:none;}
+.home .hcard .txt{flex:0 0 auto!important;min-height:0;overflow:hidden;align-items:center;justify-content:center;gap:0;}
+.home .links{margin-top:8px!important;padding-top:6px!important;}
+.home .home-foot{margin-top:5px!important;}
+
+
+.home .hcard .txt b{font-size:14.3px!important;line-height:1.24!important;}
+.home .hcard .txt .d{display:none!important;}
+
+@media (max-height:760px){
+  .home .hero{padding:14px 0 13px!important;}
+  .home .wordmark{font-size:24px!important;letter-spacing:.12em!important;text-indent:.12em!important;}
+  .home .hero-rule{width:120px;height:1.5px;margin:10px auto 11px;}
+  .home .hero h1{font-size:14.5px!important;line-height:1.35!important;}
+  .home .hcard{padding:6px!important;gap:5px!important;border-radius:10px!important;}
+  .home .hcard .ic{width:60px!important;height:60px!important;border-radius:10px!important;}
+  .home .hcard .ic svg{width:30px!important;height:30px!important;}
+  .home .hcard .txt b{font-size:13.5px!important;line-height:1.24!important;}
+}
+@media (max-height:640px){
+  .home .market.mk2{padding:3px!important;}
+  .home .market.mk2 .mk{padding:3px 5px!important;}
+  .home .links-title,.home .home-foot{display:none!important;}
+  .home .links-row{gap:4px!important;}
+}
+
 </style>
 
 </head>
@@ -2700,33 +3037,36 @@ body.dark .v-price .option-btn:disabled.active{
     <div class="home">
       <div class="hero">
         <div class="wordmark">JADE NARE</div>
-        <h1>옥조각 창작소<br><span class="accent">종합 아틀리에</span></h1>
-        <p class="hero-en">JADE ATELIER · CALCULATOR · DICTIONARY</p>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <h1><span class="t1">옥조각 창작소</span><span class="dot">•</span><span class="accent">종합 아틀리에</span></h1>
       </div>
 
       <!-- ================= 메뉴 (2열 4행) ================= -->
       <div class="hsec">
         <div class="hgrid">
           <button class="hcard" data-go="price">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M7 7h10M7 11h2m3 0h2m3 0h2M7 15h2m3 0h2m3 0h2"/></svg></span><span class="txt"><b>비취 가격 계산기</b><span class="d">산지, 종, 색으로 단가 추정</span></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M7 7h10M7 11h2m3 0h2m3 0h2M7 15h2m3 0h2m3 0h2"/></svg></span><span class="txt"><b>비취 가격 계산기</b></span>
           </button>
           <button class="hcard" data-go="bead">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="12" r="2.1"/><circle cx="12" cy="7.5" r="2.1"/><circle cx="18" cy="12" r="2.1"/><circle cx="12" cy="16.5" r="2.1"/></svg></span><span class="txt"><b>비즈 팔찌 가이드</b><span class="d">갯수, 배열, 원가계산</span></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="12" r="2.1"/><circle cx="12" cy="7.5" r="2.1"/><circle cx="18" cy="12" r="2.1"/><circle cx="12" cy="16.5" r="2.1"/></svg></span><span class="txt"><b>비즈 팔찌 가이드</b></span>
           </button>
           <button class="hcard" data-go="bangle">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><ellipse cx="12" cy="12" rx="8" ry="8"/><ellipse cx="12" cy="12" rx="5.2" ry="5.2"/><path d="M4 12v3M20 12v3"/></svg></span><span class="txt"><b>뱅글 치수 가이드</b><span class="d">손목, 내경 착용감 보정</span></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><ellipse cx="12" cy="12" rx="8" ry="8"/><ellipse cx="12" cy="12" rx="5.2" ry="5.2"/><path d="M4 12v3M20 12v3"/></svg></span><span class="txt"><b>뱅글 치수 가이드</b></span>
           </button>
           <button class="hcard" data-go="ring">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13" r="6.5"/><path d="M12 3.5l2 3h-4z"/></svg></span><span class="txt"><b>반지 치수 가이드</b><span class="d">측정 및 호수 환산</span></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13" r="6.5"/><path d="M12 3.5l2 3h-4z"/></svg></span><span class="txt"><b>반지 치수 가이드</b></span>
           </button>
           <button class="hcard" data-go="density">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></span><span class="txt"><b>비중 밀도 판별기</b><span class="d">물속 무게로 재질 판별</span></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></span><span class="txt"><b>비중 밀도 판별기</b></span>
           </button>
           <button class="hcard" data-go="wiki">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5A2 2 0 0 1 6 3.5H19v17H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 10.5h7M8 14h4"/></svg></span><span class="txt"><b>비취 종합 사전</b><span class="d">비취 전문용어 및 일반 용어 설명</span></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5A2 2 0 0 1 6 3.5H19v17H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 10.5h7M8 14h4"/></svg></span><span class="txt"><b>비취 종합 사전</b></span>
+          </button>
+          <button class="hcard" data-go="screen">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6.5 7v3.2M10.5 7v4.2M14.5 7v3.2M18.5 7v4.2"/></svg></span><span class="txt"><b>화면 치수 측정</b></span>
           </button>
           <button class="hcard" data-go="tools">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14.5 4.5l5 5-2 2-5-5z"/><path d="M12 7L4 15l3 3 8-8"/><path d="M9 18l3 3"/></svg></span><span class="txt"><b>도구함</b><span class="d">단위, 환율, 기타계산기</span></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.8" y="8.2" width="18.4" height="11.2" rx="2.4"/><path d="M8.4 8.2V6.7A1.6 1.6 0 0 1 10 5.1h4a1.6 1.6 0 0 1 1.6 1.6v1.5"/><path d="M2.8 12.4h18.4"/><path d="M10.2 12.4v2.2h3.6v-2.2"/></svg></span><span class="txt"><b>도구함</b></span>
           </button>
           <div class="hcard empty" aria-hidden="true">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="txt"><b>준비 중</b></span>
@@ -2761,7 +3101,7 @@ body.dark .v-price .option-btn:disabled.active{
       </div>
 
       <div class="home-foot">
-        <b>JADE NARE</b> · ver 4.2 · 오프라인 전용<br>
+        <b>JADE NARE</b> · ver 4.15 · 오프라인 전용<br>
         모든 계산·사전·도구는 인터넷 없이 동작합니다.
       </div>
     </div>
@@ -3995,6 +4335,97 @@ body.dark .v-price .option-btn:disabled.active{
         </div>
 
         <div class="jade-end"><button class="jade-back-wide" data-go="home">← 처음 화면</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-screen">
+    <div class="jade-bar">
+      <div class="jade-bar-in">
+        <button class="jade-back" data-go="home"><span>←</span> 처음 화면</button>
+        <span class="jade-now">JADE NARE · 화면 치수 측정</span>
+      </div>
+    </div>
+    <div class="jnx sm">
+      <div class="jnx-wrap">
+        <div class="jnx-card sm-card">
+          <div class="jnx-card-head sm-head">
+            <span class="jnx-badge">01</span>
+            <div class="t"><h3>화면 치수 측정</h3></div>
+            <button class="sm-calib-entry" id="calibBtn" type="button" aria-label="화면 보정 옵션">
+              <span class="sm-calib-copy"><b>보정하기</b><i id="calibNote">화면 배율을 먼저 맞춰 주세요</i></span>
+              <span class="sm-gear" id="calibGear">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="sm-stage" id="stage">
+            <canvas id="cv"></canvas>
+            <div class="sm-stage-hint" id="stageHint">제품을 올린 뒤 모서리를 끌어 맞추세요</div>
+          </div>
+
+          <div class="sm-toolbar">
+            <div class="sm-chips" id="modeChips">
+              <button type="button" data-mode="rect" class="on">사각형</button>
+              <button type="button" data-mode="circle">원형</button>
+            </div>
+            <div class="sm-chips sm-unit-chips" id="unitChips">
+              <button type="button" data-unit="mm" class="on">mm</button>
+              <button type="button" data-unit="cm">cm</button>
+              <button type="button" data-unit="in">inch</button>
+            </div>
+            <button class="sm-lock" id="lockBtn" type="button">잠금</button>
+          </div>
+
+          <div class="rows" id="rows"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sm-sheet" id="sheet" hidden>
+      <div class="sm-sheet-in">
+        <div class="sm-sheet-head">
+          <h2>화면 실제 크기 보정</h2>
+          <button id="closeSheet" type="button">닫기</button>
+        </div>
+
+        <p class="sm-tip">신용카드나 동전을 화면 위에 올리고, <b>두 세로선</b>을 물체의 양쪽 끝에 정확히 맞춰 주세요. 선이 물체 뒤로 지나가므로 위·아래 보이는 부분으로 맞추면 됩니다.</p>
+
+        <div class="sm-ref-chips" id="refChips">
+          <button type="button" data-ref="cardShort" class="on">카드 짧은 변 53.98mm</button>
+          <button type="button" data-ref="cardLong">카드 긴 변 85.60mm</button>
+          <button type="button" data-ref="coin500">500원 동전 26.50mm</button>
+          <button type="button" data-ref="coin100">100원 동전 24.00mm</button>
+          <button type="button" data-ref="custom">직접 입력</button>
+        </div>
+
+        <div class="sm-custom-row" id="customRow" hidden>
+          <span>기준 길이</span>
+          <input id="customMM" type="text" inputmode="decimal" value="30" />
+          <span>mm</span>
+        </div>
+
+        <div class="sm-calib-stage" id="calibStage">
+          <div class="sm-vline" id="lineA" data-k="1"><span class="grip t"></span><span class="grip b"></span></div>
+          <div class="sm-vline" id="lineB" data-k="2"><span class="grip t"></span><span class="grip b"></span></div>
+        </div>
+
+        <div class="sm-calib-info" id="calibInfo"></div>
+        <div class="bg-range-row sm-range-row">
+          <input class="sm-range bg-range" id="calibRange" type="range" min="30" max="500" step="1" value="200" aria-label="보정선 간격 조정" />
+        </div>
+
+        <div class="sm-ppi-row">
+          <span>PPI 직접 입력</span>
+          <input id="ppiIn" type="text" inputmode="decimal" placeholder="예: 460" />
+          <button id="ppiApply" type="button">적용</button>
+        </div>
+
+        <div class="sm-sheet-foot">
+          <button id="calibReset" type="button">초기화</button>
+          <button id="calibSave" class="primary" type="button">보정 저장</button>
+        </div>
       </div>
     </div>
   </div>
@@ -6008,7 +6439,7 @@ renderRingTable();
 <script>
 /* ================= 뷰 전환 ================= */
 (function(){
-  var VIEWS = ['home','price','bead','ring','bangle','density','wiki','tools'];
+  var VIEWS = ['home','price','bead','ring','bangle','density','wiki','tools','screen'];
   function show(id){
     if (VIEWS.indexOf(id) === -1) id = 'home';
     VIEWS.forEach(function(v){
@@ -9558,6 +9989,886 @@ function bindGuideCards(){
 }
 document.addEventListener('DOMContentLoaded', bindGuideCards);
 
+
+(function () {
+  'use strict';
+
+  var KEY = 'screen_measure_v2';
+  var cv = document.getElementById('cv');
+  var ctx = cv.getContext('2d');
+  var stage = document.getElementById('stage');
+  var rowsEl = document.getElementById('rows');
+  var hintEl = document.getElementById('stageHint');
+  var calibStatus = document.getElementById('calibStatus');
+  var calibStatusTitle = document.getElementById('calibStatusTitle');
+  var calibStatusText = document.getElementById('calibStatusText');
+  var calibOpenBtn = document.getElementById('calibOpenBtn');
+  var calibEntry = document.getElementById('calibBtn');
+  var gearBtn = document.getElementById('calibGear');
+  var calibNote = document.getElementById('calibNote');
+  var lockBtn = document.getElementById('lockBtn');
+
+  var REFS = {
+    cardShort: { mm: 53.98, name: '카드 짧은 변' },
+    cardLong: { mm: 85.60, name: '카드 긴 변' },
+    coin500: { mm: 26.50, name: '500원 동전' },
+    coin100: { mm: 24.00, name: '100원 동전' },
+    custom: { mm: 30.00, name: '직접 입력' }
+  };
+
+  var state = {
+    mode: 'rect',
+    unit: 'mm',
+    pxPerMM: null,
+    locked: false,
+    rect: { x: 0, y: 0, w: 0, h: 0, init: false },
+    circle: { cx: 0, cy: 0, r: 0, init: false }
+  };
+
+  var MIN_RECT = 24;
+  var W = 0, H = 0, DPR = 1;
+  var drag = null;
+  var hintShown = false;
+  var viewEl = document.getElementById('view-screen');
+
+  function palette() {
+    var d = document.body.classList.contains('dark');
+    return {
+      fill: d ? 'rgba(142,211,177,0.10)' : 'rgba(63,125,95,0.10)',
+      line: d ? '#8ed3b1' : '#2f6a51',
+      grid: d ? 'rgba(142,211,177,0.10)' : 'rgba(63,125,95,0.10)',
+      dash: d ? 'rgba(142,211,177,0.50)' : 'rgba(63,125,95,0.45)',
+      badgeBg: d ? 'rgba(15,22,19,0.94)' : 'rgba(255,253,247,0.96)',
+      badgeText: d ? '#e9f1ec' : '#1b3a30',
+      badgeLine: d ? 'rgba(142,211,177,0.55)' : 'rgba(63,125,95,0.45)',
+      dotBg: d ? 'rgba(15,22,19,0.95)' : 'rgba(255,253,247,0.98)'
+    };
+  }
+
+  /* ---------- 공통 유틸 ---------- */
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function dec() { return state.unit === 'mm' ? 1 : 2; }
+  function unitLabel() { return state.unit === 'cm' ? 'cm' : (state.unit === 'in' ? 'in' : 'mm'); }
+  function toDisp(mm) {
+    if (state.unit === 'cm') return mm / 10;
+    if (state.unit === 'in') return mm / 25.4;
+    return mm;
+  }
+  function fromDisp(v) {
+    if (state.unit === 'cm') return v * 10;
+    if (state.unit === 'in') return v * 25.4;
+    return v;
+  }
+  function dispStep() { return state.unit === 'mm' ? 0.1 : 0.01; }
+  function numText(mm) {
+    if (!isFinite(mm)) return '';
+    return toDisp(mm).toFixed(dec());
+  }
+  function fmtLen(mm) {
+    if (!state.pxPerMM || !isFinite(mm)) return '—';
+    return toDisp(mm).toFixed(dec()) + ' ' + unitLabel();
+  }
+  function pxToMM(px) { return state.pxPerMM ? px / state.pxPerMM : NaN; }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawBadge(text, cx, cy, rot) {
+    rot = rot || 0;
+    var P = palette();
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.font = '600 14px "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    var tw = ctx.measureText(text).width;
+    var bw = tw + 18, bh = 26;
+    roundRect(-bw / 2, -bh / 2, bw, bh, 9);
+    ctx.fillStyle = P.badgeBg;
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = P.badgeLine;
+    ctx.stroke();
+    ctx.fillStyle = P.badgeText;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 0, 1);
+    ctx.restore();
+  }
+
+  function handleDot(x, y, r) {
+    r = r || 10;
+    var P = palette();
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = P.dotBg;
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = P.line;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y, r - 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = P.line;
+    ctx.fill();
+  }
+
+  /* ---------- 크기 / 레이아웃 ---------- */
+  function layout() {
+    var r = stage.getBoundingClientRect();
+    W = Math.round(r.width);
+    H = Math.round(r.height);
+    if (!W || !H) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 3);
+    cv.width = Math.round(W * DPR);
+    cv.height = Math.round(H * DPR);
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    if (!state.rect.init || !state.circle.init) initShapes();
+    clampRect();
+    clampCircle();
+    draw();
+    syncPanel();
+  }
+
+  function initShapes() {
+    var R = state.rect;
+    if (!R.init) {
+      R.w = Math.max(MIN_RECT, Math.min(W * 0.72, W - 32));
+      R.h = Math.max(MIN_RECT, Math.min(H * 0.62, H - 32));
+      R.x = (W - R.w) / 2;
+      R.y = (H - R.h) / 2;
+      R.init = true;
+    }
+    var C = state.circle;
+    if (!C.init) {
+      C.cx = W / 2;
+      C.cy = H / 2;
+      C.r = Math.max(20, Math.min(W, H) * 0.35);
+      C.init = true;
+    }
+  }
+
+  function clampRect() {
+    var R = state.rect;
+    R.w = clamp(R.w, MIN_RECT, Math.max(MIN_RECT, W));
+    R.h = clamp(R.h, MIN_RECT, Math.max(MIN_RECT, H));
+    R.x = clamp(R.x, 0, Math.max(0, W - R.w));
+    R.y = clamp(R.y, 0, Math.max(0, H - R.h));
+  }
+
+  function clampCircle() {
+    var C = state.circle;
+    var maxR = Math.min(W, H) / 2 - 2;
+    C.r = clamp(C.r, 12, Math.max(12, maxR));
+    C.cx = clamp(C.cx, C.r, Math.max(C.r, W - C.r));
+    C.cy = clamp(C.cy, C.r, Math.max(C.r, H - C.r));
+  }
+
+  /* ---------- 그리기 ---------- */
+  function drawGrid() {
+    if (!state.pxPerMM || !W) return;
+    var step = 10 * state.pxPerMM;
+    if (step < 22) step = 20 * state.pxPerMM;
+    if (step < 22) step = 50 * state.pxPerMM;
+    var P = palette();
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = P.grid;
+    var x, y;
+    for (x = 0; x <= W; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(Math.round(x) + 0.5, 0);
+      ctx.lineTo(Math.round(x) + 0.5, H);
+      ctx.stroke();
+    }
+    for (y = 0; y <= H; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(0, Math.round(y) + 0.5);
+      ctx.lineTo(W, Math.round(y) + 0.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    drawGrid();
+    if (state.mode === 'rect') drawRectShape();
+    else drawCircleShape();
+  }
+
+  function rectHandles() {
+    var R = state.rect;
+    return [
+      { id: 'nw', x: R.x, y: R.y },
+      { id: 'n', x: R.x + R.w / 2, y: R.y },
+      { id: 'ne', x: R.x + R.w, y: R.y },
+      { id: 'e', x: R.x + R.w, y: R.y + R.h / 2 },
+      { id: 'se', x: R.x + R.w, y: R.y + R.h },
+      { id: 's', x: R.x + R.w / 2, y: R.y + R.h },
+      { id: 'sw', x: R.x, y: R.y + R.h },
+      { id: 'w', x: R.x, y: R.y + R.h / 2 }
+    ];
+  }
+
+  function drawRectShape() {
+    var R = state.rect;
+    var P = palette();
+    ctx.save();
+    ctx.fillStyle = P.fill;
+    ctx.fillRect(R.x, R.y, R.w, R.h);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = P.line;
+    ctx.strokeRect(R.x, R.y, R.w, R.h);
+    ctx.restore();
+
+    var wmm = pxToMM(R.w);
+    var hmm = pxToMM(R.h);
+
+    var bx = clamp(R.x + R.w / 2, 58, Math.max(58, W - 58));
+    var by = R.y >= 54 ? R.y - 22 : (R.y + R.h + 22 <= H - 8 ? R.y + R.h + 22 : R.y + 20);
+    drawBadge('가로 ' + fmtLen(wmm), bx, by);
+
+    var hx = R.x >= 70 ? R.x - 30 : (R.x + R.w + 30 <= W - 4 ? R.x + R.w + 30 : R.x + 26);
+    var hy = clamp(R.y + R.h / 2, 62, Math.max(62, H - 62));
+    drawBadge('세로 ' + fmtLen(hmm), hx, hy, -Math.PI / 2);
+
+    var hs = rectHandles();
+    for (var i = 0; i < hs.length; i++) handleDot(hs[i].x, hs[i].y, hs[i].id.length === 2 ? 11 : 9);
+  }
+
+  function circleHandles() {
+    var C = state.circle;
+    return [
+      { id: 'n', x: C.cx, y: C.cy - C.r },
+      { id: 'e', x: C.cx + C.r, y: C.cy },
+      { id: 's', x: C.cx, y: C.cy + C.r },
+      { id: 'w', x: C.cx - C.r, y: C.cy }
+    ];
+  }
+
+  function drawCircleShape() {
+    var C = state.circle;
+    var P = palette();
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(C.cx, C.cy, C.r, 0, Math.PI * 2);
+    ctx.fillStyle = P.fill;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = P.line;
+    ctx.stroke();
+
+    ctx.setLineDash([6, 6]);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = P.dash;
+    ctx.beginPath();
+    ctx.moveTo(C.cx - C.r, C.cy);
+    ctx.lineTo(C.cx + C.r, C.cy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.beginPath();
+    ctx.moveTo(C.cx - 9, C.cy);
+    ctx.lineTo(C.cx + 9, C.cy);
+    ctx.moveTo(C.cx, C.cy - 9);
+    ctx.lineTo(C.cx, C.cy + 9);
+    ctx.stroke();
+    ctx.restore();
+
+    var dmm = pxToMM(C.r * 2);
+    var px = clamp(C.cx, 60, Math.max(60, W - 60));
+    var py = C.cy - C.r - 28;
+    if (py < 24) py = Math.max(24, C.cy - C.r * 0.55);
+    drawBadge('⌀ ' + fmtLen(dmm), px, py);
+
+    var hs = circleHandles();
+    for (var i = 0; i < hs.length; i++) handleDot(hs[i].x, hs[i].y, 11);
+  }
+
+  /* ---------- 기하 조작 ---------- */
+  function setRectSizeFromCenter(wpx, hpx) {
+    var R = state.rect;
+    var cx = R.x + R.w / 2, cy = R.y + R.h / 2;
+    R.w = clamp(wpx, MIN_RECT, Math.max(MIN_RECT, W));
+    R.h = clamp(hpx, MIN_RECT, Math.max(MIN_RECT, H));
+    R.x = cx - R.w / 2;
+    R.y = cy - R.h / 2;
+    clampRect();
+  }
+
+  function resizeRect(id, p) {
+    var R = state.rect;
+    var right = R.x + R.w, bottom = R.y + R.h;
+    if (id.indexOf('w') !== -1) {
+      R.x = Math.min(p.x, right - MIN_RECT);
+      R.w = right - R.x;
+    }
+    if (id.indexOf('e') !== -1) {
+      R.w = Math.max(MIN_RECT, p.x - R.x);
+    }
+    if (id.indexOf('n') !== -1) {
+      R.y = Math.min(p.y, bottom - MIN_RECT);
+      R.h = bottom - R.y;
+    }
+    if (id.indexOf('s') !== -1) {
+      R.h = Math.max(MIN_RECT, p.y - R.y);
+    }
+    clampRect();
+  }
+
+  /* ---------- 포인터 처리 ---------- */
+  function getPos(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function pickHandle(p) {
+    var list = state.mode === 'rect' ? rectHandles() : circleHandles();
+    for (var i = 0; i < list.length; i++) {
+      var dx = p.x - list[i].x, dy = p.y - list[i].y;
+      if (dx * dx + dy * dy <= 26 * 26) return list[i].id;
+    }
+    return null;
+  }
+
+  function insideShape(p) {
+    if (state.mode === 'rect') {
+      var R = state.rect;
+      return p.x >= R.x && p.x <= R.x + R.w && p.y >= R.y && p.y <= R.y + R.h;
+    }
+    var C = state.circle;
+    var dx = p.x - C.cx, dy = p.y - C.cy;
+    return dx * dx + dy * dy <= C.r * C.r;
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    if (state.locked) return;
+    if (drag && drag.pid !== e.pointerId) return;
+    var p = getPos(e);
+    var h = pickHandle(p);
+    if (h) {
+      drag = { pid: e.pointerId, kind: state.mode + '-handle', id: h };
+    } else if (insideShape(p)) {
+      drag = {
+        pid: e.pointerId,
+        kind: state.mode + '-move',
+        sx: p.x, sy: p.y,
+        ox: state.mode === 'rect' ? state.rect.x : state.circle.cx,
+        oy: state.mode === 'rect' ? state.rect.y : state.circle.cy
+      };
+    }
+    if (drag) {
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      hideHint();
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  cv.addEventListener('pointermove', function (e) {
+    if (!drag || drag.pid !== e.pointerId) return;
+    var p = getPos(e);
+    if (drag.kind === 'rect-handle') {
+      resizeRect(drag.id, p);
+    } else if (drag.kind === 'rect-move') {
+      var R = state.rect;
+      R.x = clamp(drag.ox + (p.x - drag.sx), 0, Math.max(0, W - R.w));
+      R.y = clamp(drag.oy + (p.y - drag.sy), 0, Math.max(0, H - R.h));
+    } else if (drag.kind === 'circle-handle') {
+      var C = state.circle;
+      var dx = p.x - C.cx, dy = p.y - C.cy;
+      C.r = Math.sqrt(dx * dx + dy * dy);
+      clampCircle();
+    } else if (drag.kind === 'circle-move') {
+      var C2 = state.circle;
+      C2.cx = clamp(drag.ox + (p.x - drag.sx), C2.r, Math.max(C2.r, W - C2.r));
+      C2.cy = clamp(drag.oy + (p.y - drag.sy), C2.r, Math.max(C2.r, H - C2.r));
+    }
+    draw();
+    syncPanel();
+    e.preventDefault();
+  }, { passive: false });
+
+  function endDrag(e) {
+    if (!drag || drag.pid !== e.pointerId) return;
+    drag = null;
+    syncPanel();
+  }
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+
+  cv.addEventListener('touchstart', function (e) {
+    if (e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+
+  function hideHint() {
+    if (!hintShown) { hintShown = true; hintEl.classList.add('hide'); }
+  }
+  setTimeout(function () { hintEl.classList.add('hide'); }, 6000);
+
+  /* ---------- 패널 ---------- */
+  function dimHTML(k, label) {
+    var id = 'in' + k.toUpperCase();
+    return '<div class="sm-dim">' +
+      '<div class="sm-dim-top">' +
+        '<span class="lbl">' + label + '</span>' +
+        '<button class="stp" data-k="' + k + '" data-s="-1" type="button">−</button>' +
+        '<input id="' + id + '" class="num" type="text" inputmode="decimal" />' +
+        '<button class="stp" data-k="' + k + '" data-s="1" type="button">+</button>' +
+        '<span class="unit">' + unitLabel() + '</span>' +
+      '</div>' +
+      '<div class="sm-dim-range">' +
+        '<input class="bg-range sm-fine-range" data-k="' + k + '" type="range" />' +
+      '</div>' +
+    '</div>';
+  }
+
+  function buildPanel() {
+    if (state.mode === 'rect') {
+      rowsEl.innerHTML =
+        dimHTML('w', '가로') +
+        dimHTML('h', '세로') +
+        '<div class="meta sm-meta" id="meta"></div>';
+    } else {
+      rowsEl.innerHTML =
+        dimHTML('d', '지름') +
+        '<div class="meta sm-meta" id="meta"></div>';
+    }
+    var inputs = rowsEl.querySelectorAll('.num');
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].disabled = !state.pxPerMM;
+      inputs[i].addEventListener('focus', selectInputText);
+      inputs[i].addEventListener('pointerup', selectInputText);
+    }
+    syncPanel();
+  }
+
+  function selectInputText() {
+    var el = this;
+    if (el.disabled) return;
+    setTimeout(function () {
+      try { el.select(); } catch (e) {}
+    }, 0);
+  }
+
+  function fineMaxMM(k) {
+    if (!state.pxPerMM) return 100;
+    var maxPx = state.mode === 'rect' ? (k === 'w' ? W : H) : Math.min(W, H);
+    return Math.max(10, maxPx / state.pxPerMM);
+  }
+
+  function syncFine() {
+    var ranges = rowsEl.querySelectorAll('.sm-fine-range');
+    for (var i = 0; i < ranges.length; i++) {
+      var el = ranges[i];
+      var k = el.getAttribute('data-k');
+      var maxMM = fineMaxMM(k);
+      var maxDisp = Math.max(1, Math.ceil(toDisp(maxMM) * 10) / 10);
+      el.min = '0';
+      el.max = String(maxDisp);
+      el.step = String(dispStep());
+      el.disabled = !state.pxPerMM;
+      var mm = 0;
+      if (state.mode === 'rect') {
+        var R = state.rect;
+        mm = pxToMM(k === 'w' ? R.w : R.h);
+      } else {
+        mm = pxToMM(state.circle.r * 2);
+      }
+      if (document.activeElement !== el) el.value = isFinite(mm) && mm > 0 ? String(toDisp(mm)) : '0';
+    }
+  }
+
+  function setInput(id, mm) {
+    var el = document.getElementById(id);
+    if (!el || document.activeElement === el) return;
+    el.value = numText(mm);
+  }
+
+  function syncPanel() {
+    var meta = document.getElementById('meta');
+    var calibrated = !!state.pxPerMM;
+    var inputs = rowsEl.querySelectorAll('.num');
+    for (var i = 0; i < inputs.length; i++) inputs[i].disabled = !calibrated;
+
+    if (state.mode === 'rect') {
+      var R = state.rect;
+      var wmm = pxToMM(R.w), hmm = pxToMM(R.h);
+      setInput('inW', wmm);
+      setInput('inH', hmm);
+      if (meta) {
+        if (calibrated) {
+          var area = (wmm * hmm) / 100;
+          var diag = Math.sqrt(wmm * wmm + hmm * hmm);
+          meta.innerHTML = '면적 <b>' + area.toFixed(2) + ' cm²</b> · 대각선 <b>' + fmtLen(diag) + '</b>';
+        } else {
+          meta.innerHTML = '우측 상단 보정 아이콘으로 화면 배율을 먼저 맞춰 주세요';
+        }
+      }
+    } else {
+      var C = state.circle;
+      var dmm = pxToMM(C.r * 2);
+      setInput('inD', dmm);
+      if (meta) {
+        if (calibrated) {
+          var area2 = Math.PI * (dmm / 20) * (dmm / 20);
+          var circum = Math.PI * dmm;
+          meta.innerHTML = '반지름 <b>' + fmtLen(dmm / 2) + '</b> · 면적 <b>' + area2.toFixed(2) + ' cm²</b> · 둘레 <b>' + fmtLen(circum) + '</b>';
+        } else {
+          meta.innerHTML = '우측 상단 보정 아이콘으로 화면 배율을 먼저 맞춰 주세요';
+        }
+      }
+    }
+    syncFine();
+  }
+
+  rowsEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.stp') : null;
+    if (!b || !state.pxPerMM) return;
+    var dir = Number(b.getAttribute('data-s'));
+    var k = b.getAttribute('data-k');
+    var step = dispStep() * dir;
+    if (state.mode === 'rect') {
+      var R = state.rect;
+      if (k === 'w') setRectSizeFromCenter((pxToMM(R.w) + step) * state.pxPerMM, R.h);
+      else setRectSizeFromCenter(R.w, (pxToMM(R.h) + step) * state.pxPerMM);
+    } else {
+      var C = state.circle;
+      var d = (pxToMM(C.r * 2) + step) * state.pxPerMM / 2;
+      C.r = d;
+      clampCircle();
+    }
+    draw();
+    syncPanel();
+  });
+
+  function applyInput(k, raw) {
+    if (!state.pxPerMM) return;
+    var v = parseFloat(String(raw).replace(',', '.'));
+    if (!isFinite(v) || v <= 0) { syncPanel(); return; }
+    var mm = fromDisp(v);
+    if (state.mode === 'rect') {
+      var R = state.rect;
+      if (k === 'w') setRectSizeFromCenter(mm * state.pxPerMM, R.h);
+      else setRectSizeFromCenter(R.w, mm * state.pxPerMM);
+    } else {
+      var C = state.circle;
+      C.r = (mm * state.pxPerMM) / 2;
+      clampCircle();
+    }
+    draw();
+    syncPanel();
+  }
+
+  rowsEl.addEventListener('change', function (e) {
+    var inp = e.target;
+    if (!inp.classList || !inp.classList.contains('num')) return;
+    var k = inp.id === 'inW' ? 'w' : (inp.id === 'inH' ? 'h' : 'd');
+    applyInput(k, inp.value);
+    inp.blur();
+    syncPanel();
+  });
+
+  rowsEl.addEventListener('keydown', function (e) {
+    var inp = e.target;
+    if (!inp.classList || !inp.classList.contains('num')) return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      inp.blur();
+    }
+  });
+
+  /* ---------- 치수 슬라이더 (숫자 입력과 통합) ---------- */
+  rowsEl.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el.classList || !el.classList.contains('sm-fine-range') || !state.pxPerMM) return;
+    var k = el.getAttribute('data-k');
+    var mm = fromDisp(parseFloat(el.value));
+    if (!isFinite(mm) || mm <= 0) return;
+    if (state.mode === 'rect') {
+      var R = state.rect;
+      if (k === 'w') setRectSizeFromCenter(mm * state.pxPerMM, R.h);
+      else setRectSizeFromCenter(R.w, mm * state.pxPerMM);
+    } else {
+      state.circle.r = (mm * state.pxPerMM) / 2;
+      clampCircle();
+    }
+    draw();
+    syncPanel();
+  });
+
+  /* ---------- 상단 컨트롤 ---------- */
+  document.getElementById('modeChips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var m = b.getAttribute('data-mode');
+    if (!m || m === state.mode) return;
+    state.mode = m;
+    var bs = this.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === b);
+    buildPanel();
+    draw();
+    persist();
+  });
+
+  document.getElementById('unitChips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var u = b.getAttribute('data-unit');
+    if (!u || u === state.unit) return;
+    state.unit = u;
+    var bs = this.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === b);
+    buildPanel();
+    draw();
+    persist();
+  });
+
+  lockBtn.addEventListener('click', function () {
+    state.locked = !state.locked;
+    lockBtn.classList.toggle('on', state.locked);
+    lockBtn.textContent = state.locked ? '해제' : '잠금';
+    if (state.locked) drag = null;
+  });
+
+  /* ---------- 보정 ---------- */
+  var sheet = document.getElementById('sheet');
+  // .view 의 transform 애니메이션에 fixed가 갇히지 않도록 body로 이동
+  if (sheet && sheet.parentNode !== document.body) document.body.appendChild(sheet);
+  var calibStage = document.getElementById('calibStage');
+  var lineA = document.getElementById('lineA');
+  var lineB = document.getElementById('lineB');
+  var calibInfo = document.getElementById('calibInfo');
+  var calibRange = document.getElementById('calibRange');
+  var customRow = document.getElementById('customRow');
+  var customMM = document.getElementById('customMM');
+  var refKey = 'cardShort';
+  var calib = { pxPerMM: 3.7795, gap: 0, x1: 0, x2: 0 };
+  var lineDrag = null;
+
+  function currentRefMM() {
+    if (refKey === 'custom') {
+      var v = parseFloat(String(customMM.value).replace(',', '.'));
+      return (isFinite(v) && v > 0) ? v : 30;
+    }
+    return REFS[refKey].mm;
+  }
+
+  function calibWidth() { return calibStage.clientWidth || 320; }
+
+  function setGap(g, keepCenter) {
+    var w = calibWidth();
+    g = clamp(g, 24, Math.max(30, w - 20));
+    var mid = keepCenter && calib.gap ? (calib.x1 + calib.x2) / 2 : w / 2;
+    calib.gap = g;
+    calib.x1 = mid - g / 2;
+    calib.x2 = mid + g / 2;
+    var min = 6, max = w - 6;
+    if (calib.x1 < min) { calib.x1 = min; calib.x2 = min + g; }
+    if (calib.x2 > max) { calib.x2 = max; calib.x1 = max - g; }
+    calib.pxPerMM = (calib.x2 - calib.x1) / currentRefMM();
+    renderCalib();
+  }
+
+  function renderCalib() {
+    calib.gap = Math.abs(calib.x2 - calib.x1);
+    calib.pxPerMM = calib.gap / currentRefMM();
+    lineA.style.left = calib.x1 + 'px';
+    lineB.style.left = calib.x2 + 'px';
+    var refMM = currentRefMM();
+    var pxPerMM = calib.pxPerMM;
+    calibInfo.innerHTML = '<b>' + refMM.toFixed(2) + ' mm</b> = ' + Math.round(calib.gap) + ' px · 1 mm = <b>' +
+      pxPerMM.toFixed(3) + ' px</b> (≈' + Math.round(pxPerMM * 25.4) + ' PPI)';
+    calibRange.max = String(Math.round(calibWidth() - 20));
+    calibRange.value = String(Math.round(calib.gap));
+  }
+
+  function refreshCalibStatus() {
+    var calibrated = !!state.pxPerMM;
+    if (calibStatus) {
+      calibStatus.classList.toggle('need', !calibrated);
+      calibStatusTitle.textContent = calibrated ? '화면 보정 완료' : '화면 보정 필요';
+      calibStatusText.textContent = calibrated
+        ? '1 mm = ' + state.pxPerMM.toFixed(3) + ' px · ' + Math.round(state.pxPerMM * 25.4) + ' PPI · 다시 조정할 수 있습니다'
+        : '카드나 동전으로 화면 배율을 먼저 맞춰 주세요';
+    }
+    if (calibOpenBtn) calibOpenBtn.textContent = calibrated ? '다시 보정' : '보정하기';
+    if (gearBtn) gearBtn.classList.toggle('warn', !calibrated);
+    if (calibEntry) calibEntry.classList.toggle('warn', !calibrated);
+    if (calibNote) calibNote.textContent = calibrated
+      ? '보정 완료 · 다시 조정할 수 있어요'
+      : '화면 배율을 먼저 맞춰 주세요';
+  }
+
+  function openSheet() {
+    sheet.hidden = false;
+    document.body.classList.add('sm-sheet-open');
+    calib.pxPerMM = state.pxPerMM || 3.7795;
+    requestAnimationFrame(function () {
+      setGap(currentRefMM() * calib.pxPerMM, false);
+    });
+  }
+
+  function closeSheet() {
+    sheet.hidden = true;
+    document.body.classList.remove('sm-sheet-open');
+  }
+
+  document.getElementById('calibBtn').addEventListener('click', openSheet);
+  document.getElementById('closeSheet').addEventListener('click', closeSheet);
+
+  document.getElementById('refChips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    refKey = b.getAttribute('data-ref');
+    var bs = this.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === b);
+    customRow.hidden = refKey !== 'custom';
+    setGap(currentRefMM() * calib.pxPerMM, true);
+  });
+
+  customMM.addEventListener('change', function () {
+    setGap(currentRefMM() * calib.pxPerMM, true);
+  });
+
+  calibRange.addEventListener('input', function () {
+    setGap(Number(calibRange.value), true);
+  });
+
+  function pointerX(e) {
+    var r = calibStage.getBoundingClientRect();
+    return e.clientX - r.left;
+  }
+
+  [lineA, lineB].forEach(function (line) {
+    line.addEventListener('pointerdown', function (e) {
+      lineDrag = { which: line === lineA ? 'a' : 'b', pid: e.pointerId };
+      try { line.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+  });
+
+  function onLineMove(e) {
+    if (!lineDrag || lineDrag.pid !== e.pointerId) return;
+    var x = pointerX(e);
+    var w = calibWidth();
+    if (lineDrag.which === 'a') {
+      var nx1 = clamp(x, 6, calib.x2 - 24);
+      calib.x1 = nx1;
+    } else {
+      var nx2 = clamp(x, calib.x1 + 24, w - 6);
+      calib.x2 = nx2;
+    }
+    calib.gap = calib.x2 - calib.x1;
+    renderCalib();
+  }
+  window.addEventListener('pointermove', onLineMove, { passive: false });
+  window.addEventListener('pointerup', function (e) {
+    if (lineDrag && lineDrag.pid === e.pointerId) lineDrag = null;
+  });
+
+  document.getElementById('calibReset').addEventListener('click', function () {
+    setGap(currentRefMM() * 3.7795, false);
+  });
+
+  document.getElementById('ppiApply').addEventListener('click', function () {
+    var ppi = parseFloat(document.getElementById('ppiIn').value);
+    if (!isFinite(ppi) || ppi < 60 || ppi > 1200) return;
+    calib.pxPerMM = ppi / 25.4;
+    setGap(currentRefMM() * calib.pxPerMM, true);
+  });
+
+  document.getElementById('calibSave').addEventListener('click', function () {
+    var refMM = currentRefMM();
+    if (!calib.gap || refMM <= 0) return;
+    state.pxPerMM = calib.gap / refMM;
+    refreshCalibStatus();
+    persist();
+    closeSheet();
+    draw();
+    syncPanel();
+  });
+
+  /* ---------- 저장 ---------- */
+  function persist() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        pxPerMM: state.pxPerMM,
+        unit: state.unit,
+        mode: state.mode
+      }));
+    } catch (e) {}
+  }
+
+  function restore() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (typeof o.pxPerMM === 'number' && o.pxPerMM > 0.5 && o.pxPerMM < 30) state.pxPerMM = o.pxPerMM;
+      if (o.unit === 'mm' || o.unit === 'cm' || o.unit === 'in') state.unit = o.unit;
+      if (o.mode === 'rect' || o.mode === 'circle') state.mode = o.mode;
+    } catch (e) {}
+  }
+
+  function syncChips() {
+    var modes = document.querySelectorAll('#modeChips button');
+    for (var i = 0; i < modes.length; i++) modes[i].classList.toggle('on', modes[i].getAttribute('data-mode') === state.mode);
+    var units = document.querySelectorAll('#unitChips button');
+    for (var j = 0; j < units.length; j++) units[j].classList.toggle('on', units[j].getAttribute('data-unit') === state.unit);
+  }
+
+  /* ---------- 시작 ---------- */
+  restore();
+  syncChips();
+  refreshCalibStatus();
+  if (!state.pxPerMM) {
+    hintEl.style.display = 'none';
+    hintShown = true;
+  }
+  buildPanel();
+  layout();
+
+  var rTimer = null;
+  function relayout() {
+    clearTimeout(rTimer);
+    rTimer = setTimeout(layout, 60);
+  }
+  window.addEventListener('resize', relayout);
+  window.addEventListener('orientationchange', relayout);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', relayout);
+
+  // 더블탭 확대 방지
+  var lastTap = 0;
+  document.addEventListener('touchend', function (e) {
+    if (!viewEl || !viewEl.classList.contains('active')) return;
+    var now = Date.now();
+    if (now - lastTap < 260) e.preventDefault();
+    lastTap = now;
+  }, { passive: false });
+
+  /* ---------- 앱 뷰 활성화 시 레이아웃 ---------- */
+  function refreshScreen() {
+    if (!viewEl || !viewEl.classList.contains('active')) return;
+    setTimeout(layout, 60);
+  }
+  document.addEventListener('jade:view', function (e) {
+    if (e.detail === 'screen') refreshScreen();
+    else if (!sheet.hidden) closeSheet();
+  });
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(refreshScreen).observe(stage); } catch (e) {}
+  }
+  refreshScreen();
+})();
 
 })();
 </script>
