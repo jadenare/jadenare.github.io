@@ -1353,13 +1353,13 @@ function paintShell(shape, stone, w){
         var yang=ramp([[122,168,42],[174,214,74],[214,240,140]],0.42+hash2(x,y,seed+2409)*0.42);
         c=[c[0]*(1-jd)+yang[0]*jd, c[1]*(1-jd)+yang[1]*jd, c[2]*(1-jd)+yang[2]*jd];
       }
-      /* 표피 皮殼 하자 : 균열 / 沙眼 */
+      /* 표피 皮殼 하자 : 균열 / 불순물 */
       if(stone.skinDef && stone.skinDef.type==='裂'){
         var war=vnoise(x,y,seed+911,w*0.12)*3.0;
         var band=Math.abs(Math.sin((x*0.55+y*0.95)*0.10+war*1.7+(seed%9)));
         if(band<0.055){ c=[c[0]*0.55,c[1]*0.56,c[2]*0.54]; }
       }
-      if(stone.skinDef && stone.skinDef.type==='沙眼'){
+      if(stone.skinDef && stone.skinDef.type==='불순물'){
         var sdv2=vnoise(x,y,seed+937,w*0.03)*0.7+hash2(x,y,seed+941)*0.3;
         if(sdv2>0.60){ var kd=Math.min(1,(sdv2-0.60)/0.18)*0.62; c=[c[0]*(1-kd)+62*kd, c[1]*(1-kd)+58*kd, c[2]*(1-kd)+50*kd]; }
       }
@@ -1483,9 +1483,9 @@ function paintJade(shape, stone, w, masks){
         var aa=Math.min(1,qw*1.35)*(stone.cotton.style==='snow'?0.55:0.60);
         c=[c[0]*(1-aa)+ct[0]*aa, c[1]*(1-aa)+ct[1]*aa, c[2]*(1-aa)+ct[2]*aa];
       }
-      /* 沙眼 */
+      /* 불순물 */
       if(masks.sand[i]>0.28){
-        /* 沙眼 : 회색 점이 흩뿌려진 형태 — 감가 */
+        /* 불순물 : 회색 점이 흩뿌려진 형태 — 감가 */
         var sdv=hash2(x,y,seed+1777)*0.55+vnoise(x,y,seed+1779,w*0.02)*0.45;
         var sdd=Math.min(1,masks.sand[i]*1.4)*(0.38+0.34*sdv);
         var sg=104+Math.round(sdv*26);
@@ -1740,7 +1740,7 @@ function makeStone(forceCheap, forceSeed){
   if(ck.key==='muna' && cotton.key!=='none' && cotton.area<=0.10){
     cotton = {key:'snow',name:'눈꽃면',cn:'雪花棉',mult:1.06,area:cotton.area,style:'snow',w:1};
   }
-  var sand = (rng()<0.45) ? {name:'샌드아이',cn:'沙眼',mult:0.78,area:0.06} : {name:'없음',cn:'無',mult:1.0,area:0};
+  var sand = (rng()<0.45) ? {name:'불순물',cn:'',mult:0.78,area:0.06} : {name:'없음',cn:'無',mult:1.0,area:0};
 
   /* --- 표면 명칭 (최대 2종) --- */
   var surf=[], sp=ck.surf||{};
@@ -1780,12 +1780,12 @@ function makeStone(forceCheap, forceSeed){
                mult:Math.round(mult*100)/100, extra:extra});
   }
 
-  /* 표피 皮殼 하자 : 표피에 드러난 裂·沙眼. 내부로 이어질 확률이 높다 */
+  /* 표피 皮殼 하자 : 표피에 드러난 裂·불순물. 내부로 이어질 확률이 높다 */
   var skinDef = null;
   if(rng()<0.62){
     var sdT = rng();
     skinDef = sdT<0.62 ? {type:'裂', cn:'裂', sev:0.18+rng()*0.16, name:'표피 균열'}
-                       : {type:'沙眼', cn:'沙眼', sev:0.12+rng()*0.12, name:'표피 沙眼'};
+                       : {type:'불순물', cn:'', sev:0.12+rng()*0.12, name:'표피 불순물'};
   }
   /* 표피 하자는 내부 하자로 이어짐(확률↑) */
   if(skinDef){
@@ -1794,7 +1794,7 @@ function makeStone(forceCheap, forceSeed){
       else if(rng()<0.55) crack = CRACKS[3];      /* 대렬 */
       else if(crack.mult>=1) crack = CRACKS[1];
     } else {
-      sand = {name:'샌드아이',cn:'沙眼',mult:0.78,area:0.06};
+      sand = {name:'불순물',cn:'',mult:0.78,area:0.06};
     }
   }
 
@@ -2445,7 +2445,7 @@ function refreshStats(force){
   }
   updateVarChip(s);
 
-  /* 하자 안내 : 크랙/면뭉침/샌드아이/표피 하자 발견 시 즉시 표시 */
+  /* 하자 안내 : 크랙/면뭉침/불순물/표피 하자 발견 시 즉시 표시 */
   var hz=[], hzNew=null;
   if(pRev>=1 && v.crackPen>0){
     hz.push('크랙 裂 '+G.stone.crack.name+' '+G.stone.crack.cn+' <b>−'+Math.round(v.crackPen*100)+'%</b>');
@@ -2456,8 +2456,8 @@ function refreshStats(force){
     if(!G.hazShown.cotton){ G.hazShown.cotton=true; if(!hzNew) hzNew={t:'면뭉침 棉 발견', d:G.stone.cotton.name+' · −'+Math.round(v.cottonPen*100)+'%'}; }
   }
   if(pRev>=1 && v.sandPen>0){
-    hz.push('샌드아이 沙眼 <b>−'+Math.round(v.sandPen*100)+'%</b>');
-    if(!G.hazShown.sand){ G.hazShown.sand=true; if(!hzNew) hzNew={t:'샌드아이 沙眼 발견', d:'감정가 −'+Math.round(v.sandPen*100)+'%'}; }
+    hz.push('불순물 <b>−'+Math.round(v.sandPen*100)+'%</b>');
+    if(!G.hazShown.sand){ G.hazShown.sand=true; if(!hzNew) hzNew={t:'불순물 발견', d:'감정가 −'+Math.round(v.sandPen*100)+'%'}; }
   }
   if(pRev>=1 && v.skinPen>0){
     hz.push('표피 하자 皮殼 <b>−'+Math.round(v.skinPen*100)+'%</b>');
@@ -2644,7 +2644,7 @@ function appraise(){
         +' · 노출 '+Math.round(s.cotton/Math.max(1,st.stats.cottonPx)*100)+'%',
         '-'+Math.round(v.cottonPen*100)+'%']);
   }
-  if(v.sandPen>0) rows.push(['샌드아이 沙眼', '있음 沙眼', '-'+Math.round(v.sandPen*100)+'%']);
+  if(v.sandPen>0) rows.push(['불순물', '있음', '-'+Math.round(v.sandPen*100)+'%']);
   v.surfList.forEach(function(it){
     if(it.frac<0.05) return;
     rows.push([it.sf.name+' '+it.sf.cn,
@@ -2655,7 +2655,7 @@ function appraise(){
     rows.push([it.label, it.note, (it.v>0?'+':'-')+Math.round(Math.abs(it.v)*100)+'%']);
   });
   if(v.skinPen>0){
-    rows.push(['표피 하자 皮殼', (st.skinDef?st.skinDef.name+' '+st.skinDef.cn:'')+' · 벗긴 '+Math.round(v.conf*100)+'%',
+    rows.push(['표피 하자 皮殼', (st.skinDef?st.skinDef.name:'')+' · 벗긴 '+Math.round(v.conf*100)+'%',
         '-'+Math.round(v.skinPen*100)+'%']);
   }
   rows.push(['種 확정/보완', '확정 70% + 개창률 '+Math.round(v.conf*100)+'% × 30%',
@@ -2801,8 +2801,8 @@ function hazText(st){
   var arr=[];
   if(st.crack && st.crack.mult<1) arr.push('크랙 裂 '+st.crack.name);
   if(st.cotton && st.cotton.mult<1) arr.push('면뭉침 棉 '+st.cotton.name);
-  if(st.sand && st.sand.area>0) arr.push('샌드아이 沙眼');
-  if(st.skinDef) arr.push('표피 하자 '+st.skinDef.type);
+  if(st.sand && st.sand.area>0) arr.push('불순물');
+  if(st.skinDef) arr.push(st.skinDef.name||'표피 하자');
   if(st.surf && st.surf.length){
     st.surf.forEach(function(f){ arr.push(f.name+' '+f.cn); });
   }
