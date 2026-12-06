@@ -1,5 +1,5 @@
-/* JADE NARE 4.15 오프라인 아틀리에 — 서비스워커 (오프라인 셸) */
-const VER = 'jn-suite-v415';
+/* JADE NARE 4.15c 오프라인 아틀리에 — 서비스워커 (오프라인 셸) */
+const VER = 'jn-suite-v415c';
 const SHELL = [
   './',
   './index.html',
