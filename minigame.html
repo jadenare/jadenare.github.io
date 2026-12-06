@@ -26,7 +26,7 @@ button{font-family:inherit}
 .hdr{position:sticky;top:0;z-index:40;background:rgba(250,246,238,.92);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(21,43,37,.12)}
-.hdr-in{max-width:610px;margin:0 auto;padding:9px 15px;display:flex;align-items:center;gap:10px}
+.hdr-in{max-width:610px;margin:0 auto;padding:9px 12px;display:flex;align-items:center;gap:8px}
 .brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
 .mk{width:29px;height:29px;border-radius:9px;flex:none;
   background:linear-gradient(150deg,#356b51,#1d3f32);color:#f6efd9;
@@ -35,11 +35,24 @@ button{font-family:inherit}
   box-shadow:0 2px 8px rgba(21,43,37,.22)}
 .wm{font-family:"Noto Serif KR",serif;font-size:10px;font-weight:700;letter-spacing:.26em;
   color:#a98a52;line-height:1.25;white-space:nowrap}
-.wm-sub{font-size:9.5px;color:#7d8f86;letter-spacing:.06em;margin-top:1px}
-.hud{display:flex;gap:13px;flex:none}
+.wm-sub{font-size:9.5px;color:#7d8f86;letter-spacing:.06em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-nav{display:flex;gap:4px;flex:none}
+.hnb{font-size:9px;letter-spacing:0;padding:5px 6px;border-radius:8px;white-space:nowrap;
+  border:1px solid rgba(21,43,37,.16);background:#fffdf7;color:#3f5d50;
+  text-decoration:none;line-height:1.2;font-family:inherit;cursor:pointer}
+.hnb:active{background:#f1ede1}
+.hlink{position:absolute;top:9px;right:11px;display:inline-flex;align-items:center;gap:3px;
+  font-size:9.5px;letter-spacing:.02em;text-decoration:none;color:#4d6b5d;
+  border:1px solid rgba(63,125,95,.24);background:#fffdf7;border-radius:9px;padding:4px 8px}
+.hlink:active{background:#f1ede1}
+.hitem .act{position:absolute;top:4px;left:4px;font-size:8px;letter-spacing:.04em;
+  padding:1px 4px;border-radius:5px;background:rgba(24,64,49,.86);color:#f3ecd8}
+.hitem{position:relative}
+.hitem img{width:100%;aspect-ratio:1/1;display:block;image-rendering:pixelated;border-radius:8px;background:#e9e3d3;object-fit:cover}
+.hud{display:flex;gap:10px;flex:none}
 .hud div{text-align:right;line-height:1.15}
 .hud span{display:block;font-size:8.5px;letter-spacing:.14em;color:#8a9a91}
-.hud b{font-family:"Noto Serif KR",serif;font-size:13px;color:#1f4436}
+.hud b{font-family:"Noto Serif KR",serif;font-size:12.5px;color:#1f4436;white-space:nowrap}
 .hud em{font-style:normal;font-size:10px;color:#a98a52;margin-left:2px}
 
 /* ---------- common ---------- */
@@ -61,6 +74,10 @@ p{margin:0;font-size:12.5px;line-height:1.72;color:#48605a}
 .btn:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(31,68,54,.2)}
 .btn[disabled]{background:#cfd6ce;color:#8b988f;box-shadow:none;cursor:default}
 .btn.ghost{background:#fbf8f0;color:#274f3f;border:1px solid rgba(21,43,37,.14);box-shadow:none}
+.acts{display:flex;gap:8px;margin-top:4px}
+.acts .btn{flex:1;width:auto;margin:0}
+.tinybtn{align-self:center;border:0;background:none;color:#83938a;font-size:10.5px;
+  letter-spacing:.04em;text-decoration:underline;padding:2px 0;font-family:inherit;cursor:pointer}
 .chip{border:1px solid rgba(21,43,37,.14);background:#f7f3e8;color:#4d6459;
   font-size:11px;font-weight:600;padding:6px 10px;border-radius:999px;cursor:default;
   display:inline-flex;align-items:center;gap:4px}
@@ -412,9 +429,11 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
         <div class="wm-sub">비취 원석 개창 · 賭石</div>
       </div>
     </div>
+    <div class="hdr-nav">
+      <button class="hnb" id="btnMain">메인</button>
+    </div>
     <div class="hud">
       <div><span>자본</span><b id="hCap">10<em>만</em></b></div>
-      <div><span>라운드</span><b id="hRound">1/5</b></div>
     </div>
   </div>
 </header>
@@ -423,10 +442,11 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
 
 <!-- ============ HOME ============ -->
 <section id="v-home" class="view on">
-  <div class="card hero">
+  <div class="card hero" style="position:relative">
+    <a class="hlink" href="https://jadenare.github.io/">홈 ↗</a>
     <div class="kicker">미얀마 옥 원석 緬甸玉石</div>
     <h1>도석의 길</h1>
-    <p class="lead">10만원으로 5라운드 동안<br>원석을 사고, 깎고, 감정해 자본을 불립니다.</p>
+    <p class="lead">자본은 이 기기에 저장됩니다.<br>원석을 사고, 깎고, 감정해 자본을 불립니다.</p>
   </div>
 
   <div class="homebody">
@@ -437,13 +457,16 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
       <li><span class="n">2</span><div><b>표피(皮殼) 읽기</b> — 송화·망대·탈사·선 단서가 많을수록 값은 오르지만 속은 보장 없습니다.</div></li>
       <li><span class="n">3</span><div><b>개창(開窗)</b> — 손가락으로 문질러 깎습니다. 조각기 슬라이드를 좌우로 움직여 범위를 조절합니다.</div></li>
       <li><span class="n">4</span><div><b>감정</b> — 드러난 종·색·하자로 값을 매깁니다. 5%만 열어도 발급되지만 확인이 적으면 깎입니다.</div></li>
+      <li><span class="n">5</span><div><b>판매 / 소장</b> — 감정가로 바로 팔거나, 소장함에 보관합니다. 판매하면 자본에 더해집니다.</div></li>
     </ul>
   </div>
 
   </div>
   <div class="hstart">
     <button class="btn ghost" id="btnHist">도석 히스토리 <b id="histN">0</b></button>
+    <button class="btn ghost" id="btnColl">소장함 <b id="collN">0</b></button>
     <button class="btn" id="btnStart">원석 구매하기</button>
+    <button class="tinybtn" id="btnResetCap">자본 초기화</button>
   </div>
 </section>
 
@@ -452,6 +475,7 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
   <div class="shophead">
     <div class="t">원석 시장</div>
     <div style="display:flex;align-items:center;gap:8px">
+      <button class="chip" id="btnColl2">소장함</button>
       <button class="chip" id="btnHist2">히스토리</button>
       <div class="c" id="shopCount"></div>
     </div>
@@ -519,27 +543,27 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
       <div><span>감정가</span><b id="rValue">—</b></div>
       <div class="pnl"><span>손익</span><b id="rPnl">—</b></div>
     </div>
-    <button class="btn" id="btnNext">다음 원석</button>
+    <div class="acts">
+      <button class="btn" id="btnSell">감정가로 판매</button>
+      <button class="btn ghost" id="btnKeep">소장하기</button>
+    </div>
+    <p class="small" style="margin-top:8px;text-align:center">판매하면 자본에 더해지고, 소장하면 소장함에 남습니다.</p>
   </div>
 </section>
 
-<!-- ============ END ============ -->
-<section id="v-end" class="view">
-  <div class="card final">
-    <div class="kicker">5 라운드 종료</div>
-    <div class="grade" id="fGrade">—</div>
-    <p id="fComment" class="small"></p>
-    <div class="cap" id="fCap">—</div>
-    <p class="small" style="margin-top:2px">초기 자본 100,000원</p>
+<!-- ============ COLLECTION ============ -->
+<section id="v-coll" class="view">
+  <div class="shophead">
+    <div class="t">소장함 收藏匣</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="chip" id="btnClearColl">전체 삭제</button>
+      <button class="chip" id="btnCollBack">뒤로</button>
+    </div>
   </div>
-  <div class="card">
-    <div class="stats" id="fStats"></div>
+  <div class="card tight" style="padding:10px 13px;margin-top:0">
+    <p class="small" id="collCount">소장 중인 원석입니다. 눌러서 자세히 봅니다.</p>
   </div>
-  <div class="card finalhist">
-    <div class="kicker" style="margin-bottom:10px">거래 기록</div>
-    <div class="histwrap"><div class="hist" id="fHist"></div></div>
-  </div>
-  <button class="btn" id="btnRestart">다시 시작</button>
+  <div id="collGrid" class="hgrid"></div>
 </section>
 
 <!-- ============ HISTORY ============ -->
@@ -876,12 +900,26 @@ var COTTONC = ['#e9eee6','#ffffff'].map(hex2rgb);
    2. 게임 상태
    ========================================================= */
 var W = 160, TW = 48;
-var ROUNDS = 5, SHOP_N = 8;
+var SHOP_N = 8;
+var MAX_PRICE = 50000000;      /* 원석 최대 가격 5,000만원 */
+var BASE_CAP = 100000;         /* 최초 실행 기본 자본 */
+var CAPKEY = 'doseok_cap_v1';
+var COLLKEY = 'doseok_coll_v1';
 var BRUSH = [1.8, 2.6, 3.6, 4.8, 6.2, 8.2, 11.0];   /* 조각기 7단계(◀▶) */
 var BRUSH_LV = ['극소','소','중소','중','중대','대','극대'];
+function loadCap(){
+  try{
+    var v=parseInt(localStorage.getItem(CAPKEY),10);
+    if(isFinite(v) && v>=0) return v;
+  }catch(e){}
+  return BASE_CAP;
+}
+function saveCap(){
+  try{ localStorage.setItem(CAPKEY, String(Math.round(state.cap))); }catch(e){}
+}
 var state = {
-  cap:100000, round:1, view:'home', pool:[], stone:null,
-  brush:3, spent:0, hist:[], started:false
+  cap:loadCap(), deals:0, view:'home', pool:[], stone:null,
+  brush:3, spent:0, hist:[], started:false, pendingIdx:-1
 };
 var G = null;      /* 개창 화면 상태 */
 var audioCtx = null, soundOn = true;
@@ -1671,6 +1709,7 @@ function makeStone(forceCheap, forceSeed){
   var price = VU*vol*eTier*RAWQ_MEAN*PRICE_K*(1+COLOR_EV*0.40*colorMixOf(ck))*origin.mult*(0.94+0.10*prem)*k*cal;
   price = Math.max(10000, Math.round(price/1000)*1000);
   stone.price = price;
+  stone.unit = VU;          /* 이 원석의 mm³ 단가 (자본 규모에 맞춰 상점에서 재설정) */
   stone.k = k; stone.prem = prem;
   stone.expect = {mat:E.mat, eColor:eColor, crack:E.crack};
   return stone;
@@ -1767,7 +1806,7 @@ function estimateGross(st){
    ========================================================= */
 function evalStone(st, s){
   var tier = st.tier===undefined?1:st.tier;
-  var base = VU*st.vol;                         /* 부피 기준 기본가 */
+  var base = (st.unit||VU)*st.vol;              /* 부피 기준 기본가 */
   var eTier = TIER_E[tier]||12.1;
   var matEff = st.variety.mult*st.rawQ.mult*st.origin.mult;   /* 種 원배율 */
   var revFrac = Math.min(1, s.rev/s.total);
@@ -1881,13 +1920,15 @@ function thud(){ tone(140,0.25,0.06,'triangle'); }
 function $(id){ return document.getElementById(id); }
 function show(v){
   state.view=v;
-  ['home','shop','open','report','end','hist'].forEach(function(k){
+  if(v==='shop'||v==='open'||v==='report') state.lastPlayView=v;
+  ['home','shop','open','report','hist','coll'].forEach(function(k){
     var el=$('v-'+k);
     if(el) el.classList.toggle('on', k===v);
   });
   window.scrollTo({top:0,behavior:'smooth'});
   document.body.classList.toggle('open-mode', v==='open');
   if(v==='open'){ requestAnimationFrame(fitStage); setTimeout(fitStage,60); }
+  if(v==='home') updateStartLabel();
 }
 
 /* 스마트폰 한 화면 : 남는 높이에 맞춰 원석을 정사각으로 */
@@ -1905,10 +1946,19 @@ function syncHdr(){
 }
 window.addEventListener('resize', function(){ syncHdr(); fitStage(); });
 window.addEventListener('orientationchange', function(){ setTimeout(function(){ syncHdr(); fitStage(); },220); });
+function capHtml(n){
+  if(n>=10000000){
+    var eok=n/100000000;
+    return (Math.round(eok*100)/100).toLocaleString('ko-KR')+'<em>억</em>';
+  }
+  if(n>=10000){
+    var man=n/10000;
+    return (man>=1000? Math.round(man).toLocaleString('ko-KR') : (Math.round(man*10)/10).toLocaleString('ko-KR'))+'<em>만</em>';
+  }
+  return Math.round(n).toLocaleString('ko-KR')+'<em>원</em>';
+}
 function updateHud(){
-  var man = (state.cap/10000);
-  $('hCap').innerHTML = (man>=1000? Math.round(man).toLocaleString('ko-KR') : (Math.round(man*10)/10).toLocaleString('ko-KR'))+'<em>만</em>';
-  $('hRound').textContent = state.round+'/'+ROUNDS;
+  var el=$('hCap'); if(el) el.innerHTML = capHtml(state.cap);
 }
 var toastT=null;
 function toast(msg){
@@ -1921,33 +1971,27 @@ function toast(msg){
    8. 상점
    ========================================================= */
 function rollShop(){
-  var cap = state.cap;
-  var pool=[], tries=0;
-  while(pool.length<14 && tries<60){ tries++; pool.push(makeStone(false)); }
-  var afford = pool.filter(function(s){ return s.price<=cap*0.97; });
-  var extra=0;
-  while(afford.length<SHOP_N && extra<14){
-    extra++;
-    var s2=makeStone(true);
-    if(s2.price<=cap*0.97) afford.push(s2);
-  }
-  if(afford.length===0){
-    var s3=makeStone(true);
-    s3.price=Math.max(1000, Math.round((cap*0.72)/1000)*1000);
-    if(s3.price>cap) s3.price=Math.max(1000, Math.round(cap*0.9/1000)*1000);
-    afford.push(s3);
-  }
-  afford.sort(function(a,b){ return a.price-b.price; });
+  var cap = Math.max(10000, state.cap);
+  var bands = [0.10, 0.18, 0.27, 0.38, 0.52, 0.66, 0.80, 0.94];
+  var raw=[];
+  for(var i=0;i<18;i++) raw.push(makeStone(i%4===0));
+  raw.sort(function(x,y){ return x.price-y.price; });
   var out=[];
-  var n=afford.length, want=Math.min(SHOP_N,n);
-  for(var i=0;i<want;i++){
-    var idx = want===1 ? 0 : Math.round(i*(n-1)/(want-1));
-    if(out.indexOf(afford[idx])<0) out.push(afford[idx]);
+  for(var b=0;b<SHOP_N;b++){
+    var pos = SHOP_N===1 ? 0 : Math.round(b*(raw.length-1)/(SHOP_N-1));
+    var st=raw[pos];
+    var jit=0.88+Math.random()*0.20;
+    var target=Math.round(cap*bands[b]*jit/1000)*1000;
+    target=Math.min(MAX_PRICE, Math.max(10000, target));
+    if(target>cap) target=Math.max(10000, Math.round(cap*0.94/1000)*1000);
+    target=Math.min(MAX_PRICE, target);
+    var mult=target/st.price;
+    st.price=target;
+    st.unit=VU*mult;
+    out.push(st);
   }
-  while(out.length<Math.min(SHOP_N,n)){
-    for(var j=0;j<n && out.length<SHOP_N;j++){ if(out.indexOf(afford[j])<0) out.push(afford[j]); }
-  }
-  state.pool = out;
+  out.sort(function(a,b){ return a.price-b.price; });
+  state.pool=out;
 }
 
 function renderShop(){
@@ -1955,7 +1999,7 @@ function renderShop(){
   state.pool.forEach(function(s,i){ s.idx=i; });
   var host=$('shopList'); host.innerHTML='';
   $('shopCount').textContent = state.pool.length+'점 · 자본 '+won(state.cap);
-  $('shopHint').textContent = '자본으로 살 수 있는 원석만 전시됩니다. 표시된 겉단서와 皮殼 설명만 보고 판단하세요.';
+  $('shopHint').textContent = '자본 규모에 맞춰 가격대가 형성됩니다(최고 5,000만원). 표시된 겉단서와 皮殼 설명만 보고 판단하세요.';
 
   state.pool.forEach(function(st,idx){
     var row=document.createElement('div');
@@ -1991,6 +2035,7 @@ function buy(st){
   state.cap-=st.price;
   state.spent=st.price;
   state.stone=st;
+  saveCap();
   updateHud();
   openGrind(st);
 }
@@ -2348,6 +2393,7 @@ function pump(){
 function appraise(){
   var st=state.stone, s=statsNow();
   var v=evalStone(st,s);
+  v.paid=Math.round(v.paid/1000)*1000;      /* 1,000원 단위 정산 */
   var pnl=v.paid-st.price;
   var ratio=pnl/st.price;
 
@@ -2373,7 +2419,7 @@ function appraise(){
     : (st.color.name+' '+st.color.cn+' · 색 ×'+st.color.mult.toFixed(2)
       +' · 농도 '+st.depth.name+' ×'+st.depth.mult.toFixed(2));
   var rows=[];
-  rows.push(['기본가', VU.toFixed(2)+'원/mm³ × '+fmt(st.vol)+'mm³ · '+st.L+'×'+st.Wd+'×'+st.T+'mm', won(v.base)]);
+  rows.push(['기본가', (st.unit||VU).toFixed(2)+'원/mm³ × '+fmt(st.vol)+'mm³ · '+st.L+'×'+st.Wd+'×'+st.T+'mm', won(v.base)]);
   rows.push(['종 種 種水', st.variety.name+' '+st.variety.cn+' ×'+st.variety.mult.toFixed(0)
       +' · 품질 ×'+st.rawQ.mult.toFixed(1)
       +' → 판매자 기대 種 ×'+v.eTier.toFixed(1),
@@ -2425,17 +2471,27 @@ function appraise(){
   pnlEl.textContent=(pnl>=0?'+':'')+won(pnl);
   pnlEl.className=pnl>=0?'tw':'tl';
 
-  /* 정산 */
-  state.cap += Math.round(v.paid/1000)*1000;
+  /* 감정만 하고 정산은 판매/소장 선택에서 */
+  state.deals++;
   state.hist.push({
-    round:state.round, name:st.chang.name, cn:st.chang.cn,
+    n:state.deals, name:st.chang.name, cn:st.chang.cn,
     price:st.price, value:v.paid, pnl:pnl, verdict:verdict
   });
+  var thumbCv=document.createElement('canvas'); thumbCv.width=W; thumbCv.height=W;
+  drawLayers(thumbCv.getContext('2d'), st, new Uint8Array(G.rev), G.shell, W, G.shadow, true);
+  var thumbImg='';
+  try{ thumbImg=thumbCv.toDataURL('image/png'); }catch(e){}
   DEX.push({
-    round:state.round, name:st.chang.name, cn:st.chang.cn,
-    price:st.price, value:v.paid, pnl:pnl, verdict:verdict,
+    n:state.deals, name:st.chang.name, cn:st.chang.cn,
+    price:st.price, value:v.paid, pnl:pnl, verdict:verdict, act:'미정',
+    img:thumbImg,
+    vg:st.variety.name+' '+st.variety.cn, t:st.variety.t,
+    colorTxt:(st.color.key==='none'?'없음':(st.color.name+' '+st.color.cn)),
+    hazTxt:hazText(st), sizeTxt:st.L+'×'+st.Wd+'×'+st.T+'mm · '+st.weight+'g',
     stone:st, shell:G.shell, rev:new Uint8Array(G.rev), shadow:G.shadow
   });
+  state.pendingIdx=DEX.length-1;
+  saveDEX();
   if($('histN')) $('histN').textContent=DEX.length;
   updateHud();
   ding();
@@ -2443,64 +2499,100 @@ function appraise(){
 }
 
 /* =========================================================
-   11. 라운드 진행
+   11. 판매 / 소장 · 상점 진행
    ========================================================= */
-function nextStone(){
-  if(state.round>=ROUNDS || state.cap<25000){ endGame(); return; }
-  state.round++;
-  updateHud();
-  rollShop();
-  renderShop();
-  show('shop');
+function bankruptGo(){
+  if(COLL.length){
+    renderColl(); show('coll');
+    setTimeout(function(){ toast('자본 1만원 미만 · 소장 원석을 팔아 자본을 회복하세요'); },70);
+    return;
+  }
+  state.cap=BASE_CAP; saveCap(); updateHud();
+  show('home');
+  setTimeout(function(){ toast('파산 · 자본 10만원으로 다시 시작합니다'); },70);
 }
-function endGame(){
-  var total=state.cap;
-  var grade, comment;
-  if(total<10000){ grade='파산'; comment='자본을 다 잃었다. 원석은 사는 값보다 깎는 값이 비싼 게임이다.'; }
-  else if(total>=400000){ grade='비취 거상 翡翠巨商'; comment='場口과 種을 모두 읽어냈다. 이 정도면 원석 시장에서 통한다.'; }
-  else if(total>=250000){ grade='감정사'; comment='겉단서와 皮殼을 잘 활용했다. 손실 없이 자본을 불렸다.'; }
-  else if(total>=140000){ grade='원석 수집가'; comment='조금 남았다. 크랙을 조금만 더 조심했다면 더 벌었을 것.'; }
-  else if(total>=100000){ grade='본전'; comment='초기 자본과 비슷하다. 賭石은 원래 반은 도박이다.'; }
-  else { grade='파산 직전'; comment='皮殼만 보고 뛰어들면 이렇게 된다. 다음엔 場口를 먼저 보자.'; }
-
-  $('fGrade').textContent=grade;
-  $('fComment').textContent=comment;
-  $('fCap').textContent=won(total);
-  var buys=0, vals=0, best=0, cuts=0;
-  state.hist.forEach(function(h){ buys+=h.price; vals+=h.value; cuts++; if(h.pnl>best) best=h.pnl; });
-  $('fStats').innerHTML =
-    '<div><span>개창 원석</span><b>'+cuts+' / '+ROUNDS+'</b></div>'+
-    '<div><span>총 매입</span><b>'+won(buys)+'</b></div>'+
-    '<div><span>총 감정</span><b>'+won(vals)+'</b></div>'+
-    '<div><span>최고 수익</span><b class="tw">'+(best>0?'+'+won(best):won(0))+'</b></div>';
-  var hist=$('fHist'); hist.innerHTML='';
-  if(!state.hist.length) hist.innerHTML='<div class="hrow"><span>기록 없음</span><b>—</b></div>';
-  state.hist.forEach(function(h){
-    var row=document.createElement('div');
-    row.className='hrow';
-    row.innerHTML='<span>R'+h.round+' · '+h.name+' '+h.cn+' · '+h.verdict+'</span>'+
-      '<b class="'+(h.pnl>=0?'tw':'tl')+'">'+(h.pnl>=0?'+':'')+fmt(h.pnl)+'원</b>';
-    hist.appendChild(row);
+function afterDeal(){
+  state.stone=null; G=null; state.pendingIdx=-1;
+  if(state.cap<10000){ bankruptGo(); return; }
+  rollShop(); renderShop(); show('shop');
+}
+function settleSell(){
+  var i=state.pendingIdx, rec=i>=0?DEX[i]:null;
+  if(!rec || rec.act!=='미정') return;
+  rec.act='판매';
+  state.cap += Math.round(rec.value/1000)*1000;
+  saveCap(); saveDEX(); updateHud();
+  toast('감정가로 판매 · +'+won(rec.value));
+  afterDeal();
+}
+function settleKeep(){
+  var i=state.pendingIdx, rec=i>=0?DEX[i]:null;
+  if(!rec || rec.act!=='미정') return;
+  rec.act='소장';
+  saveDEX();
+  COLL.push({
+    n:rec.n, name:rec.name, cn:rec.cn, value:rec.value, price:rec.price, pnl:rec.pnl,
+    verdict:rec.verdict, act:'소장', img:rec.img, vg:rec.vg, t:rec.t, colorTxt:rec.colorTxt,
+    hazTxt:rec.hazTxt, sizeTxt:rec.sizeTxt, savedAt:Date.now()
   });
-  tone(520,1.2,0.05,'sine');
-  show('end');
+  saveCOLL();
+  toast('소장함에 보관했습니다');
+  afterDeal();
 }
-
-function startGame(){
-  state = {cap:100000, round:1, view:'shop', pool:[], stone:null,
-           brush:'sm', spent:0, hist:[], started:true};
+function enterShop(){
+  state.started=true;
   updateHud();
-  rollShop();
+  if(state.cap<10000){ bankruptGo(); return; }
+  if(!state.pool.length) rollShop();
   renderShop();
   show('shop');
-  thud();
 }
+function startGame(){ enterShop(); }
 
 
 /* =========================================================
    13. 도석 히스토리
    ========================================================= */
 var DEX = [];
+var DEXKEY='doseok_dex_v1';
+var COLL = [];
+function saveDEX(){
+  try{
+    var arr=DEX.slice(-60).map(function(r){
+      return {n:r.n,name:r.name,cn:r.cn,price:r.price,value:r.value,pnl:r.pnl,
+        verdict:r.verdict,act:r.act||'판매',img:r.img||'',vg:r.vg||'',t:r.t||'',colorTxt:r.colorTxt||'',
+        hazTxt:r.hazTxt||'',sizeTxt:r.sizeTxt||''};
+    });
+    localStorage.setItem(DEXKEY, JSON.stringify(arr));
+  }catch(e){}
+}
+function loadDEX(){
+  DEX=[];
+  try{
+    var d=JSON.parse(localStorage.getItem(DEXKEY)||'[]');
+    if(Object.prototype.toString.call(d)==='[object Array]') DEX=d;
+  }catch(e){ DEX=[]; }
+  if($('histN')) $('histN').textContent=DEX.length;
+}
+function saveCOLL(){
+  try{
+    var arr=COLL.slice(-80).map(function(r){
+      return {n:r.n,name:r.name,cn:r.cn,value:r.value,price:r.price,pnl:r.pnl,
+        verdict:r.verdict,img:r.img||'',vg:r.vg||'',t:r.t||'',colorTxt:r.colorTxt||'',
+        hazTxt:r.hazTxt||'',sizeTxt:r.sizeTxt||'',savedAt:r.savedAt||0};
+    });
+    localStorage.setItem(COLLKEY, JSON.stringify(arr));
+  }catch(e){}
+}
+function loadCOLL(){
+  COLL=[];
+  try{
+    var d=JSON.parse(localStorage.getItem(COLLKEY)||'[]');
+    if(Object.prototype.toString.call(d)==='[object Array]') COLL=d;
+  }catch(e){ COLL=[]; }
+  if($('collN')) $('collN').textContent=COLL.length;
+  if($('collN2')) $('collN2').textContent=COLL.length;
+}
 function hazText(st){
   var arr=[];
   if(st.crack && st.crack.mult<1) arr.push('크랙 裂 '+st.crack.name);
@@ -2513,9 +2605,28 @@ function hazText(st){
   return arr.length?arr.join(' · '):'없음';
 }
 function row2(k,v){ return '<div class="hm-row"><span>'+k+'</span><b>'+v+'</b></div>'; }
+function tile(rec,onClick){
+  var it=document.createElement('div'); it.className='hitem';
+  if(rec.img){
+    var im=document.createElement('img'); im.src=rec.img; im.alt=''; it.appendChild(im);
+  } else {
+    var cv=document.createElement('canvas'); cv.width=W; cv.height=W; it.appendChild(cv);
+    if(rec.stone) drawLayers(cv.getContext('2d'), rec.stone, rec.rev, rec.shell, W, rec.shadow, false);
+  }
+  if(rec.act==='소장'){
+    var bd=document.createElement('div'); bd.className='act'; bd.textContent='소장'; it.appendChild(bd);
+  } else if(rec.act==='판매'){
+    var bd2=document.createElement('div'); bd2.className='act'; bd2.textContent='판매'; bd2.style.background='rgba(120,70,30,.82)'; it.appendChild(bd2);
+  }
+  var vv=document.createElement('div'); vv.className='v '+(rec.pnl>=0?'up':'dn');
+  vv.textContent=won(rec.value); it.appendChild(vv);
+  var rr=document.createElement('div'); rr.className='r'; rr.textContent='#'+(rec.n||0); it.appendChild(rr);
+  it.addEventListener('click',onClick);
+  return it;
+}
 function renderHist(){
   var g=$('histGrid'); if(!g) return;
-  $('histN').textContent=DEX.length;
+  if($('histN')) $('histN').textContent=DEX.length;
   $('histCount').textContent = DEX.length
     ? '감정이 끝난 원석 '+DEX.length+'개 · 최근 순 · 눌러서 상세 보기'
     : '아직 감정한 원석이 없습니다.';
@@ -2525,74 +2636,110 @@ function renderHist(){
     return;
   }
   for(var i=DEX.length-1;i>=0;i--){
-    (function(idx){
-      var rec=DEX[idx];
-      var it=document.createElement('div'); it.className='hitem';
-      var cv=document.createElement('canvas'); cv.width=W; cv.height=W; it.appendChild(cv);
-      var vv=document.createElement('div'); vv.className='v '+(rec.pnl>=0?'up':'dn');
-      vv.textContent=won(rec.value); it.appendChild(vv);
-      var rr=document.createElement('div'); rr.className='r'; rr.textContent='R'+rec.round; it.appendChild(rr);
-      it.addEventListener('click',function(){ openHistDetail(idx); });
-      g.appendChild(it);
-      drawLayers(cv.getContext('2d'), rec.stone, rec.rev, rec.shell, W, rec.shadow, false);
-    })(i);
+    (function(idx){ g.appendChild(tile(DEX[idx], function(){ openDetail('hist',idx); })); })(i);
   }
 }
-function openHistDetail(i){
-  var rec=DEX[i]; if(!rec) return;
-  var st=rec.stone;
+function renderColl(){
+  var g=$('collGrid'); if(!g) return;
+  if($('collN')) $('collN').textContent=COLL.length;
+  if($('collN2')) $('collN2').textContent=COLL.length;
+  $('collCount').textContent = COLL.length
+    ? '소장 중인 원석 '+COLL.length+'개 · 눌러서 상세 보기'
+    : '아직 소장한 원석이 없습니다. 감정서 화면에서 「소장하기」를 누르면 이곳에 보관됩니다.';
+  g.innerHTML='';
+  if(!COLL.length){
+    g.innerHTML='<div class="histempty" style="grid-column:1/-1">소장함이 비어 있습니다.<br>감정이 끝난 원석을 소장하면 이곳에 남습니다.</div>';
+    return;
+  }
+  for(var i=COLL.length-1;i>=0;i--){
+    (function(idx){ g.appendChild(tile(COLL[idx], function(){ openDetail('coll',idx); })); })(i);
+  }
+}
+function openDetail(kind, i){
+  var rec = kind==='coll'?COLL[i]:DEX[i];
+  if(!rec) return;
   var b=$('hBody');
-  b.innerHTML='<canvas class="hm-img" width="'+W+'" height="'+W+'"></canvas>'+
-    '<div class="hm-t">'+st.chang.name+' '+st.chang.cn+' · '+st.variety.name+' '+st.variety.cn+'</div>'+
-    '<div class="hm-s">R'+rec.round+' · '+rec.verdict+' · '+st.variety.t+'</div>'+
+  var actTxt = rec.act==='소장' ? '소장 收藏' : (rec.act==='판매' ? '판매 賣出' : '미정');
+  b.innerHTML='<img class="hm-img" src="'+(rec.img||'')+'" alt="">'+
+    '<div class="hm-t">'+rec.name+' '+rec.cn+' · '+(rec.vg||'')+'</div>'+
+    '<div class="hm-s">#'+(rec.n||0)+' · '+rec.verdict+(rec.t?' · '+rec.t:'')+' · '+actTxt+'</div>'+
     '<div class="hm-rows">'+
       row2('매입가', won(rec.price))+
       row2('감정가', won(rec.value))+
       row2('손익', (rec.pnl>=0?'+':'')+won(rec.pnl))+
-      row2('種 種水', st.variety.name+' '+st.variety.cn)+
-      row2('색 色', st.color.key==='none'?'없음':(st.color.name+' '+st.color.cn))+
-      row2('하자 瑕疵', hazText(st))+
-      row2('크기 · 무게', st.L+'×'+st.Wd+'×'+st.T+'mm · '+st.weight+'g')+
+      row2('種 種水', rec.vg||'—')+
+      row2('색 色', rec.colorTxt||'—')+
+      row2('하자 瑕疵', rec.hazTxt||'—')+
+      row2('크기 · 무게', rec.sizeTxt||'—')+
     '</div>'+
-    '<div class="hm-btns"><button class="btn danger" id="btnHistDel">기록 삭제</button>'+
-    '<button class="btn ghost" id="btnHistClose2">닫기</button></div>';
-  var cv=b.querySelector('canvas');
-  cv.getContext('2d').imageSmoothingEnabled=false;
-  drawLayers(cv.getContext('2d'), st, rec.rev, rec.shell, W, rec.shadow, true);
+    '<div class="hm-btns">'+
+      (kind==='coll'?'<button class="btn" id="btnSellOne">감정가로 판매</button>':'')+
+      '<button class="btn danger" id="btnDelOne">삭제</button>'+
+      '<button class="btn ghost" id="btnCloseOne">닫기</button></div>';
   $('hModal').classList.add('on');
-  $('btnHistDel').addEventListener('click',function(){
-    if(!confirm('이 기록을 삭제할까요?')) return;
-    DEX.splice(i,1);
+  if(kind==='coll' && $('btnSellOne')){
+    $('btnSellOne').addEventListener('click',function(){
+      var val=Math.round((rec.value||0)/1000)*1000;
+      if(!confirm('이 원석을 '+won(val)+'에 팔까요?')) return;
+      state.cap+=val; saveCap(); updateHud();
+      COLL.splice(i,1); saveCOLL();
+      var d=DEX.length-1;
+      for(var q=DEX.length-1;q>=0;q--){ if((DEX[q].n||0)===(rec.n||0)){ DEX[q].act='판매'; break; } }
+      saveDEX();
+      $('hModal').classList.remove('on');
+      renderColl();
+      toast('소장 원석 판매 · +'+won(val));
+    });
+  }
+  $('btnDelOne').addEventListener('click',function(){
+    if(!confirm('이 원석을 삭제할까요?')) return;
+    if(kind==='coll'){ COLL.splice(i,1); saveCOLL(); }
+    else { DEX.splice(i,1); saveDEX(); if(state.pendingIdx>i) state.pendingIdx--; }
     $('hModal').classList.remove('on');
-    renderHist();
+    if(kind==='coll') renderColl(); else renderHist();
   });
-  $('btnHistClose2').addEventListener('click',function(){ $('hModal').classList.remove('on'); });
+  $('btnCloseOne').addEventListener('click',function(){ $('hModal').classList.remove('on'); });
 }
 
 /* =========================================================
    12. 바인딩
    ========================================================= */
-$('btnStart').addEventListener('click',startGame);
+function updateStartLabel(){
+  var b=$('btnStart'); if(!b) return;
+  b.textContent = '원석 구매하기';
+}
+$('btnMain').addEventListener('click',function(){
+  show('home');
+});
+$('btnStart').addEventListener('click',function(){
+  enterShop();
+});
 function openHist(){ renderHist(); show('hist'); }
+function openColl(){ renderColl(); show('coll'); }
 $('btnHist').addEventListener('click',openHist);
 $('btnHist2').addEventListener('click',openHist);
+$('btnColl').addEventListener('click',openColl);
+$('btnColl2').addEventListener('click',openColl);
 $('btnHistBack').addEventListener('click',function(){ show(state.started?'shop':'home'); });
+$('btnCollBack').addEventListener('click',function(){ show(state.started?'shop':'home'); });
 $('btnHistClose').addEventListener('click',function(){ $('hModal').classList.remove('on'); });
 $('hModal').addEventListener('click',function(e){ if(e.target===$('hModal')) $('hModal').classList.remove('on'); });
 $('btnClearHist').addEventListener('click',function(){
   if(!DEX.length){ toast('기록이 없습니다'); return; }
   if(!confirm('히스토리 '+DEX.length+'개를 모두 삭제할까요?')) return;
-  DEX.length=0; renderHist(); toast('히스토리를 비웠습니다');
+  DEX.length=0; state.pendingIdx=-1; saveDEX(); renderHist(); toast('히스토리를 비웠습니다');
 });
-$('btnRestart').addEventListener('click',startGame);
-$('btnNext').addEventListener('click',function(){
-  if(state.round>=ROUNDS){ endGame(); return; }
-  state.round++;
-  updateHud();
-  rollShop();
-  renderShop();
-  show('shop');
+$('btnClearColl').addEventListener('click',function(){
+  if(!COLL.length){ toast('소장함이 비어 있습니다'); return; }
+  if(!confirm('소장함 '+COLL.length+'개를 모두 삭제할까요?')) return;
+  COLL.length=0; saveCOLL(); renderColl(); toast('소장함을 비웠습니다');
 });
+$('btnResetCap').addEventListener('click',function(){
+  if(!confirm('자본을 10만원으로 초기화할까요? 저장된 자본이 바뀝니다.')) return;
+  state.cap=BASE_CAP; saveCap(); updateHud(); toast('자본을 10만원으로 초기화했습니다');
+});
+$('btnSell').addEventListener('click',settleSell);
+$('btnKeep').addEventListener('click',settleKeep);
 $('btnAppraise').addEventListener('click',function(){
   if(!G||G.done) return;
   if(statsNow().rev/G.stone.stats.total<0.05){ return; }
@@ -2600,6 +2747,13 @@ $('btnAppraise').addEventListener('click',function(){
   appraise();
 });
 bindGrind();
+loadDEX();
+loadCOLL();
+(function(){
+  var mx=0;
+  DEX.concat(COLL).forEach(function(r){ if((r.n||0)>mx) mx=r.n||0; });
+  state.deals=mx;
+})();
 updateHud();
 
 /* 로딩 화면 : 2.1초 뒤 자동 사라짐, 탭하면 즉시 */
