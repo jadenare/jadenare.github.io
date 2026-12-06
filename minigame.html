@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>도석의 길</title>
-<link rel="preload" as="image" href="assets/splash.jpg">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap">
+<link rel="preload" as="image" href="assets/splash.jpg">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#f6f1e5}html,body{margin:0;padding:0;min-height:100%}
+body.home-mode{overflow:hidden}
 body{
   font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   color:#152b25;background:#f6f1e5;
@@ -90,15 +91,58 @@ p{margin:0;font-size:12.5px;line-height:1.72;color:#48605a}
 .chip b{font-family:"Noto Serif KR",serif;font-weight:600;color:#a98a52;font-size:10px}
 
 /* ---------- home ---------- */
-#v-home.on{display:flex;flex-direction:column;gap:9px;min-height:calc(100dvh - 62px);padding-bottom:4px}
-#v-home .hero{padding:19px 16px 17px}
-#v-home .hero h1{font-size:25px;margin:7px 0 6px}
-#v-home .card{padding:16px 16px}
-#v-home .rulelist li{padding:9px 0;font-size:12.8px;line-height:1.75}
-#v-home .rulelist li+li{border-top:1px dashed rgba(21,43,37,.10);margin-top:2px}
-#v-home .hstart .btn{width:100%;padding:18px 18px;font-size:16.5px;letter-spacing:.04em}
-#v-home .hstart .btn.ghost{padding:10px 14px;font-size:12px;margin-bottom:9px;letter-spacing:.02em}
-#v-home .hstart .btn.ghost b{font-family:"Noto Serif KR",serif;color:#1f6b4a;margin-left:4px}
+#v-home.on{display:flex;flex-direction:column;justify-content:center;height:calc(100dvh - var(--hdr,58px));
+  min-height:0;overflow:hidden;padding:10px 12px 0;padding-bottom:calc(158px + env(safe-area-inset-bottom))}
+#v-home .hcard{flex:none;width:100%;padding:0;overflow:hidden;position:relative;
+  display:flex;flex-direction:column}
+/* 상단 타이틀 */
+#v-home .hh{padding:17px 16px 11px;text-align:center}
+#v-home .hh .kicker{font-size:8.6px;letter-spacing:.24em}
+#v-home .hh h1{font-family:"Noto Serif KR",serif;font-size:27px;font-weight:900;letter-spacing:.03em;
+  margin:5px 0 5px;color:#152b25}
+#v-home .hh .lead{font-size:11.5px;line-height:1.55;color:#557068;margin:0}
+#v-home .tinybtn{font-size:9.5px;margin-top:6px;color:#94a29b}
+/* 구분선 */
+#v-home .hrule{height:1px;margin:0 2px;
+  background:linear-gradient(90deg,rgba(21,43,37,0),rgba(21,43,37,.16),rgba(21,43,37,0))}
+/* 게임 방법 */
+#v-home .hsteps{padding:8px 15px 12px;display:flex;flex-direction:column}
+#v-home .hsteps .kicker{font-size:8.4px;letter-spacing:.2em;color:#9a7d4d;margin:0 2px 3px}
+#v-home .rulelist{display:block;margin:0}
+#v-home .rulelist li{padding:5px 0;font-size:11.3px;line-height:1.5;gap:7px}
+#v-home .rulelist li span.n{width:17px;height:17px;font-size:9.5px;border-radius:5px;margin-top:0}
+#v-home .rulelist li+li{border-top:1px dashed rgba(21,43,37,.11);margin-top:1px}
+#v-home .rulelist li b{color:#20463a}
+/* 하단 고정 바 */
+.hdock{position:fixed;left:0;right:0;bottom:0;z-index:36;
+  padding:8px 12px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,#f6f1e5 56%,rgba(246,241,229,.92));
+  border-top:1px solid rgba(21,43,37,.08)}
+.hdock-in{max-width:610px;margin:0 auto;display:flex;flex-direction:column;gap:7px}
+.dock-row{display:flex;gap:7px}
+.dock-row .btn{flex:1;width:auto;margin:0;padding:9px 8px;font-size:11px;letter-spacing:.02em;
+  border-radius:11px;white-space:nowrap}
+.dock-row .btn.ghost b{font-family:"Noto Serif KR",serif;color:#1f6b4a;margin-left:3px}
+.hdock .btn{padding:21px 14px;font-size:23px;letter-spacing:.05em;border-radius:14px}
+.hfoot{text-align:center;font-size:8.4px;letter-spacing:.14em;color:#9aa7a0;
+  margin:2px 0 1px;font-family:"Noto Serif KR",serif}
+@media (max-height:700px){
+  #v-home .hh{padding:13px 14px 9px}
+  #v-home .hh h1{font-size:24px}
+  #v-home .hh .lead{font-size:11px}
+  #v-home .hsteps{padding:6px 13px 9px}
+  #v-home .rulelist li{font-size:10.8px;line-height:1.45;padding:4px 0}
+  .hdock .btn{padding:17px 14px;font-size:19.5px}
+  .hfoot{font-size:8px}
+}
+.hfoot b{color:#7f9088;font-weight:700}
+@media (min-height:720px){
+  #v-home .hh{padding:22px 16px 13px}
+  #v-home .hh h1{font-size:31px;margin:7px 0 6px}
+  #v-home .hh .lead{font-size:12.2px;line-height:1.6}
+  #v-home .hsteps{padding:10px 17px 14px}
+  #v-home .rulelist li{font-size:12px;line-height:1.62;padding:6px 0}
+}
 .hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2px}
 .hitem{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 4px 6px;
   background:#fffdf7;border:1px solid rgba(21,43,37,.10);border-radius:11px;cursor:pointer;
@@ -442,31 +486,36 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
 
 <!-- ============ HOME ============ -->
 <section id="v-home" class="view on">
-  <div class="card hero" style="position:relative">
+  <div class="card hcard">
     <a class="hlink" href="https://jadenare.github.io/">홈 ↗</a>
-    <div class="kicker">미얀마 옥 원석 緬甸玉石</div>
-    <h1>도석의 길</h1>
-    <p class="lead">자본은 이 기기에 저장됩니다.<br>원석을 사고, 깎고, 감정해 자본을 불립니다.</p>
+    <div class="hh">
+      <div class="kicker">미얀마 옥 원석 緬甸玉石</div>
+      <h1>도석의 길</h1>
+      <p class="lead">자본은 이 기기에 저장됩니다.<br>사고, 깎고, 감정해 자본을 불립니다.</p>
+      <button class="tinybtn" id="btnResetCap">자본 초기화</button>
+    </div>
+    <div class="hrule"></div>
+    <div class="hsteps">
+      <div class="kicker">게임 방법 遊戲方法</div>
+      <ul class="rulelist">
+        <li><span class="n">1</span><div><b>산지(場口)</b> — 자본에 맞는 원석만 전시</div></li>
+        <li><span class="n">2</span><div><b>표피(皮殼)</b> — 겉단서로 판단, 속은 보장 없음</div></li>
+        <li><span class="n">3</span><div><b>개창(開窗)</b> — 문질러 깎고 범위 조절</div></li>
+        <li><span class="n">4</span><div><b>감정</b> — 5%만 열어도 감정서 발급</div></li>
+        <li><span class="n">5</span><div><b>판매 / 소장</b> — 팔면 자본, 소장은 소장함</div></li>
+      </ul>
+    </div>
   </div>
 
-  <div class="homebody">
-  <div class="card">
-    <div class="kicker" style="margin-bottom:9px">게임 방법</div>
-    <ul class="rulelist">
-      <li><span class="n">1</span><div><b>산지(場口) 선택</b> — 8개 산지 원석 중 자본으로 살 수 있는 것만 나옵니다.</div></li>
-      <li><span class="n">2</span><div><b>표피(皮殼) 읽기</b> — 송화·망대·탈사·선 단서가 많을수록 값은 오르지만 속은 보장 없습니다.</div></li>
-      <li><span class="n">3</span><div><b>개창(開窗)</b> — 손가락으로 문질러 깎습니다. 조각기 슬라이드를 좌우로 움직여 범위를 조절합니다.</div></li>
-      <li><span class="n">4</span><div><b>감정</b> — 드러난 종·색·하자로 값을 매깁니다. 5%만 열어도 발급되지만 확인이 적으면 깎입니다.</div></li>
-      <li><span class="n">5</span><div><b>판매 / 소장</b> — 감정가로 바로 팔거나, 소장함에 보관합니다. 판매하면 자본에 더해집니다.</div></li>
-    </ul>
-  </div>
-
-  </div>
-  <div class="hstart">
-    <button class="btn ghost" id="btnHist">도석 히스토리 <b id="histN">0</b></button>
-    <button class="btn ghost" id="btnColl">소장함 <b id="collN">0</b></button>
-    <button class="btn" id="btnStart">원석 구매하기</button>
-    <button class="tinybtn" id="btnResetCap">자본 초기화</button>
+  <div class="hdock">
+    <div class="hdock-in">
+      <div class="dock-row">
+        <button class="btn ghost" id="btnHist">히스토리 <b id="histN">0</b></button>
+        <button class="btn ghost" id="btnColl">소장함 <b id="collN">0</b></button>
+      </div>
+      <button class="btn" id="btnStart">원석 구매하기</button>
+      <div class="hfoot">JADENARE <b>minigame ver.1.2</b></div>
+    </div>
   </div>
 </section>
 
@@ -1927,6 +1976,7 @@ function show(v){
   });
   window.scrollTo({top:0,behavior:'smooth'});
   document.body.classList.toggle('open-mode', v==='open');
+  document.body.classList.toggle('home-mode', v==='home');
   if(v==='open'){ requestAnimationFrame(fitStage); setTimeout(fitStage,60); }
   if(v==='home') updateStartLabel();
 }
@@ -1945,6 +1995,9 @@ function syncHdr(){
   if(h) document.documentElement.style.setProperty('--hdr', h.offsetHeight+'px');
 }
 window.addEventListener('resize', function(){ syncHdr(); fitStage(); });
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){
+  document.addEventListener(ev, function(){ setTimeout(function(){ syncHdr(); fitStage(); },260); });
+});
 window.addEventListener('orientationchange', function(){ setTimeout(function(){ syncHdr(); fitStage(); },220); });
 function capHtml(n){
   if(n>=10000000){
@@ -2704,6 +2757,14 @@ function openDetail(kind, i){
 /* =========================================================
    12. 바인딩
    ========================================================= */
+function goFullscreen(){
+  try{
+    var d=document, el=d.documentElement;
+    if(d.fullscreenElement||d.webkitFullscreenElement) return;
+    var fn=el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen;
+    if(fn){ var pr=fn.call(el); if(pr&&pr.catch) pr.catch(function(){}); }
+  }catch(e){}
+}
 function updateStartLabel(){
   var b=$('btnStart'); if(!b) return;
   b.textContent = '원석 구매하기';
@@ -2712,6 +2773,8 @@ $('btnMain').addEventListener('click',function(){
   show('home');
 });
 $('btnStart').addEventListener('click',function(){
+  goFullscreen();
+  setTimeout(function(){ syncHdr(); fitStage(); },280);
   enterShop();
 });
 function openHist(){ renderHist(); show('hist'); }
@@ -2760,7 +2823,7 @@ updateHud();
 (function(){
   var sp=$('splash');
   if(!sp) return;
-  function bye(){ if(!sp||!sp.parentNode) return; sp.classList.add('off'); setTimeout(function(){ if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); },460); }
+  function bye(){ goFullscreen(); if(!sp||!sp.parentNode) return; sp.classList.add('off'); setTimeout(function(){ if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); },460); }
   sp.addEventListener('click', bye);
   sp.addEventListener('touchstart', bye, {passive:true});
 })();
