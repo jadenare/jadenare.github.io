@@ -1102,11 +1102,11 @@ var PRICE_K2 = 5.5;        /* 매입가 = 기본가 × 10 기준에서 기대값
 var PIAOHUA_ADD = 25;     /* 표화 飄花 = 색 배율 가산 */
 /* 확률표 : 원석 값 구간 → 種 분포 (값이 비쌀수록 상위 種 확률↑) */
 var TIER_W = [
-  [86, 11, 2.4, 0.4, 0.1, 0.05, 0.00, 0.00], /* 0 시세 1배 */
-  [68, 21, 8.0, 2.2, 0.6, 0.20, 0.00, 0.00], /* 1 시세 2배 */
-  [50, 24,15.0, 7.5, 2.5, 0.80, 0.15, 0.05], /* 2 시세 3배 */
-  [26, 24,22.0,17.0, 7.0, 3.20, 0.70, 0.10], /* 3 시세 4배 */
-  [ 8, 12,18.0,25.0,21.0,11.00, 4.00, 1.00]  /* 4 시세 5배 */
+  [77.0,16.0, 5.20, 1.30, 0.35, 0.125, 0.000, 0.000], /* 0 시세 1배 : 1·2배의 중간 */
+  [59.0,22.5,11.50, 4.85, 1.55, 0.500, 0.075, 0.025], /* 1 시세 2배 : 2·3배의 중간 */
+  [38.0,24.0,18.50,12.25, 4.75, 2.000, 0.425, 0.075], /* 2 시세 3배 : 3·4배의 중간 */
+  [17.0,18.0,20.00,21.00,14.00, 7.100, 2.350, 0.550], /* 3 시세 4배 : 4·5배의 중간 */
+  [ 0.0, 6.0,16.00,29.00,28.00,14.900, 5.650, 1.450]  /* 4 시세 5배 : 상향 추세 연장 */
 ];
 var TIER_NAME = ['시세 1배','시세 2배','시세 3배','시세 4배','시세 5배'];
 /* index.html과 동일한 種 원배율(種: 1/5/10/25/50/125/500/1000)의 구간 기대값 */
@@ -1116,6 +1116,10 @@ var BASE_PER_G = 200;   /* 기본가 = 중량(g) × 100원 : 고정 재료단가
 var TIER_P = [0.38, 0.53, 0.82, 1.44];
 var TIERS_BY_BAND = [0,0,1,2,2,3,4,4];
 var PRICE_K = 0.122;
+var COLOR_W = 10;        /* 색 배율 가중치 : 색 발견 프리미엄 10배 */
+var COLOR_EXPO = 0.45;   /* 색 노출률(색 면적) 계수 : 1.0=기존, 낮을수록 색이 좁게 뜬다 */
+var SURF_AS_COLOR = {piaohua:'sky', feijin:'yellow', jinsi:'green'};  /* 표면색 = 동일 색 배율 적용 */
+var COLBYKEY = {}; COLORS.forEach(function(c){ COLBYKEY[c.key]=c; });
 var COLOR_SCALE = 3.2;      /* (구)색 합배율 */
 var COLOR_GAIN = 3.0;       /* 색 상승 합산 계수 */         /* 색 합배율 강도(×10 강화) */
 var COLOR_EV = 0.42*0.75*1.44*0.60*COLOR_SCALE;  /* 시장가에 반영하는 색 기대값 */
@@ -1879,7 +1883,7 @@ var SKIN_IMGS=[], JADE_IMGS=[];
 })();
 function hybReady(arr){ return arr.length && arr[0] && arr[0].complete && arr[0].naturalWidth>0; }
 var SKIN_BY_CHANG={
-  hpakan:[0,1,4,3,8,21],
+  hpakan:[0,1,4,3,8,20],
   mowanji:[8,10,11,20],
   moxisha:[12,8,9,13,2],
   muna:[4,5,6,0,7,18],
@@ -1891,7 +1895,8 @@ var SKIN_BY_CHANG={
 function skinIdxFor(stone){
   var arr=SKIN_BY_CHANG[stone.chang.key]||null;
   if(!arr||!arr.length) return ((stone.seed>>>4)%SKIN_IMGS.length+SKIN_IMGS.length)%SKIN_IMGS.length;
-  return arr[((stone.seed>>>4)%arr.length+arr.length)%arr.length];
+  var v=arr[((stone.seed>>>4)%arr.length+arr.length)%arr.length];
+  return Math.max(0, Math.min(SKIN_IMGS.length-1, v));
 }
 function paintShellSprite(shape, stone, w){
   var idx=skinIdxFor(stone);
@@ -2443,7 +2448,8 @@ function makeStone(forceCheap, forceSeed, forceTier){
       +(signs.indexOf('songhua')>=0?0.10:0)
       +(signs.indexOf('mangdai')>=0?0.08:0)
       ;
-    cov = Math.max(0.05, Math.min(0.95, cov));
+    cov = cov*COLOR_EXPO;
+    cov = Math.max(0.03, Math.min(0.95, cov));
   }
   var depth = hasColor
     ? wpick(DEPTH,rng,function(d){return d.w*((signs.indexOf('mangdai')>=0&&d.mult>=2)?1.6:1);})
@@ -2663,23 +2669,42 @@ function evalStone(st, s){
   var concF = concPct<=70 ? (0.30+0.70*concPct/70) : (1-0.30*(concPct-70)/30);
   var cFrac0 = Math.min(1, s.color/s.total);         /* 노출 면적 중 색 비율(표시용) */
   var cAmt = Math.min(1, s.color/(W*W)*1.7);        /* 색 노출량(전체 면적 대비 픽셀량) */
-  var expoF = (st.color.key==='none') ? 1.0 : (0.10+0.90*Math.pow(cAmt,0.65));
-  var SURF_COLOR = {piaohua:25, feijin:20, jinsi:20, shuimo:18, xianhua:-15};
+  /* 표면색(쇄금·표화·금사녹) 노출률 : 표피 무늬가 드러난 비율 */
+  var surfVis = 0;
+  (st.surf||[]).forEach(function(sf){
+    if(!SURF_AS_COLOR[sf.key]) return;
+    surfVis = Math.max(surfVis, (s.surfFrac && s.surfFrac[sf.key]) || 0);
+  });
+  var hasColor0 = (st.color.key!=='none');
+  var hasSurfColor = (st.surf||[]).some(function(sf){ return !!SURF_AS_COLOR[sf.key]; });
+  var cAmtEff = Math.max(cAmt, surfVis*0.30);
+  var expoF = (hasColor0 || hasSurfColor) ? (0.08+0.92*Math.pow(cAmtEff,0.75)) : 1.0;
+  var SURF_COLOR = {shuimo:18, xianhua:-15};      /* 색이 아닌 표면 명칭만 가산 */
   var surfAdd = 0;
   (st.surf||[]).forEach(function(sf){ if(SURF_COLOR[sf.key]) surfAdd += SURF_COLOR[sf.key]; });
   var colorOn = st.color.key!=='none';
-  var cMult = (colorOn ? st.color.mult : 0) + surfAdd
-    + (st.color2 ? st.color2.mult*0.60 : 0);             /* 2차 색은 60% 가산 */
+  /* 색 배율 : 원색 + 표면색(쇄금=황비·표화=천공남·금사녹=녹색) 동일 배율 + 2차색 */
+  var cRawBase = (colorOn ? st.color.mult : 0);
+  var colorSurf = [];
+  (st.surf||[]).forEach(function(sf){
+    var ck=SURF_AS_COLOR[sf.key]; if(!ck) return;
+    var co=COLBYKEY[ck]; if(!co) return;
+    cRawBase += co.mult; colorSurf.push({sf:sf, co:co, mult:co.mult});
+  });
+  var cMult = cRawBase + (st.color2 ? st.color2.mult*0.60 : 0) + surfAdd;
   var cNorm = 1.0;
-  if(colorOn || surfAdd!==0){ var cPct=Math.round(cMult/50*100); cNorm = 1 + cPct/100; }
+  if(colorOn || cRawBase>0 || surfAdd!==0){ cNorm = 1 + cMult/50; }
   var qMul = qFactor(st.rawQ ? st.rawQ.grade : 3);   /* 품질 1~5 → 50~100% */
-  var matEff = vm*cNorm*concF*expoF*qMul;            /* 기본가 × 種 × 색 × 농도 × 노출 × 품질(1~10) */
   var revFrac = Math.min(1, s.rev/s.total);
 
   /* 색 표시용 */
   var cFrac = cFrac0;
   var colorQ = cMult;
-  var colorPrem = colorOn ? (cNorm*(expoF/1.0)-0.30) : 0;   /* 색 노출 반영 상승분(표시용) */
+  var hasColor = (colorOn || cRawBase>0);
+  /* 색·농도·노출을 하나로 합산 : 색이 있으면 색 가격 10배(COLOR_W) */
+  var colorPart = hasColor ? (COLOR_W*cNorm*concF*expoF) : concF;
+  var colorPrem = colorPart - 1;                      /* 색 발견 상승분(표시용) */
+  var matEff = vm*colorPart*qMul;                    /* 기본가 × 種 × 색(농도·노출) × 품질 */
 
   /* 하자 : 노출된 만큼 감가(내부 기준) */
   var cExp  = Math.min(1,(s.crack/Math.max(1,st.stats.crackPx)));
@@ -2692,6 +2717,12 @@ function evalStone(st, s){
   var surfAdj = 0, surfList = [];
   (st.surf||[]).forEach(function(sf){
     var frac = (s.surfFrac && s.surfFrac[sf.key]) || 0;
+    var ck = SURF_AS_COLOR[sf.key];
+    if(ck){
+      var co=COLBYKEY[ck], add=(co?co.mult:0)*COLOR_W/50;
+      surfList.push({sf:sf, frac:frac, applied:1+add, part:'color', cname:co?co.name:'', ccn:co?co.cn:''});
+      return;
+    }
     if(SURF_COLOR[sf.key]){ surfList.push({sf:sf, frac:frac, applied:1}); return; }
     var applied = (sf.mult-1)*Math.min(1, frac/0.30);
     surfAdj += applied;
@@ -2719,6 +2750,7 @@ function evalStone(st, s){
   var upN=0;
   if(colorPrem>0.02) upN++;
   surfList.forEach(function(it){
+    if(it.part==='color') return;
     if(it.sf.mult>1 && it.frac>=0.05 && it.applied>1.02) upN++;
   });
   var synBonus = upN>=3 ? 0.32 : (upN===2 ? 0.15 : 0);
@@ -2736,7 +2768,7 @@ function evalStone(st, s){
   return {base:base, matEff:matEff, matVal:matVal, matCredit:matCredit,
           tier:tier, eTier:eTier, gMul:st.variety.mult,
           signAdj:signAdj, signList:signList, skinPen:skinPen,
-          cFrac:cFrac, colorQ:colorQ, cNorm:cNorm, colorPrem:colorPrem,
+          cFrac:cFrac, colorQ:colorQ, cNorm:cNorm, colorPrem:colorPrem, colorPart:colorPart, colorSurf:colorSurf, surfVis:surfVis,
           cRaw:cMult, concF:concF, expoF:expoF, qMul:qMul, vm:vm,
           crackPen:crackPen, cottonPen:cottonPen, sandPen:sandPen,
           surfAdj:surfAdj, surfList:surfList,
@@ -3174,9 +3206,9 @@ function refreshStats(force){
     var htm='';
     v.surfList.forEach(function(it){
       if(it.frac<0.10) return;
-      var cls=it.sf.mult>=1?'g':'w';
+      var cls=it.part==='color'?'g':(it.sf.mult>=1?'g':'w');
       htm+='<span class="chip '+cls+'">'+it.sf.name+' <b>'+it.sf.cn+'</b> '
-        +(it.applied>=1?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%</span>';
+        +(it.part==='color' ? '색 배율 합산' : ((it.applied>=1?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%'))+'</span>';
     });
     if(htm){ host.innerHTML=htm; host.style.display='flex'; }
   }
@@ -3189,7 +3221,7 @@ function refreshStats(force){
   }
   if(pRev>=2){
     v.surfList.forEach(function(it){
-      if(it.frac<0.10) return;
+      if(it.frac<0.10 || it.part==='color') return;
       var up=it.applied>=1;
       hz.push(it.sf.name+' <b>'+(up?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%</b>');
     });
@@ -3237,7 +3269,8 @@ function refreshStats(force){
     if(!G.found[key]){
       G.found[key]=true;
       var up=it.applied>=1;
-      if(!tipS) tipS={t:it.sf.name+' '+it.sf.cn+' 발견', d:(up?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'% · '+(it.sf.merit||'')};
+      if(!tipS) tipS={t:it.sf.name+' '+it.sf.cn+' 발견',
+        d:(it.part==='color' ? ('색 배율 ×'+r1(v.colorPart)+' 에 합산') : ((up?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'% · '+(it.sf.merit||'')))};
     }
   });
   var tipSyn=null;
@@ -3400,9 +3433,11 @@ function appraise(){
   /* 표 */
   var concPct2 = CONC_PCT[st.depth.mult]||70;
   var concF2 = concPct2<=70 ? (0.30+0.70*concPct2/70) : (1-0.30*(concPct2-70)/30);
-  var colText = (st.color.key==='none' ? '무색' : st.color.name+' '+st.color.cn)
-    + (st.color2 ? ' + '+st.color2.name+' '+st.color2.cn : '')
-    + (v.cRaw && v.cRaw!==(st.color.key==='none'?0:st.color.mult) ? ' + 표면색' : '');
+  var colPartsTxt=[];
+  if(st.color.key!=='none') colPartsTxt.push(st.color.name+' '+st.color.cn);
+  (v.colorSurf||[]).forEach(function(cs){ colPartsTxt.push(cs.sf.name+' '+cs.co.name+' '+cs.co.cn); });
+  if(st.color2) colPartsTxt.push(st.color2.name+' '+st.color2.cn);
+  var colText = colPartsTxt.length ? colPartsTxt.join(' + ') : '무색';
   var rows=[];
   rows.push(['기본가', BASE_PER_G+'원/g × '+fmtWeight(st.weight)+' · '+st.L+'×'+st.Wd+'×'+st.T+'mm', won(v.base)]);
   rows.push(['종 種 種水', st.variety.name+' '+st.variety.cn
@@ -3410,14 +3445,11 @@ function appraise(){
       +' · 산지 ×'+st.origin.mult.toFixed(2),
       '×'+st.variety.mult]);
   rows.push(['품질 質', st.rawQ.name+' '+st.rawQ.cn+' · 등급 '+st.rawQ.grade+'/5 (1=50% / 5=100%)', '×'+r1(qFactor(st.rawQ.grade))]);
-  if(st.color.key!=='none' || (v.cRaw||0)>0){
-    rows.push(['농도 濃', '색 농도 '+concPct2+'%', '×'+Math.round(concF2*100)+'%']);
-    rows.push(['노출 露', '색 노출량 '+Math.round(v.cFrac*100)+'%', '×'+Math.round(v.expoF*100)+'%']);
-  }
+  var hasColorRow = (st.color.key!=='none' || (v.colorSurf&&v.colorSurf.length) || (v.cRaw||0)>0);
   rows.push(['색 色', colText
-      +' · 노출 '+Math.round(v.cFrac*100)+'%'
-      +(v.cFrac<0.01?' (색 아직 미노출)':''),
-      (st.color.key==='none' && !(v.cRaw>0)) ? '—' : '+'+Math.round((v.cNorm-1)*100)+'%']);
+      +' · 농도 '+concPct2+'% · 노출 '+Math.round(Math.max(v.cFrac,v.surfVis||0)*100)+'%'
+      +(st.color.key==='none' && (v.colorSurf||[]).length ? ' (표피 표면색)' : (v.cFrac<0.01?' (색 아직 미노출)':'')),
+      hasColorRow ? '×'+r1(v.colorPart) : '—']);
   if(v.synBonus>0){
     rows.push(['상승 중첩 보너스', '색·표면 '+v.upN+'종 중첩',
         '+'+Math.round(v.synBonus*100)+'%']);
@@ -3429,6 +3461,7 @@ function appraise(){
   }
   if(v.sandPen>0) rows.push(['불순물', '있음', '-'+Math.round(v.sandPen*100)+'%']);
   v.surfList.forEach(function(it){
+    if(it.part==='color') return;
     if(it.frac<0.05) return;
     rows.push([it.sf.name+' '+it.sf.cn,
       '표면 명칭 · '+it.sf.extra+' · 확인 '+Math.round(it.frac*100)+'%',
@@ -3447,7 +3480,7 @@ function appraise(){
   rows.forEach(function(r){
     html+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
   });
-  html+='<tr class="tot"><td>감정가</td><td>기본가 × 種 × 색 × 품질 − 하자</td><td>'+won(v.paid)+'</td></tr>';
+  html+='<tr class="tot"><td>감정가</td><td>기본가 × 種 × 색(농도·노출) × 품질 − 하자</td><td>'+won(v.paid)+'</td></tr>';
   $('rTable').innerHTML=html;
 
   $('rPrice').textContent=won(st.price);
@@ -3539,11 +3572,11 @@ function keepToColl(rec){
   afterDeal();
 }
 var KDATA=[
-  [87.4, 9.8, 2.5, 0.3, 0.1, 0.0, 0.0, 0.0],
-  [68.5,20.8, 8.1, 1.6, 0.9, 0.1, 0.0, 0.0],
-  [48.3,25.3,15.0, 8.0, 2.3, 0.8, 0.3, 0.1],
-  [26.3,24.1,21.7,15.3, 8.7, 3.5, 0.3, 0.2],
-  [ 6.8,13.0,18.3,24.8,20.3,10.4, 5.6, 0.8]
+  [77.0,16.0, 5.2, 1.3, 0.3, 0.1, 0.0, 0.0],
+  [59.0,22.5,11.5, 4.9, 1.5, 0.5, 0.1, 0.0],
+  [38.0,24.0,18.5,12.3, 4.8, 2.0, 0.4, 0.1],
+  [17.0,18.0,20.0,21.0,14.0, 7.1, 2.4, 0.5],
+  [ 0.0, 5.9,15.8,28.7,27.7,14.8, 5.6, 1.4]
 ];
 var KNAME=['두종','나종','세나종','나화종','나빙종','정빙종','고빙종','유리종'];
 var KCOL=['#8d9a8f','#5f8f70','#3f8a5f','#2c8355','#1d7a4d','#136b46','#0c5a3c','#f0c14b'];
