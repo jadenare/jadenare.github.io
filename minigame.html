@@ -1140,7 +1140,7 @@ var COLORS = [
   {key:'yellow',  name:'황비',  cn:'黃翡',  mult:30, w:13, stops:['#3a2604','#96660f','#e8b53c','#ffe58a']},
   {key:'red',     name:'홍비',  cn:'紅翡',  mult:30, w:10, stops:['#3d0b10','#94191f','#d94a34','#ff9a7a']},
   {key:'lavender',name:'자라란',cn:'紫羅蘭',mult:30, w:11, stops:['#2a1748','#5b3a9e','#9670dd','#e6c8ff']},
-  {key:'sky',     name:'천공남',cn:'天空藍',mult:30, w:9,  stops:['#0b3a52','#1b86a8','#45cfe0','#cff8ff']},
+  {key:'sky',     name:'천공남',cn:'天空藍',mult:30, w:9,  stops:['#0a2a56','#1a5fa8','#4a9fe0','#cfe9ff']},
   {key:'blue',    name:'남수',  cn:'藍水',  mult:18, w:0,  stops:['#0c3242','#1a6b86','#3fb6cf','#b8f2ff']},
   {key:'nan',     name:'남청',  cn:'南青',  mult:18, w:15, stops:['#10283c','#2b5b82','#5f9dc4','#c6e4f5']},
   {key:'wuji',    name:'오계',  cn:'烏雞',  mult:18, w:13, stops:['#07090b','#1f2429','#3f484f','#a2adb5']},
@@ -1153,11 +1153,11 @@ var PRICE_K2 = 5.5;        /* 매입가 = 기본가 × 10 기준에서 기대값
 var PIAOHUA_ADD = 25;     /* 표화 飄花 = 색 배율 가산 */
 /* 확률표 : 원석 값 구간 → 種 분포 (값이 비쌀수록 상위 種 확률↑) */
 var TIER_W = [
-  [77.0,16.0, 5.20, 1.30, 0.35, 0.125, 0.000, 0.000], /* 0 시세 1배 : 1·2배의 중간 */
-  [59.0,22.5,11.50, 4.85, 1.55, 0.500, 0.075, 0.025], /* 1 시세 2배 : 2·3배의 중간 */
-  [38.0,24.0,18.50,12.25, 4.75, 2.000, 0.425, 0.075], /* 2 시세 3배 : 3·4배의 중간 */
-  [17.0,18.0,20.00,21.00,14.00, 7.100, 2.350, 0.550], /* 3 시세 4배 : 4·5배의 중간 */
-  [ 0.0, 6.0,16.00,29.00,28.00,14.900, 5.650, 1.450]  /* 4 시세 5배 : 상향 추세 연장 */
+  [84.0,12.8, 2.70, 0.40, 0.070, 0.015, 0.000, 0.000],
+  [70.0,19.5, 8.00, 2.10, 0.450, 0.070, 0.010, 0.000],
+  [52.0,24.0,14.00, 7.00, 2.200, 0.560, 0.080, 0.010],
+  [32.0,22.0,19.00,14.00, 7.500, 3.000, 0.700, 0.120],
+  [12.0,15.0,19.00,22.00,17.000, 9.500, 3.500, 0.900]
 ];
 var TIER_NAME = ['시세 1배','시세 2배','시세 3배','시세 4배','시세 5배'];
 /* index.html과 동일한 種 원배율(種: 1/5/10/25/50/125/500/1000)의 구간 기대값 */
@@ -1224,9 +1224,9 @@ function depthTitle(st){ return (st && st.depth && st.depth.mult===1.0) ? '임�
 
 var CRACKS = [
   {key:'none', name:'없음', cn:'無', mult:1.0, w:100, lines:0},
-  {key:'s',    name:'소렬', cn:'小裂',mult:0.82, w:42, lines:3},
-  {key:'m',    name:'중렬', cn:'中裂',mult:0.60, w:30, lines:6},
-  {key:'l',    name:'대렬', cn:'大裂',mult:0.38, w:15, lines:12}
+  {key:'s',    name:'소렬', cn:'小裂',mult:0.76, w:42, lines:3},
+  {key:'m',    name:'중렬', cn:'中裂',mult:0.50, w:30, lines:6},
+  {key:'l',    name:'대렬', cn:'大裂',mult:0.30, w:15, lines:12}
 ];
 
 var COTTONS = [
@@ -1853,7 +1853,7 @@ function paintJade(shape, stone, w, masks){
       if(sm.piaohua && sm.piaohua[i]>0.05){
         /* 飄花 : 남색 계열 색근이 꽃잎처럼 박힌 형태(상승) */
         var pw=Math.min(1,sm.piaohua[i]*1.7)*0.88;
-        var pv=ramp(NAVY,0.30+hash2(x,y,seed+1201)*0.55);
+        var pv=ramp([[122,166,178],[176,212,220],[228,246,248]],0.30+hash2(x,y,seed+1201)*0.55);
         var pd=hash2(x,y,seed+1203);
         if(pd>0.82){ pv=[pv[0]*0.55,pv[1]*0.55,pv[2]*0.55]; }
         else if(pd<0.12){ pv=[Math.min(255,pv[0]+46),Math.min(255,pv[1]+52),Math.min(255,pv[2]+62)]; }
@@ -2191,9 +2191,8 @@ function paintJadeSprite(shape, stone, w, masks){
       r=gy+(r-gy)*1.55; g=gy+(g-gy)*1.55; b=gy+(b-gy)*1.55;
       if(key!=='none'){
         var st3=stone.color.stops[Math.floor(stone.color.stops.length/2)];
-        var ta=(0.28+Math.min(0.14,stone.depth.mult*0.05))*a;
-        var kr=(st3[0]/255)*1.45, kg=(st3[1]/255)*1.45, kb=(st3[2]/255)*1.45;
-        r=r*((1-ta)+ta*kr); g=g*((1-ta)+ta*kg); b=b*((1-ta)+ta*kb);
+        var ta=(0.55+Math.min(0.28,stone.depth.mult*0.075))*a;
+        r=r*(1-ta)+st3[0]*ta; g=g*(1-ta)+st3[1]*ta; b=b*(1-ta)+st3[2]*ta;
       }
     }
     if(a>0.16&&a<0.62){ r*=0.85; g*=0.85; b*=0.83; }
@@ -2201,8 +2200,8 @@ function paintJadeSprite(shape, stone, w, masks){
     var smx=masks.surf||{};
     var smf=smx.piaohua?smx.piaohua[i]:0;
     if(smf>0.05){
-      var pw=Math.min(1,smf*1.7)*0.80, pvv=[26,58,92], pd2=((i*2654435761)>>>8)%100/100;
-      if(pd2>0.82) pvv=[14,32,52]; else if(pd2<0.12) pvv=[72,116,158];
+      var pw=Math.min(1,smf*1.7)*0.80, pvv=[150,188,198], pd2=((i*2654435761)>>>8)%100/100;
+      if(pd2>0.82) pvv=[112,150,164]; else if(pd2<0.12) pvv=[230,250,252];
       r=r*(1-pw)+pvv[0]*pw; g=g*(1-pw)+pvv[1]*pw; b=b*(1-pw)+pvv[2]*pw;
     }
     var fmf=smx.feijin?smx.feijin[i]:0;
@@ -2249,6 +2248,19 @@ function paintJadeSprite(shape, stone, w, masks){
     var t=(i/w-y0)/Math.max(1,(y1-y0)), f=(1-0.40*Math.pow(1-t,2.4)+0.16*Math.pow(t,2.6))*(1+lum);
     r*=f; g*=f; b*=f;
     dd[i*4]=r; dd[i*4+1]=g; dd[i*4+2]=b;
+  }
+  /* 색 기운 재강조 : 種 투명도·명도 보정으로 탈색된 색을 되살린다 */
+  if(key!=='none' && masks.color){
+    var cs2=stone.color.stops, cc2=cs2[Math.min(2,cs2.length-1)];
+    for(var q2=0;q2<w*w;q2++){
+      if(!shape.mask[q2]) continue;
+      var mc2=masks.color[q2];
+      if(mc2<0.45) continue;
+      var wq=Math.min(1,(mc2-0.42)*2.0)*0.62;
+      dd[q2*4]  = dd[q2*4]  *(1-wq)+cc2[0]*wq;
+      dd[q2*4+1]= dd[q2*4+1]*(1-wq)+cc2[1]*wq;
+      dd[q2*4+2]= dd[q2*4+2]*(1-wq)+cc2[2]*wq;
+    }
   }
   ca.putImageData(A,0,0);
   /* 石紋 : 아주 흐린 회백색 실금(감가 없음) */
@@ -2472,9 +2484,9 @@ function makeStone(forceCheap, forceSeed, forceTier){
 
 
   /* --- 색 --- */
-  var colChance = (forceCheap?0.176:0.288)
-    + (signs.indexOf('songhua')>=0?0.30:0)
-    + (signs.indexOf('mangdai')>=0?0.14:0)
+  var colChance =  (forceCheap?0.052:0.098)
+    + (signs.indexOf('songhua')>=0?0.100:0)
+    + (signs.indexOf('mangdai')>=0?0.045:0)
     ;
   var hasColor = rng()<colChance;
   var color = hasColor
@@ -2482,7 +2494,7 @@ function makeStone(forceCheap, forceSeed, forceTier){
     : NOCOLOR;
   /* 2차 색 : 10% 확률로 두 색이 동시 출현 */
   var color2 = null;
-  if(hasColor && rng()<0.10){
+  if(hasColor && rng()<0.05){
     color2 = wpick(COLORS,rng,function(c){return (c.key===color.key)?0:(c.w*((ck.colorBias&&ck.colorBias[c.key])||1));});
   }
   var cov=0;
@@ -2747,7 +2759,7 @@ function evalStone(st, s){
   /* 하자 : 노출된 만큼 감가(내부 기준) */
   var cExp  = Math.min(1,(s.crack/Math.max(1,st.stats.crackPx)));
   /* 크랙 감가 : 노출된 크랙 픽셀 비율에 정비례 (기본 잠재 리스크 12%) */
-  var crackPen = st.crack.mult<1 ? Math.min(0.95,(1-st.crack.mult)*2.2*(0.12+0.88*cExp)) : 0;
+  var crackPen = st.crack.mult<1 ? Math.min(0.95,(1-st.crack.mult)*(0.30+0.70*Math.min(1,cExp))) : 0;
   var cottonPen = 0;   /* 面뭉침 제거 */
   var sandPen = st.sand.mult<1 ? (1-st.sand.mult)*1.45*Math.min(1, revFrac*2.2) : 0;
 
@@ -3326,7 +3338,7 @@ function refreshStats(force){
     v.surfList.forEach(function(it){
       if(it.frac<0.10) return;
       if(it.part==='color'){
-        htm+='<span class="chip g">'+depthTitle(G.stone)+(it.cname||'')+' <b>'+(it.ccn||'')+'</b> 색 배율</span>';
+        htm+='<span class="chip g">'+(it.sf.name||'')+' <b>'+(it.sf.cn||'')+'</b> 색 배율 ×'+r1(it.applied)+'</span>';
         return;
       }
       var cls=it.sf.mult>=1?'g':'w';
@@ -3339,7 +3351,7 @@ function refreshStats(force){
 
   /* 하자 안내 : 크랙/면뭉침/불순물/표피 하자 발견 시 즉시 표시 */
   var hz=[], hzNew=null;
-  if(pRev>=2 && v.colorPrem>0.01){
+  if(pRev>=2 && v.colorPrem>0.01 && G.stone.color && G.stone.color.key!=='none'){
     hz.push('색 色 <b>+'+Math.round(v.colorPrem*100)+'%</b>');
   }
   if(pRev>=2){
@@ -3393,7 +3405,7 @@ function refreshStats(force){
       G.found[key]=true;
       var up=it.applied>=1;
       if(!tipS) tipS=(it.part==='color')
-        ? {t:'색 色 발견', d:depthTitle(G.stone)+(it.cname||'')+' '+(it.ccn||'')+' · 색 배율 ×'+r1(v.colorPart)}
+        ? {t:it.sf.name+' '+(it.sf.cn||'')+' 발견', d:'색 배율 ×'+r1(v.colorPart)+' · '+(it.sf.merit||'')}
         : {t:it.sf.name+' '+it.sf.cn+' 발견', d:(up?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'% · '+(it.sf.merit||'')};
     }
   });
@@ -3718,11 +3730,11 @@ function keepToColl(rec){
   afterDeal();
 }
 var KDATA=[
-  [77.0,16.0, 5.2, 1.3, 0.3, 0.1, 0.0, 0.0],
-  [59.0,22.5,11.5, 4.9, 1.5, 0.5, 0.1, 0.0],
-  [38.0,24.0,18.5,12.3, 4.8, 2.0, 0.4, 0.1],
-  [17.0,18.0,20.0,21.0,14.0, 7.1, 2.4, 0.5],
-  [ 0.0, 5.9,15.8,28.7,27.7,14.8, 5.6, 1.4]
+  [84.0,12.8, 2.7, 0.4, 0.1, 0.0, 0.0, 0.0],
+  [70.0,19.5, 8.0, 2.1, 0.5, 0.1, 0.0, 0.0],
+  [52.0,24.0,14.0, 7.0, 2.2, 0.6, 0.1, 0.0],
+  [32.0,22.0,19.0,14.0, 7.5, 3.0, 0.7, 0.1],
+  [12.0,15.0,19.0,22.0,17.0, 9.5, 3.5, 0.9]
 ];
 var KNAME=['두종','나종','세나종','나화종','나빙종','정빙종','고빙종','유리종'];
 var KCOL=['#8d9a8f','#5f8f70','#3f8a5f','#2c8355','#1d7a4d','#136b46','#0c5a3c','#f0c14b'];
