@@ -494,8 +494,10 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
 #v-open .stage{flex:1;min-height:0;margin:0;padding:4px;border-radius:14px;
   display:flex;align-items:center;justify-content:center}
 #v-open .stage .hint{position:absolute;left:0;right:0;bottom:11px;text-align:center;
-  font-size:10px;color:#9b9f92;letter-spacing:.06em;pointer-events:none;transition:opacity .3s}
+  font-size:10px;color:#9b9f92;letter-spacing:.06em;pointer-events:none;transition:opacity .3s;
+  z-index:95}
 #v-open .stage .hint.off{opacity:0}
+#v-open #fx{position:absolute;pointer-events:none;image-rendering:pixelated;z-index:40}
 #mag{position:fixed;width:236px;height:236px;border-radius:50%;pointer-events:none;
   box-shadow:0 0 0 2px rgba(250,255,248,.85),0 6px 22px rgba(0,0,0,.35);z-index:60;
   display:none;image-rendering:pixelated}
@@ -744,7 +746,7 @@ body.home-mode{background-color:#080d0b;background-attachment:fixed;background-s
         <li><span class="n">1</span><div><b>산지(場口)</b> — 자본에 맞는 원석만 전시</div></li>
         <li><span class="n">2</span><div><b>표피(皮殼)</b> — 겉단서로 판단, 속은 보장 없음</div></li>
         <li><span class="n">3</span><div><b>개창(開窗)</b> — 문질러 깎고 범위 조절</div></li>
-        <li><span class="n">4</span><div><b>감정</b> — 5%만 열어도 감정서 발급</div></li>
+        <li><span class="n">4</span><div><b>감정</b> — 개창 30%부터 감정서 발급 (더 열면 감가)</div></li>
         <li><span class="n">5</span><div><b>판매 / 소장</b> — 팔면 자본, 소장은 소장함</div></li>
       </ul>
     </div>
@@ -802,7 +804,7 @@ body.home-mode{background-color:#080d0b;background-attachment:fixed;background-s
     <div class="onote" id="oNote"></div>
   </div>
 
-  <div class="stage" id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">손가락으로 문질러 표피를 벗기세요</div></div>
+  <div class="stage" id="stage"><canvas id="cv"></canvas><canvas id="fx" width="192" height="192"></canvas><div class="hint" id="hint">손가락으로 문질러 표피를 벗기세요</div></div>
 
   <div class="tools" id="toolsBar" style="display:none">
     <span class="lb">조각기</span>
@@ -1006,7 +1008,7 @@ var CHANG = [
     colorBias:{yellow:3.4,red:2.4,green:1.15},
     crack:0.55, depth:0.95, size:[34,50],
     sign:{songhua:0.25,mangdai:0.10,tuosha:0.10},
-    surf:{piaohua:0.30,feijin:0.34,shuimo:0.04,xianhua:0.10,jinsi:0.06},
+    surf:{piaohua:0.30,feijin:0.34,shuimo:0.04,jinsi:0.06},
     note:'표피가 얇고 안개층이 두꺼운 물석. 황비나 홍비가 나오면 값이 크게 오른다.' },
 
   { key:'hpakan', qi:0.52, name:'파간', cn:'帕敢', w:13,
@@ -1015,7 +1017,7 @@ var CHANG = [
     colorBias:{green:1.7,youqing:1.4,nan:1.1},
     crack:0.70, depth:1.15, size:[38,56],
     sign:{songhua:0.55,mangdai:0.32,tuosha:0.10},
-    surf:{piaohua:0.34,feijin:0.22,shuimo:0.06,xianhua:0.22,jinsi:0.10},
+    surf:{piaohua:0.34,feijin:0.22,shuimo:0.06,jinsi:0.10},
     note:'오래된 장구. 송화나 망대가 있으면 바탕 물과 색이 함께 좋아진다.' },
 
   { key:'moxisha', qi:0.64, name:'모시사', cn:'莫西沙', w:13,
@@ -1024,7 +1026,7 @@ var CHANG = [
     colorBias:{green:1.0,youqing:0.8,nan:1.2},
     crack:0.40, depth:1.0, size:[32,48],
     sign:{songhua:0.14,mangdai:0.08,tuosha:0.38},
-    surf:{piaohua:0.12,feijin:0.06,shuimo:0.14,xianhua:0.08,jinsi:0.16},
+    surf:{piaohua:0.12,feijin:0.06,shuimo:0.14,jinsi:0.16},
     note:'종과 물의 왕. 표피가 단단하고 탈사가 보이면 빙종 이상을 기대한다.' },
 
   { key:'muna', qi:0.58, name:'무나', cn:'木那', w:12,
@@ -1033,7 +1035,7 @@ var CHANG = [
     colorBias:{green:1.3,lavender:1.2,yellow:1.1},
     crack:0.35, depth:1.05, size:[33,49],
     sign:{songhua:0.30,mangdai:0.16,tuosha:0.22},
-    surf:{piaohua:0.26,feijin:0.08,shuimo:0.10,xianhua:0.12,jinsi:0.12},
+    surf:{piaohua:0.26,feijin:0.08,shuimo:0.10,jinsi:0.12},
     note:'점상면(설화면)이 특징. 균열이 적고 종이 고르다.' },
 
   { key:'huika', qi:0.38, name:'후이카', cn:'會卡', w:12,
@@ -1042,7 +1044,7 @@ var CHANG = [
     colorBias:{green:1.5,youqing:1.2,nan:1.0},
     crack:1.35, depth:1.10, size:[34,52],
     sign:{songhua:0.32,mangdai:0.10,tuosha:0.16},
-    surf:{piaohua:0.30,feijin:0.10,shuimo:0.10,xianhua:0.20,jinsi:0.10},
+    surf:{piaohua:0.30,feijin:0.10,shuimo:0.10,jinsi:0.10},
     note:'표피가 매우 얇아 조명을 비추면 속이 보인다. 그만큼 균열이 많다.' },
 
   { key:'hujang', qi:0.46, name:'후장', cn:'后江', w:11,
@@ -1051,7 +1053,7 @@ var CHANG = [
     colorBias:{green:1.6,yellow:0.9,lavender:0.8},
     crack:0.55, depth:1.25, size:[24,36],
     sign:{songhua:0.38,mangdai:0.12,tuosha:0.12},
-    surf:{piaohua:0.40,feijin:0.10,shuimo:0.06,xianhua:0.10,jinsi:0.18},
+    surf:{piaohua:0.40,feijin:0.10,shuimo:0.06,jinsi:0.18},
     note:'작은 물석. 광택 연마 후 색이 진해지는 번색이 있다.' },
 
   { key:'mowanji', qi:0.42, name:'모완지', cn:'莫灣基', w:11,
@@ -1060,7 +1062,7 @@ var CHANG = [
     colorBias:{green:1.8,youqing:1.5,wuji:1.4,nan:0.8},
     crack:0.85, depth:1.20, size:[36,54],
     sign:{songhua:0.46,mangdai:0.36,tuosha:0.10},
-    surf:{piaohua:0.36,feijin:0.14,shuimo:0.22,xianhua:0.24,jinsi:0.12},
+    surf:{piaohua:0.36,feijin:0.14,shuimo:0.22,jinsi:0.12},
     note:'오흑 기름 표피. 검은 표피에 흰 점이 박혀 있고, 망대와 송화가 나오면 고록.' },
 
   { key:'nanqi', qi:0.32, name:'난치', cn:'南齊', w:10,
@@ -1069,7 +1071,7 @@ var CHANG = [
     colorBias:{green:1.4,lavender:1.3,yellow:1.2},
     crack:0.60, depth:1.20, size:[26,40],
     sign:{songhua:0.36,mangdai:0.14,tuosha:0.12},
-    surf:{piaohua:0.34,feijin:0.10,shuimo:0.08,xianhua:0.12,jinsi:0.14},
+    surf:{piaohua:0.34,feijin:0.10,shuimo:0.08,jinsi:0.14},
     note:'작은 장. 색이 세 번 뒤집힌다고 해서 번색으로 유명하다.' }
 ];
 
@@ -1169,6 +1171,7 @@ var RAWQ = [
   {name:'최상급', cn:'最上級',grade:5, w:2}
 ];
 function qFactor(g){ return 0.50 + (Math.max(1,Math.min(5,g))-1)*0.125; }  /* 1=50% … 5=100% */
+function depthTitle(st){ return (st && st.depth && st.depth.mult===1.0) ? '임페리얼 ' : ''; }  /* 농도 70% */
 
 var CRACKS = [
   {key:'none', name:'없음', cn:'無', mult:1.0, w:100, lines:0},
@@ -1186,9 +1189,6 @@ var SURFS = [
   { key:'piaohua', name:'표화', cn:'飄花', w:0, tint:'pale',
     desc:'표피 안쪽에서 꽃잎처럼 색이 올라온 무늬',
     merit:'선명한 색이면 가치 상승' },
-  { key:'xianhua', name:'선화', cn:'蘚花', w:0, tint:'moss',
-    desc:'이끼처럼 번진 짙은 녹색·흑색 얼룩',
-    merit:'부분 결점으로 보고 가격 하락' },
   { key:'feijin', name:'쇄금', cn:'碎金', w:0, tint:'gold',
     desc:'황갈색·적갈색 금빛 결정이 결정체로 흩어진 것',
     merit:'碎金은 가산 — 결정이 선명하면 크게 상승' },
@@ -1696,7 +1696,7 @@ function paintJade(shape, stone, w, masks){
   var img=ctx.createImageData(w,w), d=img.data;
   var seed=stone.seed, mat=stone.variety.mat, tr=stone.variety.mult;
   var col=stone.color.stops;
-  var cmix=0.86+Math.min(0.14,stone.depth.mult*0.06);   /* 색이 차지하는 영역의 진하기 */
+  var cmix=0.74+Math.min(0.26,stone.depth.mult*0.09);   /* 색이 차지하는 영역의 진하기(농도 비례) */
   var soft=Math.min(1,Math.log(tr+1)/7);
   var gold=[hex2rgb('#c08a24'),hex2rgb('#efd179'),hex2rgb('#d9a63c')];
   var inkA=hex2rgb('#4a5254'), inkB=hex2rgb('#2c3335');
@@ -1753,6 +1753,8 @@ function paintJade(shape, stone, w, masks){
           var e=vnoise(x,y,seed+883,w*0.024)*0.6+vnoise(x,y,seed+911,w*0.075)*0.4;
           var cl=0.34+base*0.30+grain*0.09+(flow-0.5)*0.07+hi*hi*0.20+e*0.10;
           if(cl<0.26)cl=0.26; if(cl>0.94)cl=0.94;
+          var dk=1-0.13*(stone.depth.mult-1);              /* 농도가 진할수록 색이 어둡고 짙다 */
+          cl=Math.max(0.18,Math.min(0.96,cl*dk));
           var cc=pxRamp(col,cl,x,y,seed+883,4);
           var m=Math.min(1,cw*2.6)*cmix;
           c=[c[0]*(1-m)+cc[0]*m, c[1]*(1-m)+cc[1]*m, c[2]*(1-m)+cc[2]*m];
@@ -1807,14 +1809,6 @@ function paintJade(shape, stone, w, masks){
         else if(pd<0.12){ pv=[Math.min(255,pv[0]+46),Math.min(255,pv[1]+52),Math.min(255,pv[2]+62)]; }
         c=[c[0]*(1-pw)+pv[0]*pw, c[1]*(1-pw)+pv[1]*pw, c[2]*(1-pw)+pv[2]*pw];
       }
-      if(sm.xianhua && sm.xianhua[i]>0.05){
-        /* 蘚花 : 짙은 녹색 큰 점(스프레드) — 감가 */
-        var xw=Math.min(1,sm.xianhua[i]*1.7)*0.86;
-        var xc=hash2(x,y,seed+1301)>0.45?mossA:mossB;
-        var xg=hash2(x,y,seed+1303);
-        if(xg>0.80){ xc=[xc[0]+10,xc[1]+14,xc[2]+10]; }
-        c=[c[0]*(1-xw)+xc[0]*xw, c[1]*(1-xw)+xc[1]*xw, c[2]*(1-xw)+xc[2]*xw];
-      }
       if(sm.feijin && sm.feijin[i]>0.3){
         var fw=0.50+0.35*hash2(x,y,seed+1401);
         var fc=gold[Math.floor(hash2(x,y,seed+1403)*3)];
@@ -1841,10 +1835,14 @@ function paintJade(shape, stone, w, masks){
         var kb=Math.min(1,(-wv-0.88)/0.12)*0.10;
         c=[c[0]*(1-kb),c[1]*(1-kb),c[2]*(1-kb)];
       }
-      /* 조형 음영 */
+      /* 조형 음영 : 상단 암부·하단 명부 면적 확대 */
       var L2=lamp(nx,ny);
       var shade2=0.76+0.48*L2;
-      c=[c[0]*shade2, c[1]*shade2, c[2]*shade2];
+      var topD=Math.max(0,Math.min(1,(0.06-ny)/0.55));
+      var botB=Math.max(0,Math.min(1,(ny+0.02)/0.55));
+      shade2*=(1-0.30*topD);
+      var bMul=1+0.17*botB;
+      c=[c[0]*shade2*bMul, c[1]*shade2*bMul, c[2]*shade2*bMul];
       /* 젖은 옥 광택 : 사선 하이라이트 조각 */
       if(ti>0.25){
         var wsh=Math.sin((x+y*1.6)*0.20+vnoise(x,y,seed+1911,w*0.05)*2.0);
@@ -2156,11 +2154,6 @@ function paintJadeSprite(shape, stone, w, masks){
       var pw=Math.min(1,smf*1.7)*0.80, pvv=[26,58,92], pd2=((i*2654435761)>>>8)%100/100;
       if(pd2>0.82) pvv=[14,32,52]; else if(pd2<0.12) pvv=[72,116,158];
       r=r*(1-pw)+pvv[0]*pw; g=g*(1-pw)+pvv[1]*pw; b=b*(1-pw)+pvv[2]*pw;
-    }
-    var xmf=smx.xianhua?smx.xianhua[i]:0;
-    if(xmf>0.05){
-      var xw=Math.min(1,xmf*1.7)*0.85, xv=(((i*40503)>>>6)%100/100>0.45)?[34,73,47]:[15,36,23];
-      r=r*(1-xw)+xv[0]*xw; g=g*(1-xw)+xv[1]*xw; b=b*(1-xw)+xv[2]*xw;
     }
     var fmf=smx.feijin?smx.feijin[i]:0;
     if(fmf>0.3){
@@ -2482,7 +2475,7 @@ function makeStone(forceCheap, forceSeed, forceTier){
   var posRolled=0;
   cand.forEach(function(sf){
     var base=(sp[sf.key]||0.06)*(forceCheap?0.5:1);
-    var isPos = sf.key!=='xianhua';
+    var isPos = true;
     var pr=base;
     if(isPos){
       pr*=0.62;                             /* 상승 표면명칭 등장률 하향 */
@@ -2496,7 +2489,6 @@ function makeStone(forceCheap, forceSeed, forceTier){
   for(var i2=0;i2<rolled.length && surf.length<2;i2++){
     var sf=rolled[i2], mult=1, extra='';
     if(sf.key==='piaohua'){ mult=1.16+rng()*0.26; extra='色근 선명'; }
-    else if(sf.key==='xianhua'){ mult=0.42+rng()*0.18; extra='짙게 번짐'; }
     else if(sf.key==='feijin'){
       var uni=rng();
       if(uni<0.60){ mult=1.18+rng()*0.24; extra='결정 선명·고름'; }
@@ -2601,10 +2593,6 @@ function buildStoneData(stone){
       fillBlobs(m, shape, W, rng, Math.round(shape.count*(0.10+rng()*0.10)), 3,6, 0.05,0.13);
       gateMask(m,shape,W,stone.seed+2101,0.55);
       masks.surf[sf.key]=blurMask(m,shape,1,W);
-    } else if(sf.key==='xianhua'){
-      fillBlobs(m, shape, W, rng, Math.round(shape.count*(0.06+rng()*0.07)), 6,12, 0.055,0.115);
-      gateMask(m,shape,W,stone.seed+2201,0.8);
-      masks.surf[sf.key]=blurMask(m,shape,2,W);
     } else if(sf.key==='feijin'){
       fillBlobs(m, shape, W, rng, Math.round(shape.count*(0.03+rng()*0.05)), 4,9, 0.02,0.05);
       masks.surf[sf.key]=m;
@@ -2679,7 +2667,7 @@ function evalStone(st, s){
   var hasSurfColor = (st.surf||[]).some(function(sf){ return !!SURF_AS_COLOR[sf.key]; });
   var cAmtEff = Math.max(cAmt, surfVis*0.30);
   var expoF = (hasColor0 || hasSurfColor) ? (0.08+0.92*Math.pow(cAmtEff,0.75)) : 1.0;
-  var SURF_COLOR = {shuimo:18, xianhua:-15};      /* 색이 아닌 표면 명칭만 가산 */
+  var SURF_COLOR = {shuimo:18};                     /* 색이 아닌 표면 명칭만 가산 */
   var surfAdd = 0;
   (st.surf||[]).forEach(function(sf){ if(SURF_COLOR[sf.key]) surfAdd += SURF_COLOR[sf.key]; });
   var colorOn = st.color.key!=='none';
@@ -2709,7 +2697,7 @@ function evalStone(st, s){
   /* 하자 : 노출된 만큼 감가(내부 기준) */
   var cExp  = Math.min(1,(s.crack/Math.max(1,st.stats.crackPx)));
   /* 크랙 감가 : 노출된 크랙 픽셀 비율에 정비례 (기본 잠재 리스크 12%) */
-  var crackPen = st.crack.mult<1 ? Math.min(0.80,(1-st.crack.mult)*1.9*(0.12+0.88*cExp)) : 0;
+  var crackPen = st.crack.mult<1 ? Math.min(0.95,(1-st.crack.mult)*2.2*(0.12+0.88*cExp)) : 0;
   var cottonPen = 0;   /* 面뭉침 제거 */
   var sandPen = st.sand.mult<1 ? (1-st.sand.mult)*1.45*Math.min(1, revFrac*2.2) : 0;
 
@@ -2755,10 +2743,10 @@ function evalStone(st, s){
   });
   var synBonus = upN>=3 ? 0.32 : (upN===2 ? 0.15 : 0);
 
-  /* 種 70%는 개창 즉시 확정, 나머지 30%는 개창률만큼 보완 */
+  /* 개창률 30% = 기준 확정. 보완 없음. 30% 초과분은 총 30%까지 감가 */
   var matVal = base*matEff;
-  var matCredit = revFrac>=0.70 ? 1.0
-      : (revFrac<=0.30 ? 0.50 : 0.50+0.50*(revFrac-0.30)/0.40);
+  var matCredit = revFrac<=0.30 ? 1.0
+      : Math.max(0.70, 1.0 - 0.30*(revFrac-0.30)/0.70);
 
   var core = matVal*matCredit;                       /* 種·색·품질 기준값 */
   var floorVal = core*0.10;                          /* 보험 : 최소 10% 보상 */
@@ -2902,6 +2890,17 @@ function fitStage(){
   var side=Math.max(120, Math.min(w, h));
   cv.style.width=side+'px';
   cv.style.height=side+'px';
+  fitFx();
+}
+function fitFx(){
+  var st=$('stage'), cv=$('cv'), fx=$('fx');
+  if(!st||!cv||!fx) return;
+  var a=cv.getBoundingClientRect(), b=st.getBoundingClientRect();
+  fx.width=W; fx.height=W;
+  fx.style.left=(a.left-b.left)+'px';
+  fx.style.top=(a.top-b.top)+'px';
+  fx.style.width=a.width+'px';
+  fx.style.height=a.height+'px';
 }
 function syncHdr(){
   var h=document.querySelector('.hdr');
@@ -3044,12 +3043,13 @@ function openGrind(st){
   redrawStone();
 
   G.brush=3; setBrush(3);
+  fxReset(); G.fxPal=null; fitFx();
 
   syncHdr();
   fitStage();
   refreshStats(true);
   $('btnAppraise').disabled=true;
-  $('btnAppraise').textContent='조금 더 깎아야';
+  $('btnAppraise').textContent='30% 이상 깎아야';
   $('liveVal').textContent='—';
   $('oNote').title = $('oNote').textContent;
 
@@ -3058,11 +3058,73 @@ function openGrind(st){
   }
 }
 
+/* ===== 개창 파편 이펙트 ===== */
+var FX={p:[],raf:0,t:0};
+function fxReset(){
+  FX.p.length=0;
+  if(FX.raf){ cancelAnimationFrame(FX.raf); FX.raf=0; }
+  var fx=$('fx'); if(fx){ try{ fx.getContext('2d').clearRect(0,0,fx.width,fx.height); }catch(e){} }
+}
+function chipPalette(st){
+  if(G && G.fxPal) return G.fxPal;
+  var p=['rgb(58,54,46)','rgb(88,82,68)','rgb(126,118,100)','rgb(168,160,138)','rgb(206,198,176)'];
+  (st.chang.skin||[]).forEach(function(c){ p.push('rgb('+Math.round(c[0]*0.82)+','+Math.round(c[1]*0.82)+','+Math.round(c[2]*0.82)+')'); });
+  if(st.color && st.color.key && st.color.key!=='none'){
+    var s2=st.color.stops[Math.min(2,st.color.stops.length-1)];
+    p.push('rgb('+s2[0]+','+s2[1]+','+s2[2]+')');
+  }
+  if(G) G.fxPal=p;
+  return p;
+}
+function fxSpawn(x,y,n,cols){
+  var fx=$('fx'); if(!fx||!n) return;
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2, sp=34+Math.random()*86;
+    var r0=2+Math.random()*5;
+    FX.p.push({x:x+Math.cos(a)*r0, y:y+Math.sin(a)*r0,
+      vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-30,
+      life:0.55+Math.random()*0.45, t:0,
+      s:(Math.random()<0.22?4:(Math.random()<0.45?3:2)),
+      c:cols[(Math.random()*cols.length)|0],
+      sh:'rgba(18,20,16,0.55)', hi:'rgba(240,238,224,0.75)'});
+  }
+  if(FX.p.length>220) FX.p.splice(0,FX.p.length-220);
+  if(!FX.raf){ FX.t=performance.now(); FX.raf=requestAnimationFrame(fxTick); }
+}
+function fxTick(now){
+  var fx=$('fx'); if(!fx){ FX.raf=0; return; }
+  var ctx=fx.getContext('2d');
+  var dt=Math.min(0.05,(now-(FX.t||now))/1000); FX.t=now;
+  ctx.clearRect(0,0,fx.width,fx.height);
+  var arr=FX.p, n=0;
+  for(var i=0;i<arr.length;i++){
+    var p=arr[i]; p.t+=dt;
+    if(p.t>=p.life) continue;
+    p.vy+=135*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=0.975;
+    var k=1-p.t/p.life;
+    var px=Math.round(p.x), py=Math.round(p.y), sz=p.s;
+    ctx.globalAlpha=Math.min(1,k*1.6);
+    ctx.fillStyle=p.sh;
+    ctx.fillRect(px,py,sz,sz);
+    ctx.fillStyle=p.c;
+    ctx.fillRect(px,py,sz-1,sz-1);
+    if(sz>=3){
+      ctx.globalAlpha=Math.min(1,k*1.6)*0.85;
+      ctx.fillStyle=p.hi;
+      ctx.fillRect(px,py,1,1);
+    }
+    arr[n++]=p;
+  }
+  arr.length=n; ctx.globalAlpha=1;
+  if(n) FX.raf=requestAnimationFrame(fxTick); else FX.raf=0;
+}
+
 /* 깎기 : 皮殼을 지우고 그 자리에 玉肉을 채운다 */
 function carve(cx,cy,r,noDraw){
   var g=G, sh=g.stone.shape;
   cx=Math.round(cx); cy=Math.round(cy); r=Math.max(1,Math.round(r));
   var seed=g.stone.seed+777;
+  var revPrev=g.revN;
   var y0=Math.max(0,cy-r-2), y1=Math.min(W-1,cy+r+2);
   for(var y=y0;y<=y1;y++){
     var dy=y-cy, span=r+2;
@@ -3075,7 +3137,11 @@ function carve(cx,cy,r,noDraw){
       }
     }
   }
-  if(!noDraw) redrawStone();
+  if(!noDraw){
+    var gained=g.revN-revPrev;
+    if(gained>0) fxSpawn(cx,cy, Math.min(12, 2+Math.round(gained/12)), chipPalette(g.stone));
+    redrawStone();
+  }
 }
 
 /* 皮殼 → 개창면(玉肉) → 개창 테두리 음영 (히스토리 썸네일에도 공용) */
@@ -3206,9 +3272,13 @@ function refreshStats(force){
     var htm='';
     v.surfList.forEach(function(it){
       if(it.frac<0.10) return;
-      var cls=it.part==='color'?'g':(it.sf.mult>=1?'g':'w');
+      if(it.part==='color'){
+        htm+='<span class="chip g">'+depthTitle(G.stone)+(it.cname||'')+' <b>'+(it.ccn||'')+'</b> 색 배율</span>';
+        return;
+      }
+      var cls=it.sf.mult>=1?'g':'w';
       htm+='<span class="chip '+cls+'">'+it.sf.name+' <b>'+it.sf.cn+'</b> '
-        +(it.part==='color' ? '색 배율 합산' : ((it.applied>=1?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%'))+'</span>';
+        +((it.applied>=1?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%')+'</span>';
     });
     if(htm){ host.innerHTML=htm; host.style.display='flex'; }
   }
@@ -3260,7 +3330,7 @@ function refreshStats(force){
   var tipC=null;
   if(pRev>=2 && G.stone.color.key!=='none' && pCol>=2 && !G.found.color){
     G.found.color=true;
-    tipC={t:'색 色 발견', d:G.stone.color.name+' '+G.stone.color.cn+' · +'+Math.round(v.colorPrem*100)+'%'};
+    tipC={t:'색 色 발견', d:depthTitle(G.stone)+G.stone.color.name+' '+G.stone.color.cn+' · +'+Math.round(v.colorPrem*100)+'%'};
   }
   var tipS=null;
   v.surfList.forEach(function(it){
@@ -3269,8 +3339,9 @@ function refreshStats(force){
     if(!G.found[key]){
       G.found[key]=true;
       var up=it.applied>=1;
-      if(!tipS) tipS={t:it.sf.name+' '+it.sf.cn+' 발견',
-        d:(it.part==='color' ? ('색 배율 ×'+r1(v.colorPart)+' 에 합산') : ((up?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'% · '+(it.sf.merit||'')))};
+      if(!tipS) tipS=(it.part==='color')
+        ? {t:'색 色 발견', d:depthTitle(G.stone)+(it.cname||'')+' '+(it.ccn||'')+' · 색 배율 ×'+r1(v.colorPart)}
+        : {t:it.sf.name+' '+it.sf.cn+' 발견', d:(up?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'% · '+(it.sf.merit||'')};
     }
   });
   var tipSyn=null;
@@ -3282,16 +3353,16 @@ function refreshStats(force){
   else if(tipC) hazTip(tipC.t, tipC.d, true);
   else if(tipS) hazTip(tipS.t, tipS.d, true);
 
-  $('liveVal').textContent = pRev>=5 ? won(v.paid) : '—';
+  $('liveVal').textContent = pRev>=30 ? won(v.paid) : '—';
   var hint=$('hint');
   if(hint) hint.classList.toggle('off', pRev>3);
   var btn=$('btnAppraise');
-  if(pRev>=5){
+  if(pRev>=30){
     btn.disabled=false;
     btn.textContent = '감정서 발급';
   } else {
     btn.disabled=true;
-    btn.textContent='5% 이상 깎아야';
+    btn.textContent='30% 이상 깎아야';
   }
 }
 
@@ -3433,9 +3504,9 @@ function appraise(){
   /* 표 */
   var concPct2 = CONC_PCT[st.depth.mult]||70;
   var concF2 = concPct2<=70 ? (0.30+0.70*concPct2/70) : (1-0.30*(concPct2-70)/30);
-  var colPartsTxt=[];
-  if(st.color.key!=='none') colPartsTxt.push(st.color.name+' '+st.color.cn);
-  (v.colorSurf||[]).forEach(function(cs){ colPartsTxt.push(cs.sf.name+' '+cs.co.name+' '+cs.co.cn); });
+  var colPartsTxt=[], impT=depthTitle(st);
+  if(st.color.key!=='none') colPartsTxt.push(impT+st.color.name+' '+st.color.cn);
+  (v.colorSurf||[]).forEach(function(cs){ colPartsTxt.push(impT+cs.co.name+' '+cs.co.cn); });
   if(st.color2) colPartsTxt.push(st.color2.name+' '+st.color2.cn);
   var colText = colPartsTxt.length ? colPartsTxt.join(' + ') : '무색';
   var rows=[];
@@ -3474,8 +3545,11 @@ function appraise(){
     rows.push(['표피 하자 皮殼', (st.skinDef?st.skinDef.name:'')+' · 벗긴 '+Math.round(v.conf*100)+'%',
         '-'+Math.round(v.skinPen*100)+'%']);
   }
-  rows.push(['種 확정/보완', '확정 50% · 개창률 '+Math.round(v.conf*100)+'% (30%↓=50% / 70%↑=100%)',
-      Math.round(v.matCredit*100)+'% 적용']);
+  var overC = Math.max(0, Math.round((v.conf-0.30)*100));
+  rows.push(['개창률 30% 기준', overC>0
+      ? '개창 '+Math.round(v.conf*100)+'% · 초과 '+overC+'%p 감가'
+      : '개창 '+Math.round(v.conf*100)+'% · 기준 미달 없음',
+      Math.round(v.matCredit*100)+'%']);
   var html='<tr><th>항목</th><th>판정</th><th>배율</th></tr>';
   rows.forEach(function(r){
     html+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
@@ -3924,7 +3998,7 @@ $('btnSell').addEventListener('click',settleSell);
 $('btnKeep').addEventListener('click',settleKeep);
 $('btnAppraise').addEventListener('click',function(){
   if(!G||G.done) return;
-  if(statsNow().rev/G.stone.stats.total<0.05){ return; }
+  if(statsNow().rev/G.stone.stats.total<0.30){ return; }
   G.done=true;
   appraise();
 });
