@@ -3432,18 +3432,21 @@ function lensDraw(){
   var c=lc.getContext('2d');
   c.imageSmoothingEnabled=false;
   var zz=LENS.z*2;                       /* 내부 px / 원석 1px */
-  var sh=lc.height/zz, sw=sh*(lc.width/lc.height);
-  if(sw>W){ sw=W; sh=sw*(lc.height/lc.width); }
-  var sx=Math.max(0,Math.min(W-sw, LENS.x-sw/2));
-  var sy=Math.max(0,Math.min(W-sh, LENS.y-sh/2));
+  var sw=lc.width/zz, sh=lc.height/zz;
+  var sx=LENS.x-sw/2, sy=LENS.y-sh/2;    /* 리미트 없이 터치 지점 중심 고정 */
   c.fillStyle='#04100a'; c.fillRect(0,0,lc.width,lc.height);
-  c.drawImage(cv, sx,sy,sw,sh, 0,0,lc.width,lc.height);
-  var fx=$('fx'); if(fx) c.drawImage(fx, sx,sy,sw,sh, 0,0,lc.width,lc.height);
+  c.setTransform(zz,0,0,zz,-sx*zz,-sy*zz);
+  c.drawImage(cv,0,0);
+  var fx=$('fx'); if(fx) c.drawImage(fx,0,0);
+  c.setTransform(1,0,0,1,0,0);
   /* 십자 조준 */
   var cx=lc.width/2, cy=lc.height/2;
-  c.globalAlpha=.55; c.strokeStyle='#d9ffe9'; c.lineWidth=2;
-  c.beginPath(); c.moveTo(cx,cy-13); c.lineTo(cx,cy+13); c.moveTo(cx-13,cy); c.lineTo(cx+13,cy); c.stroke();
   c.globalAlpha=1;
+  c.strokeStyle='rgba(2,10,7,.65)'; c.lineWidth=5;
+  c.beginPath(); c.moveTo(cx,cy-15); c.lineTo(cx,cy+15); c.moveTo(cx-15,cy); c.lineTo(cx+15,cy); c.stroke();
+  c.strokeStyle='rgba(235,255,244,.92)'; c.lineWidth=2;
+  c.beginPath(); c.moveTo(cx,cy-15); c.lineTo(cx,cy+15); c.moveTo(cx-15,cy); c.lineTo(cx+15,cy); c.stroke();
+  c.fillStyle='rgba(235,255,244,.9)'; c.fillRect(cx-1,cy-1,2,2);
   var lab=$('lensX');
   if(lab){
     var cssPer=1, cvr=cv.getBoundingClientRect(); if(cvr.width) cssPer=cvr.width/cv.width;
