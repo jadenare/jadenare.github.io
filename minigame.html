@@ -4395,10 +4395,16 @@ function askClose(ok){
 var RCKEY='doseok_redeem_v1';
 /* 코드를 추가/수정하려면 여기 목록만 고치면 된다. (대소문자·하이픈 무관하게 입력 허용) */
 var REDEEM_CODES=[
-  {code:'jade-nare-1234',     amount:10000000, label:'천만'},
-  {code:'jade-nare-5678',  amount:20000000, label:'이천만'},
-  {code:'jade-nare-5000', amount:50000000, label:'오천만'}
-  {code:'jade-nare-0001', amount:100000000, label:'억'}
+  {code:'DOSEK-START',   amount:50000,   label:'신규 지급'},
+  {code:'DOSEK-JADE',    amount:100000,  label:'옥 조각가'},
+  {code:'DOSEK-LUCK',    amount:150000,  label:'한 방'},
+  {code:'DOSEK-OPEN',    amount:200000,  label:'개창 지원'},
+  {code:'DOSEK-SNOW',    amount:250000,  label:'설화면'},
+  {code:'DOSEK-2026',    amount:300000,  label:'2026 기념'},
+  {code:'DOSEK-KING',    amount:500000,  label:'제왕록'},
+  {code:'DOSEK-VIP',     amount:1000000, label:'VIP'},
+  {code:'DOSEK-MASTER',  amount:2000000, label:'명인'},
+  {code:'DOSEK-FORTUNE', amount:5000000, label:'복권'}
 ];
 function rcNorm(v){
   return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
