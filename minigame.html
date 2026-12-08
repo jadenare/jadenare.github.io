@@ -621,6 +621,14 @@ body{background-image:radial-gradient(1200px 600px at 50% -10%,rgba(44,131,85,.1
 .askbtns button{flex:1;height:37px;border-radius:10px;font-family:inherit;font-size:12.5px;cursor:pointer;border:1px solid}
 .askno{background:#16241d;border-color:#33503f;color:#a7bdb0}
 .askyes{background:#123a29;border-color:#3f9c6d;color:#a9e9c4}
+#rcDlg{position:fixed;inset:0;z-index:131;background:rgba(3,8,6,.86);display:none;align-items:center;justify-content:center;padding:18px}
+#rcDlg.on{display:flex}
+.rcin{width:100%;height:40px;border-radius:10px;border:1px solid #33573f;background:#0d1a13;color:#dff3e6;
+  font-family:inherit;font-size:14px;letter-spacing:.08em;text-align:center;text-transform:uppercase;outline:none;margin-bottom:9px}
+.rcin:focus{border-color:#4bb079}
+.rcmsg{font-size:11.5px;line-height:1.5;min-height:17px;text-align:center;margin-bottom:11px;color:#8fae9d}
+.rcmsg.ok{color:#7fd2a0}
+.rcmsg.err{color:#e08a7a}
 .navRow{display:flex;align-items:center;gap:5px;justify-content:flex-end;flex-wrap:nowrap;margin:0}
 .navRow .c{margin-right:auto;font-size:11px;line-height:1.3;padding-left:2px;max-width:96px}
 .navRow .chip{padding:8px 11px;font-size:11px;line-height:1;height:32px;display:inline-flex;align-items:center;white-space:nowrap}
@@ -975,6 +983,7 @@ body.home-mode{background-color:#080d0b;background-attachment:fixed;background-s
     <div class="topRow">
       <div class="t">도구 상점 · 소지품</div>
       <div class="navRow">
+        <button class="homebtn" id="btnRedeem">리딤코드</button>
         <button class="homebtn" id="btnGearHome">← 홈</button>
       </div>
     </div>
@@ -1196,6 +1205,19 @@ body.home-mode{background-color:#080d0b;background-attachment:fixed;background-s
     <div class="askbtns">
       <button class="askno" id="askNo">취소하기</button>
       <button class="askyes" id="askYes">수락하기</button>
+    </div>
+  </div>
+</div>
+<!-- 리딤코드 -->
+<div id="rcDlg">
+  <div class="askcard">
+    <div class="askt">리딤코드 등록</div>
+    <div class="askb">코드를 입력하면 자본이 지급됩니다.<br>코드 1개당 1회만 사용할 수 있습니다.</div>
+    <input id="rcInput" class="rcin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DOSEK-XXXX">
+    <div class="rcmsg" id="rcMsg"></div>
+    <div class="askbtns">
+      <button class="askno" id="rcNo">닫기</button>
+      <button class="askyes" id="rcYes">등록하기</button>
     </div>
   </div>
 </div>
@@ -2231,21 +2253,21 @@ function paintJade(shape, stone, w, masks){
         c=[c[0]*(1-aa)+ct[0]*aa, c[1]*(1-aa)+ct[1]*aa, c[2]*(1-aa)+ct[2]*aa];
       }
       /* 불순물 */
-      if(masks.sand[i]>0.28){
+      if(masks.sand[i]>0.08){
         /* 불순물 : 회색 점이 흩뿌려진 형태 — 감가 */
-        var sdv=hash2(x,y,seed+1777)*0.55+vnoise(x,y,seed+1779,w*0.02)*0.45;
-        var sdd=Math.min(1,masks.sand[i]*1.4)*(0.38+0.34*sdv);
-        var sg=104+Math.round(sdv*26);
-        c=[c[0]*(1-sdd)+sg*sdd, c[1]*(1-sdd)+(sg+4)*sdd, c[2]*(1-sdd)+(sg-2)*sdd];
+        var sdv=hash2(x,y,seed+1777)*0.62+vnoise(x,y,seed+1779,w*0.02)*0.38;
+        var sdd=Math.min(1,0.22+masks.sand[i]*1.55)*(0.42+0.46*sdv);
+        var sg=56+Math.round(sdv*66);           /* 점마다 밝기가 달라 알갱이가 또렷 */
+        c=[c[0]*(1-sdd)+sg*sdd, c[1]*(1-sdd)+(sg+3)*sdd, c[2]*(1-sdd)+(sg-4)*sdd];
       }
       /* 표면 명칭 */
       if(sm.piaohua && sm.piaohua[i]>0.05){
         /* 飄花 : 남색 계열 색근이 꽃잎처럼 박힌 형태(상승) */
-        var pw=Math.min(1,sm.piaohua[i]*1.7)*0.88;
-        var pv=ramp([[122,166,178],[176,212,220],[228,246,248]],0.30+hash2(x,y,seed+1201)*0.55);
+        var pw=Math.min(1,sm.piaohua[i]*2.05)*0.97;
+        var pv=ramp([[34,76,98],[72,126,150],[176,220,232]],0.28+hash2(x,y,seed+1201)*0.52);
         var pd=hash2(x,y,seed+1203);
-        if(pd>0.82){ pv=[pv[0]*0.55,pv[1]*0.55,pv[2]*0.55]; }
-        else if(pd<0.12){ pv=[Math.min(255,pv[0]+46),Math.min(255,pv[1]+52),Math.min(255,pv[2]+62)]; }
+        if(pd>0.80){ pv=[pv[0]*0.46,pv[1]*0.46,pv[2]*0.44]; }
+        else if(pd<0.14){ pv=[Math.min(255,pv[0]+58),Math.min(255,pv[1]+62),Math.min(255,pv[2]+66)]; }
         c=[c[0]*(1-pw)+pv[0]*pw, c[1]*(1-pw)+pv[1]*pw, c[2]*(1-pw)+pv[2]*pw];
       }
       if(sm.feijin && sm.feijin[i]>0.3){
@@ -2601,10 +2623,17 @@ function paintJadeSprite(shape, stone, w, masks){
     /* 표면 명칭 : 飄花·蘚花·金絲綠·水墨 (하이브리드에서도 표시) */
     var smx=masks.surf||{};
     var smf=smx.piaohua?smx.piaohua[i]:0;
-    if(smf>0.05){
-      var pw=Math.min(1,smf*1.7)*0.80, pvv=[150,188,198], pd2=((i*2654435761)>>>8)%100/100;
-      if(pd2>0.82) pvv=[112,150,164]; else if(pd2<0.12) pvv=[230,250,252];
-      r=r*(1-pw)+pvv[0]*pw; g=g*(1-pw)+pvv[1]*pw; b=b*(1-pw)+pvv[2]*pw;
+    if(smf>0.04){
+      var sx3=i%w, sy3=(i/w)|0;
+      var pw=Math.min(1,smf*2.05)*0.94, pd2=hash2(sx3,sy3,stone.seed+1203);
+      /* 반점마다 밝기를 흔들어 반복 패턴을 깬다 */
+      var pv2=nz?nz[i]:0.5;
+      var base=44+pv2*54+(pd2-0.5)*22;
+      var pvv=[base*0.72, base*1.22, base*1.52];
+      if(pd2>0.90) pvv=[30,64,84]; else if(pd2<0.08) pvv=[176,220,232];
+      /* 바탕 결(입자)을 살린 채 색만 얹어, 칠한 듯한 평면이 되지 않게 */
+      var pn2=vnoise(sx3,sy3,stone.seed+1301,w*0.055), gh=hash2(sx3,sy3,stone.seed+1205), lk=(0.74+pn2*0.42)*(0.94+gh*0.12);
+      r=r*(1-pw)+pvv[0]*lk*pw; g=g*(1-pw)+pvv[1]*lk*pw; b=b*(1-pw)+pvv[2]*lk*pw;
     }
     var fmf=smx.feijin?smx.feijin[i]:0;
     if(fmf>0.3){
@@ -2702,9 +2731,13 @@ function paintJadeSprite(shape, stone, w, masks){
       dd2[i2*4+2]=dd2[i2*4+2]*(1-a2)+238*a2;
     }
     var sd=masks.sand?masks.sand[i2]:0;
-    if(sd>0.25){
-      var b2=Math.min(0.5,sd*0.9);
-      dd2[i2*4]=dd2[i2*4]*(1-b2)+96*b2; dd2[i2*4+1]=dd2[i2*4+1]*(1-b2)+98*b2; dd2[i2*4+2]=dd2[i2*4+2]*(1-b2)+92*b2;
+    if(sd>0.08){
+      var spk=hash2(i2%w,(i2/w)|0,stone.seed+1777);
+      var sg2=(spk>0.70?44:(spk>0.40?82:126));
+      var b2=Math.min(0.92,0.24+sd*1.45)*(0.55+0.45*spk);
+      dd2[i2*4]  =dd2[i2*4]  *(1-b2)+sg2*b2;
+      dd2[i2*4+1]=dd2[i2*4+1]*(1-b2)+(sg2+4)*b2;
+      dd2[i2*4+2]=dd2[i2*4+2]*(1-b2)+(sg2-4)*b2;
     }
   }
   ctx.putImageData(cd,0,0);
@@ -4358,6 +4391,81 @@ function askClose(ok){
   if(ok && cb) cb();
 }
 
+/* ============ 리딤코드 (자본 지급 · 1회용) ============ */
+var RCKEY='doseok_redeem_v1';
+/* 코드를 추가/수정하려면 여기 목록만 고치면 된다. (대소문자·하이픈 무관하게 입력 허용) */
+var REDEEM_CODES=[
+  {code:'DOSEK-START',   amount:50000,   label:'신규 지급'},
+  {code:'DOSEK-JADE',    amount:100000,  label:'옥 조각가'},
+  {code:'DOSEK-LUCK',    amount:150000,  label:'한 방'},
+  {code:'DOSEK-OPEN',    amount:200000,  label:'개창 지원'},
+  {code:'DOSEK-SNOW',    amount:250000,  label:'설화면'},
+  {code:'DOSEK-2026',    amount:300000,  label:'2026 기념'},
+  {code:'DOSEK-KING',    amount:500000,  label:'제왕록'},
+  {code:'DOSEK-VIP',     amount:1000000, label:'VIP'},
+  {code:'DOSEK-MASTER',  amount:2000000, label:'명인'},
+  {code:'DOSEK-FORTUNE', amount:5000000, label:'복권'}
+];
+function rcNorm(v){
+  return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+}
+function rcUsedList(){
+  try{ var a=JSON.parse(localStorage.getItem(RCKEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+}
+function rcSaveUsed(list){ try{ localStorage.setItem(RCKEY, JSON.stringify(list)); }catch(e){} }
+function rcFind(code){
+  var n=rcNorm(code);
+  for(var i=0;i<REDEEM_CODES.length;i++){ if(rcNorm(REDEEM_CODES[i].code)===n) return REDEEM_CODES[i]; }
+  return null;
+}
+function rcMsg(txt,cls){
+  var m=$('rcMsg'); if(!m) return;
+  m.textContent=txt||'';
+  m.className='rcmsg'+(cls?(' '+cls):'');
+}
+function openRedeem(){
+  var d=$('rcDlg'); if(!d) return;
+  rcMsg('');
+  var inp=$('rcInput'); if(inp){ inp.value=''; }
+  d.classList.add('on');
+  setTimeout(function(){ try{ $('rcInput').focus(); }catch(e){} },120);
+}
+function closeRedeem(){
+  var d=$('rcDlg'); if(!d) return;
+  d.classList.remove('on');
+}
+function applyRedeem(){
+  var raw=$('rcInput')?$('rcInput').value:'';
+  var item=rcFind(raw);
+  if(!item){
+    rcMsg('사용할 수 없는 코드입니다. 철자를 확인해 주세요.', 'err');
+    errSound(); return;
+  }
+  var used=rcUsedList(), n=rcNorm(item.code);
+  if(used.indexOf(n)>=0){
+    rcMsg('이미 사용한 코드입니다.', 'err');
+    errSound(); return;
+  }
+  used.push(n); rcSaveUsed(used);
+  state.cap += item.amount; saveCap(); updateHud();
+  coinSound();
+  rcMsg(item.label+' · '+fmt(item.amount)+' 원 지급 완료', 'ok');
+  if($('rcInput')) $('rcInput').value='';
+  toast('리딤코드 사용 · '+won(item.amount)+' 지급');
+}
+(function bindRedeem(){
+  if(!document.getElementById('rcDlg')) return;
+  var b=$('btnRedeem'); if(b) b.addEventListener('click', function(e){ e.preventDefault(); openRedeem(); });
+  var y=$('rcYes'); if(y) y.addEventListener('click', function(){ applyRedeem(); });
+  var n=$('rcNo'); if(n) n.addEventListener('click', function(){ closeRedeem(); });
+  var dl=$('rcDlg'); if(dl) dl.addEventListener('click', function(e){ if(e.target===dl) closeRedeem(); });
+  var inp=$('rcInput');
+  if(inp){
+    inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); applyRedeem(); } });
+    inp.addEventListener('input', function(){ if($('rcMsg')) rcMsg(''); });
+  }
+})();
+
 /* ============ 일일 시세 뉴스 · 날짜 진행 ============ */
 var DAY_COST = 50000;
 
@@ -5559,15 +5667,10 @@ function spawnCutFx(dt){
   var hasCol=CUT.st.color&&CUT.st.color.key!=='none';
   var cStops=hasCol?CUT.st.color.stops.map(_hx):null;
   if(!CUT.parts) CUT.parts=[]; if(!CUT.chips) CUT.chips=[];
-  /* 불꽃 : 대폭 줄임 */
-  for(var i=0;i<3;i++){
-    CUT.parts.push({x:fx0+(Math.random()-0.5)*2.4, y:fy0, vx:(Math.random()-0.5)*1.9, vy:-0.8-Math.random()*1.9,
-      life:1, dec:0.55+Math.random()*0.5, sz:1+Math.random()*1.3,
-      c:'rgba(255,'+(150+Math.round(Math.random()*90))+',60,'});
-  }
-  /* 돌 파편 : 늘림 */
-  for(var c=0;c<4;c++){
-    if(Math.random()<0.62){
+  /* 불꽃(불똥) 없음 : 황色·홍色 판별을 방해하므로 돌 파편만 튄다 */
+  /* 돌 파편 */
+  for(var c=0;c<5;c++){
+    if(Math.random()<0.80){
       var col=null;
       if(hasCol && cStops && Math.random()<0.55) col=cStops[Math.min(cStops.length-1,2)];
       var cz=1.7+Math.random()*2.1;
