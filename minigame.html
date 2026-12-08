@@ -3735,8 +3735,7 @@ function refreshStats(force){
     v.surfList.forEach(function(it){
       if(it.frac<0.10) return;
       if(it.part==='color'){
-        htm+='<span class="chip g">'+it.sf.name+' <b>'+it.sf.cn+'</b>'
-          +(it.cname?(' · '+it.cname+' 계열 색'):'')+'</span>';
+        htm+='<span class="chip g">'+it.sf.name+'</span>';
         return;
       }
       var cls=it.sf.mult>=1?'g':'w';
@@ -3803,7 +3802,7 @@ function refreshStats(force){
       G.found[key]=true;
       var up=it.applied>=1;
       if(!tipS) tipS=(it.part==='color')
-        ? {t:it.sf.name+' '+(it.sf.cn||'')+' 발견', d:(it.cname||'')+' 계열 색 · 감정서 배율에 합산'}
+        ? {t:it.sf.name+' 발견', d:'감정서 배율에 합산'}
         : {t:it.sf.name+' '+it.sf.cn+' 발견', d:(up?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'% · '+(it.sf.merit||'')};
     }
   });
@@ -3988,7 +3987,7 @@ function appraise(){
   var concF2 = concPct2<=70 ? (0.30+0.70*concPct2/70) : (1-0.30*(concPct2-70)/30);
   var colPartsTxt=[], impT=depthTitle(st);
   if(st.color.key!=='none') colPartsTxt.push(impT+st.color.name+' '+st.color.cn);
-  (v.colorSurf||[]).forEach(function(cs){ colPartsTxt.push(impT+(cs.sf?cs.sf.name:'')+' '+(cs.sf?cs.sf.cn:'')+'('+cs.co.name+' 계열)'); });
+  (v.colorSurf||[]).forEach(function(cs){ colPartsTxt.push(impT+(cs.sf?cs.sf.name:'')); });
   if(st.color2) colPartsTxt.push(st.color2.name+' '+st.color2.cn);
   var colText = colPartsTxt.length ? colPartsTxt.join(' + ') : '무색';
   var rows=[];
