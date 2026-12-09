@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>도석의 길</title>
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon/icon180.png">
 <link rel="apple-touch-icon" sizes="192x192" href="assets/icon/icon192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon/icon32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon192.png">
+<meta name="theme-color" content="#0a1510">
+<meta name="apple-mobile-web-app-title" content="도석의 길">
+<meta name="application-name" content="도석의 길">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap">
 <link rel="preload" as="image" href="assets/img/splash.jpg">
 <style>
@@ -1327,8 +1332,8 @@ var CHANG = [
   { key:'damakan', qi:0.36, name:'다마칸', cn:'大馬坎', w:12, mult:1.02, priceK:1.05, qBias:1.18, fakeP:0.06,
     skinName:'黃砂皮·半山半水', skinKo:'황사피·반산반수', skin:['#5d3f1e','#b08a45','#e2c07a','#f8ecc8'],
     typeBias:[1.15,1.45,1.15,0.90,0.60,0.35,0.14,0.05],
-    colorBias:{yellow:3.4,red:2.6,juhuang:2.0,doulu:1.2,qingshui:1.0},
-    crack:0.50, depth:0.95, size:[30,44],
+    colorBias:{yellow:3.4,red:2.6,juhuang:2.0,chenghong:1.5,doulu:1.2},
+    crack:0.50, depth:0.95, rnd:0.85, ang:0.0, rbf:1.85, rfc:0.0, size:[30,44],
     sign:{songhua:0.25,mangdai:0.10,tuosha:0.10},
     surf:{piaohua:0.30,feijin:0.34,shuimo:0.04,jinsi:0.06},
     note:'옛 강바닥의 물석. 유성과 교감이 8대 광장 중 최고이고 황비·홍비 품질이 으뜸. 개체가 작으며 표피를 구워 만든 烤皮 가짜가 섞여 나온다.' },
@@ -1336,8 +1341,8 @@ var CHANG = [
   { key:'hpakan', qi:0.52, name:'파간', cn:'帕敢', w:9, mult:1.15, priceK:1.30,
     skinName:'黑烏砂·黃鹽砂', skinKo:'흑오사·황염사', skin:['#2a251d','#57503f','#8a8270','#cfc7ae'],
     typeBias:[1.10,1.30,1.30,1.10,0.95,0.70,0.35,0.14],
-    colorBias:{green:1.7,laoqing:1.4,qingshui:1.2,doulu:1.2},
-    crack:0.32, depth:1.15, size:[36,56],
+    colorBias:{green:1.7,laoqing:1.4,qingshui:1.2,doulu:1.1,molu:1.1,wuji:1.1},
+    crack:0.32, depth:1.15, rnd:0.0, ang:0.4, rbf:0.88, rfc:0.34, size:[36,56],
     sign:{songhua:0.55,mangdai:0.32,tuosha:0.10},
     surf:{piaohua:0.34,feijin:0.22,shuimo:0.06,jinsi:0.10},
     note:'역사가 가장 오래된 명광. 품종이 가장 다양하고 균열이 가장 적어 품질이 안정적. 광구가 거의 소진되어 잔량이 극히 적고 소장 가치가 높다.' },
@@ -1345,8 +1350,8 @@ var CHANG = [
   { key:'moxisha', qi:0.66, name:'모시사', cn:'莫西沙', w:13, mult:1.12, priceK:1.15,
     skinName:'白砂皮·水泥皮', skinKo:'백사피·수니피', skin:['#5f6357','#a2a794','#cfd4bf','#f3f6e8'],
     typeBias:[0.45,0.60,1.05,1.55,1.95,1.85,1.40,1.00],
-    colorBias:{qingshui:1.4,hushui:1.2,baibing:1.2,green:1.0},
-    crack:0.30, depth:1.0, size:[32,46],
+    colorBias:{qingshui:1.5,hushui:1.2,baibing:1.3,molu:1.1,green:1.0},
+    crack:0.30, depth:1.0, rnd:0.0, ang:0.66, rbf:0.62, rfc:0.62, size:[32,46],
     sign:{songhua:0.14,mangdai:0.08,tuosha:0.42},
     surf:{piaohua:0.12,feijin:0.06,shuimo:0.14,jinsi:0.16},
     note:'탈사 원석이 대부분. 칼로 벗긴 듯 표피가 얇아 속을 보기 쉽고 고빙종·유리종이 가장 많이 나온다. 투자 리스크가 낮은 대신 색은 드물다.' },
@@ -1354,8 +1359,8 @@ var CHANG = [
   { key:'muna', qi:0.60, name:'무나', cn:'木那', w:9, mult:1.20, priceK:1.30, snowP:0.42,
     skinName:'白鹽砂皮·楊梅沙皮', skinKo:'백염사피·양매사피', skin:['#6f6857','#b4ab92','#ded4b8','#f8f2e0'],
     typeBias:[0.75,0.90,1.20,1.45,1.60,1.45,1.05,0.60],
-    colorBias:{green:1.3,fenzi:1.2,lavender:1.2,qingshui:1.1},
-    crack:0.28, depth:1.05, size:[33,49],
+    colorBias:{yanglu:1.9,green:1.3,baibing:1.2,fenzi:1.2,lavender:1.2},
+    crack:0.28, depth:1.05, rnd:0.3, ang:0.08, rbf:1.22, rfc:0.08, size:[33,49],
     sign:{songhua:0.30,mangdai:0.16,tuosha:0.22},
     surf:{piaohua:0.26,feijin:0.08,shuimo:0.10,jinsi:0.12},
     note:'설화면(눈꽃 면)이 상징. 균열이 거의 없고 색이 고르게 퍼지며 물빛이 깊다. 채굴 한계로 8대 광장 중 가장 희소하다.' },
@@ -1363,8 +1368,8 @@ var CHANG = [
   { key:'huika', qi:0.38, name:'후이카', cn:'會卡', w:13, mult:0.92, priceK:0.95, colorVar:1.35, trap:true,
     skinName:'蠟皮·青蛙皮', skinKo:'납피·청와피', skin:['#3f4a2e','#7c8a5b','#b0bc8b','#dfe7c4'],
     typeBias:[1.45,1.30,0.95,0.60,0.40,0.25,0.10,0.04],
-    colorBias:{green:1.4,laoqing:1.2,nan:1.0,youqing:1.1},
-    crack:1.45, depth:1.10, size:[34,52],
+    colorBias:{green:1.3,nan:1.2,youqing:1.2,lavender:1.1,laoqing:1.1,qingshui:1.1},
+    crack:1.45, depth:1.10, rnd:0.0, ang:0.75, rbf:0.52, rfc:0.74, size:[34,52],
     sign:{songhua:0.32,mangdai:0.10,tuosha:0.16},
     surf:{piaohua:0.30,feijin:0.10,shuimo:0.10,jinsi:0.10},
     note:'색 스펙트럼이 가장 넓고 불순물이 적다. 그러나 지질이 불안정해 미세 균열이 많고, 표피색과 육질색이 어긋나는 경우가 잦다(색 투자 리스크).' },
@@ -1372,8 +1377,8 @@ var CHANG = [
   { key:'hujang', qi:0.46, name:'후쟝', cn:'后江', w:11, mult:1.00, priceK:1.00, deepen:1.10,
     skinName:'灰綠蠟殼', skinKo:'회록납각', skin:['#3f4536','#7a8168','#aab094','#dde2cc'],
     typeBias:[0.90,1.10,1.30,1.40,1.25,0.95,0.50,0.18],
-    colorBias:{green:1.6,yanglu:1.3,bocai:1.2},
-    crack:0.60, depth:1.25, size:[24,36],
+    colorBias:{green:1.6,yanglu:1.4,bocai:1.2,qingshui:1.2},
+    crack:0.60, depth:1.25, rnd:0.6, ang:0.05, rbf:1.6, rfc:0.02, size:[24,36],
     sign:{songhua:0.38,mangdai:0.12,tuosha:0.12},
     surf:{piaohua:0.40,feijin:0.10,shuimo:0.06,jinsi:0.18},
     note:'작은 물석. 연마하면 색이 더 진해지는 번색(色深化)이 8대 광장 중 유일하며, 고급 소형 장신구에 특화된다.' },
@@ -1381,8 +1386,8 @@ var CHANG = [
   { key:'mowanji', qi:0.44, name:'모완지', cn:'莫灣基', w:11, mult:1.06, priceK:1.05,
     skinName:'黑烏砂·油皮', skinKo:'흑오사·유피', skin:['#171512','#3d382e','#6b6452','#b5ab92'],
     typeBias:[1.20,1.20,1.15,1.05,0.95,0.80,0.55,0.30],
-    colorBias:{green:1.8,molu:1.4,blue:1.2,wuji:1.3},
-    crack:0.80, depth:1.20, size:[36,56],
+    colorBias:{green:2.2,molu:1.6,blue:1.3,wuji:1.3,bocai:1.2},
+    crack:0.80, depth:1.20, rnd:0.0, ang:0.45, rbf:0.8, rfc:0.42, size:[36,56],
     sign:{songhua:0.46,mangdai:0.36,tuosha:0.10},
     surf:{piaohua:0.36,feijin:0.14,shuimo:0.22,jinsi:0.12},
     note:'두껍고 단단한 흑납피. 내부를 전혀 볼 수 없어 도박성이 가장 높고, 임페리얼 그린의 핵심 산지다.' },
@@ -1390,8 +1395,8 @@ var CHANG = [
   { key:'nanqi', qi:0.34, name:'난치', cn:'南齊', w:10, mult:0.98, priceK:1.10,
     skinName:'黃沙皮·薄白霧', skinKo:'황사피·박백무', skin:['#8a7448','#b09161','#6f5c37','#dcc79a'],
     typeBias:[1.00,1.15,1.20,1.15,1.05,0.80,0.45,0.15],
-    colorBias:{qingshui:2.2,blue:1.8,hushui:1.3,baibing:1.1},
-    crack:0.30, depth:1.20, size:[26,40],
+    colorBias:{qingshui:2.4,blue:2.0,hushui:1.4,baibing:1.2,laoqing:1.0},
+    crack:0.30, depth:1.20, rnd:0.15, ang:0.18, rbf:1.02, rfc:0.24, size:[26,40],
     sign:{songhua:0.36,mangdai:0.14,tuosha:0.12},
     surf:{piaohua:0.34,feijin:0.10,shuimo:0.08,jinsi:0.14},
     note:'안개층이 거의 없어 투명도가 높고 민트빛 청록(晴水·藍晴水)이 독보적. 균열이 가장 적어 완성도가 높다.' }
@@ -1735,7 +1740,7 @@ var bgmEl = null;
 /* =========================================================
    3. 원석 아트
    ========================================================= */
-function buildShape(seed,w,sizeK){
+function buildShape(seed,w,sizeK,angT,rndT){
   var rng=rngFrom(seed);
   var cx=w*0.5, cy=w*0.5, R0=w*0.345*(sizeK||1);
   var ph=[], am=[];
@@ -1743,8 +1748,11 @@ function buildShape(seed,w,sizeK){
   am=[0.07+rng()*0.05, 0.05+rng()*0.04, 0.035+rng()*0.03, 0.02+rng()*0.018];
   var am5=0.012+rng()*0.016, ph5=rng()*6.283, am7=0.006+rng()*0.010, ph7=rng()*6.283;
   var notchA=rng()*6.283, notchD=0.05+rng()*0.10, notchW=0.55+rng()*0.45;
-  var squash=0.90+rng()*0.12;
+  var rndT=(rndT||0);
+  var squash=0.90+rng()*(0.12-0.07*Math.min(1,rndT*1.4));
   var shear=(rng()-0.5)*0.12;
+  var angT=(angT||0);
+  var pk=6+Math.floor(rng()*5), pph=rng()*6.283, pseg=6.28318/pk, pcos=Math.cos(pseg*0.5);
   var mask=new Uint8Array(w*w), ratio=new Float32Array(w*w), count=0;
   for(var y=0;y<w;y++){
     for(var x=0;x<w;x++){
@@ -1756,6 +1764,12 @@ function buildShape(seed,w,sizeK){
       var angd=Math.abs(Math.atan2(Math.sin(ang-notchA),Math.cos(ang-notchA)));
       if(angd<notchW) r*=1-notchD*(1-angd/notchW)*(1-angd/notchW);
       r*=1+am5*Math.sin(9*ang+ph5)+am7*Math.sin(15*ang+ph7);
+      if(angT>0){
+        var pa=ang+pph, pm2=pa-pseg*Math.floor(pa/pseg);
+        var poly=pcos/Math.cos(pm2-pseg*0.5);
+        r*=(1-angT+angT*poly)*(1+0.055*angT);
+      }
+      if(rndT>0){ var dm=1-0.62*Math.min(1,rndT); r=R0+(r-R0)*dm; }
       if(dy>R0*0.58) r*=0.94;
       if(dy<-R0*0.55) r*=0.98;
       var i=y*w+x;
@@ -1987,8 +2001,432 @@ function fillThreads(mask,shape,w,rng,n){
 /* =========================================================
    4. 그리기
    ========================================================= */
+/* =========================================================
+   4-0. 2.5D 릴리프 : 실루엣 높이맵 → 명암 (게임 로직 불변)
+   ========================================================= */
+var RELIEF = 1.0;            /* 0=기존 평면 / 1=표준 / 1.35=과장 */
+
+function reliefField(shape,w,seed,opt){
+  opt=opt||{};
+  var blurF=opt.bf||1, facetF=opt.fc||0, domeP=opt.pw||0.55;
+  var n=w*w, i, x, y, INF=1e9;
+  var dist=new Float32Array(n);
+  for(i=0;i<n;i++) dist[i]= shape.mask[i]? INF : 0;
+  for(y=0;y<w;y++){
+    for(x=0;x<w;x++){
+      i=y*w+x; if(!shape.mask[i]) continue;
+      var d=dist[i];
+      if(x>0 && dist[i-1]+1<d) d=dist[i-1]+1;
+      if(y>0 && dist[i-w]+1<d) d=dist[i-w]+1;
+      if(x>0&&y>0 && dist[i-w-1]+1.4142<d) d=dist[i-w-1]+1.4142;
+      if(x<w-1&&y>0 && dist[i-w+1]+1.4142<d) d=dist[i-w+1]+1.4142;
+      dist[i]=d;
+    }
+  }
+  for(y=w-1;y>=0;y--){
+    for(x=w-1;x>=0;x--){
+      i=y*w+x; if(!shape.mask[i]) continue;
+      var d2=dist[i];
+      if(x<w-1 && dist[i+1]+1<d2) d2=dist[i+1]+1;
+      if(y<w-1 && dist[i+w]+1<d2) d2=dist[i+w]+1;
+      if(x<w-1&&y<w-1 && dist[i+w+1]+1.4142<d2) d2=dist[i+w+1]+1.4142;
+      if(x>0&&y<w-1 && dist[i+w-1]+1.4142<d2) d2=dist[i+w-1]+1.4142;
+      dist[i]=d2;
+    }
+  }
+  /* 거리장 1패스 스무딩 : chamfer 계단 제거 */
+  var tmpD=new Float32Array(n);
+  for(y=0;y<w;y++){
+    for(x=0;x<w;x++){
+      i=y*w+x; if(!shape.mask[i]) continue;
+      var sD=dist[i], cD=1;
+      if(x>0&&shape.mask[i-1]){sD+=dist[i-1];cD++;}
+      if(x<w-1&&shape.mask[i+1]){sD+=dist[i+1];cD++;}
+      if(y>0&&shape.mask[i-w]){sD+=dist[i-w];cD++;}
+      if(y<w-1&&shape.mask[i+w]){sD+=dist[i+w];cD++;}
+      tmpD[i]=sD/cD;
+    }
+  }
+  dist=tmpD;
+  var mx=1;
+  for(i=0;i<n;i++) if(dist[i]<INF && dist[i]>mx) mx=dist[i];
+  var H=new Float32Array(n), edge=new Float32Array(n);
+  /* 거리 기반 돔 + 강한 박스블러 : 메디알축 주름을 녹여 실루엣 전체를 매끈하게 덮음 */
+  for(y=0;y<w;y++){
+    for(x=0;x<w;x++){
+      i=y*w+x; if(!shape.mask[i]) continue;
+      var t0=dist[i]/mx; if(t0>1)t0=1;
+      H[i]=Math.pow(t0,domeP);
+    }
+  }
+  /* 각진 절리면 : 실루엣 지지함수(폴리토프) 높이맵 — 파쇄암·산석은 각지게, 물석은 부드럽게 */
+  if(facetF>0){
+    var K=9, frng=rngFrom(seed+9119), fdir=[], fsup=[], k, a;
+    for(k=0;k<K;k++){
+      a=(k/K)*6.28318+(frng()-0.5)*0.45;
+      fdir.push(Math.cos(a), Math.sin(a)); fsup.push(1.0);
+    }
+    var foff=[];
+    for(k=0;k<K;k++) foff.push((frng()-0.5)*0.30*shape.R0);
+    for(k=0;k<K;k++){
+      var nx2=fdir[k*2], ny2=fdir[k*2+1], mxp=1.0, xx, yy;
+      for(yy=0;yy<w;yy+=2){
+        for(xx=0;xx<w;xx+=2){
+          var ii=yy*w+xx; if(!shape.mask[ii]) continue;
+          var prj=(xx-shape.cx)*nx2+(yy-shape.cy)*ny2;
+          if(prj>mxp) mxp=prj;
+        }
+      }
+      fsup[k]=mxp*(0.90+0.22*frng());
+    }
+    var cell=new Int8Array(n);
+    for(i=0;i<n;i++){ cell[i]=-1;
+      if(!shape.mask[i]) continue;
+      var px=(i%w)-shape.cx, py=Math.floor(i/w)-shape.cy, pm=0, pv, km=0;
+      for(k=0;k<K;k++){
+        pv=Math.abs(px*fdir[k*2]+py*fdir[k*2+1]-foff[k])/fsup[k];
+        if(pv>pm){ pm=pv; km=k; }
+      }
+      cell[i]=km;
+      if(pm>1) pm=1;
+      H[i]=H[i]*(1-facetF)+Math.pow(1-pm,domeP)*facetF;
+    }
+    /* 절리 모서리 : 인접 픽셀이 다른 면에 속하면 경계선 */
+    edge=new Float32Array(n);
+    for(i=0;i<n;i++){
+      if(!shape.mask[i]) continue;
+      var c0=cell[i], ex=0.0;
+      if(i%w>0 && cell[i-1]>=0 && cell[i-1]!==c0) ex=1.0;
+      else if(i%w<w-1 && cell[i+1]>=0 && cell[i+1]!==c0) ex=1.0;
+      else if(i>=w && cell[i-w]>=0 && cell[i-w]!==c0) ex=1.0;
+      else if(i+w<n && cell[i+w]>=0 && cell[i+w]!==c0) ex=1.0;
+      edge[i]=ex;
+    }
+  }
+  var rad=Math.max(2,Math.round(w*((blurF>=1.25?0.062:0.048)*blurF))), win=2*rad+1, pass, y2, x2;
+  var npass=(blurF>=1.25?4:(blurF<=0.80?2:3));
+  for(pass=0;pass<npass;pass++){
+    var bA=new Float32Array(n), bB=new Float32Array(n);
+    for(y=0;y<w;y++){
+      var run=0, idx=y*w;
+      for(x2=-rad;x2<=rad;x2++){ if(x2>=0&&x2<w) run+=H[idx+x2]; }
+      for(x=0;x<w;x++){
+        bA[idx+x]=run/win;
+        var xo=x-rad, xn=x+rad+1;
+        if(xo>=0&&xo<w) run-=H[idx+xo];
+        if(xn>=0&&xn<w) run+=H[idx+xn];
+      }
+    }
+    for(x=0;x<w;x++){
+      var run2=0, ym;
+      for(ym=-rad;ym<=rad;ym++){ if(ym>=0&&ym<w) run2+=bA[ym*w+x]; }
+      for(y=0;y<w;y++){
+        bB[y*w+x]=run2/win;
+        var yo=y-rad, yn=y+rad+1;
+        if(yo>=0&&yo<w) run2-=bA[yo*w+x];
+        if(yn>=0&&yn<w) run2+=bA[yn*w+x];
+      }
+    }
+    H=bB;
+  }
+  if(facetF>0 && edge){
+    var eR=Math.max(1,Math.round(w*0.012)), eT=new Float32Array(n), exi;
+    for(y=0;y<w;y++) for(x=0;x<w;x++){ exi=y*w+x; if(!edge[exi]) continue;
+      for(y2=-eR;y2<=eR;y2++) for(x2=-eR;x2<=eR;x2++){ var qx=x+x2,qy=y+y2;
+        if(qx<0||qx>=w||qy<0||qy>=w) continue; eT[qy*w+qx]+=1; } }
+    for(i=0;i<n;i++) if(shape.mask[i] && eT[i]>0) edge[i]=Math.min(2,eT[i]);
+  }
+  var hmx=0.0001;
+  for(i=0;i<n;i++) if(shape.mask[i] && H[i]>hmx) hmx=H[i];
+  for(i=0;i<n;i++){ if(shape.mask[i]) H[i]=H[i]/hmx; }
+  return {H:H,dist:dist,mx:mx,edge:edge};
+}
+
+
+/* ---------- 픽셀풍 마감 : 저역통과 → 블록화 → 5단 포스터라이즈 ---------- */
+var PIXEL_FINISH = 1.0;    /* 0=끔 / 1=표준 / 1.4=더 단순 */
+function pixelFinish(cv,shape,mode){
+  if(PIXEL_FINISH<=0) return cv;
+  var w=cv.width;
+  if(w<20) return cv;
+  var ctx=cv.getContext('2d'), im;
+  try{ im=ctx.getImageData(0,0,w,w); }catch(e){ return cv; }
+  var dd=im.data, n=w*w, i, x, y, q, c;
+  var RAD=(w>=120?2:1);
+  /* 1) 프리멀티플라이 블러 : 잘게 흩어진 패턴을 큰 덩어리로 */
+  for(y=0;y<w;y++){
+    for(x=0;x<w;x++){
+      var ia=y*w+x, sa=0, sr=0, sg=0, sb=0, dy, dx;
+      for(dy=-RAD;dy<=RAD;dy++){
+        var yy2=y+dy; if(yy2<0||yy2>=w) continue;
+        for(dx=-RAD;dx<=RAD;dx++){
+          var xx2=x+dx; if(xx2<0||xx2>=w) continue;
+          var jj=yy2*w+xx2, aj=dd[jj*4+3]; if(aj<=0) continue;
+          sa+=aj; sr+=dd[jj*4]*aj; sg+=dd[jj*4+1]*aj; sb+=dd[jj*4+2]*aj;
+        }
+      }
+      if(sa>0){ dd[ia*4]=sr/sa; dd[ia*4+1]=sg/sa; dd[ia*4+2]=sb/sa; }
+    }
+  }
+  /* 2) 블록 평균 (픽셀 격자) */
+  var B=(w>=120?2:2), bw=Math.ceil(w/B), bm=new Float32Array(bw*bw*3), bc=new Float32Array(bw*bw);
+  for(y=0;y<w;y++){
+    var rowoff=Math.floor(y/B)*bw;
+    for(x=0;x<w;x++){
+      i=y*w+x; if(!shape.mask[i]) continue;
+      q=i*4; var bi=rowoff+Math.floor(x/B);
+      bm[bi*3]+=dd[q]; bm[bi*3+1]+=dd[q+1]; bm[bi*3+2]+=dd[q+2]; bc[bi]+=1;
+    }
+  }
+  for(i=0;i<bw*bw;i++){ c=bc[i]; if(c>0){ bm[i*3]/=c; bm[i*3+1]/=c; bm[i*3+2]/=c; } }
+  /* 3) 명암 범위 정규화 */
+  var Lmin=255, Lmax=0, Lv=new Float32Array(bw*bw);
+  for(i=0;i<bw*bw;i++){
+    if(bc[i]<=0){ Lv[i]=-1; continue; }
+    var L0=0.299*bm[i*3]+0.587*bm[i*3+1]+0.114*bm[i*3+2];
+    Lv[i]=L0;
+    if(L0<Lmin)Lmin=L0; if(L0>Lmax)Lmax=L0;
+  }
+  if(Lmax-Lmin<8){ Lmin=Math.max(0,Lmin-4); Lmax=Lmin+8; }
+  /* 블록 명암 맵을 한 번 더 스무딩 : 계조 경계가 텍스처 노이즈를 따라가지 않게 */
+  var Lsm=new Float32Array(bw*bw), ix, iy, kx, ky, s1, c1;
+  var Csm=new Float32Array(bw*bw*3);   /* 색 번짐도 같이 스무딩 : 얼룩진 잡색 제거 */
+  for(iy=0;iy<bw;iy++) for(ix=0;ix<bw;ix++){
+    i=iy*bw+ix; if(bc[i]<=0){ Lsm[i]=-1; continue; }
+    s1=0; c1=0; var csr=0, csg=0, csb=0;
+    for(ky=-1;ky<=1;ky++) for(kx=-1;kx<=1;kx++){
+      var px2=ix+kx, py2=iy+ky; if(px2<0||py2<0||px2>=bw||py2>=bw) continue;
+      var j2=py2*bw+px2; if(bc[j2]<=0) continue;
+      var wt=1;
+      s1+=Lv[j2]; csr+=bm[j2*3]*wt; csg+=bm[j2*3+1]*wt; csb+=bm[j2*3+2]*wt; c1++;
+    }
+    if(c1){ Lsm[i]=s1/c1; Csm[i*3]=csr/c1; Csm[i*3+1]=csg/c1; Csm[i*3+2]=csb/c1; }
+    else { Lsm[i]=Lv[i]; Csm[i*3]=bm[i*3]; Csm[i*3+1]=bm[i*3+1]; Csm[i*3+2]=bm[i*3+2]; }
+  }
+  var lo=62, hi=214, rng=(Lmax-Lmin);
+  /* 4) 스프라이트 외곽선 밴드 */
+  var rim=new Float32Array(n), RIM=(w>=120?2:1), rr1, yy3, xx3, qx2, qy2;
+  for(y=0;y<w;y++){
+    for(x=0;x<w;x++){
+      i=y*w+x; if(!shape.mask[i]) continue;
+      rr1=0;
+      for(yy3=-RIM;yy3<=RIM&&rr1<1;yy3++){
+        qy2=y+yy3; if(qy2<0||qy2>=w){ rr1=1; break; }
+        for(xx3=-RIM;xx3<=RIM;xx3++){
+          qx2=x+xx3; if(qx2<0||qx2>=w){ rr1=1; break; }
+          if(!shape.mask[qy2*w+qx2]){ rr1=1; break; }
+        }
+      }
+      rim[i]=rr1;
+    }
+  }
+  var BANDS=6, step=(hi-lo)/(BANDS-1);
+  for(y=0;y<w;y++){
+    var ro=Math.floor(y/B)*bw;
+    for(x=0;x<w;x++){
+      i=y*w+x; q=i*4;
+      if(!shape.mask[i]){ dd[q+3]=0; continue; }
+      var bi=ro+Math.floor(x/B);
+      var r0=Csm[bi*3], g0=Csm[bi*3+1], b0=Csm[bi*3+2], Lb=Lv[bi];
+      if(bc[bi]<=0){ r0=dd[q]; g0=dd[q+1]; b0=dd[q+2]; Lb=0.299*r0+0.587*g0+0.114*b0; }
+      var Ls=Lsm[bi]; if(bc[bi]<=0) Ls=Lb;
+      var t=(Ls-Lmin)/rng; if(t<0)t=0; if(t>1)t=1;
+      var band=Math.round(t*(BANDS-1));
+      var Lq=lo+band*step;
+      var k=(Lb>3)?(Lq/Lb):1; if(k>2.6)k=2.6; if(k<0.4)k=0.4;
+      var rr=r0*k, gg=g0*k, bb=b0*k;
+      var gr=(rr+gg+bb)/3;
+      rr=gr+(rr-gr)*0.88; gg=gr+(gg-gr)*0.88; bb=gr+(bb-gr)*0.88;
+      if(rim[i]>0){ var rf=1-0.26*rim[i]; rr*=rf; gg*=rf; bb*=rf; }
+      dd[q]  = rr>255?255:(rr<0?0:rr);
+      dd[q+1]= gg>255?255:(gg<0?0:gg);
+      dd[q+2]= bb>255?255:(bb<0?0:bb);
+      if(w>=120) dd[q+3]=dd[q+3]>108?255:0;
+    }
+  }
+  ctx.putImageData(im,0,0);
+  return cv;
+}
+
+function reliefApply(cv,shape,stone,mode){
+  if(!cv||!shape||RELIEF<=0) return cv;
+  var w=cv.width;
+  if(w<18) return cv;
+  var ctx=cv.getContext('2d');
+  var im;
+  try{ im=ctx.getImageData(0,0,w,w); }catch(e){ return cv; }
+  var dd=im.data, n=w*w, i, x, y;
+  var seed=(stone&&stone.seed?stone.seed:1)+(mode==='s'?77:(mode==='b'?133:6));
+  var ch=(stone&&stone.chang)?stone.chang:null;
+  var QQ=rngFrom(seed+4411);
+  var bf=(ch&&ch.rbf?ch.rbf:1.0)*(0.94+0.12*QQ());
+  var fc=(ch&&ch.rfc?ch.rfc:0.0)*(0.86+0.28*QQ());
+  if(mode==='j') fc*=0.42;   /* 갓 깬 내부 육질은 결이 덜하다 */
+  else if(mode==='b') fc*=0.30;
+  var F=reliefField(shape,w,seed,{bf:bf,fc:fc,pw:(bf>=1.25?0.62:0.50)}), H=F.H, dist=F.dist, EG=F.edge;
+  var slope=w*(0.40+0.12*fc);
+  var LX=-0.30,LY=-0.40,LZ=0.86, LL=Math.sqrt(LX*LX+LY*LY+LZ*LZ);
+  LX/=LL; LY/=LL; LZ/=LL;
+  var HX=LX, HY=LY, HZ=LZ+1.0, HL=Math.sqrt(HX*HX+HY*HY+HZ*HZ);
+  HX/=HL; HY/=HL; HZ/=HL;
+  var R=RELIEF*(w>=140?1:0.70);
+  var difA=new Float32Array(n), spA=new Float32Array(n), frA=new Float32Array(n);
+  var dsum=0, dcnt=0;
+  for(y=0;y<w;y++){
+    for(x=0;x<w;x++){
+      i=y*w+x;
+      if(!shape.mask[i]) continue;
+      var hl=x>0?(shape.mask[i-1]?H[i-1]:H[i]):H[i];
+      var hr=x<w-1?(shape.mask[i+1]?H[i+1]:H[i]):H[i];
+      var hu=y>0?(shape.mask[i-w]?H[i-w]:H[i]):H[i];
+      var hd=y<w-1?(shape.mask[i+w]?H[i+w]:H[i]):H[i];
+      var gx=(hr-hl)*0.5*slope, gy=(hd-hu)*0.5*slope;
+      var nl=Math.sqrt(gx*gx+gy*gy+1);
+      var nx=-gx/nl, ny=-gy/nl, nz=1/nl;
+      var dif=nx*LX+ny*LY+nz*LZ; if(dif<0)dif=0;
+      difA[i]=dif; dsum+=dif; dcnt++;
+      var sp=nx*HX+ny*HY+nz*HZ; if(sp<0)sp=0; spA[i]=Math.pow(sp,70);
+      var fr=1-nz; frA[i]=fr*fr;
+    }
+  }
+  var dmean=dcnt?dsum/dcnt:0.7;
+  for(y=0;y<w;y++){
+    for(x=0;x<w;x++){
+      i=y*w+x;
+      var p=i*4;
+      if(!shape.mask[i]){ dd[p+3]=0; continue; }
+      var dif2=difA[i];
+      var ao=0.80+0.20*Math.min(1,dist[i]/3.4);
+      var lum=(1+(dif2-0.74)*1.26)*ao;
+      if(EG && EG[i]>0) lum*=1-0.16*fc*Math.min(1,EG[i]);
+      var add=(frA[i]*0.10);
+      lum=1+(lum-1)*R; add*=R;
+      if(lum>1.10) lum=1.10; if(lum<0.42) lum=0.42;
+      var dith=(hash2(i,7,seed)<0.5)?-0.35:0.35;
+      var r=dd[p]*lum+add*250+dith, g=dd[p+1]*lum+add*246+dith, b=dd[p+2]*lum+add*240+dith;
+      dd[p]  = r>255?255:(r<0?0:r);
+      dd[p+1]= g>255?255:(g<0?0:g);
+      dd[p+2]= b>255?255:(b<0?0:b);
+      var da=dist[i];
+      if(da<0.9) dd[p+3]=dd[p+3]*(da<0?0:da)/0.9;
+    }
+  }
+  ctx.putImageData(im,0,0);
+  return pixelFinish(cv,shape,mode);
+}
+
+
+/* =========================================================
+   표피 아틀라스 (8場口 × 20장) : 고정 스프라이트 + 별도 색필터 레이어
+   ========================================================= */
+var ATLAS_MAP={damakan:'damakan',hpakan:'pagan',moxisha:'moxisha',muna:'muna',
+               huika:'huika',hujang:'houjiang',mowanji:'mowanji',nanqi:'nanqi'};
+var ATLAS_MIRROR={damakan:0,nanqi:0,mowanji:1,muna:1,moxisha:1,hpakan:1,huika:1,hujang:1};
+var ATLAS_N=20, ATLAS_IMGS={}, ATLAS_ON=true;
+(function(){
+  for(var k in ATLAS_MAP){
+    var d=ATLAS_MAP[k], arr=[];
+    for(var i=1;i<=ATLAS_N;i++){
+      var im=new Image(); im.src='atlas/'+d+'/'+d+'_'+(i<10?'0'+i:i)+'.png'; arr.push(im);
+    }
+    ATLAS_IMGS[d]=arr;
+  }
+})();
+function atlasArr(stone){ var d=ATLAS_MAP[stone.chang&&stone.chang.key]; return d&&ATLAS_IMGS[d]?ATLAS_IMGS[d]:null; }
+function atlasReady(arr){ return !!(arr&&arr.length&&arr[0]&&arr[0].complete&&arr[0].naturalWidth>0); }
+
+/* 松花·蟒帶 색필터 레이어 : 스프라이트에 그리지 않고 위에 얹는 반투명 필드 */
+function songhuaField(stone, w){
+  var sg=stone.signs||[], hasSg=sg.indexOf('songhua')>=0, hasMd=sg.indexOf('mangdai')>=0;
+  if(!hasSg&&!hasMd) return null;
+  var cv=makeCanvas(w), ctx=cv.getContext('2d');
+  var im=ctx.createImageData(w,w), d=im.data;
+  var rng=rngFrom((stone.seed||1)+11003);
+  var base=(stone.chang&&stone.chang.colorVar!=null)?stone.chang.colorVar:0.5;
+  var strength=Math.max(0.25,Math.min(1,0.30+base*0.85));
+  stone.sgStrength=strength;                     /* 開窗 확률과 같은 축(colorVar)에서 나온 값 */
+  var pts=[], nP=hasSg?(10+Math.round(strength*12)):0;
+  for(var i=0;i<nP;i++){
+    var a=rng()*6.283, r=Math.pow(rng(),0.62)*w*0.40;
+    pts.push({x:w/2+Math.cos(a)*r, y:w/2+Math.sin(a)*r, rad:(1.3+rng()*2.4)*(w/192), v:0.45+rng()*0.40});
+  }
+  var band=hasMd?{a:rng()*Math.PI, o:(rng()-0.5)*w*0.26, wid:w*(0.07+0.05*strength)}:null;
+  for(var y=0;y<w;y++){
+    for(var x=0;x<w;x++){
+      var f=0;
+      for(var k2=0;k2<pts.length;k2++){
+        var dx=x-pts[k2].x, dy=y-pts[k2].y, dd=(dx*dx+dy*dy)/(pts[k2].rad*pts[k2].rad);
+        if(dd<1) f=Math.max(f, pts[k2].v*(1-dd)*(1-dd));
+      }
+      if(band){
+        var bx=x-band.o, by=y-band.o;
+        var dist=Math.abs(bx*Math.sin(band.a)-by*Math.cos(band.a));
+        if(dist<band.wid) f=Math.max(f,(1-dist/band.wid)*(0.55+0.45*strength));
+      }
+      if(f<=0.02) continue;
+      var i4=(y*w+x)*4;
+      d[i4]=hasMd?52:74; d[i4+1]=hasMd?118:122; d[i4+2]=hasMd?96:86;
+      d[i4+3]=Math.min(255, f*strength*92);
+    }
+  }
+  ctx.putImageData(im,0,0);
+  return cv;
+}
+
+function paintShellAtlas(shape, stone, w){
+  var arr=atlasArr(stone); if(!atlasReady(arr)) return null;
+  var idx=(((stone.seed>>>3)%ATLAS_N)+ATLAS_N)%ATLAS_N;
+  var img=arr[idx];
+  if(!(img&&img.complete&&img.naturalWidth>0)) return null;
+  var cv=makeCanvas(w), ctx=cv.getContext('2d');
+  var x0=w,y0=w,x1=-1,y1=-1,i,x,y;
+  for(i=0;i<w*w;i++){ if(shape.mask[i]){ x=i%w; y=(i/w)|0; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<x0) return null;
+  var bw=Math.max(6,x1-x0+1), bh=Math.max(6,y1-y0+1), cxx=(x0+x1+1)/2, cyy=(y0+y1+1)/2;
+  var mirror=!!(ATLAS_MIRROR[stone.chang.key]&&(((stone.seed>>>18)&1)===1));
+  var sc=Math.max(bw/img.naturalWidth, bh/img.naturalHeight);
+  var dw=img.naturalWidth*sc, dh=img.naturalHeight*sc;
+  ctx.save(); ctx.imageSmoothingEnabled=false;
+  ctx.translate(cxx,cyy); if(mirror) ctx.scale(-1,1);
+  var hdeg=((stone.seed>>>21)%7)-3, br=0.96+(((stone.seed>>>23)%7)/100);
+  try{ ctx.filter='hue-rotate('+hdeg+'deg) brightness('+br.toFixed(2)+')'; }catch(e){}
+  ctx.drawImage(img,-dw/2,-dh/2,dw,dh);
+  ctx.restore(); try{ ctx.filter='none'; }catch(e){}
+  /* 실루엣 마스크를 스프라이트 알파로 재구성 → 개창·절단·내부가 같은 경계를 쓴다 */
+  var md=ctx.getImageData(0,0,w,w).data;
+  var nm=new Uint8Array(w*w), cnt=0, sx=0, sy=0, rmax=0;
+  for(i=0;i<w*w;i++){
+    if(md[i*4+3]>36){
+      nm[i]=1; cnt++; x=i%w; y=(i/w)|0; sx+=x; sy+=y;
+      var dx=x-cxx, dy=y-cyy, d2=dx*dx+dy*dy; if(d2>rmax) rmax=d2;
+    }
+  }
+  shape.mask=nm; shape.count=cnt;
+  if(cnt){ shape.cx=sx/cnt; shape.cy=sy/cnt; }
+  shape.Rs=Math.sqrt(rmax);
+  /* 표피 톤 보정 */
+  var tint=stone.chang.skin[Math.min(stone.chang.skin.length-1,Math.abs((stone.seed>>>7)%stone.chang.skin.length))];
+  ctx.globalCompositeOperation='source-atop'; ctx.globalAlpha=0.05;
+  ctx.fillStyle='rgb('+Math.round(tint[0])+','+Math.round(tint[1])+','+Math.round(tint[2])+')';
+  ctx.fillRect(0,0,w,w);
+  ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+  /* 松花·蟒帶 : 별도 색필터 레이어 (스프라이트 위에 multiply 없이 소프트 오버레이) */
+  var sgCv=songhuaField(stone,w);
+  if(sgCv){ ctx.save(); ctx.globalCompositeOperation='source-atop'; ctx.drawImage(sgCv,0,0); ctx.restore(); }
+  /* 외곽 어두운 선 + 안쪽 테 */
+  for(y=0;y<w;y++){
+    for(x=0;x<w;x++){
+      var ii=y*w+x; if(!shape.mask[ii]) continue;
+      if(ringEmpty(shape,ii,x,y,w,1)){ ctx.fillStyle='rgba(18,14,10,0.90)'; ctx.fillRect(x,y,1,1); }
+      else if(ringEmpty(shape,ii,x,y,w,2)){ ctx.fillStyle='rgba(8,6,4,0.26)'; ctx.fillRect(x,y,1,1); }
+    }
+  }
+  return cv;
+}
+
 function paintShell(shape, stone, w){
-  if(HYB && hybReady(SKIN_IMGS)) return paintShellSprite(shape, stone, w);
+  if(ATLAS_ON){ var ac=paintShellAtlas(shape,stone,w); if(ac) return ac; }
+  if(HYB && hybReady(SKIN_IMGS)) return reliefApply(paintShellSprite(shape, stone, w), shape, stone, 's');
   var cv=makeCanvas(w), ctx=cv.getContext('2d');
   var img=ctx.createImageData(w,w), d=img.data;
   var st=stone.chang.skin, seed=stone.seed;
@@ -2148,11 +2586,11 @@ function paintShell(shape, stone, w){
     }
   }
   ctx.restore();
-  return cv;
+  return reliefApply(cv, shape, stone, 's');
 }
 
 function paintJade(shape, stone, w, masks){
-  if(HYB && hybReady(JADE_IMGS)) return paintJadeSprite(shape, stone, w, masks);
+  if(HYB && hybReady(JADE_IMGS)) return reliefApply(paintJadeSprite(shape, stone, w, masks), shape, stone, 'j');
   var cv=makeCanvas(w), ctx=cv.getContext('2d');
   var img=ctx.createImageData(w,w), d=img.data;
   var seed=stone.seed, mat=stone.variety.mat, tr=stone.variety.mult;
@@ -2331,7 +2769,7 @@ function paintJade(shape, stone, w, masks){
     }
   }
   ctx.putImageData(img,0,0);
-  return cv;
+  return reliefApply(cv, shape, stone, 'j');
 }
 
 
@@ -3075,7 +3513,7 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
 
 /* 마스크 + 옥 캔버스 생성 */
 function buildStoneData(stone){
-  var shape = buildShape(stone.seed, W, stone.sizeK);
+  var shape = buildShape(stone.seed, W, stone.sizeK, stone.chang&&stone.chang.ang, stone.chang&&stone.chang.rnd);
   var rng = rngFrom(stone.seed+2027);
   var masks = {
     color:newMask(W*W), cotton:newMask(W*W), sand:newMask(W*W),
@@ -3532,7 +3970,7 @@ function auctionCardEl(){
     '</div>';
   var cv=row.querySelector('canvas');
   try{
-    var img86=paintShell(buildShape(st.seed,TW,st.sizeK),st,TW);
+    var img86=paintShell(buildShape(st.seed,TW,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,TW);
     var tc=cv.getContext('2d'); tc.imageSmoothingEnabled=false;
     tc.drawImage(img86,0,0,img86.width,img86.height,0,0,86,86);
   }catch(e){}
@@ -3588,8 +4026,8 @@ function renderShop(){
     tctx.imageSmoothingEnabled=false;
     tctx.clearRect(0,0,86,86);
     var img86;
-    if(st.blind){ img86=paintBlind(buildShape(st.seed,86,st.sizeK),st,86); }
-    else { img86=paintShell(buildShape(st.seed,TW,st.sizeK),st,TW); }
+    if(st.blind){ img86=paintBlind(buildShape(st.seed,86,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,86); }
+    else { img86=paintShell(buildShape(st.seed,TW,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,TW); }
     tctx.drawImage(img86,0,0,img86.width,img86.height,0,0,86,86);
     host.appendChild(row);
   });
@@ -5126,7 +5564,7 @@ function paintBlind(shape,st,w){
     ctx.beginPath(); ctx.moveTo(0,yy); ctx.lineTo(w,yy-w*0.16); ctx.lineTo(w,yy-w*0.16+2.0); ctx.lineTo(0,yy+2.0); ctx.fill();
   }
   ctx.restore();
-  return cv;
+  return reliefApply(cv, shape, st, 'b');
 }
 function tapeShell(shape,st,w){
   var cv=paintShell(shape,st,w), ctx=cv.getContext('2d');
@@ -5178,7 +5616,7 @@ function smRefresh(){
 function openStone(st){
   uiClick();
   SM.st=st;
-  var sh=st.shape||buildShape(st.seed,W,st.sizeK);
+  var sh=st.shape||buildShape(st.seed,W,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd);
   var cv=$('smCv'); cv.width=W; cv.height=W;
   var ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
   ctx.clearRect(0,0,W,W);
