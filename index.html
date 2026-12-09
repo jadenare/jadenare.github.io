@@ -6445,57 +6445,26 @@ renderRingTable();
 /* ================= 뷰 전환 ================= */
 (function(){
   var VIEWS = ['home','price','bead','ring','bangle','density','wiki','tools','screen'];
-  var LAST_KEY = 'jn-last-view', POS_KEY = 'jn-pos-v1';
-  var currentId = '';
-  function valid(id){ return VIEWS.indexOf(id) !== -1; }
-  function readMap(){
-    try{ var v = JSON.parse(localStorage.getItem(POS_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; }catch(e){ return {}; }
-  }
-  function savePos(){
-    if (!currentId) return;
-    try{
-      var m = readMap();
-      m[currentId] = Math.round(window.scrollY || window.pageYOffset || 0);
-      localStorage.setItem(POS_KEY, JSON.stringify(m));
-    }catch(e){}
-  }
-  function restorePos(id){
-    var y = readMap()[id] || 0;
-    if (y <= 0) return;
-    function goY(){ try{ window.scrollTo(0, y); }catch(e){} }
-    goY(); setTimeout(goY, 120); setTimeout(goY, 360);
-  }
-  function show(id, opts){
-    opts = opts || {};
-    if (!valid(id)) id = 'home';
-    currentId = id;
+  function show(id){
+    if (VIEWS.indexOf(id) === -1) id = 'home';
     VIEWS.forEach(function(v){
       var el = document.getElementById('view-' + v);
       if (el) el.classList.toggle('active', v === id);
     });
-    if (opts.restore) restorePos(id); else window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     if (id !== 'home'){
       document.dispatchEvent(new CustomEvent('jade:view', { detail: id }));
       setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 60);
     }
-    try{ localStorage.setItem(LAST_KEY, id); }catch(e){}
     try{ if(!(id === 'home' && location.hash.indexOf('#w=') === 0)) history.replaceState(null, '', id === 'home' ? location.pathname : '#' + id); }catch(e){}
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function(el){
-    el.addEventListener('click', function(e){ e.preventDefault(); savePos(); show(el.getAttribute('data-go')); });
+    el.addEventListener('click', function(e){ e.preventDefault(); show(el.getAttribute('data-go')); });
   });
   window.addEventListener('hashchange', function(){
     show(location.hash.replace('#',''));
   });
-  var initial = location.hash.replace('#','');
-  if (!valid(initial)){
-    try{ initial = localStorage.getItem(LAST_KEY) || 'home'; }catch(e){ initial = 'home'; }
-  }
-  show(initial, { restore: true });
-  var st;
-  window.addEventListener('scroll', function(){ clearTimeout(st); st = setTimeout(savePos, 200); }, { passive: true });
-  window.addEventListener('pagehide', savePos);
-  document.addEventListener('visibilitychange', function(){ if (document.hidden) savePos(); });
+  show(location.hash.replace('#',''));
 })();
 
 /* ================= PWA 설치 ================= */
@@ -9648,15 +9617,8 @@ function bindExtras(){
 function initApp(){
   var sp = document.getElementById('jnSplash');
   if(sp){
-    var splashSeen = false;
-    try{ splashSeen = localStorage.getItem('jn-splash-seen') === '1'; }catch(e){}
-    if (splashSeen){
-      if (sp.parentNode) sp.parentNode.removeChild(sp);
-    } else {
-      try{ localStorage.setItem('jn-splash-seen', '1'); }catch(e){}
-      setTimeout(function(){ sp.classList.add('out'); }, 1500);
-      setTimeout(function(){ if(sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 2100);
-    }
+    setTimeout(function(){ sp.classList.add('out'); }, 1500);
+    setTimeout(function(){ if(sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 2100);
   }
   bindExtras();
   var tb = document.getElementById('themeBtn');
