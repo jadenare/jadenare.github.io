@@ -2589,7 +2589,154 @@ function paintShell(shape, stone, w){
   return reliefApply(cv, shape, stone, 's');
 }
 
+/* ===== 玉면(內面) 절차 생성 : 4種 공용 지자 + 塊·根·3단 퍼짐 ===== */
+var JADE_PROC=true;
+var JP_NEU=[hex2rgb('#FEFFFA'),hex2rgb('#F1F7E2'),hex2rgb('#E1EBC8'),hex2rgb('#CBDA9F')];
+var JP_G=[{b:0.034,a:1.12},{b:0.026,a:0.88},{b:0.016,a:0.62},{b:0.008,a:0.32}];
+var JP_NB=[1.92,2.06,2.20,2.30];
+function jpK(c){ c=Math.max(0,Math.min(1.4,c)); return (c<=0.70)? (100*c/0.70) : (100-25*(c-0.70)/0.30); }
+function jpRamp(stops,lv){
+  lv=Math.max(0,Math.min(3,lv));
+  var i0=Math.floor(lv), i1=Math.min(3,i0+1), f=lv-i0;
+  var a=stops[i0], b=stops[i1];
+  return [a[0]*(1-f)+b[0]*f, a[1]*(1-f)+b[1]*f, a[2]*(1-f)+b[2]*f];
+}
+function jpDist(w,root){
+  var d=new Float32Array(w*w), BIG=1e6, i, x, y;
+  for(i=0;i<w*w;i++) d[i]= root[i]? 0 : BIG;
+  for(y=0;y<w;y++) for(x=0;x<w;x++){
+    i=y*w+x; var v=d[i];
+    if(v===0) continue;
+    if(x>0&&d[i-1]+1<v) v=d[i-1]+1;
+    if(y>0){
+      if(d[i-w]+1<v) v=d[i-w]+1;
+      if(x>0&&d[i-w-1]+1.41<v) v=d[i-w-1]+1.41;
+      if(x<w-1&&d[i-w+1]+1.41<v) v=d[i-w+1]+1.41;
+    }
+    d[i]=v;
+  }
+  for(y=w-1;y>=0;y--) for(x=w-1;x>=0;x--){
+    i=y*w+x; var v2=d[i];
+    if(v2===0) continue;
+    if(x<w-1&&d[i+1]+1<v2) v2=d[i+1]+1;
+    if(y<w-1){
+      if(d[i+w]+1<v2) v2=d[i+w]+1;
+      if(x<w-1&&d[i+w+1]+1.41<v2) v2=d[i+w+1]+1.41;
+      if(x>0&&d[i+w-1]+1.41<v2) v2=d[i+w-1]+1.41;
+    }
+    d[i]=v2;
+  }
+  return d;
+}
+function jpRoots(w,seed){
+  var R=rngFrom(seed+9111), root=new Uint8Array(w*w), n=1+((R()<0.40)?1:0);
+  for(var k=0;k<n;k++){
+    var side=Math.floor(R()*4), wd=Math.max(2, Math.round(w*0.075*(0.7+R()*0.6)));
+    var x,y,ang;
+    if(side===0){x=R()*w; y=-2; ang=Math.PI/2;}
+    else if(side===1){x=w+2; y=R()*w; ang=Math.PI;}
+    else if(side===2){x=R()*w; y=w+2; ang=-Math.PI/2;}
+    else {x=-2; y=R()*w; ang=0;}
+    ang+=(R()-0.5)*0.5;
+    var steps=Math.round(w*1.1/0.8), r=wd/2;
+    for(var s=0;s<steps;s++){
+      ang+=(R()-0.5)*0.55;
+      x+=Math.cos(ang)*0.8; y+=Math.sin(ang)*0.8;
+      var ix=Math.round(x), iy=Math.round(y);
+      for(var dy=-2;dy<=2;dy++) for(var dx=-2;dx<=2;dx++){
+        if(dx*dx+dy*dy>r*r+0.4) continue;
+        var px=ix+dx, py=iy+dy;
+        if(px>=0&&py>=0&&px<w&&py<w) root[py*w+px]=1;
+      }
+      if(x<-4||y<-4||x>w+4||y>w+4) break;
+    }
+  }
+  return root;
+}
+function paintJadeProc(shape, stone, w, masks){
+  var cv=makeCanvas(w), ctx=cv.getContext('2d');
+  var img=ctx.createImageData(w,w), d=img.data;
+  var seed=(stone.seed||1)>>>0;
+  var vi=Math.max(0, VARS.indexOf(stone.variety));
+  var gi=Math.min(3, Math.floor(vi/2));
+  var ti=stone.variety&&stone.variety.ti? stone.variety.ti : 0;
+  var GP=JP_G[gi];
+  var cov=stone.color&&stone.color.key!=='none' ? Math.max(0,Math.min(1,stone.cov||0)) : 0;
+  var concPct=(stone.depth&&CONC_PCT[stone.depth.mult])? CONC_PCT[stone.depth.mult] : 70;
+  var conc=concPct/100;
+  var stops=stone.color&&stone.color.stops? stone.color.stops : NOCOLOR.stops;
+
+  var root=jpRoots(w,seed), dist=jpDist(w,root);
+  var maskArea=0; for(var q=0;q<w*w;q++) if(shape.mask[q]) maskArea++;
+  var R0=0;
+  if(cov>0.002){
+    var lo=0.5, hi=w*1.9;
+    for(var it=0;it<12;it++){
+      var mid=(lo+hi)/2, cnt=0;
+      for(var i2=0;i2<w*w;i2++){ if(shape.mask[i2]&&dist[i2]<=mid) cnt++; }
+      if(cnt< cov*maskArea) lo=mid; else hi=mid;
+    }
+    R0=(lo+hi)/2;
+  }
+  var rootW=Math.max(1.8, w*0.055);
+  var dk=(concPct>70)? (1.0-0.10*(jpK(conc)-100)/25.0) : 1.0;
+  var gb=Math.max(1,Math.round(GP.b*w));
+  for(var y=0;y<w;y++){
+    for(var x=0;x<w;x++){
+      var i=y*w+x;
+      if(!shape.mask[i]) continue;
+      var t=shape.ratio[i];
+      var gfine=(hash2(Math.floor(x/gb),Math.floor(y/gb),seed+37)-0.5)*0.76
+               +(hash2(Math.floor(x/Math.max(1,Math.round(gb/2))),Math.floor(y/Math.max(1,Math.round(gb/2))),seed+53)-0.5)*0.24;
+      var nlv=JP_NB[gi]+gfine*(1.0+GP.a*1.25);
+      var nc=jpRamp(JP_NEU,nlv);
+      var c=nc;
+      var mem=vnoise(x,y,seed+4411,Math.max(4,w*0.10))*0.65+vnoise(x,y,seed+4417,Math.max(2,w*0.045))*0.35;
+      var memA=Math.max(0,(mem-0.52))*2.2*(0.85+0.35*ti);
+      if(cov>0.002 && R0>0){
+        var war=vnoise(x,y,seed+771,w*0.06);
+        var e3=(R0*(1+war*0.35)-dist[i])/(w*0.045)+0.5; if(e3<0)e3=0; if(e3>1)e3=1;
+        if(e3>0.02){
+          var dd=dist[i]*(1.0+ (vnoise(x,y,seed+553,Math.max(3,w*0.07))-0.5)*0.30);
+          var f3=0.36+0.08*cov;
+          var f2=0.60+0.05*cov;
+          var d1=Math.max(rootW*1.1, R0*0.22), d2=Math.max(d1*1.5, R0*0.60);
+          var f=(dd<d1)? 1.00 : ((dd<d2)? f2 : f3);
+          f*=0.90+0.10*(1-t);
+          var cc2=conc*f, lv;
+          if(cc2<=0.70) lv = 3.0 - (3.0-1.9)*(cc2/0.70);
+          else          lv = 1.9 - 1.9*((cc2-0.70)/0.30);
+          lv-=(ti-0.45)*0.30;
+          lv+=gfine*(0.50+0.85*(1-ti));
+          lv+=memA*(1.0+0.4*ti);
+          c=jpRamp(stops,lv);
+          c=[c[0]*e3+nc[0]*(1-e3), c[1]*e3+nc[1]*(1-e3), c[2]*e3+nc[2]*(1-e3)];
+        }
+      }
+      c=[c[0]*dk, c[1]*dk, c[2]*dk];
+      if(ti>0.45){
+        var gl=Math.max(0,1-((x+y)/(2*w))*1.05)*(ti-0.35)*0.55;
+        c=[c[0]*(1-gl)+255*gl, c[1]*(1-gl)+255*gl, c[2]*(1-gl)+255*gl];
+      }
+      var ef=Math.pow(t,6.0);
+      if(ef>0.02){ var g4=Math.min(0.40,ef*0.36); c=[c[0]*(1-g4),c[1]*(1-g4),c[2]*(1-g4)]; }
+      var r1=ringEmpty(shape,i,x,y,w,1), r2=ringEmpty(shape,i,x,y,w,2);
+      if(r1) c=[14,20,17];
+      else if(r2) c=[c[0]*0.82,c[1]*0.86,c[2]*0.82];
+      var qq=6, bb=(bayer(x,y)*0.45+(hash2(x,y,seed+15)-0.5)*0.55)*qq;
+      d[i*4]=q8(c[0]+bb,qq); d[i*4+1]=q8(c[1]+bb,qq); d[i*4+2]=q8(c[2]+bb,qq); d[i*4+3]=255;
+    }
+  }
+  ctx.putImageData(img,0,0);
+  var cc0=makeCanvas(w), g0=cc0.getContext('2d'); g0.drawImage(cv,0,0);
+  var rv=null;
+  try{ rv=reliefApply(cc0, shape, stone, 'j'); }catch(e){ rv=null; }
+  if(rv && rv!==cc0){ ctx.globalAlpha=0.46; ctx.drawImage(rv,0,0); ctx.globalAlpha=1.0; }
+  return cv;
+}
+
 function paintJade(shape, stone, w, masks){
+  if(JADE_PROC) return paintJadeProc(shape, stone, w, masks);
   if(HYB && hybReady(JADE_IMGS)) return reliefApply(paintJadeSprite(shape, stone, w, masks), shape, stone, 'j');
   var cv=makeCanvas(w), ctx=cv.getContext('2d');
   var img=ctx.createImageData(w,w), d=img.data;
@@ -3373,12 +3520,14 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
   }
   var cov=0;
   if(hasColor){
-    cov = 0.05 + Math.pow(rng(),2.1)*0.86
-      +(signs.indexOf('songhua')>=0?0.10:0)
-      +(signs.indexOf('mangdai')>=0?0.08:0)
-      ;
-    cov = cov*COLOR_EXPO;
-    cov = Math.max(0.03, Math.min(0.95, cov));
+    /* 색 범위 분포 : 0~20% 75 / 20~40% 23 / 40~60% 1.5 / 60~80% 0.45 / 80~100% 0.05 */
+    var cr2=rng();
+    if(cr2<0.75)       cov = 0.02 + rng()*0.18;
+    else if(cr2<0.98)  cov = 0.20 + rng()*0.20;
+    else if(cr2<0.995) cov = 0.40 + rng()*0.20;
+    else if(cr2<0.9995)cov = 0.60 + rng()*0.20;
+    else               cov = 0.80 + rng()*0.20;
+    cov = Math.max(0.02, Math.min(1.00, cov));
   }
   var depth = hasColor
     ? wpick(DEPTH,rng,function(d){return d.w*((signs.indexOf('mangdai')>=0&&d.mult>=2)?1.6:1);})
@@ -4006,11 +4155,11 @@ function renderShop(){
     var skinChip = st.blind
       ? '<span class="chip w">테이프 밀봉 · 표피 확인 불가</span>'
       : '<span class="chip n">표피 <b>'+st.chang.skinKo+'</b> '+st.chang.skinName+'</span>';
-    var nm = st.blind ? '미상 원석 <em>盲包料</em>' : (st.chang.name+' <em>'+st.chang.cn+'</em>');
+    var nm = st.blind ? '블라인드 원석 <em>盲包料</em>' : (st.chang.name+' <em>'+st.chang.cn+'</em>');
     var mt = st.blind
       ? ('무게 '+fmtWeight(st.weight)+' · 산지 미상')
       : (st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)+' · '+st.origin.name);
-    var note = st.blind ? '테이프로 감싸져 있어 표피를 볼 수 없다. 무게만이 단서다.' : st.chang.note;
+    var note = st.blind ? '테이프로 밀봉되어 표피를 볼 수 없다. 무게만이 단서다.' : st.chang.note;
     row.innerHTML =
       '<div class="thumb"><canvas width="86" height="86"></canvas></div>'+
       '<div class="sinfo">'+
@@ -4052,7 +4201,7 @@ function openGrind(st){
   sNoise(0.2,0.045,700,0,'bandpass');
   sTone(420,0.26,0.04,'sawtooth',0,760);
   show('open');
-  $('oName').textContent = (st.blind && !st.revealed) ? '미상 원석 盲包料' : (st.chang.name+' '+st.chang.cn);
+  $('oName').textContent = (st.blind && !st.revealed) ? '블라인드 원석 盲包料' : (st.chang.name+' '+st.chang.cn);
   $('oMeta').textContent = (st.blind && !st.revealed)
     ? ('무게 '+fmtWeight(st.weight)+' · 산지 미상 · 표피 미상')
     : (st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)+' · '+st.origin.name);
@@ -4065,7 +4214,7 @@ function openGrind(st){
         return '<span class="chip '+i2.kind+'">'+i2.label+' <b>'+i2.cn+'</b></span>';
       }).join(''));
   $('oNote').textContent = (st.blind && !st.revealed)
-    ? '테이프로 감싸인 盲包料. 첫 개창에서 테이프가 벗겨지며 산지와 표피가 드러난다.'
+    ? '테이프로 밀봉된 盲包料. 화면을 터치하면 테이프가 벗겨지며 산지와 표피가 드러난다.'
     : (st.signs.length
       ? st.signs.map(function(k){return SIGNINFO[k].note;}).join(' · ')
       : '겉단서가 거의 없다. 표피만 보고 판단해야 한다.');
@@ -4075,7 +4224,7 @@ function openGrind(st){
   var ctx=cv.getContext('2d');
   ctx.imageSmoothingEnabled=false;
   var shellCv = (st.blind && !st.revealed)
-    ? tapeShell(st.shape,st,W)
+    ? blindUnder(st.shape,st,W)
     : (HYB ? paintShell(st.shape,st,W) : pixelateMasked(st.shape, paintShell(st.shape,st,W), W, 2));
 
   G = {
@@ -4085,6 +4234,7 @@ function openGrind(st){
   };
   redrawStone();
 
+  if(st.blind && !st.revealed){ tapeArm(G); redrawStone(); }
   G.brush=3; setBrush(3);
   fxReset(); G.fxPal=null; fitFx(); LENS.x=W/2; LENS.y=W/2; lensSetup();
 
@@ -4213,6 +4363,7 @@ function unveilBlind(g){
     : '겉단서가 거의 없다. 표피만 보고 판단해야 한다.';
   redrawStone();
   sNoise(0.22,0.05,600,0,'bandpass');
+  try{ lensDraw(); }catch(e){}
   toast('테이프를 벗겼습니다 · '+st.chang.name+' '+st.chang.cn);
   buzz(30);
 }
@@ -4263,6 +4414,7 @@ function drawLayers(ctx, stone, rev, shell, w, shadow, rim){
 function redrawStone(){
   var g=G; if(!g) return;
   drawLayers(g.ctx, g.stone, g.rev, g.shell, W, g.shadow, true);
+  if(PEEL.on && PEEL.g===g && PEEL.bands) drawTape(g.ctx, PEEL.bands, PEEL.t);
 }
 
 /* 하자 발견 안내 */
@@ -4525,6 +4677,7 @@ function bindGrind(){
   cv.addEventListener('pointerdown',function(e){
     e.preventDefault();
     if(!G) return;
+    if(G.stone.blind && !G.stone.revealed){ startPeel(); return; }
     G.grinding=true; G.lastPt=null;
     try{cv.setPointerCapture(e.pointerId);}catch(err){}
     var p=localPos(e); G.lastPt=p;
@@ -5532,40 +5685,189 @@ var LIGHT_TINT={green:[110,210,150],yanglu:[120,225,110],lalu:[70,220,120],bocai
   baibing:[200,225,230],nan:[120,170,210],youqing:[130,180,140]};
 
 /* ---------- 盲包料 비주얼 ---------- */
-function paintBlind(shape,st,w){
-  var cv=makeCanvas(w), ctx=cv.getContext('2d');
-  var im=ctx.createImageData(w,w), d=im.data;
-  var seed=(st.seed||1)+6607;
-  var tone=(st.chang&&st.chang.skin)?st.chang.skin[0]:[120,108,80];
-  for(var y=0;y<w;y++){
-    for(var x=0;x<w;x++){
-      var i=y*w+x;
-      if(!shape.mask[i]) continue;
-      var nx=x/Math.max(1,w-1), ny=y/Math.max(1,w-1);
-      var sh=1.16-0.46*nx-0.28*ny;
-      sh*=0.90+0.18*shape.ratio[i];
-      var seam=Math.abs(((x*0.9+y*1.25+hash2(x,y,seed)*3.0)%15)-7.5);
-      var tape=seam<4.4?1.11:1.0;
-      var fine=hash2(x,y,seed+91);
-      var r=(146+tone[0]*0.24)*sh*tape*(0.95+fine*0.10);
-      var g2=(128+tone[1]*0.22)*sh*tape*(0.95+fine*0.10);
-      var b2=(92+tone[2]*0.18)*sh*tape*(0.95+fine*0.10);
-      if(ringEmpty(shape,i,x,y,w,1)){ r*=0.62; g2*=0.60; b2*=0.58; }
-      d[i*4]=Math.min(255,r); d[i*4+1]=Math.min(255,g2); d[i*4+2]=Math.min(255,b2); d[i*4+3]=255;
+/* ---------- 盲包料 : 黃砂皮 픽셀 스프라이트 (검정 윤곽 + 청크 픽셀 + 광택) ---------- */
+/* ---------- 盲包料 : 黃砂皮 픽셀 스프라이트 (검정 윤곽 + 패싯 + 광택) ---------- */
+/* ---------- 盲包料 : 黃砂皮 픽셀 스프라이트 (검정 윤곽 + 패싯 + 광택) ---------- */
+/* ---------- 盲包料 : 黃砂皮 픽셀 스프라이트 (검정 윤곽 + 패싯 + 광택) ---------- */
+/* ---------- 盲包料 : 黃砂皮 픽셀 스프라이트 (검정 윤곽 + 패싯 + 광택) ---------- */
+/* ---------- 盲包料 : 黃砂皮 픽셀 스프라이트 (검정 윤곽 + 패싯 + 광택) ---------- */
+/* ============ 블라인드 원석 : 밀봉 테이프 ============ */
+var TAPE_CACHE={};
+
+/* 표피를 판독할 수 없게 덮는 밀봉 필름 베일 (아틀라스/절차 표피 위에 얹는다) */
+function blindUnder(shape,st,w){
+  var cv=paintShell(shape,st,w);
+  var ctx=cv.getContext('2d');
+  ctx.save();
+  /* 표피를 호박색 필름 톤으로 눌러 판독 불가하게 (명암·광택은 남긴다) */
+  ctx.globalCompositeOperation='color';
+  ctx.fillStyle='rgb(196,148,66)'; ctx.fillRect(0,0,w,w);
+  ctx.globalCompositeOperation='source-atop';
+  ctx.fillStyle='rgba(120,84,30,0.30)'; ctx.fillRect(0,0,w,w);
+  ctx.fillStyle='rgba(255,232,180,0.10)'; ctx.fillRect(0,0,w,w);
+  ctx.restore();
+  /* 마스크 밖은 투명으로 되돌린다 */
+  try{
+    var im=ctx.getImageData(0,0,w,w), d=im.data;
+    for(var i=0;i<w*w;i++){ if(!shape.mask[i]) d[i*4+3]=0; }
+    ctx.putImageData(im,0,0);
+  }catch(e){}
+  return cv;
+}
+
+/* 밀봉 테이프 : 좁은 밴드 여러 장 + 접힌 모서리 탭 */
+function tapeBands(shape,st,w){
+  var key=(st.seed||1)+'|'+w;
+  if(TAPE_CACHE[key]) return TAPE_CACHE[key];
+  var R=rngFrom((st.seed||1)+3157), sd=(st.seed||1);
+  var cx0=shape.cx, cy0=shape.cy;
+  var mnw=Math.max(3.2, w*0.022);
+  var cfg=[
+    {a:0.24+R()*0.30,  o:(R()-0.5)*w*0.30, bw:Math.max(mnw,w*(0.205+R()*0.055)), dir:1},
+    {a:-0.52-R()*0.34, o:(R()-0.5)*w*0.26, bw:Math.max(mnw,w*(0.165+R()*0.045)), dir:-1},
+    {a:1.16+R()*0.34,  o:(R()-0.5)*w*0.34, bw:Math.max(mnw,w*(0.115+R()*0.035)), dir:1}
+  ];
+  var out=[];
+  for(var bi=0;bi<cfg.length;bi++){
+    var b=cfg[bi], ca=Math.cos(b.a), sa=Math.sin(b.a);
+    var cv=makeCanvas(w), ctx=cv.getContext('2d'), im=ctx.createImageData(w,w), d=im.data;
+    var msk=new Uint8Array(w*w);
+    for(var y=0;y<w;y++){
+      for(var x=0;x<w;x++){
+        var i=y*w+x; if(!shape.mask[i]) continue;
+        var dx=x-cx0, dy=y-cy0;
+        var along=dx*sa-dy*ca;
+        var per=dx*ca+dy*sa-b.o;
+        var ap=Math.abs(per);
+        if(ap>b.bw*0.5) continue;
+        var edge=b.bw*0.5-ap;
+        /* 투명 필름 : 몸통은 아주 옅은 틴트, 형상은 테두리 명암으로만 */
+        var col=[240,218,170], a=0.22;         /* 내부: 옅은 호박 틴트(주황 유지) */
+        var wr=vnoise(along*0.55,y*0.02,sd+91,Math.max(2,w*0.035));
+        if(wr>0.64){ a+=0.06; }
+        else if(wr<0.34){ col=[196,166,116]; a+=0.10; }  /* 눌린 결 */
+        /* 접힘 crease */
+        if(Math.abs(along-w*(0.16+(bi?0.34:0.02)))<0.9 && ap<b.bw*0.5){ col=[96,76,38]; a=Math.max(a,0.34); }
+        /* 테두리 명암 : 위 = 광, 아래 = 그늘 */
+        if(edge<1.2){ col=[252,232,186]; a=0.40; }
+        else if(edge<2.6 && per<0){ a+=0.05; }
+        if(per>b.bw*0.5-2.2){ col=[72,56,28]; a=Math.max(a,0.52); }
+        var p4=i*4;
+        d[p4]=col[0]; d[p4+1]=col[1]; d[p4+2]=col[2];
+        d[p4+3]=Math.round(Math.min(1,a)*(0.90+0.20*vnoise(along*0.35,y*0.02,sd+57,Math.max(2,w*0.03)))*255);
+      }
     }
+    ctx.putImageData(im,0,0);
+    out.push({cv:cv, dir:b.dir});
+  }
+  /* 접힌 모서리 탭 : 테이프 끝이 살짝 들뜬 부분 */
+  (function(){
+    var R2=rngFrom(sd+4471);
+    var ang=cfg[0].a, ca=Math.cos(ang), sa=Math.sin(ang);
+    var cv=makeCanvas(w), ctx=cv.getContext('2d'), im=ctx.createImageData(w,w), d=im.data;
+    var tx=shape.R0? shape.R0*0.82 : w*0.3;
+    var px0=cx0+ca*tx+sa*w*0.05, py0=cy0+sa*tx-ca*w*0.05;
+    var hw=Math.max(2.2,w*0.035), hh=Math.max(4,w*0.075);
+    for(var y=0;y<w;y++)for(var x=0;x<w;x++){
+      var i=y*w+x; if(!shape.mask[i]) continue;
+      var dx=x-px0, dy=y-py0;
+      var u=dx*sa-dy*ca, v=dx*ca+dy*sa;
+      if(Math.abs(u)>hw || v<-hh || v>hh*0.35) continue;
+      var t=1-Math.abs(u)/hw, p4=i*4;
+      var col=[250,244,216];
+      d[p4]=col[0]; d[p4+1]=col[1]; d[p4+2]=col[2];
+      d[p4+3]=Math.round((0.05+0.22*t)*255);
+    }
+    ctx.putImageData(im,0,0);
+    out.push({cv:cv, dir:1, tab:1});
+  })();
+  TAPE_CACHE[key]=out;
+  return out;
+}
+
+function tapeOverlap(bands,w){
+  if(bands._ovl!==undefined) return bands._ovl;
+  var cv=makeCanvas(w), ctx=cv.getContext('2d'), im=ctx.createImageData(w,w), d=im.data;
+  var cnt=new Uint8Array(w*w), i, b;
+  for(b=0;b<bands.length;b++){ if(!bands[b].msk) continue; for(i=0;i<w*w;i++) if(bands[b].msk[i]) cnt[i]++; }
+  for(i=0;i<w*w;i++){
+    if(cnt[i]<2) continue;
+    
+    d[i*4]=255; d[i*4+1]=250; d[i*4+2]=228;
+    d[i*4+3]=22;
   }
   ctx.putImageData(im,0,0);
-  /* 테이프 접힘 하이라이트 */
-  ctx.save();
-  ctx.globalCompositeOperation='source-atop';
-  for(var k=0;k<7;k++){
-    var yy=(k*0.17+0.06)*w;
-    ctx.fillStyle='rgba(255,246,214,'+(0.05+0.03*hash2(k,7,seed))+')';
-    ctx.beginPath(); ctx.moveTo(0,yy); ctx.lineTo(w,yy-w*0.16); ctx.lineTo(w,yy-w*0.16+2.0); ctx.lineTo(0,yy+2.0); ctx.fill();
-  }
-  ctx.restore();
-  return reliefApply(cv, shape, st, 'b');
+  bands._ovl=cv;
+  return cv;
 }
+function paintBlind(shape,st,w){
+  var cv=blindUnder(shape,st,w), ctx=cv.getContext('2d');
+  var bands=tapeBands(shape,st,w);
+  for(var i=0;i<bands.length;i++) ctx.drawImage(bands[i].cv,0,0);
+  ctx.drawImage(tapeOverlap(bands,w),0,0);
+  return cv;
+}
+
+/* ---- 테이프 벗기기 연출 ---- */
+var PEEL={on:false,g:null,st:null,bands:null,t:0,last:0,raf:0};
+function tapeArm(g){
+  if(!g||!g.stone||!g.stone.blind||g.stone.revealed) return;
+  PEEL.on=true; PEEL.g=g; PEEL.st=g.stone; PEEL.t=0;
+  PEEL.bands=tapeBands(g.stone.shape,g.stone,W);
+}
+function drawTape(ctx,bands,t){
+  var W2=W, i, b, p;
+  for(i=0;i<bands.length;i++){
+    b=bands[i];
+    p=Math.max(0,Math.min(1,(t-i*0.17)/0.66));
+    if(p>=1) continue;
+    ctx.globalAlpha=1-0.55*p;
+    if(b.dir>0){ var sw=Math.round(W2*(1-p)); if(sw>0) ctx.drawImage(b.cv,0,0,sw,W2,0,0,sw,W2); }
+    else       { var sh=Math.round(W2*(1-p)); if(sh>0) ctx.drawImage(b.cv,0,0,W2,sh,0,0,W2,sh); }
+    ctx.globalAlpha=1;
+    /* 떼어내는 앞단 : 들뜬 테이프 끝의 하이라이트 */
+    if(p>0.02 && p<0.99 && b.msk){
+      var q, al=0.85*(1-p*0.6);
+      if(b.dir>0){
+        var ex=Math.max(0,Math.min(W2-1,sw-1));
+        for(q=0;q<W2;q++){ if(!b.msk[q*W2+ex]) continue;
+          ctx.fillStyle='rgba(255,255,248,'+al.toFixed(2)+')'; ctx.fillRect(ex,q,2,1);
+          ctx.fillStyle='rgba(70,64,44,'+(al*0.55).toFixed(2)+')'; ctx.fillRect(ex+2,q,1,1);
+        }
+      } else {
+        var ey=Math.max(0,Math.min(W2-1,sh-1));
+        for(q=0;q<W2;q++){ if(!b.msk[ey*W2+q]) continue;
+          ctx.fillStyle='rgba(255,255,248,'+al.toFixed(2)+')'; ctx.fillRect(q,ey,1,2);
+          ctx.fillStyle='rgba(70,64,44,'+(al*0.55).toFixed(2)+')'; ctx.fillRect(q,ey+2,1,1);
+        }
+      }
+    }
+  }
+}
+function startPeel(){
+  if(!G||!G.stone||!G.stone.blind||G.stone.revealed) return false;
+  if(PEEL.on&&PEEL.raf) return true;
+  tapeArm(G); PEEL.last=performance.now();
+  sNoise(0.16,0.05,400,0,'bandpass');
+  for(var i=0;i<10;i++){ setTimeout(function(){ sNoise(0.10,0.06,220,0,'bandpass'); }, 60*i); }
+  toast('테이프를 벗기는 중…');
+  PEEL.raf=requestAnimationFrame(peelStep);
+  return true;
+}
+function peelStep(now){
+  if(!PEEL.on||!G){ PEEL.raf=0; return; }
+  var dt=Math.min(0.12,(now-(PEEL.last||now))/1000); PEEL.last=now;
+  PEEL.t+=dt*1.00;
+  redrawStone();
+  if(PEEL.t>=1.16){
+    PEEL.raf=0; PEEL.on=false; PEEL.t=0;
+    G.shell=paintShell(G.stone.shape,G.stone,W);
+    unveilBlind(G);
+    return;
+  }
+  PEEL.raf=requestAnimationFrame(peelStep);
+}
+
 function tapeShell(shape,st,w){
   var cv=paintShell(shape,st,w), ctx=cv.getContext('2d');
   ctx.drawImage(paintBlind(shape,st,w),0,0);
@@ -5585,7 +5887,7 @@ function stoneChips(st){
 }
 function smRefresh(){
   var st=SM.st; if(!st) return;
-  $('smName').innerHTML = st.blind ? ('미상 원석 <em>盲包料</em>') : (st.chang.name+' <em>'+st.chang.cn+'</em>');
+  $('smName').innerHTML = st.blind ? ('블라인드 원석 <em>盲包料</em>') : (st.chang.name+' <em>'+st.chang.cn+'</em>');
   $('smMeta').textContent = st.blind
     ? ('무게 '+fmtWeight(st.weight)+' · 산지 미상 · 크기 미상')
     : (st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)+' · '+st.origin.name);
