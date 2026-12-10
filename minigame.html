@@ -678,8 +678,12 @@ body{background-image:radial-gradient(1200px 600px at 50% -10%,rgba(168,120,58,.
 .nbchip.dn{background:#391a15;border-color:#a8543f;color:#e29a86}
 .nbchip em{font-style:normal;font-size:9px;letter-spacing:.04em;opacity:.7;margin-right:4px}
 /* 더치옥션 카드 */
+.aucslot{height:154px;flex:0 0 auto;margin-bottom:9px}
+.aucslot>*{margin-bottom:0;height:100%;box-sizing:border-box}
 .stone.auc{border-color:#8d6f38;background:#141b14;box-shadow:0 0 0 1px rgba(200,170,90,.14),0 8px 22px rgba(0,0,0,.4)}
 .stone.auc .sname em{color:#e2c788}
+.stone.auc .chips{margin-top:3px}
+.stone.auc .snote{margin-top:3px;font-size:10px;line-height:1.45}
 .aucbtns{margin-top:7px}
 .aucbtns .btn{height:31px;font-size:11.5px;padding:0 14px}
 /* 판매 완료(빈 슬롯) */
@@ -854,7 +858,9 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 .saw{width:104px;height:104px;padding:0;border:0;background:transparent;border-radius:50%;touch-action:none;display:block;
   filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transition:filter .18s}
 .saw canvas,.saw img{width:104px;height:104px;display:block;image-rendering:pixelated}
-.saw img{object-fit:contain;will-change:transform}
+.saw img{object-fit:contain;will-change:transform;pointer-events:none;-webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-user-drag:none}
+#btnDoCut{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .saw.on{filter:drop-shadow(0 0 14px rgba(255,226,160,.5))}
 .saw:active{transform:scale(.97)}
 .sawlab{font-size:10px;color:#b7a081}
@@ -1503,7 +1509,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <span>절단 <b id="cutPct">0%</b></span>
   </div>
   <div class="sawwrap" id="sawWrap">
-    <button class="saw" id="btnDoCut" aria-label="절단"><img id="sawImg" src="assets/img/gear/blade.png" alt="톱날"></button>
+    <button class="saw" id="btnDoCut" aria-label="절단"><img id="sawImg" src="assets/img/gear/blade.png" alt="톱날" draggable="false"></button>
     <div class="sawlab">절단 切割 · 누르고 있으면 진행</div>
   </div>
   <button class="cutgear" id="cutGear">도구 상태 —</button>
@@ -1839,22 +1845,22 @@ var GEAR_ITEMS=[
   {id:'blade',short:'톱날 1장',name:'톱날 1장',price:50000,icon:'assets/img/gear/blade.png',kind:'blade',
    desc:'소모품 · 내구 10회',
    note:'수동·전동 제단기 공용입니다. 1장당 <b>10회 절단</b> 가능하며, 잔여 내구가 0이 되면 예비 톱날이 자동 장착됩니다. 톱날이 없으면 절단이 불가능합니다.',ih:58},
-  {id:'lamp1',short:'라이트 1Lv',name:'전문가용 라이트 1단계',price:500000,icon:'assets/img/gear/lamp1.png',kind:'lamp',lv:1,
+  {id:'lamp1',short:'라이트 LV.1',name:'전문가용 라이트 1단계',price:500000,icon:'assets/img/gear/lamp1.png',kind:'lamp',lv:1,
    desc:'영구 해금 · 범위 1.00배',
    note:'기본 라이트(0.50배)의 <b>두 배</b> 관찰 범위. 영구 해금이며 1→2→3단계 순서로만 구입할 수 있습니다.',ih:64},
-  {id:'lamp2',short:'라이트 2Lv',name:'전문가용 라이트 2단계',price:1000000,icon:'assets/img/gear/lamp2.png',kind:'lamp',lv:2,
+  {id:'lamp2',short:'라이트 LV.2',name:'전문가용 라이트 2단계',price:1000000,icon:'assets/img/gear/lamp2.png',kind:'lamp',lv:2,
    desc:'영구 해금 · 범위 1.45배',
    note:'관찰 범위 <b>1.45배</b>. 색 기운 포착률이 올라가고, 한 번의 투광으로 더 넓은 단면을 봅니다.',ih:70},
-  {id:'lamp3',short:'라이트 3Lv',name:'전문가용 라이트 3단계',price:10000000,icon:'assets/img/gear/lamp3.png',kind:'lamp',lv:3,
+  {id:'lamp3',short:'라이트 LV.3',name:'전문가용 라이트 3단계',price:10000000,icon:'assets/img/gear/lamp3.png',kind:'lamp',lv:3,
    desc:'영구 해금 · 범위 1.90배',
    note:'최대 관찰 범위 <b>1.90배</b>. 4색 광원·이중 조사로 미세한 색층과 수선(水線)까지 확인합니다.',ih:74},
-  {id:'saw1',short:'제단기 1Lv',name:'전동 제단기 1단계 · 거침',price:2500000,icon:'assets/img/gear/saw1.png',kind:'saw',lv:1,
+  {id:'saw1',short:'제단기 LV.1',name:'전동 제단기 1단계 · 거침',price:2500000,icon:'assets/img/gear/saw1.png',kind:'saw',lv:1,
    desc:'영구 · 중앙 고정 · 2배 느림',
    note:'원석이 <b>중앙에 고정</b>되어 좌우 이동이 없습니다. 절단 속도는 수동의 절반 수준이며 단면 감가 <b>×0.88</b>.',ih:58},
-  {id:'saw2',short:'제단기 2Lv',name:'전동 제단기 2단계 · 약간거침',price:7000000,icon:'assets/img/gear/saw2.png',kind:'saw',lv:2,
+  {id:'saw2',short:'제단기 LV.2',name:'전동 제단기 2단계 · 약간거침',price:7000000,icon:'assets/img/gear/saw2.png',kind:'saw',lv:2,
    desc:'영구 · 좌우 이동 · 중간',
    note:'좌우 이동이 가능해 원하는 위치에서 절단할 수 있습니다. 속도 중간, 단면 감가 <b>×0.95</b>.',ih:54},
-  {id:'saw3',short:'제단기 3Lv',name:'전동 제단기 3단계 · 매끈',price:20000000,icon:'assets/img/gear/saw3.png',kind:'saw',lv:3,
+  {id:'saw3',short:'제단기 LV.3',name:'전동 제단기 3단계 · 매끈',price:20000000,icon:'assets/img/gear/saw3.png',kind:'saw',lv:3,
    desc:'영구 · 좌우 이동 · 정상 속도',
    note:'좌우 이동 + 정상 속도. 단면이 매끈해 <b>절단 감가가 없습니다</b>.',ih:60}
 ];
@@ -4854,6 +4860,25 @@ function auctionCardEl(){
   return row;
 }
 
+function aucPlaceholderEl(txt,sub){
+  var row=document.createElement('div');
+  row.className='stone auc closed';
+  row.innerHTML='<div class="soldtxt">'+txt+'<span>'+sub+'</span></div>';
+  return row;
+}
+function renderAucSlot(){
+  var slot=$('aucSlot'); if(!slot) return false;
+  var a=state.auction;
+  if(a && !a.done){
+    if(slot._ref!==a){ slot.innerHTML=''; slot.appendChild(auctionCardEl()); slot._ref=a; slot._mode='auc'; }
+    else { var pe=$('aucPrice'); if(pe) pe.textContent=won(a.price); }
+  } else if((state.aucRound||0)>=AUC_MAX){
+    if(slot._mode!=='closed'){ slot.innerHTML=''; slot.appendChild(auctionClosedEl()); slot._mode='closed'; slot._ref=null; }
+  } else {
+    if(slot._mode!=='wait'){ slot.innerHTML=''; slot.appendChild(aucPlaceholderEl('다음 출품 준비 중','잠시 후 새 원석이 올라옵니다')); slot._mode='wait'; slot._ref=null; }
+  }
+  return true;
+}
 function renderShop(){
   updateHud();
   state.pool.forEach(function(s,i){ if(s) s.idx=i; });
@@ -4861,13 +4886,12 @@ function renderShop(){
   host.innerHTML='';
   renderNewsBar();
   aucDaySync();
-  if(state.auction && !state.auction.done){
-    host.appendChild(auctionCardEl());
-    if(!aucTimer) aucTimer=setInterval(aucTick,900);
-  } else {
-    clearAuctionTimer();
-    if((state.aucRound||0)>=AUC_MAX) host.appendChild(auctionClosedEl());
-  }
+  var slot=document.createElement('div');
+  slot.id='aucSlot'; slot.className='aucslot';
+  host.appendChild(slot);
+  renderAucSlot();
+  if(state.auction && !state.auction.done){ if(!aucTimer) aucTimer=setInterval(aucTick,900); }
+  else { clearAuctionTimer(); }
 
   state.pool.forEach(function(st,idx){
     if(!st) return;                       /* 품절된 원석은 목록에서 제거 */
@@ -5911,7 +5935,8 @@ function aucDoneOne(){
   state.auction=null; clearAuctionTimer();
   setTimeout(function(){
     if(!state.auction) makeAuction();
-    try{ renderShop(); }catch(e){}
+    try{ if(!renderAucSlot()) renderShop(); }catch(e){}
+    if(state.auction && !state.auction.done && !aucTimer) aucTimer=setInterval(aucTick,900);
   },1400);
   return true;
 }
@@ -5940,7 +5965,7 @@ function aucTick(){
     a.done=true; clearAuctionTimer();
     toast('라이벌이 먼저 낙찰했습니다 · 이 원석은 놓쳤습니다');
     aucDoneOne();
-    try{ renderShop(); }catch(e){}
+    try{ if(!renderAucSlot()) renderShop(); }catch(e){}
     return;
   }
   var k=Math.min(1, el/a.dur);
@@ -6266,6 +6291,11 @@ $('btnColl').addEventListener('click',function(){ uiClick(); openColl(); });
 $('btnColl2').addEventListener('click',function(){ uiClick(); openColl(); });
 function openGear(){ uiClick(); renderGear(); show('gear'); }
 $('btnGear').addEventListener('click',openGear);
+['btnDoCut','sawImg'].forEach(function(id){
+  var el=$(id); if(!el) return;
+  el.addEventListener('contextmenu',function(e){ e.preventDefault(); e.stopPropagation(); });
+  el.addEventListener('dragstart',function(e){ e.preventDefault(); });
+});
 $('btnGear2').addEventListener('click',openGear);
 $('cutGear').addEventListener('click',openGear);
 $('btnGearBack')&&$('btnGearBack').addEventListener('click',function(){ uiClick(); openMarket(); });
