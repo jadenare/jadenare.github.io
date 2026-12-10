@@ -690,8 +690,9 @@ body{background-image:radial-gradient(1200px 600px at 50% -10%,rgba(168,120,58,.
 .stone.sold{cursor:default;border-style:dashed;border-color:#302517;background:#0d0a07;
   justify-content:center;align-items:center;min-height:86px}
 .stone.sold:hover{border-color:#302517;box-shadow:none}
-.soldtxt{font-size:11px;color:#a89372;text-align:center;line-height:1.5}
-.soldtxt span{display:block;font-size:9.5px;color:#86755a;margin-top:2px}
+.soldtxt{font-size:13px;color:#cbb489;text-align:center;line-height:1.6;letter-spacing:.02em}
+.soldtxt span{display:block;font-size:11px;color:#9b8770;margin-top:4px}
+.stone.auc.closed{justify-content:center;align-items:center;text-align:center}
 
 /* 개창 : 이 박스만 백색 유지 */
 #v-open .ocard{background:#171208;border:1px solid #3b2d1c}
@@ -836,6 +837,16 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 .sm-dots i{width:22px;height:4px;border-radius:2px;background:#3a2c1b;display:block}
 .sm-dots i.on{background:#f6e6c2;box-shadow:0 0 8px rgba(255,214,140,.6)}
 .sm-lhint{font-size:9.5px;color:#b7a081;line-height:1.55;margin:5px 0 0}
+.sm-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 9px}
+.smslot{min-height:48px;border:1px dashed #4a3a22;border-radius:10px;padding:5px 6px;
+  display:flex;flex-direction:column;justify-content:center;background:rgba(20,32,24,.72);
+  font-size:10px;color:#7d8a88;line-height:1.4;text-align:center}
+.smslot .q{font-size:11px;letter-spacing:.12em;color:#6f8a7e}
+.smslot.on{border-style:solid;border-color:#3d3120;background:rgba(26,42,33,.92);text-align:left;color:#e6dcc4}
+.smslot.on b{display:block;font-size:10px;font-weight:700;color:#f2e7ce;font-family:"Noto Serif KR",serif;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smslot.on em{display:block;font-style:normal;font-size:9px;color:#a08c69;line-height:1.35}
+.smslot.g{border-color:rgba(120,220,170,.34);background:rgba(24,52,40,.92)}
+.smslot.w{border-color:rgba(220,140,110,.30);background:rgba(72,30,24,.9)}
 .sm-hints{display:flex;flex-direction:column;gap:4px;margin-top:6px}
 .sm-hint{font-size:10px;line-height:1.45;color:#cfe0d6;background:#1a150f;border:1px solid #302517;border-radius:8px;padding:5px 8px}
 .sm-hint b{color:#ffe2a0;font-family:"Noto Serif KR",serif;margin-right:4px}
@@ -1248,7 +1259,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 2.6</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 2.7</span>
   </div>
 
 
@@ -1532,7 +1543,11 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 <div id="stoneModal">
   <div class="sm">
     <div class="sm-h"><b id="smName">—</b><button id="smClose">닫기</button></div>
-    <div class="sm-tip" id="smTip" style="display:none"></div>
+    <div class="sm-slots" id="smSlots">
+      <div class="smslot"><span class="q">[ ? ]</span></div>
+      <div class="smslot"><span class="q">[ ? ]</span></div>
+      <div class="smslot"><span class="q">[ ? ]</span></div>
+    </div>
     <div class="sm-stage">
       <canvas id="smCv" width="192" height="192"></canvas>
       <canvas id="smGlow" width="192" height="192"></canvas>
@@ -1827,10 +1842,10 @@ var LAMP_BASE=0.50;                  /* 기본 라이트 = 전문가용 Lv1(1.00
 var LAMP_RANGE=[0,1.00,1.45,1.90];
 /* 제단기 단계 : 0=수동(무료) 1=거침·중앙고정·느림 2=약간거침·좌우·중간 3=매끈·좌우·정상 */
 var SAW_TIERS=[
-  {lv:0,name:'수동 제단기 · 거침', speed:16500, pos:false, factor:0.82, br:0.08, note:'수동 제단기 · 거친 단면 감가'},
-  {lv:1,name:'제단기 1단계 · 거침',   speed:13200, pos:false, factor:0.88, br:0.06, note:'1단계 거침 · 단면 감가'},
-  {lv:2,name:'제단기 2단계 · 약간거침',speed:9900,  pos:true,  factor:0.95, br:0.03, note:'2단계 약간거침 · 소폭 감가'},
-  {lv:3,name:'제단기 3단계 · 매끈',   speed:6600,  pos:true,  factor:1.00, br:0.00, note:''}
+  {lv:0,name:'수동 제단기 · 거침', speed:13200, pos:false, factor:0.82, br:0.08, note:'수동 제단기 · 거친 단면 감가'},
+  {lv:1,name:'제단기 1단계 · 거침',   speed:10560, pos:false, factor:0.88, br:0.06, note:'1단계 거침 · 단면 감가'},
+  {lv:2,name:'제단기 2단계 · 약간거침',speed:7920,  pos:true,  factor:0.95, br:0.03, note:'2단계 약간거침 · 소폭 감가'},
+  {lv:3,name:'제단기 3단계 · 매끈',   speed:5280,  pos:true,  factor:1.00, br:0.00, note:''}
 ];
 function sawTier(){ var lv=Math.min(3,Math.max(0,GEAR.saw||0)); return SAW_TIERS[lv]; }
 var BLADE_MAX=10, BATT_PACK=30;
@@ -2048,11 +2063,11 @@ function qFactor(g){ return 0.50 + (Math.max(1,Math.min(5,g))-1)*0.125; }  /* 1=
 function depthTitle(st){ return (st && st.depth && st.depth.mult===1.0) ? '임페리얼 ' : ''; }  /* 농도 70% */
 
 var CRACKS = [
-  {key:'none', name:'없음',   cn:'無',     mult:1.00, w:100, lin:[0,0]},
-  {key:'s',    name:'소렬',   cn:'小裂',   mult:0.76, w:40,  lin:[1,3]},
-  {key:'m',    name:'중렬',   cn:'中裂',   mult:0.55, w:22,  lin:[4,6]},
-  {key:'l',    name:'대렬',   cn:'大裂',   mult:0.40, w:10,  lin:[7,9]},
-  {key:'xl',   name:'특대렬', cn:'特大裂', mult:0.28, w:4,   lin:[10,12]}
+  {key:'none', name:'없음',   cn:'無',     mult:1.00, w:140, lin:[0,0]},
+  {key:'s',    name:'소렬',   cn:'小裂',   mult:0.76, w:32,  lin:[1,3]},
+  {key:'m',    name:'중렬',   cn:'中裂',   mult:0.55, w:15,  lin:[4,6]},
+  {key:'l',    name:'대렬',   cn:'大裂',   mult:0.40, w:6,   lin:[7,9]},
+  {key:'xl',   name:'특대렬', cn:'特大裂', mult:0.28, w:2,   lin:[10,12]}
 ];
 /* 가닥 수는 원석마다 범위 내에서 결정 : 소렬 1~3 · 중렬 4~6 · 대렬 7~9 · 특대렬 10~12 */
 function crackInst(def, rng){
@@ -4181,7 +4196,7 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
                           : wpick(RAWQ,rng,function(q){return q.w*(q.grade>=3?(ck.qBias||1):1);});
 
   /* --- 하자 --- */
-  var crP = Math.min(0.97, ck.crack*1.75);
+  var crP = Math.min(0.60, ck.crack*1.05);   /* 크랙 등장 확률 하향 : 상한 60% */
   var crack = (rng()<crP) ? wpick(CRACKS,rng,function(c){return c.mult<1?(c.w*1.5):c.w;}) : CRACKS[0];
   /* 棉 : 무나의 설화면(雪花棉)만 가산 요소로 살린다 */
   var cotton = COTTONS[0];
@@ -4227,7 +4242,7 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
 
   /* 표피 皮殼 하자 : 표피에 드러난 裂·불순물. 내부로 이어질 확률이 높다 */
   var skinDef = null;
-  if(rng()<0.62){
+  if(rng()<0.48){
     var sdT = rng();
     skinDef = sdT<0.72 ? {type:'裂', cn:'裂', sev:0.18+rng()*0.16, name:'표피 균열', count:1+Math.floor(rng()*5)}
                        : {type:'불순물', cn:'', sev:0.12+rng()*0.12, name:'표피 불순물', count:2+Math.floor(rng()*3)};
@@ -4237,9 +4252,10 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
     if(skinDef.type==='裂'){
       /* 표피 균열은 내부 크랙 등급을 끌어올린다 : 소렬 55% · 중렬 27% · 대렬 14% · 특대렬 4% */
       var r2=rng();
-      var tgt=(r2<0.55?1:(r2<0.82?2:(r2<0.96?3:4)));
-      if(crack.mult>=1) crack=CRACKS[tgt];
-      else if(CRACKS.indexOf(crack)<tgt) crack=CRACKS[tgt];
+      if(crack.mult<1){                 /* 이미 내부 크랙이 있으면 등급만 소폭 끌어올린다 */
+        var tgt=(r2<0.70?1:(r2<0.92?2:(r2<0.99?3:4)));
+        if(rng()<0.50 && CRACKS.indexOf(crack)<tgt) crack=CRACKS[tgt];
+      } else if(r2<0.16){ crack=CRACKS[1]; }   /* 표피 균열이 내부까지 이어지는 예외(16%) */
     } else {
       sand = {name:'불순물',cn:'',mult:0.78,area:0.06};
     }
@@ -4277,7 +4293,7 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
   var MKT_MULT = 1.06, MKT_K = 1.06;
   var pMul = blind ? MKT_MULT : (ck.mult||1);
   var pK   = blind ? MKT_K    : (ck.priceK||1);
-  var pTier= blind ? pickTier({qi:0.45}, rng) : tier;   /* 시세 등급도 중립 분포 */
+  var pTier= blind ? 4 : tier;   /* 盲包料는 항시 시세 5배 기준 */
   /* 기본가 = 중량 × 고정 단가 × 산지 시세 배율 */
   var baseV = Math.round(wt*BASE_PER_G*pMul);
   var k = 0.95 + rng()*0.10;
@@ -4285,7 +4301,6 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
   price = Math.max(10000, Math.round(price/500)*500);
   if(blind){
     /* 盲包料 : 정보가 없으므로 시세와 무관하게 크게 흔든다(싸면 대박, 비싸면 함정) */
-    price = Math.round(price*(0.58 + rng()*0.95)/500)*500;
     if(price < 10000) price = 10000;
   }
   if(price>MAX_PRICE) price=MAX_PRICE;
@@ -4465,13 +4480,13 @@ function evalStone(st, s){
     var sSeen=(s&&s.crackStrandSeen)||null;
     /* [가닥당 상한] 가닥 첫 발견 = −5%, 30% 이상 노출 = 가닥당 최대 −12%.
        7가닥이면 이미 상한 −80% 도달. 가닥 수가 몇 개든 전체 상한은 −80% 고정. */
-    var PER_LINE = 0.12, LINE_FIRST = 0.05, FULL_AT = 0.30, CRACK_CAP = 0.80;
+    var PER_LINE = 0.10, LINE_FIRST = 0.03, FULL_AT = 0.30, CRACK_CAP = 0.80;
     var acc=0;
     for(var ci=0;ci<nLine;ci++){
       var tot=(sPx&&sPx[ci])||0; if(tot<=0) continue;
       var seen=(sSeen&&sSeen[ci])||0; if(seen<=0) continue;      /* 아직 안 보인 가닥은 감가 없음 */
       var p=(seen/tot);
-      if(p<=0.05) acc += LINE_FIRST;                                    /* 첫 발견 = −5% */
+      if(p<=0.05) acc += LINE_FIRST;                                    /* 첫 발견 = −3% */
       else if(p<FULL_AT) acc += LINE_FIRST + (PER_LINE-LINE_FIRST)*((p-0.05)/(FULL_AT-0.05)); /* 서서히 상승 */
       else acc += PER_LINE;                                            /* 30% 이상 = 완전 노출 −10% */
     }
@@ -5957,11 +5972,11 @@ function makeAuction(){
     var st=makeStone(false, undefined, 4);
     if(!st) return;
     st.auct=true;
-    var base=Math.round(st.price/1000)*1000;
+    var base=Math.round((st.baseV||st.price)/1000)*1000;   /* 그람×단가 = 1배 시세 */
     state.auction={st:st, base:base,
-      start:Math.round(base*1.55/1000)*1000,
-      floor:Math.round(base*0.78/1000)*1000,
-      price:Math.round(base*1.55/1000)*1000,
+      start:Math.round(base*3.0/1000)*1000,
+      floor:Math.round(base*1.8/1000)*1000,
+      price:Math.round(base*3.0/1000)*1000,
       t0:Date.now(), dur:42000,
       rivalAt:16000+Math.random()*22000, done:false};
   }catch(e){ state.auction=null; }
@@ -6768,6 +6783,18 @@ function smRefresh(){
   buy.disabled = st.price>state.cap;
   buy.textContent = st.price>state.cap ? '자본 부족' : ('구매 · '+won(st.price));
 }
+function smSlotReset(){
+  var box=$('smSlots'); if(!box) return;
+  var cells=box.querySelectorAll('.smslot');
+  for(var i=0;i<cells.length;i++){ cells[i].className='smslot'; cells[i].innerHTML='<span class="q">[ ? ]</span>'; }
+}
+function smSlotFill(i,title,desc,cls){
+  var box=$('smSlots'); if(!box) return;
+  var cells=box.querySelectorAll('.smslot');
+  var cell=cells[i]; if(!cell) return;
+  cell.className='smslot on'+(cls?(' '+cls):'');
+  cell.innerHTML='<b>'+title+'</b><em>'+desc+'</em>';
+}
 function openStone(st){
   uiClick();
   clearTips();
@@ -6781,6 +6808,13 @@ function openStone(st){
   var gl=$('smGlow'); gl.width=W; gl.height=W; gl.getContext('2d').clearRect(0,0,W,W);
   $('smBadge').style.display=st.blind?'block':'none';
   var lb=$('smLightBox'); if(lb) lb.style.display = st.blind ? 'none' : '';
+  var sl=$('smSlots'); if(sl) sl.style.display = st.blind ? 'none' : 'grid';
+  smSlotReset();
+  if(!st.blind && st.light && st.light.length){
+    for(var li=0; li<st.light.length && li<LIGHT_MAX; li++){
+      var rec2=st.light[li]; smSlotFill(li, rec2.title, rec2.desc, rec2.cls);
+    }
+  }
   smRefresh();
   $('stoneModal').classList.add('on');
 }
@@ -6870,9 +6904,7 @@ function lightTap(x,y){
     title='무반응'; desc='빛이 표피에 먹혔다 · 이 두께에서는 아무 정보도 없다'; cls='n'; col=[210,205,180];
   }
   st.light.push({x:xi,y:yi,title:title,desc:desc,cls:cls});
-  var tp=$('smTip');
-  if(tp){ tp.className='sm-tip '+(cls||'n'); tp.innerHTML=title+(desc?'<em>'+desc+'</em>':''); tp.style.display='block'; }
-  else hazTip(title, desc, (pick==='color'), true);
+  smSlotFill((st.lightUsed||1)-1, title, desc, cls);
   if(rng()<0.35) sNoise(0.08,0.02,520,0,'bandpass');
   drawLightGlow(xi,yi,col);
   buzz(12);
