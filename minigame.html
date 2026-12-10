@@ -917,12 +917,13 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 .gcard .gic img{width:auto;height:auto;max-width:90%;max-height:66px;image-rendering:pixelated;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .gcard.w2 .gic img{max-height:62px;max-width:60px}
 .gcard .ginfo{min-width:0;width:100%;text-align:center}
-.gcard.w2 .ginfo{text-align:left;flex:1}
+.gcard.w2 .ginfo{text-align:left;flex:1;min-width:0}
 .gcard .gnm{font-size:10px;font-weight:700;color:#f2e7ce;letter-spacing:-.02em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcard.w2 .gnm{font-size:11px}
 .gcard .gpz{font-size:10px;color:#e8c883;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcard .gpz.dim{color:#7d8a88}
+.gcard .gstk{font-size:9px;color:#a08c69;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
 .gcard .gtag{position:absolute;right:5px;top:5px;font-size:8px;letter-spacing:.05em;padding:1px 4px;border-radius:4px;line-height:1.5}
 .gcard .gtag.own{color:#9fcdb7;background:rgba(47,107,82,.3);border:1px solid rgba(47,107,82,.6)}
 .gcard .gtag.lock{color:#c08a72;background:rgba(138,60,36,.22);border:1px solid rgba(138,60,36,.55)}
@@ -1329,7 +1330,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 <section id="v-gear" class="view">
   <div class="shophead">
     <div class="topRow">
-      <div class="t">도구 상점 · 소지품</div>
+      <div class="t">도구 상점</div>
       <div class="optrow">
         <button class="optbtn" id="btnRedeem">리딤코드</button>
         <button class="optbtn home" id="btnGearHome">← 홈</button>
@@ -1338,14 +1339,9 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <div class="capTop"><span>자본 CAPITAL</span><b id="hCap3">—</b></div>
   </div>
   <div class="card tight">
-    <div class="gtitle">소지품 · 보유 도구</div>
-    <div id="invList"></div>
-    <div class="gtip">기본 라이트(0.50배)는 처음부터 지급되고 건전지가 필요합니다. 전문가용 라이트는 <b>1→2→3단계 순서로 영구 해금</b>하며 범위가 1.00 → 1.45 → 1.90배로 넓어집니다. 투광은 원석당 3회 · 1회마다 건전지 1칸 소모.<br>전동 제단기는 <b>1단계(중앙 고정·느림·거침) → 2단계(좌우 이동·중간) → 3단계(좌우 이동·정상 속도·매끈)</b> 순서로 해금합니다. <b>수동 제단기를 포함한 모든 절단에는 톱날(내구 10회)</b>이 필요하고, 톱날이 없으면 절단할 수 없습니다.</div>
-  </div>
-  <div class="card tight">
-    <div class="gtitle">판매 품목 · 2-3-3 진열</div>
+    <div class="gtitle">판매 품목</div>
     <div id="gearGrid" class="ggrid"></div>
-    <div class="gtip">항목을 누르면 설명과 함께 <b>구매 / 취소</b> 창이 열립니다. 라이트는 1→2→3단계, 제단기는 1→2→3단계 순서로만 해금됩니다.</div>
+    <div class="gtip">기본 라이트(0.50배)는 처음부터 지급되고 <b>건전지</b>가 필요합니다. 전문가용 라이트는 <b>1→2→3단계 순서로 영구 해금</b>하며 범위가 1.00 → 1.45 → 1.90배로 넓어집니다. 투광은 원석당 3회 · 1회마다 건전지 1회 소모(<b>1개 = 30회</b>).<br>전동 제단기는 <b>1단계(중앙 고정·느림·거침) → 2단계(좌우 이동·중간) → 3단계(좌우 이동·정상 속도·매끈)</b> 순서로 해금합니다. <b>수동 제단기를 포함한 모든 절단에는 톱날(1장 = 내구 10회)</b>이 필요하고, 톱날이 없으면 절단할 수 없습니다.<br>항목을 누르면 설명과 함께 <b>구매 / 취소</b> 창이 열립니다.</div>
   </div>
 </section>
 
@@ -1839,11 +1835,11 @@ var SAW_TIERS=[
 function sawTier(){ var lv=Math.min(3,Math.max(0,GEAR.saw||0)); return SAW_TIERS[lv]; }
 var BLADE_MAX=10, BATT_PACK=30;
 var GEAR_ITEMS=[
-  {id:'batt',short:'건전지 30회분',name:'건전지 30회분',price:30000,icon:'assets/img/gear/batt.png',kind:'batt',
-   desc:'소모품 · 투광 1회당 1칸',
+  {id:'batt',short:'건전지 1개',name:'건전지 1개',price:30000,icon:'assets/img/gear/batt.png',kind:'batt',
+   desc:'소모품 · 1개당 30회 · 투광 1회당 1회',
    note:'기본 라이트와 전문가용 라이트 공용입니다. 투광 1회마다 1칸 소모되고 <b>30회분</b>이 예비로 누적됩니다. 예비 상한은 없습니다.',ih:52},
   {id:'blade',short:'톱날 1장',name:'톱날 1장',price:50000,icon:'assets/img/gear/blade.png',kind:'blade',
-   desc:'소모품 · 내구 10회',
+   desc:'소모품 · 1장당 10회',
    note:'수동·전동 제단기 공용입니다. 1장당 <b>10회 절단</b> 가능하며, 잔여 내구가 0이 되면 예비 톱날이 자동 장착됩니다. 톱날이 없으면 절단이 불가능합니다.',ih:58},
   {id:'lamp1',short:'라이트 LV.1',name:'전문가용 라이트 1단계',price:500000,icon:'assets/img/gear/lamp1.png',kind:'lamp',lv:1,
    desc:'영구 해금 · 범위 1.00배',
@@ -1930,17 +1926,28 @@ function gearState(it){
   }
   return st;
 }
+function gearStockTxt(it){
+  if(it.kind==='batt'){
+    var packs=Math.floor((GEAR.batt||0)/BATT_PACK);
+    return '보유 '+packs+'개 · 잔여 '+(GEAR.batt||0)+'회';
+  }
+  if(it.kind==='blade'){
+    return '보유 '+(GEAR.blade||0)+'장 · 장착 '+(GEAR.bladeDur||0)+'/'+BLADE_MAX;
+  }
+  return '';
+}
 function gearCardHTML(it,idx){
   var st=gearState(it), price=gearPriceOf(it), wide=(idx<2);
   var tag = st.owned ? '<span class="gtag own">보유</span>' : (st.locked?'<span class="gtag lock">잠김</span>':'');
   var dim = (!st.owned && price>state.cap)?' dim':'';
+  var stkTxt = gearStockTxt(it);
+  var stk = stkTxt ? '<div class="gstk">'+stkTxt+'</div>' : '';
   return '<div class="gcard'+(wide?' w2':'')+(st.owned?' owned':'')+(st.locked?' locked':'')+'" data-gear="'+it.id+'">'+tag+
     '<div class="gic"><img src="'+it.icon+'" alt="'+it.short+'" style="height:'+(it.ih||56)+'px"></div>'+
     '<div class="ginfo"><div class="gnm">'+it.short+'</div>'+
-    '<div class="gpz'+dim+'">'+(st.owned?(it.kind==='batt'||it.kind==='blade'?'추가 구매':'(보유)'):won(price))+'</div></div></div>';
+    '<div class="gpz'+dim+'">'+(st.owned?(it.kind==='batt'||it.kind==='blade'?'추가 구매':'(보유)'):won(price))+'</div>'+stk+'</div></div>';
 }
 function renderGear(){
-  var inv=$('invList'); if(inv) inv.innerHTML=gearInvRows();
   var h3=$('hCap3'); if(h3) h3.textContent=fmt(Math.round(state.cap||0))+' 원';
   var list=$('gearGrid'); if(!list) return;
   list.innerHTML=GEAR_ITEMS.map(gearCardHTML).join('');
@@ -1954,7 +1961,8 @@ function openGearModal(id){
     if(it.kind==='batt'||it.kind==='blade'){
       buyLabel = (it.kind==='blade') ? '보유 3장' : '구매';
       if(it.kind==='blade'){ dis='disabled'; }
-      status = (it.kind==='batt') ? ('보유 중 · 예비 '+(GEAR.batt||0)+'회분 · 구입 시 +'+BATT_PACK+'회분') : ('보유 중 · '+st.reason);
+      status = (it.kind==='batt') ? ('보유 '+Math.floor((GEAR.batt||0)/BATT_PACK)+'개 · 잔여 '+(GEAR.batt||0)+'회 · 구입 시 +'+BATT_PACK+'회')
+             : ('보유 '+(GEAR.blade||0)+'장 · 장착 '+(GEAR.bladeDur||0)+'/'+BLADE_MAX+' · 구입 시 예비 +1장');
     } else { dis='disabled'; buyLabel='보유 중'; status='이미 해금된 단계입니다'; }
   } else if(st.locked){ dis='disabled'; buyLabel='잠김'; status=st.reason; bad=true; }
   else if(price>cap){ dis='disabled'; buyLabel='자본 부족'; status='자본이 '+won(price-cap)+' 부족합니다 (보유 '+won(cap)+')'; bad=true; }
