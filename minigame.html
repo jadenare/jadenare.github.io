@@ -180,9 +180,21 @@ p{margin:0;font-size:12.5px;line-height:1.72;color:#48605a}
 .hitem .r{font-size:8px;color:#8b988f}
 .hitem .up{color:#c79a4e}.hitem .dn{color:#d17a5e}
 .histempty{padding:26px 10px;text-align:center;font-size:12px;color:#8b988f;line-height:1.8}
-#busy{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;
-  background:radial-gradient(circle at 50% 42%,#122019 0%,#080f0c 78%);color:#e8f2ec}
-#busy.on{display:flex;animation:fadeIn .25s ease}
+#bootS{position:fixed;inset:0;z-index:145;background:#080604;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:13px;transition:opacity .3s ease}
+#bootS.out{opacity:0;pointer-events:none}
+#bootS .bt2{font-family:"Noto Serif KR",serif;font-size:14px;letter-spacing:.22em;color:#f6e6c2}
+#bootS .bb{width:126px;height:2px;background:rgba(220,174,100,.16)}
+#bootS .bb i{display:block;width:0;height:2px;background:linear-gradient(90deg,#c79a4e,#ffe2a0);transition:width .2s linear}
+#bootS .bl2{font-family:"Share Tech Mono",monospace;font-size:9px;letter-spacing:.2em;color:#a08c69}
+#busy{position:fixed;inset:0;z-index:146;display:none;align-items:center;justify-content:center;flex-direction:column;gap:13px;
+  background:#080604;color:#f6e6c2}
+#busy.on{display:flex;animation:fadeIn .18s ease}
+#busy .bt2{font-family:"Noto Serif KR",serif;font-size:14px;letter-spacing:.22em;color:#f6e6c2}
+#busy .bb{width:126px;height:2px;background:rgba(220,174,100,.16)}
+#busy .bb i{display:block;width:0;height:2px;background:linear-gradient(90deg,#c79a4e,#ffe2a0)}
+@keyframes barGrow{from{width:0}to{width:100%}}
+#busy .bl2{font-family:"Share Tech Mono",monospace;font-size:9px;letter-spacing:.2em;color:#a08c69}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .bsRing{width:74px;height:74px;border-radius:50%;position:relative;
   background:conic-gradient(from 0deg,#3d3120,#7a6240,#f6e6c2,#3d3120);
@@ -535,17 +547,12 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
   z-index:95}
 #v-open .stage .hint.off{opacity:0}
 #v-open #fx{position:absolute;pointer-events:none;image-rendering:pixelated;z-index:40}
-.lens{position:relative;flex:none;height:176px;margin:8px 0 0;border-radius:14px;overflow:hidden;
-  border:1px solid rgba(255,226,160,.42);background:#050d09;pointer-events:none;
-  box-shadow:inset 0 0 22px rgba(0,0,0,.66),0 0 0 1px rgba(230,196,124,.10)}
-.lens canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
-.lensTag{position:absolute;left:9px;top:6px;font-size:8.5px;letter-spacing:.15em;color:#f6e6c2;
-  background:rgba(4,12,8,.72);border:1px solid rgba(255,226,160,.28);border-radius:6px;padding:2px 6px}
-.lensX{position:absolute;right:9px;top:6px;font-size:8.5px;letter-spacing:.08em;color:#c6a978;
-  background:rgba(4,12,8,.72);border:1px solid rgba(255,226,160,.22);border-radius:6px;padding:2px 6px}
-#mag{position:fixed;width:236px;height:236px;border-radius:50%;pointer-events:none;
-  box-shadow:0 0 0 2px rgba(250,255,248,.85),0 6px 22px rgba(0,0,0,.35);z-index:60;
-  display:none;image-rendering:pixelated}
+#magWrap{position:fixed;z-index:70;pointer-events:none;display:none;width:176px;height:176px}
+#mag{position:absolute;left:0;top:0;width:176px;height:176px;border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 2px rgba(255,236,190,.92),0 0 0 7px rgba(10,20,14,.55),0 12px 30px rgba(0,0,0,.55);
+  display:block;image-rendering:pixelated;background:#050d09}
+#magLb{position:absolute;left:50%;transform:translateX(-50%);bottom:-20px;font-size:8.5px;letter-spacing:.14em;
+  color:#f6e6c2;background:rgba(4,12,8,.75);border:1px solid rgba(255,226,160,.3);border-radius:6px;padding:2px 7px;white-space:nowrap}
 #v-open .stage canvas{aspect-ratio:auto;max-width:100%;max-height:100%}
 #v-open .tools{margin:0;gap:5px;flex:none}
 #v-open .tools .chip{font-size:12px;padding:6px 15px}
@@ -730,6 +737,9 @@ table.sheet tr.tot td{background:#1a150f;color:#ffe2a0}
 /* 스플래시 */
 #splash{background-color:#070c0a;background-repeat:no-repeat;background-size:cover;background-position:center}
 .sp-title{color:#f6ecd6}.sp-sub{color:#c3ab85}.sp-note{color:#7a6240}
+
+
+/* ===== 부팅 로딩 (에셋 프리로드 게이트) ===== */
 
 /* ===== 메인화면 개편 (상단고정·자본·배경) ===== */
 .hdr-in{justify-content:flex-end}
@@ -965,6 +975,9 @@ body.home-mode{padding-bottom:0;background:#040706}
 .spot .sp-s{font-size:clamp(8px,2.1vw,9.5px);letter-spacing:.16em;color:#c9a86a;line-height:1.1}
 #v-home.sc.day .spot{background:linear-gradient(160deg,rgba(38,26,15,.84),rgba(16,11,7,.88))}
 
+.spot::after{content:"";position:absolute;inset:-11px -9px;border-radius:14px;background:transparent}
+#btnStart{position:relative}
+#btnStart::after{content:"";position:absolute;inset:-8px -6px;border-radius:12px;background:transparent}
 .s-market{left:14%;top:33.5%}
 .s-gear{left:86.5%;top:43%}
 .s-hist{left:88%;top:63%}
@@ -1081,6 +1094,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 </style>
 </head>
 <body>
+<div id="asset_manifest" hidden aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"><img src="atlas/damakan/damakan_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_20.png" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade01.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade02.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade03.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade04.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade05.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade06.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade07.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade08.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade09.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade10.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade11.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade12.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade13.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade14.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade15.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade16.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade17.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade18.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade19.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade20.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade21.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin01.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin02.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin03.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin04.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin05.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin06.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin07.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin08.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin09.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin10.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin11.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin12.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin13.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin14.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin15.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin16.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin17.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin18.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin19.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin20.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin21.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/slab01.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/slab02.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/slab03.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/slab04.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/slab05.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/img/splash.jpg" width="1" height="1" alt="" loading="lazy"><img src="assets/img/logo.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/img/scene_night.jpg" width="1" height="1" alt="" loading="lazy"><img src="assets/img/scene_day.jpg" width="1" height="1" alt="" loading="lazy"><audio src="assets/bgm.mp3" preload="metadata"></audio></div>
 
 <div id="splash">
   <div class="sp-in">
@@ -1236,7 +1250,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
     <div class="dayRow">
       <div id="newsBar"></div>
-      <button class="rdbtn" id="btnNextDay">다음날 오기</button>
+      <button class="rdbtn" id="btnNextDay">다음날 다시 방문</button>
     </div>
   </div>
   <div id="shopList"></div>
@@ -1287,9 +1301,8 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <div class="onote" id="oNote"></div>
   </div>
 
-  <div class="lens" id="lens"><canvas id="lensCv"></canvas><span class="lensTag">확대경 LOUPE</span><span class="lensX" id="lensX">—</span></div>
-
   <div class="stage" id="stage"><canvas id="cv"></canvas><canvas id="fx" width="192" height="192"></canvas><div class="hint" id="hint">손가락으로 문질러 표피를 벗기세요</div></div>
+  <div id="magWrap"><canvas id="mag" width="352" height="352"></canvas><span id="magLb">확대 ×5</span></div>
 
   <div class="tools" id="toolsBar" style="display:none">
     <span class="lb">조각기</span>
@@ -1372,11 +1385,12 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
   </div>
 </div>
 
+<div id="bootS"><div class="bt2">도석의 길</div><div class="bb"><i id="bootBar"></i></div><div class="bl2" id="bootPct">원석 준비중 0%</div></div>
+
 <div id="busy">
-  <div class="bsRing"></div>
-  <div class="bstxt" id="busyTxt">[원석 시장 가는중]</div>
-  <div class="bsbar"><i></i></div>
-  <div class="bshint">JADENARE · 原石</div>
+  <div class="bt2">도석의 길</div>
+  <div class="bb"><i id="busyBar"></i></div>
+  <div class="bl2" id="busyTxt">[이동중]</div>
 </div>
 
 <div id="scModal">
@@ -1589,14 +1603,14 @@ function fmtWeight(g){
 var UNIT = 15.2;   /* 원/mm³ (index.html 단가 1.15 RMB × 192 ÷ 100 근사) */
 
 var CHANG = [
-  { key:'damakan', qi:0.36, name:'다마칸', cn:'大馬坎', w:12, mult:1.02, priceK:1.05, qBias:1.18, fakeP:0.06,
+  { key:'damakan', qi:0.36, name:'다마칸', cn:'大馬坎', w:12, mult:1.02, priceK:1.05, qBias:1.18,
     skinName:'黃砂皮·半山半水', skinKo:'황사피·반산반수', skin:['#5d3f1e','#b08a45','#e2c07a','#f8ecc8'],
     typeBias:[1.15,1.45,1.15,0.90,0.60,0.35,0.14,0.05],
     colorBias:{yellow:3.4,red:2.6,juhuang:2.0,chenghong:1.5,doulu:1.2},
     crack:0.50, depth:0.95, rnd:0.85, ang:0.0, rbf:1.85, rfc:0.0, size:[30,44],
     sign:{songhua:0.25,mangdai:0.10,tuosha:0.10},
     surf:{piaohua:0.30,feijin:0.34,shuimo:0.04,jinsi:0.06},
-    note:'옛 강바닥의 물석. 유성과 교감이 8대 광장 중 최고이고 황비·홍비 품질이 으뜸. 개체가 작으며 표피를 구워 만든 烤皮 가짜가 섞여 나온다.' },
+    note:'옛 강바닥의 물석. 유성과 교감이 8대 광장 중 최고이고 황비·홍비 품질이 으뜸. 개체가 작고 표피가 얇아 속이 읽히는 편이다.' },
 
   { key:'hpakan', qi:0.52, name:'파간', cn:'帕敢', w:9, mult:1.15, priceK:1.30,
     skinName:'黑烏砂·黃鹽砂', skinKo:'흑오사·황염사', skin:['#2a251d','#57503f','#8a8270','#cfc7ae'],
@@ -1719,10 +1733,10 @@ var TIER_W = [
 ];
 var TIER_NAME = ['시세 1배','시세 2배','시세 3배','시세 4배','시세 5배'];
 /* index.html과 동일한 種 원배율(種: 1/5/10/25/50/125/500/1000)의 구간 기대값 */
-var TIER_E = [5.10, 12.10, 36.50, 69.80];
+var TIER_E = [5.10, 12.10, 36.50, 69.80, 24.00];
 var VU = 0.52;        /* 원/mm³ 단가 (자본 10만 기준) */
 var BASE_PER_G = 200;   /* 기본가 = 중량(g) × 고정 재료단가 (원래 세팅) */
-var TIER_P = [0.38, 0.53, 0.82, 1.44];
+var TIER_P = [0.38, 0.53, 0.82, 1.44, 2.30];
 /* 표피 두께(0.18 얇음 ~ 0.98 두꺼움) : 라이트 투광 관통력에 사용 */
 var SHELL_T = {damakan:0.50, hpakan:0.58, moxisha:0.30, muna:0.38,
                huika:0.20, hujang:0.62, mowanji:0.78, nanqi:0.34};
@@ -1858,9 +1872,10 @@ var RAWQ_MEAN = 0.60; /* 원석품질 평균 */
 function pickTier(ck, rng, forceCheap){
   if(forceCheap) return 0;
   var q=(ck.qi||0.45);
-  var w=[0.28*(1-q*0.75), 0.44, 0.21*(1+q*1.5), 0.07*(1+q*3.4)];
-  var r=rng()*(w[0]+w[1]+w[2]+w[3]), acc=0;
-  for(var i=0;i<4;i++){ acc+=w[i]; if(r<=acc) return i; }
+  /* 시세 1~5배 : 5배는 희귀(전체의 약 2%) · 種 확률표(TIER_W)는 그대로 사용 */
+  var w=[0.26*(1-q*0.78), 0.42, 0.235*(1+q*1.2), 0.075*(1+q*3.0), 0.010*(1+q*2.5)];
+  var r=rng()*(w[0]+w[1]+w[2]+w[3]+w[4]), acc=0;
+  for(var i=0;i<5;i++){ acc+=w[i]; if(r<=acc) return i; }
   return 1;
 }
 function pickVarByTier(tier, rng){
@@ -2633,6 +2648,31 @@ function songhuaField(stone, w){
   return cv;
 }
 
+
+/* ===== 표피 皮殼 크랙 : 옥면 크랙과 다른 '일반선'(1px·완만한 곡선·분기 없음) ===== */
+function drawSkinCracks(shape, stone, w, put, alphaK){
+  if(!stone.skinDef || stone.skinDef.type!=='裂' || !put) return;
+  var n=Math.max(1, Math.min(5, stone.skinDef.count||2));
+  var rng=rngFrom((stone.seed||1)+1301);          /* 옥면 크랙과 같은 시드·시작각 → 개창 후 내부로 이어짐 */
+  var k_alpha=(alphaK||1);
+  for(var c2=0;c2<n;c2++){
+    var a=rng()*Math.PI*2;
+    var x=shape.cx+Math.cos(a)*shape.R0*0.97, y=shape.cy+Math.sin(a)*shape.R0*0.97;
+    var ang=a+Math.PI+(rng()-0.5)*0.25;
+    var len=Math.round(shape.R0*(1.1+rng()*0.8));
+    var wob=(rng()-0.5)*0.55, ph=rng()*Math.PI*2;   /* 완만한 곡률만 */
+    for(var s2=0;s2<len;s2++){
+      ang+=wob*0.022*(0.6+0.4*Math.sin(s2*0.11+ph));
+      x+=Math.cos(ang); y+=Math.sin(ang);
+      var ix=Math.round(x), iy=Math.round(y);
+      if(ix<0||iy<0||ix>=w||iy>=w) continue;
+      if(!shape.mask[iy*w+ix]) continue;
+      var fade=1-Math.min(1,s2/Math.max(1,len-1))*0.55;
+      put(ix,iy,[19,14,9], (0.34+0.16*((s2%9)/9))*fade*k_alpha);
+      if((s2%5)===0) put(ix+1,iy,[216,208,188], 0.075*fade*k_alpha);   /* 아주 얇은 하이라인 */
+    }
+  }
+}
 function paintShellAtlas(shape, stone, w){
   var arr=atlasArr(stone); if(!atlasReady(arr)) return null;
   var idx=(((stone.seed>>>3)%ATLAS_N)+ATLAS_N)%ATLAS_N;
@@ -2673,6 +2713,17 @@ function paintShellAtlas(shape, stone, w){
   /* 松花·蟒帶 : 별도 색필터 레이어 (스프라이트 위에 multiply 없이 소프트 오버레이) */
   var sgCv=songhuaField(stone,w);
   if(sgCv){ ctx.save(); ctx.globalCompositeOperation='source-atop'; ctx.drawImage(sgCv,0,0); ctx.restore(); }
+  /* [皮殼 균열] 얇은 실선 : 내부 크랙과 동일한 seed 경로를 써서 개창 후 내부 균열로 이어진다 */
+  var hasInner = !!(stone.crack && stone.crack.mult<1);
+  var hasSkin  = !!(stone.skinDef && stone.skinDef.type==='裂');
+  if(hasInner || hasSkin){
+    var cst = hasInner ? stone : {seed:stone.seed, crack:{lines:2, mult:1}};
+    try{
+      ctx.save(); ctx.globalCompositeOperation='source-atop';
+      drawCracks(shape, cst, ctx, null, w, true);
+      ctx.restore();
+    }catch(e){}
+  }
   /* 외곽 어두운 선 + 안쪽 테 */
   for(y=0;y<w;y++){
     for(x=0;x<w;x++){
@@ -2791,12 +2842,7 @@ function paintShell(shape, stone, w){
         var yang=ramp([[122,168,42],[174,214,74],[214,240,140]],0.42+hash2(x,y,seed+2409)*0.42);
         c=[c[0]*(1-jd)+yang[0]*jd, c[1]*(1-jd)+yang[1]*jd, c[2]*(1-jd)+yang[2]*jd];
       }
-      /* 표피 皮殼 하자 : 균열 / 불순물 */
-      if(stone.skinDef && stone.skinDef.type==='裂'){
-        var war=vnoise(x,y,seed+911,w*0.12)*3.0;
-        var band=Math.abs(Math.sin((x*0.55+y*0.95)*0.10+war*1.7+(seed%9)));
-        if(band<0.055){ c=[c[0]*0.55,c[1]*0.56,c[2]*0.54]; }
-      }
+      /* 표피 皮殼 크랙은 벡터 라인으로 그린다(아래 drawSkinCracks) */
       if(stone.skinDef && stone.skinDef.type==='불순물'){
         var sdv2=vnoise(x,y,seed+937,w*0.03)*0.7+hash2(x,y,seed+941)*0.3;
         if(sdv2>0.60){ var kd=Math.min(1,(sdv2-0.60)/0.18)*0.62; c=[c[0]*(1-kd)+62*kd, c[1]*(1-kd)+58*kd, c[2]*(1-kd)+50*kd]; }
@@ -2833,6 +2879,11 @@ function paintShell(shape, stone, w){
     }
   }
   ctx.putImageData(img,0,0);
+  /* 표피 皮殼 크랙 : 1px 일반선(약간의 곡선) */
+  drawSkinCracks(shape, stone, w, function(px2,py2,col,al){
+    ctx.globalAlpha=Math.min(1,al); ctx.fillStyle='rgb('+col[0]+','+col[1]+','+col[2]+')';
+    ctx.fillRect(px2,py2,1,1); ctx.globalAlpha=1;
+  }, 1);
   /* 표면 결 : 가는 선 */
   var rng=rngFrom(seed+444);
   ctx.save(); ctx.globalAlpha=0.20; ctx.fillStyle='#0c0803';
@@ -2926,6 +2977,7 @@ function paintJadeProc(shape, stone, w, masks){
   var conc=concPct/100;
   var stops=stone.color&&stone.color.stops? stone.color.stops : NOCOLOR.stops;
 
+  var sm2=masks.surf||{};
   var root=jpRoots(w,seed), dist=jpDist(w,root);
   var maskArea=0; for(var q=0;q<w*w;q++) if(shape.mask[q]) maskArea++;
   var R0=0;
@@ -2980,6 +3032,47 @@ function paintJadeProc(shape, stone, w, masks){
       }
       var ef=Math.pow(t,6.0);
       if(ef>0.02){ var g4=Math.min(0.40,ef*0.36); c=[c[0]*(1-g4),c[1]*(1-g4),c[2]*(1-g4)]; }
+      /* ---- 표면 명칭(색근) : 표화·쇄금·금사녹·수묵 ---- */
+      if(sm2.piaohua && sm2.piaohua[i]>0.05){
+        var pw=Math.min(1,sm2.piaohua[i]*2.05)*0.94;
+        var pv=ramp([[34,76,98],[72,126,150],[176,220,232]],0.28+hash2(x,y,seed+1201)*0.52);
+        var pdf=hash2(x,y,seed+1203);
+        if(pdf>0.80){ pv=[pv[0]*0.50,pv[1]*0.50,pv[2]*0.48]; }
+        else if(pdf<0.14){ pv=[Math.min(255,pv[0]+58),Math.min(255,pv[1]+62),Math.min(255,pv[2]+66)]; }
+        c=[c[0]*(1-pw)+pv[0]*pw, c[1]*(1-pw)+pv[1]*pw, c[2]*(1-pw)+pv[2]*pw];
+      }
+      if(sm2.feijin && sm2.feijin[i]>0.02){
+        var fw=Math.min(1,sm2.feijin[i]*3.4)*(0.86+0.14*hash2(x,y,seed+1401));
+        var fv2=[[217,91,18],[255,156,64],[246,176,106]][Math.floor(hash2(x,y,seed+1403)*3)];
+        c=[c[0]*(1-fw)+fv2[0]*fw, c[1]*(1-fw)+fv2[1]*fw, c[2]*(1-fw)+fv2[2]*fw];
+      }
+      if(sm2.jinsi && sm2.jinsi[i]>0.30){
+        var jw=Math.min(1,sm2.jinsi[i]*1.30)*0.92;
+        var jc=ramp([[124,178,46],[182,222,88],[230,250,156]],0.40+hash2(x,y,seed+1501)*0.50);
+        c=[c[0]*(1-jw)+jc[0]*jw, c[1]*(1-jw)+jc[1]*jw, c[2]*(1-jw)+jc[2]*jw];
+      }
+      if(sm2.shuimo && sm2.shuimo[i]>0.04){
+        var sw=Math.min(1,sm2.shuimo[i]*1.15)*(0.34+0.44*vnoise(x,y,seed+1607,w*0.03));
+        var sc2=hash2(x,y,seed+1609)>0.53?[74,82,84]:[44,51,53];
+        c=[c[0]*(1-sw)+sc2[0]*sw, c[1]*(1-sw)+sc2[1]*sw, c[2]*(1-sw)+sc2[2]*sw];
+      }
+      /* ---- 棉 ---- */
+      var qw=masks.cotton?masks.cotton[i]:0;
+      if(qw>0.05){
+        var ct=ramp(COTTONC,0.60+hash2(x,y,seed+55)*0.40);
+        var ctt=vnoise(x,y,seed+611,w*0.045)*0.62+hash2(x,y,seed+613)*0.38;
+        var aa=Math.min(1,qw*1.35)*(0.16+0.46*ctt)*(stone.cotton.style==='snow'?1.05:1.15);
+        c=[c[0]*(1-aa)+ct[0]*aa, c[1]*(1-aa)+ct[1]*aa, c[2]*(1-aa)+ct[2]*aa];
+      }
+      /* ---- 불순물 ---- */
+      var sdn=masks.sand?masks.sand[i]:0;
+      if(sdn>0.06){
+        var sdv=hash2(x,y,seed+1777)*0.62+vnoise(x,y,seed+1779,w*0.02)*0.38;
+        var sdd=Math.min(1,0.34+sdn*1.60)*(0.55+0.45*sdv);
+        var sgh=hash2(x,y,seed+1781);
+        var sgv = sgh>0.93 ? 158 : (16+Math.round(sdv*44));
+        c=[c[0]*(1-sdd)+sgv*sdd, c[1]*(1-sdd)+(sgv+2)*sdd, c[2]*(1-sdd)+(sgv-2)*sdd];
+      }
       var r1=ringEmpty(shape,i,x,y,w,1), r2=ringEmpty(shape,i,x,y,w,2);
       if(r1) c=[14,20,17];
       else if(r2) c=[c[0]*0.82,c[1]*0.86,c[2]*0.82];
@@ -3116,8 +3209,8 @@ function paintJade(shape, stone, w, masks){
         else if(pd<0.14){ pv=[Math.min(255,pv[0]+58),Math.min(255,pv[1]+62),Math.min(255,pv[2]+66)]; }
         c=[c[0]*(1-pw)+pv[0]*pw, c[1]*(1-pw)+pv[1]*pw, c[2]*(1-pw)+pv[2]*pw];
       }
-      if(sm.feijin && sm.feijin[i]>0.22){
-        var fw=0.58+0.36*hash2(x,y,seed+1401);
+      if(sm.feijin && sm.feijin[i]>0.02){
+        var fw=Math.min(1,sm.feijin[i]*12.5)*(0.70+0.30*hash2(x,y,seed+1401));
         var fc=gold[Math.floor(hash2(x,y,seed+1403)*3)];
         c=[c[0]*(1-fw)+fc[0]*fw, c[1]*(1-fw)+fc[1]*fw, c[2]*(1-fw)+fc[2]*fw];
       }
@@ -3187,6 +3280,52 @@ var SKIN_IMGS=[], JADE_IMGS=[], SLAB_IMGS=[];
   for(var j=0;j<JADE_SRC.length;j++){ var jm=new Image(); jm.src=JADE_SRC[j]; JADE_IMGS.push(jm); }
   for(var s2=0;s2<SLAB_SRC.length;s2++){ var sl=new Image(); sl.src=SLAB_SRC[s2]; SLAB_IMGS.push(sl); }
 })();
+
+/* =========================================================
+   부팅 프리로드 : 전 에셋(원석 아틀라스+텍스처) 로드 후 진입
+   ========================================================= */
+var BOOT={done:0,total:0,closed:false,t0:0,mins:900,cap:2000};   /* 최초 로딩 : 최대 2초에서 바로 진입(에셋은 뒤에서 계속 로드) */
+(function(){
+  var el=$('bootS'), t=$('bootPct'), bar=$('bootBar');
+  if(!el) return;
+  el.classList.add('on'); if(t) t.textContent='원석 준비중 0%';
+  var imgs=[];
+  Object.keys(ATLAS_IMGS).forEach(function(k){ imgs=imgs.concat(ATLAS_IMGS[k]); });
+  imgs=imgs.concat(SKIN_IMGS,JADE_IMGS);
+  BOOT.total=imgs.length; BOOT.t0=Date.now();
+  function paint(){
+    var p=BOOT.total?BOOT.done/BOOT.total:1;
+    if(bar) bar.style.width=Math.round(p*100)+'%';
+    if(t) t.textContent=p>=1?'원석 준비 완료':('원석 준비중 '+Math.round(p*100)+'%');
+  }
+  function close(){
+    if(BOOT.closed) return;
+    if(Date.now()-BOOT.t0 < BOOT.mins){ setTimeout(close, BOOT.mins-(Date.now()-BOOT.t0)); return; }
+    BOOT.closed=true;
+    el.classList.add('out');
+    setTimeout(function(){ if(el.parentNode) el.style.display='none'; },340);
+    try{
+      if(window.G && G.stone && G.stone.chang){
+        G.shell = G.stone.shellCv || (HYB ? paintShell(G.stone.shape,G.stone,W) : G.shell);
+        redrawStone();
+      }
+    }catch(e){}
+  }
+  function bump(){ BOOT.done++; paint(); if(BOOT.done>=BOOT.total) close(); }
+  imgs.forEach(function(im){
+    if(im.complete){ if(im.naturalWidth>0) BOOT.done++; return; }
+    im.addEventListener('load',bump,{once:true});
+    im.addEventListener('error',bump,{once:true});
+  });
+  BOOT.done = Math.max(BOOT.done, imgs.filter(function(im){ return im.complete && im.naturalWidth>0; }).length);
+  paint();
+  if(BOOT.done>=BOOT.total) close();
+  setTimeout(function(){   /* 2초 하드 캡 : 남은 에셋은 백그라운드로 계속 받는다 */
+    if(!BOOT.closed){ if(bar) bar.style.width='100%'; if(t) t.textContent='원석 준비 완료'; close(); }
+  }, BOOT.cap);
+  window.__bootClose=close;
+})();
+
 var HYB_BLOCK=false;
 function hybReady(arr){
   if(HYB_BLOCK) return false;
@@ -3337,17 +3476,7 @@ function shellTrace(ctx, stone, shape, w){
   }
   /* 표피 하자 : 균열 / 불순물 */
   if(stone.skinDef && stone.skinDef.type==='裂'){
-    var cn=2+((stone.seed>>>3)%2);
-    for(var k=0;k<cn;k++){
-      var ang=rng()*Math.PI*2, px2=shape.cx+Math.cos(ang)*shape.R0*0.95, py2=shape.cy+Math.sin(ang)*shape.R0*0.95;
-      ang+=Math.PI;
-      var len=Math.round(shape.R0*(0.55+rng()*0.7));
-      for(var st=0;st<len;st++){
-        px2+=Math.cos(ang); py2+=Math.sin(ang); ang+=(rng()-0.5)*0.22;
-        put(px2,py2,[26,20,14],0.62);
-        put(px2+1,py2,[190,190,178],0.20);
-      }
-    }
+    drawSkinCracks(shape, stone, w, put, 1);   /* 일반선(약간의 곡선) */
   } else if(stone.skinDef && stone.skinDef.type==='불순물'){
     var bn=3+Math.round(rng()*4);
     for(var m=0;m<bn;m++){
@@ -3482,8 +3611,9 @@ function paintJadeSprite(shape, stone, w, masks){
       r=r*(1-pw)+pvv[0]*lk*pw; g=g*(1-pw)+pvv[1]*lk*pw; b=b*(1-pw)+pvv[2]*lk*pw;
     }
     var fmf=smx.feijin?smx.feijin[i]:0;
-    if(fmf>0.22){
-      var fw=0.58+0.36*(((i*7919)>>>5)%100/100), fv=[[217,91,18],[255,156,64],[246,176,106]][((i*131)>>>4)%3];
+    if(fmf>0.02){
+      var fw=Math.min(1,fmf*12.5)*(0.72+0.24*(((i*7919)>>>5)%100/100));
+      var fv=[[217,91,18],[255,156,64],[246,176,106]][((i*131)>>>4)%3];
       r=r*(1-fw)+fv[0]*fw; g=g*(1-fw)+fv[1]*fw; b=b*(1-fw)+fv[2]*fw;
     }
     var jmf=smx.jinsi?smx.jinsi[i]:0;
@@ -3512,7 +3642,7 @@ function paintJadeSprite(shape, stone, w, masks){
       b=b*(1-ma)+b*(mtx[2]/255)*ma*1.35;
     }
     var lumT=(r+g+b)/3;
-    var satK=0.42+0.50*(1-ti2);            /* 상위 種일수록 무색에 가깝게 */
+    var satK=0.60+0.36*(1-ti2);            /* 색이 드러나면 채도를 유지(상위 種은 살짝만 순화) */
     r=lumT+(r-lumT)*satK; g=lumT+(g-lumT)*satK; b=lumT+(b-lumT)*satK;
     var lift=(-9.0+30.0*ti2);              /* 상위 種 : 밝고 맑게 */
     r+=lift; g+=lift+1.2*ti2; b+=lift+1.8*ti2;
@@ -3532,8 +3662,8 @@ function paintJadeSprite(shape, stone, w, masks){
     for(var q2=0;q2<w*w;q2++){
       if(!shape.mask[q2]) continue;
       var mc2=masks.color[q2];
-      if(mc2<0.45) continue;
-      var wq=Math.min(1,(mc2-0.42)*2.0)*0.62;
+      if(mc2<0.28) continue;
+      var wq=Math.min(1,(mc2-0.26)*1.9)*0.82;
       dd[q2*4]  = dd[q2*4]  *(1-wq)+cc2[0]*wq;
       dd[q2*4+1]= dd[q2*4+1]*(1-wq)+cc2[1]*wq;
       dd[q2*4+2]= dd[q2*4+2]*(1-wq)+cc2[2]*wq;
@@ -3600,9 +3730,12 @@ function paintJadeSprite(shape, stone, w, masks){
 }
 
 /* 크랙 */
-function drawCracks(shape, stone, ctx, mask, w){
+function drawCracks(shape, stone, ctx, mask, w, hair){
   var rng=rngFrom(stone.seed+1301);
+  var mk=mask||new Uint8Array(w*w);
   var n=stone.crack.lines;
+  var IM=null;
+  try{ IM=ctx.getImageData(0,0,w,w).data; }catch(e){ IM=null; }   /* 바탕 명도 적응용 */
   ctx.save();
   for(var k=0;k<n;k++){
     var a=rng()*Math.PI*2;
@@ -3610,7 +3743,7 @@ function drawCracks(shape, stone, ctx, mask, w){
     var sy=shape.cy+Math.sin(a)*shape.R0*0.92;
     var ang=a+Math.PI+(rng()-0.5)*0.6;
     var steps=Math.round(shape.R0*(1.05+rng()*1.15));
-    var alpha=0.62+rng()*0.22;
+    var alpha=(hair?(0.30+rng()*0.14):(0.62+rng()*0.22));
     for(var s2=0;s2<steps;s2++){
       var px=Math.round(sx), py=Math.round(sy);
       if(px>=0&&py>=0&&px<w&&py<w){
@@ -3620,21 +3753,39 @@ function drawCracks(shape, stone, ctx, mask, w){
           var hx=Math.round(Math.sin(ang)), hy=Math.round(-Math.cos(ang));
           for(var q2=-1;q2<=1;q2++){
             var hxx=px+hx*q2, hyy=py+hy*q2;
-            if(hxx>=0&&hyy>=0&&hxx<w&&hyy<w&&shape.mask[hyy*w+hxx] && !mask[hyy*w+hxx]){
+            if(hxx>=0&&hyy>=0&&hxx<w&&hyy<w&&shape.mask[hyy*w+hxx] && !mk[hyy*w+hxx]){
               var cc2=ramp(CRACKC,0.82+rng()*0.15);
-              ctx.fillStyle='rgba('+Math.round(Math.min(255,cc2[0]+90))+','+Math.round(Math.min(255,cc2[1]+96))+','+Math.round(Math.min(255,cc2[2]+88))+',0.20)';
+              ctx.fillStyle='rgba('+Math.round(Math.min(255,cc2[0]+116))+','+Math.round(Math.min(255,cc2[1]+122))+','+Math.round(Math.min(255,cc2[2]+110))+',0.32)';
               ctx.fillRect(hxx,hyy,1,1);
             }
           }
           var c=ramp(CRACKC,0.10+rng()*0.12);
           ctx.fillStyle='rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+alpha.toFixed(2)+')';
           ctx.fillRect(px,py,1,1);
+          /* 바탕이 어두운 옥면이면 밝은 광택 1px을 붙여 균열 라인을 드러낸다 (표피 실선 모드에서는 생략) */
+          if(IM && !hair){
+            var b4=i*4, bl=(IM[b4]*0.3+IM[b4+1]*0.59+IM[b4+2]*0.11);
+            if(bl<96){
+              var lx=px+Math.round(Math.sin(ang)), ly=py+Math.round(-Math.cos(ang));
+              if(lx>=0&&ly>=0&&lx<w&&ly<w&&shape.mask[ly*w+lx]){
+                ctx.fillStyle='rgba(226,238,222,'+(0.26+0.10*Math.random()).toFixed(2)+')';
+                ctx.fillRect(lx,ly,1,1);
+              }
+            }
+          }
+          /* [수정] 크랙 양쪽에 밝은 결정면 반사 한 줄 : 어두운 옥육에서도 균열이 읽히게 */
+          var rx=Math.round(Math.sin(ang)), ry=Math.round(-Math.cos(ang));
+          ctx.fillStyle='rgba(232,242,230,'+(hair?(alpha*0.16).toFixed(2):(alpha*0.42).toFixed(2))+')';
+          ctx.fillRect(px+rx,py+ry,1,1);
+          if(!hair) ctx.fillRect(px-rx,py-ry,1,1);
+          var gx=Math.round(sx+rx*1.4), gy=Math.round(sy+ry*1.4);
+          if(gx>=0&&gy>=0&&gx<w&&gy<w&&shape.mask[gy*w+gx]) ctx.fillRect(gx,gy,1,1);
           var mx=Math.round(sx+Math.cos(ang)*0.5), my=Math.round(sy+Math.sin(ang)*0.5);
           if(mx>=0&&my>=0&&mx<w&&my<w&&shape.mask[my*w+mx]){
             ctx.fillStyle='rgba(10,8,6,'+(alpha*0.9).toFixed(2)+')';
-            ctx.fillRect(mx,my,1,1); mask[my*w+mx]=1;
+            ctx.fillRect(mx,my,1,1); mk[my*w+mx]=1;
           }
-          mask[i]=1;
+          mk[i]=1;
           /* 굵기 : 진행 방향의 수직으로 한 줄 더 */
           var nx=Math.round(Math.sin(ang)), ny=Math.round(-Math.cos(ang));
           for(var tk=-1;tk<=1;tk++){
@@ -3642,7 +3793,7 @@ function drawCracks(shape, stone, ctx, mask, w){
             if(rng()<0.90) continue;
             var tx=px+nx*tk, ty=py+ny*tk;
             if(tx>=0&&ty>=0&&tx<w&&ty<w&&shape.mask[ty*w+tx]){
-              ctx.fillRect(tx,ty,1,1); mask[ty*w+tx]=1;
+              ctx.fillRect(tx,ty,1,1); mk[ty*w+tx]=1;
             }
           }
           if(rng()<0.20){
@@ -3651,7 +3802,7 @@ function drawCracks(shape, stone, ctx, mask, w){
               bx+=Math.cos(ba); by+=Math.sin(ba);
               var bx2=Math.round(bx), by2=Math.round(by);
               if(bx2>=0&&by2>=0&&bx2<w&&by2<w&&shape.mask[by2*w+bx2]){
-                ctx.fillRect(bx2,by2,1,1); mask[by2*w+bx2]=1;
+                ctx.fillRect(bx2,by2,1,1); mk[by2*w+bx2]=1;
               }
             }
           }
@@ -3766,10 +3917,8 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
 
 
   /* --- 색 --- */
-  var colChance =  (forceCheap?0.052:0.098)
-    + (signs.indexOf('songhua')>=0?0.100:0)
-    + (signs.indexOf('mangdai')>=0?0.045:0)
-    ;
+  /* [구조 수정] 표피의 송화·망대는 '힌트'일 뿐 색 확률·가격에 관여하지 않는다 */
+  var colChance = (forceCheap?0.10:0.20);
   var hasColor = rng()<colChance;
   var colW=function(c){ return c.w*((ck.colorBias&&ck.colorBias[c.key])||1)*(ck.colorVar||1); };
   var color = hasColor ? wpick(COLORS,rng,colW) : NOCOLOR;
@@ -3782,12 +3931,12 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
   if(hasColor){
     /* 색 범위 분포 : 0~20% 75 / 20~40% 23 / 40~60% 1.5 / 60~80% 0.45 / 80~100% 0.05 */
     var cr2=rng();
-    if(cr2<0.75)       cov = 0.004 + rng()*0.196;
-    else if(cr2<0.98)  cov = 0.20 + rng()*0.20;
-    else if(cr2<0.995) cov = 0.40 + rng()*0.20;
-    else if(cr2<0.9995)cov = 0.60 + rng()*0.20;
-    else               cov = 0.80 + rng()*0.20;
-    cov = Math.max(0.004, Math.min(1.00, cov));
+    if(cr2<0.62)       cov = 0.06 + rng()*0.18;
+    else if(cr2<0.88)  cov = 0.24 + rng()*0.20;
+    else if(cr2<0.97)  cov = 0.44 + rng()*0.18;
+    else if(cr2<0.995) cov = 0.62 + rng()*0.18;
+    else               cov = 0.80 + rng()*0.18;
+    cov = Math.max(0.05, Math.min(1.00, cov));
   }
   var depth = hasColor
     ? wpick(DEPTH,rng,function(d){return d.w*((signs.indexOf('mangdai')>=0&&d.mult>=2)?1.6:1);})
@@ -3853,8 +4002,8 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
   var skinDef = null;
   if(rng()<0.62){
     var sdT = rng();
-    skinDef = sdT<0.72 ? {type:'裂', cn:'裂', sev:0.18+rng()*0.16, name:'표피 균열'}
-                       : {type:'불순물', cn:'', sev:0.12+rng()*0.12, name:'표피 불순물'};
+    skinDef = sdT<0.72 ? {type:'裂', cn:'裂', sev:0.18+rng()*0.16, name:'표피 균열', count:1+Math.floor(rng()*5)}
+                       : {type:'불순물', cn:'', sev:0.12+rng()*0.12, name:'표피 불순물', count:2+Math.floor(rng()*3)};
   }
   /* 표피 하자는 내부 하자로 이어짐(확률↑) */
   if(skinDef){
@@ -3868,7 +4017,7 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
   }
   /* 내부 크랙이 있으면 표피에도 균열이 드러날 확률이 높다(단서) */
   if(!skinDef && crack.mult<1 && rng()<0.62){
-    skinDef = {type:'裂', cn:'裂', sev:0.10+rng()*0.12, name:'표피 균열'};
+    skinDef = {type:'裂', cn:'裂', sev:0.10+rng()*0.12, name:'표피 균열', count:1+Math.floor(rng()*3)};
   }
 
   var fake = !!(ck.fakeP && rng()<ck.fakeP);
@@ -3911,6 +4060,12 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
     if(price < 10000) price = 10000;
   }
   if(price>MAX_PRICE) price=MAX_PRICE;
+  /* 표피 크랙 개수 비례 감가 : 1~5배 시세 배율은 유지하고 매입가만 깎는다(최대 −45%) */
+  var skinN = (stone.skinDef && stone.skinDef.type==='裂') ? (stone.skinDef.count||2) : 0;
+  if(skinN>0){
+    price = Math.round(price*Math.max(0.55, 1-skinN*0.075)/500)*500;
+    if(price<10000) price=10000;
+  }
   stone.price = price;
   stone.tier = blind ? pTier : tier;      /* 블라인드 원석은 시세 등급도 중립값으로 기록 */
   stone.baseV = baseV;
@@ -3924,6 +4079,14 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
 /* 마스크 + 옥 캔버스 생성 */
 function buildStoneData(stone){
   var shape = buildShape(stone.seed, W, stone.sizeK, stone.chang&&stone.chang.ang, stone.chang&&stone.chang.rnd);
+  /* [테두리 정합] 皮殼 실루엣을 가장 먼저 확정한다.
+     paintShellAtlas가 스프라이트 알파로 shape.mask를 갈아끼우기 때문에,
+     옥면을 먼저 그리면 옥면 외곽선이 표피 외곽선과 다른 경계에 남는다. */
+  var shellCv = null;
+  if(ATLAS_ON && atlasReady(atlasArr(stone))){
+    try{ shellCv = paintShell(shape, stone, W); }catch(e){ shellCv = null; }
+  }
+  if(shellCv) stone.shellCv = shellCv;
   var rng = rngFrom(stone.seed+2027);
   var masks = {
     color:newMask(W*W), cotton:newMask(W*W), sand:newMask(W*W),
@@ -4025,7 +4188,10 @@ function evalStone(st, s){
   });
   var hasSurfColor = (st.surf||[]).some(function(sf){ return !!SURF_AS_COLOR[sf.key]; });
   var cAmtEff = Math.max(cAmt, surfVis*0.30);
-  var expoF = (hasColor0 || hasSurfColor) ? (0.08+0.92*Math.pow(cAmtEff,0.75)) : 1.0;
+  /* [색 노출 게이트] 드러난 색 픽셀이 없으면 색은 '없는 것'으로 계산한다.
+     (개창 0%에서 색·표화·쇄금 배율이 감정가를 흔들던 문제) */
+  var colorVisible = (cAmt >= 0.004) || (surfVis >= 0.06);
+  var expoF = (hasColor0 || hasSurfColor) ? (colorVisible ? (0.10+0.90*Math.pow(cAmtEff,0.75)) : 0) : 1.0;
   var SURF_COLOR = {};
   var surfAdd = 0;
   var colorOn = st.color.key!=='none';
@@ -4048,17 +4214,20 @@ function evalStone(st, s){
   var colorQ = cMult;
   var hasColor = (colorOn || cRawBase>0);
   /* 색·농도·노출을 하나로 합산 : 색이 있으면 색 가격 10배(COLOR_W) */
-  var colorPart = hasColor ? (COLOR_W*cNorm*concF*expoF) : concF;
+  /* 색이 있는데 아직 안 보이면 '중립(1.0)' — 무색 원석과 동일한 기준값 */
+  var colorPart = (hasColor && colorVisible) ? (COLOR_W*cNorm*concF*expoF) : (hasColor ? 1 : concF);
   var colorPrem = colorPart - 1;                      /* 색 발견 상승분(표시용) */
   var matEff = vm*colorPart*qMul;                    /* 기본가 × 種 × 색(농도·노출) × 품질 */
 
   /* 하자 : 노출된 만큼 감가(내부 기준) */
   var cExp  = Math.min(1,(s.crack/Math.max(1,st.stats.crackPx)));
-  /* 크랙 감가 : 노출된 크랙 픽셀 비율에 정비례 (기본 잠재 리스크 12%) */
-  var crackPen = st.crack.mult<1 ? Math.min(0.95,(1-st.crack.mult)*(0.30+0.70*Math.min(1,cExp))) : 0;
+  /* 크랙 감가 : [수정] 보이지 않는 크랙은 감가 0 — 노출된 픽셀 비율에만 정비례 */
+  var crackPen = st.crack.mult<1 ? Math.min(0.85,(1-st.crack.mult)*cExp) : 0;
   /* 棉 : 설화면(雪花棉)은 가산, 그 외 면뭉침은 제거된 상태 */
   var cottonPen = (st.cotton && st.cotton.good) ? -Math.min(0.16,(st.cotton.area||0)*1.15) : 0;
-  var sandPen = st.sand.mult<1 ? (1-st.sand.mult)*1.45*Math.min(1, revFrac*2.2) : 0;
+  /* 불순물 감가도 '보이는 알갱이' 비율에만 비례(안 보이면 감가 없음) */
+  var sandVis = Math.min(1, (s.sand||0)/Math.max(1,(st.stats.sandPx||1)));
+  var sandPen = st.sand.mult<1 ? (1-st.sand.mult)*1.45*Math.min(1, sandVis*1.6) : 0;
 
   /* 표면 명칭 : 표화는 색 배율에 합산했으므로 중복 제외 */
   var surfAdj = 0, surfList = [];
@@ -4067,7 +4236,7 @@ function evalStone(st, s){
     var ck = SURF_AS_COLOR[sf.key];
     if(ck){
       var co=COLBYKEY[ck];
-      var add=(co?co.mult:0)*COLOR_W/50;
+      var add=(co&&colorVisible)?(co.mult*COLOR_W/50):0;
       surfList.push({sf:sf, frac:frac, applied:1+add, part:'color',
                      cname:co?co.name:'', ccn:co?co.cn:''});
       return;
@@ -4115,7 +4284,7 @@ function evalStone(st, s){
   return {base:base, matEff:matEff, matVal:matVal, matCredit:matCredit,
           tier:tier, eTier:eTier, gMul:st.variety.mult,
           signAdj:signAdj, signList:signList, skinPen:skinPen,
-          cFrac:cFrac, colorQ:colorQ, cNorm:cNorm, colorPrem:colorPrem, colorPart:colorPart, colorSurf:colorSurf, surfVis:surfVis,
+          cFrac:cFrac, colorQ:colorQ, cNorm:cNorm, colorVisible:colorVisible, colorPrem:colorPrem, colorPart:colorPart, colorSurf:colorSurf, surfVis:surfVis,
           cRaw:cMult, concF:concF, expoF:expoF, qMul:qMul, vm:vm,
           crackPen:crackPen, cottonPen:cottonPen, sandPen:sandPen,
           surfAdj:surfAdj, surfList:surfList,
@@ -4235,7 +4404,18 @@ function syncDockH(){
 }
 window.addEventListener('resize', function(){ setTimeout(syncDockH,80); });
 window.addEventListener('orientationchange', function(){ setTimeout(syncDockH,160); });
+var VIEWGO={home:'메인 가는중',shop:'이동중',open:'개창 가는중',report:'감정중',hist:'장부 가는중',coll:'소장품 가는중',gear:'도구 가는중'};
+var pageLoadT=null;
+/* 페이지 전환 로딩 : 최초 부트와 같은 스타일(#busy) · 원석/옥 시장 진입 2초, 나머지 1초 */
+function pageLoad(v){
+  var el=$('busy'), t=$('busyTxt');
+  if(!el||!t) return;
+  if(el.classList.contains('on')) return;      /* busyShow/busyHold가 이미 띄운 경우 양보 */
+  if(busySuppress && Date.now()-busySuppress<600){ busySuppress=0; return; }   /* [판매중] 직후 [이동중] 중복 금지(1회) */
+  busyHold('['+(VIEWGO[v]||'이동중')+']', (v==='shop')?2000:1000, null);
+}
 function show(v){
+  var _prev=state.view;
   state.view=v;
   if(v==='home') setTimeout(syncDockH,30);
   var _ov=$('crOverlay'); if(_ov && v!=='cut') _ov.classList.remove('on');
@@ -4246,11 +4426,13 @@ function show(v){
     if(el) el.classList.toggle('on', k===v);
   });
   window.scrollTo({top:0,behavior:'smooth'});
+  if(v!==_prev) clearTips();
   document.body.classList.toggle('open-mode', v==='open');
   document.body.classList.toggle('home-mode', v==='home');
   if(v==='open'){ requestAnimationFrame(fitStage); setTimeout(fitStage,60); }
   if(v==='home') updateStartLabel();
   requestAnimationFrame(syncHdr); setTimeout(syncHdr,80);
+  if(v!==_prev && v!=='cut') pageLoad(v);
 }
 
 /* 스마트폰 한 화면 : 남는 높이에 맞춰 원석을 정사각으로 */
@@ -4262,7 +4444,7 @@ function fitStage(){
   cv.style.width=side+'px';
   cv.style.height=side+'px';
   fitFx();
-  lensSetup();
+  magSetup();
 }
 function fitFx(){
   var st=$('stage'), cv=$('cv'), fx=$('fx');
@@ -4356,7 +4538,7 @@ function rollShop(){
 
 function renderNewsBar(){
   var el=$('newsBar'); if(!el) return;
-  var h='<span class="nbday">DAY '+state.day+'</span>';
+  var h='<span class="nbday">시세변동</span>';
   if(state.news && state.news.length){
     state.news.forEach(function(n){
       var cls=n.pct>=0?'up':'dn';
@@ -4364,7 +4546,7 @@ function renderNewsBar(){
       h+='<span class="nbchip '+cls+'"><em>'+tag+'</em>'+n.label+' '+(n.pct>0?'+':'')+Math.round(n.pct*100)+'%</span>';
     });
   } else {
-    h+='<span class="nbchip dn">시세 미확인 · 다음날 오기로 갱신</span>';
+    h+='<span class="nbchip dn">시세 미확인 · 다음날 다시 방문 시 갱신</span>';
   }
   el.innerHTML=h;
   el.style.display='flex';
@@ -4379,8 +4561,7 @@ function auctionCardEl(){
       '<div class="srow1"><div class="sname">경매 출품 <em>'+st.chang.name+' '+st.chang.cn+'</em></div>'+
         '<div class="sprice" id="aucPrice">'+won(a.price)+'</div></div>'+
       '<div class="smeta">'+st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)+' · '+st.origin.name+'</div>'+
-      '<div class="chips"><span class="chip g">더치옥션</span>'+
-        '<span class="chip n" id="aucTime">남은 '+Math.round(a.rivalAt/1000)+'초 · 라이벌 입찰 대기</span></div>'+
+      '<div class="chips"><span class="chip g">더치옥션</span></div>'+
       '<div class="snote">가격이 계속 내려갑니다. 라이벌이 먼저 잡으면 사라집니다.</div>'+
       '<div class="aucbtns"><button class="btn" id="aucBuy">낙찰받기 · 현재가</button></div>'+
     '</div>';
@@ -4409,7 +4590,7 @@ function renderShop(){
     if(!st){
       var ph=document.createElement('div');
       ph.className='stone sold';
-      ph.innerHTML='<div class="soldtxt">판매 완료<span>다음날 오기 때 새 원석이 입고됩니다</span></div>';
+      ph.innerHTML='<div class="soldtxt">판매 완료<span>다음날 다시 방문 시 새 원석이 입고됩니다</span></div>';
       host.appendChild(ph);
       return;
     }
@@ -4503,7 +4684,7 @@ function openGrind(st){
 
   if(st.blind && !st.revealed){ tapeArm(G); redrawStone(); }
   G.brush=3; setBrush(3);
-  fxReset(); G.fxPal=null; fitFx(); LENS.x=W/2; LENS.y=W/2; lensSetup();
+  fxReset(); G.fxPal=null; fitFx(); LENS.x=W/2; LENS.y=W/2; magSetup();
 
   syncHdr();
   fitStage();
@@ -4585,7 +4766,7 @@ function fxTick(now){
     arr[n++]=p;
   }
   arr.length=n; ctx.globalAlpha=1;
-  lensDraw();
+  magRefresh();
   if(n) FX.raf=requestAnimationFrame(fxTick); else FX.raf=0;
 }
 
@@ -4616,7 +4797,7 @@ function carve(cx,cy,r,noDraw){
 }
 function unveilBlind(g){
   var st=g.stone; st.revealed=true;
-  g.shell = HYB ? paintShell(st.shape,st,W) : pixelateMasked(st.shape, paintShell(st.shape,st,W), W, 2);
+  g.shell = st.shellCv || (HYB ? paintShell(st.shape,st,W) : pixelateMasked(st.shape, paintShell(st.shape,st,W), W, 2));
   $('oName').textContent = st.chang.name+' '+st.chang.cn;
   $('oMeta').textContent = st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)+' · '+st.origin.name;
   $('oSigns').innerHTML = '<span class="chip n">표피 <b>'+st.chang.skinKo+'</b> '+st.chang.skinName+'</span>'+
@@ -4630,7 +4811,7 @@ function unveilBlind(g){
     : '겉단서가 거의 없다. 표피만 보고 판단해야 한다.';
   redrawStone();
   sNoise(0.22,0.05,600,0,'bandpass');
-  try{ lensDraw(); }catch(e){}
+  try{ magRefresh(); }catch(e){}
   toast('테이프를 벗겼습니다 · '+st.chang.name+' '+st.chang.cn);
   buzz(30);
 }
@@ -4685,16 +4866,19 @@ function redrawStone(){
 }
 
 /* 하자 발견 안내 */
-function hazTip(title,desc,good){
+function hazTip(title,desc,good,keep){
   var stg=$('stage'); if(!stg) return;
   var old=stg.querySelectorAll('.vartip');
   for(var i=0;i<old.length;i++) old[i].parentNode.removeChild(old[i]);
   var t=document.createElement('div');
-  t.className='vartip '+(good?'good':'haz');
-  t.innerHTML=title+'<em>'+desc+'</em>';
+  t.className='vartip '+(good?'good':'haz')+(keep?' keep':'');
+  t.innerHTML=title+(desc?'<em>'+desc+'</em>':'');
   stg.appendChild(t);
+  if(keep) return;                                   /* 하자(크랙 등)는 지속 안내 */
   setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },2300);
 }
+/* 화면 이동 시 남아 있는 안내 토스트 정리 */
+function clearTips(){ try{ var stg=$('stage'); if(stg){ var a=stg.querySelectorAll('.vartip'); for(var i=0;i<a.length;i++) a[i].parentNode.removeChild(a[i]); } }catch(e){} }
 
 /* 통계 */
 function updateVarChip(s){
@@ -4742,7 +4926,8 @@ function statsNow(){
     });
   }
   var frac={};
-  keys.forEach(function(k){ frac[k]= tot[k]? seen[k]/tot[k] : 1; });
+  /* 표면 특징 가시비율 : 개창된 옥면 면적 대비 (개창 0%에서는 0 → '색 있음' 오판정 방지) */
+  keys.forEach(function(k){ frac[k]= rev? seen[k]/Math.max(1,rev) : 0; });
   return {rev:rev, color:color, crack:crack, cotton:cotton, sand:sand, surfFrac:frac,
           total:st.total, colorPxTotal:st.colorPx, crackPxTotal:st.crackPx,
           cottonPxTotal:st.cottonPx};
@@ -4753,7 +4938,7 @@ function refreshStats(force){
   var s=statsNow();
   var pRev=Math.round(s.rev/s.total*100);
   var pCol=s.total?Math.round(s.color/s.total*100):0;
-  var pCrk=s.total?Math.round(s.crack/s.total*100):0;
+  var pCrk=Math.round(Math.min(1,(s.crack||0)/Math.max(1,G.stone.stats.crackPx))*100);   /* 감가와 같은 기준(보이는 크랙 비율) */
   $('sRev').textContent=pRev+'%';
   $('sCol').textContent=pCol+'%';
   $('sCrk').textContent=pCrk+'%';
@@ -4778,8 +4963,13 @@ function refreshStats(force){
 
   /* 하자 안내 : 크랙/면뭉침/불순물/표피 하자 발견 시 즉시 표시 */
   var hz=[], hzNew=null;
-  if(pRev>=2 && v.colorPrem>0.01 && G.stone.color && G.stone.color.key!=='none'){
-    hz.push('색 色 <b>+'+Math.round(v.colorPrem*100)+'%</b>');
+  if(pRev>=2 && v.colorPrem>0.01){
+    /* 색이 드러나면 퍼센트만 아니라 색 이름까지 함께 표기 */
+    var cSt=G.stone.color&&G.stone.color.key!=='none' ? (G.stone.color.name+' '+G.stone.color.cn) : '';
+    var cSurf=(v.colorSurf||[]).filter(function(cs){ return cs.co; });
+    var cNames=cSurf.length?cSurf.map(function(cs){return cs.co.name+' '+cs.co.cn;}).join('·'):'';
+    var cLabel=[cSt,cNames].filter(function(x){return x;}).join(' · ');
+    hz.push('색 色'+(cLabel?' '+cLabel:'')+' <b>+'+Math.round(v.colorPrem*100)+'%</b>');
   }
   if(pRev>=2){
     v.surfList.forEach(function(it){
@@ -4795,15 +4985,15 @@ function refreshStats(force){
   }
   if(pRev>=1 && v.crackPen>0){
     hz.push('크랙 裂 '+G.stone.crack.name+' '+G.stone.crack.cn+' <b>−'+Math.round(v.crackPen*100)+'%</b>');
-    if(!G.hazShown.crack){ G.hazShown.crack=true; hzNew={t:'크랙 裂 발견', d:G.stone.crack.name+' · 감정가 −'+Math.round(v.crackPen*100)+'%'}; }
+    if(!G.hazShown.crack){ G.hazShown.crack=true; hzNew={t:'크랙 裂 '+G.stone.crack.name, d:'감정가 −'+Math.round(v.crackPen*100)+'%', keep:true}; }
   }
   if(pRev>=1 && v.cottonPen>0){
     hz.push('면뭉침 棉 '+G.stone.cotton.name+' <b>−'+Math.round(v.cottonPen*100)+'%</b>');
-    if(!G.hazShown.cotton){ G.hazShown.cotton=true; if(!hzNew) hzNew={t:'면뭉침 棉 발견', d:G.stone.cotton.name+' · −'+Math.round(v.cottonPen*100)+'%'}; }
+    if(!G.hazShown.cotton){ G.hazShown.cotton=true; if(!hzNew) hzNew={t:'면뭉침 棉 '+G.stone.cotton.name, d:'감정가 −'+Math.round(v.cottonPen*100)+'%', keep:true}; }
   }
   if(pRev>=1 && v.sandPen>0){
     hz.push('불순물 <b>−'+Math.round(v.sandPen*100)+'%</b>');
-    if(!G.hazShown.sand){ G.hazShown.sand=true; if(!hzNew) hzNew={t:'불순물 발견', d:'감정가 −'+Math.round(v.sandPen*100)+'%'}; }
+    if(!G.hazShown.sand){ G.hazShown.sand=true; if(!hzNew) hzNew={t:'불순물', d:'감정가 −'+Math.round(v.sandPen*100)+'%', keep:true}; }
   }
   if(pRev>=1 && v.skinPen>0){
     hz.push('표피 하자 皮殼 <b>−'+Math.round(v.skinPen*100)+'%</b>');
@@ -4816,13 +5006,13 @@ function refreshStats(force){
       hzh.style.display='contents';
     } else { hzh.style.display='none'; hzh.innerHTML=''; }
   }
-  if(hzNew) hazTip(hzNew.t, hzNew.d);
+  if(hzNew) hazTip(hzNew.t, hzNew.d, false, !!hzNew.keep);
 
   /* 색 · 표면 명칭 신규 발견 안내 */
   var tipC=null;
   if(pRev>=2 && G.stone.color.key!=='none' && pCol>=2 && !G.found.color){
     G.found.color=true;
-    tipC={t:'색 色 발견', d:depthTitle(G.stone)+G.stone.color.name+' '+G.stone.color.cn+' · +'+Math.round(v.colorPrem*100)+'%'};
+    tipC={t:G.stone.color.name+' '+G.stone.color.cn, d:''};   /* 색상만 안내 */
   }
   var tipS=null;
   v.surfList.forEach(function(it){
@@ -4832,7 +5022,7 @@ function refreshStats(force){
       G.found[key]=true;
       var up=it.applied>=1;
       if(!tipS) tipS=(it.part==='color')
-        ? {t:it.sf.name+' 발견', d:'감정서 배율에 합산'}
+        ? {t:it.sf.name+(it.cname?' · '+it.cname:''), d:''}
         : {t:it.sf.name+' '+it.sf.cn+' 발견', d:(up?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'% · '+(it.sf.merit||'')};
     }
   });
@@ -4841,9 +5031,10 @@ function refreshStats(force){
     G.synN=v.upN;
     tipSyn={t:'상승 중첩 보너스', d:'상승요인 '+v.upN+'종 · +'+Math.round(v.synBonus*100)+'%'};
   }
+  if(hzNew && (hzNew.keep!==undefined)){ /* noop */ }
   if(tipSyn) hazTip(tipSyn.t, tipSyn.d, true);
   else if(tipC) hazTip(tipC.t, tipC.d, true);
-  else if(tipS) hazTip(tipS.t, tipS.d, true);
+  else if(tipS) hazTip(tipS.t, tipS.d, true, tipS.keep);
 
   $('liveVal').textContent = pRev>=20 ? won(v.paid) : '—';
   var hint=$('hint');
@@ -4895,49 +5086,63 @@ function autoReveal(frac){
 function countRevealed(){ var n=0; for(var i=0;i<W*W;i++) if(G.rev[i]) n++; return n; }
 
 var magOn=false;
-var LENS={x:96,y:96,z:5.8};
-function lensSetup(){
-  var lc=$('lensCv'); if(!lc) return;
-  var w=lc.clientWidth||400, h=lc.clientHeight||104;
-  lc.width=Math.max(200,Math.round(w*2));
-  lc.height=Math.max(112,Math.round(h*2));
-  lensDraw();
+var LENS={x:96,y:96,z:5};
+function magSetup(){
+  var mc=$('mag'); if(!mc) return;
+  mc.width=352; mc.height=352;
 }
-function lensDraw(){
-  var lc=$('lensCv'), cv=$('cv'); if(!lc||!cv) return;
-  var c=lc.getContext('2d');
-  c.imageSmoothingEnabled=false;
-  var zz=LENS.z*2;                       /* 내부 px / 원석 1px */
-  var sw=lc.width/zz, sh=lc.height/zz;
-  var sx=LENS.x-sw/2, sy=LENS.y-sh/2;    /* 리미트 없이 터치 지점 중심 고정 */
-  c.fillStyle='#04100a'; c.fillRect(0,0,lc.width,lc.height);
+function magDraw(){
+  var mc=$('mag'), cv=$('cv'); if(!mc||!cv) return;
+  var c=mc.getContext('2d');
+  var d=mc.width;                        /* 352 = 176*2 */
+  c.clearRect(0,0,d,d);
+  c.save();
+  var r=d/2-4, cx=d/2, cy=d/2;
+  c.setTransform(1,0,0,1,0,0);
+  c.beginPath(); c.arc(cx,cy,r,0,6.28318); c.closePath();
+  c.save(); c.clip();
+  c.fillStyle='#04100a'; c.fillRect(0,0,d,d);
+  var zz=LENS.z*2;                        /* 장치px / 원석px (×5 확대) */
+  var half=(d/zz)/2;
+  var sx=LENS.x-half, sy=LENS.y-half;
   c.setTransform(zz,0,0,zz,-sx*zz,-sy*zz);
+  c.imageSmoothingEnabled=false;
   c.drawImage(cv,0,0);
   var fx=$('fx'); if(fx) c.drawImage(fx,0,0);
   c.setTransform(1,0,0,1,0,0);
-  /* 십자 조준 */
-  var cx=lc.width/2, cy=lc.height/2;
-  c.globalAlpha=1;
-  c.strokeStyle='rgba(2,10,7,.65)'; c.lineWidth=5;
-  c.beginPath(); c.moveTo(cx,cy-15); c.lineTo(cx,cy+15); c.moveTo(cx-15,cy); c.lineTo(cx+15,cy); c.stroke();
-  c.strokeStyle='rgba(235,255,244,.92)'; c.lineWidth=2;
-  c.beginPath(); c.moveTo(cx,cy-15); c.lineTo(cx,cy+15); c.moveTo(cx-15,cy); c.lineTo(cx+15,cy); c.stroke();
-  c.fillStyle='rgba(235,255,244,.9)'; c.fillRect(cx-1,cy-1,2,2);
-  var lab=$('lensX');
-  if(lab){
-    var cssPer=1, cvr=cv.getBoundingClientRect(); if(cvr.width) cssPer=cvr.width/cv.width;
-    lab.textContent='확대 ×'+(Math.round(LENS.z/Math.max(0.5,cssPer)*10)/10)+' · '+Math.round(LENS.x)+','+Math.round(LENS.y);
-  }
+  /* 조준 십자 */
+  c.strokeStyle='rgba(2,10,7,.55)'; c.lineWidth=5;
+  c.beginPath(); c.moveTo(cx,cy-13); c.lineTo(cx,cy+13); c.moveTo(cx-13,cy); c.lineTo(cx+13,cy); c.stroke();
+  c.strokeStyle='rgba(240,255,246,.9)'; c.lineWidth=2;
+  c.beginPath(); c.moveTo(cx,cy-13); c.lineTo(cx,cy+13); c.moveTo(cx-13,cy); c.lineTo(cx+13,cy); c.stroke();
+  /* 유리 반사 하이라이트 */
+  c.fillStyle='rgba(255,255,255,.05)';
+  c.beginPath(); c.arc(cx-r*0.34,cy-r*0.34,r*0.62,0,6.28318); c.fill();
+  c.restore();
+  /* 테두리 링 */
+  c.strokeStyle='rgba(255,236,190,.95)'; c.lineWidth=3;
+  c.beginPath(); c.arc(cx,cy,r,0,6.28318); c.stroke();
+  c.strokeStyle='rgba(12,24,18,.35)'; c.lineWidth=7;
+  c.beginPath(); c.arc(cx,cy,r+5,0,6.28318); c.stroke();
+  c.restore();
 }
+function magRefresh(){ if(magOn) magDraw(); }
 function magShow(e){
-  var src=$('cv'); if(!src) return;
+  var src=$('cv'), wrap=$('magWrap'); if(!src||!wrap) return;
   var r=src.getBoundingClientRect();
   LENS.x=(e.clientX-r.left)/r.width*W;
   LENS.y=(e.clientY-r.top)/r.height*W;
-  lensDraw();
+  var sz=176, gap=132;
+  var lx=e.clientX-sz/2, ly=e.clientY-sz-gap;
+  if(ly<8){ ly=e.clientY+gap*0.55; }                 /* 화면 위쪽이면 손가락 아래로 */
+  lx=Math.max(6,Math.min(window.innerWidth-sz-6, lx));
+  ly=Math.max(6,Math.min(window.innerHeight-sz-30, ly));
+  wrap.style.left=lx+'px'; wrap.style.top=ly+'px';
+  wrap.style.display='block';
   magOn=true;
+  magDraw();
 }
-function magHide(){ magOn=false; }
+function magHide(){ magOn=false; var w=$('magWrap'); if(w) w.style.display='none'; }
 
 function bindGrind(){
   var cv=$('cv');
@@ -5023,13 +5228,12 @@ function appraise(){
   var colText = colPartsTxt.length ? colPartsTxt.join(' + ') : '무색';
   var rows=[];
   rows.push(['기본가', BASE_PER_G+'원/g × '+fmtWeight(st.weight)+' · '+st.L+'×'+st.Wd+'×'+st.T+'mm', won(v.base)]);
-  rows.push(['종 種 種水', st.variety.name+' '+st.variety.cn
-      +' · 種배율 ×'+st.variety.mult
-      +' · 산지 '+st.chang.name+' 시세 ×'+(st.chang.mult||1).toFixed(2),
+  rows.push(['종', st.variety.name+' '+st.variety.cn+' · 배율 ×'+st.variety.mult,
       '×'+st.variety.mult]);
-  rows.push(['품질 質', st.rawQ.name+' '+st.rawQ.cn+' · 등급 '+st.rawQ.grade+'/5 (1=50% / 5=100%)', '×'+r1(qFactor(st.rawQ.grade))]);
+  rows.push(['품질', st.rawQ.name+' '+st.rawQ.cn+' · 등급 '+st.rawQ.grade+'/5 (1=50% / 5=100%)', '×'+r1(qFactor(st.rawQ.grade))]);
+  if(st.chang) rows.push(['산지', st.chang.name, '']);   /* 산지 이름만 표기(설명 없음) */
   var hasColorRow = (st.color.key!=='none' || (v.colorSurf&&v.colorSurf.length) || (v.cRaw||0)>0);
-  rows.push(['색 色', colText
+  rows.push(['색', colText
       +' · 농도 '+concPct2+'% · 노출 '+Math.round(Math.max(v.cFrac,v.surfVis||0)*100)+'%'
       +(st.color.key==='none' && (v.colorSurf||[]).length ? ' (내부 색상 요소)' : (v.cFrac<0.01?' (색 아직 미노출)':'')),
       hasColorRow ? '×'+r1(v.colorPart) : '—']);
@@ -5038,19 +5242,18 @@ function appraise(){
         '+'+Math.round(v.synBonus*100)+'%']);
   }
   if(v.crackPen>0){
-    rows.push(['크랙 裂', st.crack.name+' '+st.crack.cn
+    rows.push(['크랙', st.crack.name+' '+st.crack.cn
         +' · 노출 '+Math.round(s.crack/Math.max(1,st.stats.crackPx)*100)+'%',
         '-'+Math.round(v.crackPen*100)+'%']);
   }
   if(v.sandPen>0) rows.push(['불순물', '있음', '-'+Math.round(v.sandPen*100)+'%']);
-  if(v.cottonPen<0) rows.push(['설화면 雪花棉','무나 특유의 눈꽃 면 · 입체 미학 가산',
+  if(v.cottonPen<0) rows.push(['설화면','무나 특유의 눈꽃 면 · 입체 미학 가산',
       '+'+Math.round(-v.cottonPen*100)+'%']);
-  if(st.fake) rows.push(['표피 진위 皮殼','烤皮(구운 표피) 가짜 의심 · 표피만 옥처럼 보인다','가치 급락']);
-  if(st.chang && st.chang.note) rows.push(['산지 특징 場口', st.chang.note, '']);
+  if(st.fake) rows.push(['표피 진위','구운 표피 가짜 의심 · 표피만 옥처럼 보인다','가치 급락']);
   v.surfList.forEach(function(it){
     if(it.part==='color') return;
     if(it.frac<0.05) return;
-    rows.push([it.sf.name+' '+it.sf.cn,
+    rows.push([it.sf.name,
       it.part==='color'
         ? ('내부 색상 요소 · '+(it.cname||'')+' 계열 · 확인 '+Math.round(it.frac*100)+'%')
         : ('표면 명칭 · '+it.sf.extra+' · 확인 '+Math.round(it.frac*100)+'%'),
@@ -5060,14 +5263,10 @@ function appraise(){
     rows.push([it.label, it.note, (it.v>0?'+':'-')+Math.round(Math.abs(it.v)*100)+'%']);
   });
   if(v.skinPen>0){
-    rows.push(['표피 하자 皮殼', (st.skinDef?st.skinDef.name:'')+' · 벗긴 '+Math.round(v.conf*100)+'%',
+    rows.push(['표피 하자', (st.skinDef?st.skinDef.name:'')+' · 개창 '+Math.round(v.conf*100)+'%',
         '-'+Math.round(v.skinPen*100)+'%']);
   }
-  var overC = Math.max(0, Math.round((v.conf-0.30)*100));
-  rows.push(['개창률 30% 기준', overC>0
-      ? '개창 '+Math.round(v.conf*100)+'% · 초과 '+overC+'%p 감가'
-      : '개창 '+Math.round(v.conf*100)+'% · 30% 이내 감가 없음',
-      Math.round(v.matCredit*100)+'%']);
+  rows.push(['개창률', Math.round(v.conf*100)+'%', '']);   /* 개창률 수치만 */
   var html='<tr><th>항목</th><th>판정</th><th>배율</th></tr>';
   rows.forEach(function(r){
     html+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
@@ -5125,9 +5324,11 @@ function bankruptGo(){
 }
 function afterDeal(){
   state.stone=null; G=null; state.pendingIdx=-1;
+  try{ $('crOverlay').classList.remove('on'); }catch(e){}
+  try{ if(window.CUT){ CUT.rec=null; CUT.done=false; CUT.st=null; CUT.i=-1; } }catch(e){}
   if(state.cap<10000){ bankruptGo(); return; }
   var idx=state.soldPoolIdx;
-  /* 자동 리필 없음 : 진열대는 다음날 오기(또는 전체 소진)까지 비어 있는다 */
+  /* 자동 리필 없음 : 진열대는 다음날 다시 방문(또는 전체 소진)까지 비어 있는다 */
   if(idx>=0 && idx<state.pool.length) state.pool[idx]=null;
   state.soldPoolIdx=-1;
   renderShop(); show('shop');
@@ -5143,7 +5344,7 @@ function forceNextDayIfEmpty(){
   if(poolLeft()>0) return;
   var auc=state.auction;
   if(auc && !auc.done) return;                 /* 경매 물건이 남아 있으면 대기 */
-  toast('모든 원석이 판매 완료 · 다음날 오기');
+  toast('모든 원석이 판매 완료 · 다음날 다시 방문');
   advanceDay(true, '모든 원석 소진');
 }
 function settleSell(){
@@ -5209,11 +5410,33 @@ function renderKindChart(){
   $('kBody').innerHTML=h;
 }
 var busyT=null;
+var busyLockT=0, busySuppress=0;
+/* 로딩 표시 : 최초 부트 스타일 고정. ms 뒤 자동 해제. */
 function busyShow(txt, ms, cb){
-  var el=$('busy'), t=$('busyTxt');
+  busyLockT=Date.now()+ms;
+  var el=$('busy'), t=$('busyTxt'), bar=$('busyBar');
   if(el){ if(t) t.textContent=txt; el.classList.add('on'); }
+  if(bar){ bar.style.animation='none'; bar.style.width='0%'; void bar.offsetWidth;
+           bar.style.animation='barGrow '+Math.max(60,ms)+'ms linear forwards'; }
   if(busyT) clearTimeout(busyT);
-  busyT=setTimeout(function(){ busyT=null; if(el) el.classList.remove('on'); if(cb) cb(); }, ms);
+  busyT=setTimeout(function(){
+    busyT=null; if(el) el.classList.remove('on');
+    if(cb){ busySuppress=Date.now(); cb(); }
+  }, ms);
+}
+/* 최소 표시시간 보장형 로딩 : work()가 그보다 오래 걸리면 실제 완료 시점까지 유지 */
+function busyHold(txt, minMs, work){
+  var el=$('busy'), t=$('busyTxt'), bar=$('busyBar'), t0=Date.now();
+  busyLockT=t0+minMs;
+  if(el){ if(t) t.textContent=txt; el.classList.add('on'); }
+  if(bar){ bar.style.animation='none'; bar.style.width='0%'; void bar.offsetWidth;
+           bar.style.animation='barGrow '+Math.max(60,minMs)+'ms linear forwards'; }
+  requestAnimationFrame(function(){
+    if(work){ try{ work(); }catch(e){} }
+    var wait=Math.max(0, minMs-(Date.now()-t0));
+    if(busyT) clearTimeout(busyT);
+    busyT=setTimeout(function(){ busyT=null; if(el) el.classList.remove('on'); }, wait);
+  });
 }
 function openMarket(noBusy){
   state.started=true;
@@ -5221,20 +5444,14 @@ function openMarket(noBusy){
   if(state.cap<10000){ bankruptGo(); return; }
   if(!state.news || !state.news.length) state.news=rollNews();
   if(!state.auction) makeAuction();
-  if(!state.pool.length){
-    show('shop');
-    if(noBusy){ try{ rollShop(); renderShop(); }catch(e){} return; }
-    busyShow('원석 시장 가는중', 900, function(){
-      try{ if(!state.pool.length) rollShop(); renderShop(); }catch(e){}
-    });
-    return;
-  }
   if(poolLeft()===0 && (!state.auction || state.auction.done)){
     advanceDay(true, '모든 원석 소진');
     return;
   }
-  renderShop();
-  show('shop');
+  if(noBusy){ try{ if(!state.pool.length) rollShop(); renderShop(); }catch(e){} show('shop'); return; }
+  busyHold('[이동중]', 2000, function(){
+    try{ if(!state.pool.length) rollShop(); show('shop'); renderShop(); }catch(e){ show('shop'); }
+  });
 }
 function enterShop(){ openMarket(); }
 function startGame(){ enterShop(); }
@@ -5386,7 +5603,7 @@ function advanceDay(payCost, label){
   return true;
 }
 function nextDayVisit(){
-  askDialog('다음날 오기',
+  askDialog('다음날 다시 방문',
     '교통비 '+won(DAY_COST)+' 지출\n원석 구성과 시세 뉴스가 새로 갱신됩니다',
     function(){ advanceDay(true); });
 }
@@ -5422,9 +5639,8 @@ function aucTick(){
   var k=Math.min(1, el/a.dur);
   var p=Math.round((a.start+(a.floor-a.start)*k)/1000)*1000;
   a.price=p;
-  var pe=$('aucPrice'), te=$('aucTime');
+  var pe=$('aucPrice');
   if(pe) pe.textContent=won(p);
-  if(te) te.textContent='남은 '+Math.max(0,Math.round((a.rivalAt-el)/1000))+'초 · 라이벌 입찰 대기';
 }
 function aucBuy(){
   var a=state.auction; if(!a||a.done) return;
@@ -5491,7 +5707,9 @@ function loadCOLL(){
 }
 function hazText(st){
   var arr=[];
-  if(st.crack && st.crack.mult<1) arr.push('크랙 裂 '+st.crack.name);
+  /* 보이지 않는 내부 크랙은 하자로 적지 않는다(표피에 드러난 균열만 표기) */
+  var crkSeen = (st.skinDef && st.skinDef.type==='裂') || (st.revealed && st.stats && st.stats.crackPx && st.crackVisPx>0);
+  if(st.crack && st.crack.mult<1 && crkSeen) arr.push('크랙 裂 '+st.crack.name);
   if(st.cotton && st.cotton.mult<1) arr.push('면뭉침 棉 '+st.cotton.name);
   if(st.sand && st.sand.area>0) arr.push('불순물');
   if(st.skinDef) arr.push(st.skinDef.name||'표피 하자');
@@ -5721,7 +5939,7 @@ $('btnStart').addEventListener('click',function(){
   uiClick(); goFullscreen();
   startBgm();
   setTimeout(function(){ syncHdr(); fitStage(); },280);
-  busyShow('원석 시장 가는중', 1500, function(){ openMarket(true); });
+  busyShow('[이동중]', 2000, function(){ openMarket(true); });
 });
 $('btnKind').addEventListener('click',function(e){
   e.stopPropagation(); uiClick();
@@ -7157,7 +7375,7 @@ $('crSell').addEventListener('click',function(){
     COLL.splice(CUT.i,1); saveCOLL();
     for(var q=DEX.length-1;q>=0;q--){ if((DEX[q].n||0)===(rec.n||0)){ DEX[q].act='판매'; break; } }
     saveDEX(); coinSound(); toast('커팅 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
-    CUT.rec=null; show('coll'); renderColl();
+    CUT.rec=null; try{$('crOverlay').classList.remove('on');}catch(e){}; show('coll'); renderColl();
   } else {
     rec.act='판매';
     busyShow('[판매중]', 1400, function(){
