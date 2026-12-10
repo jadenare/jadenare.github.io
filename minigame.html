@@ -803,6 +803,11 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 .sm-h b{font-family:"Noto Serif KR",serif;font-size:14.5px;color:#f6ecd6;font-weight:700}
 .sm-h b em{font-style:normal;font-size:10px;color:#d7bd7c;margin-left:5px}
 .sm-h button{flex:none;border:1px solid #3b2d1c;background:#1a150f;color:#cfe3d8;border-radius:9px;padding:6px 11px;font-size:11px}
+.sm-tip{display:block;margin:0 0 9px;padding:8px 11px;border-radius:12px;font-size:11px;line-height:1.5;
+  background:rgba(28,42,36,.92);border:1px solid rgba(220,174,100,.28);color:#f4ecd6}
+.sm-tip em{display:block;font-style:normal;margin-top:3px;color:#e2c583;font-size:10px}
+.sm-tip.g{background:rgba(24,52,40,.94);border-color:rgba(120,220,170,.34)}
+.sm-tip.w{background:rgba(72,30,24,.94);border-color:rgba(220,140,110,.34)}
 .sm-stage{position:relative;width:100%;aspect-ratio:1/1;max-height:40dvh;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 42%,#182a20,#080f0b 76%);border:1px solid #2c2216;border-radius:14px;overflow:hidden}
 .sm-stage canvas{position:absolute;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;touch-action:none}
@@ -926,6 +931,7 @@ body.home-mode{padding-bottom:0;background:#040706}
 .sct-e{font-family:"Noto Serif KR",serif;font-size:clamp(10px,3vw,15px);letter-spacing:.08em;
   color:#d7b27a;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .sic.help{padding:0}
+.sic.off{opacity:.62}
 .sic-q{font-family:"Noto Serif KR",serif;font-weight:700;line-height:1;
   font-size:clamp(15px,4.2vw,19px);color:#ffe2a0}
 .sic.help.off .sic-q{color:#6d6150}
@@ -985,14 +991,10 @@ body.home-mode{padding-bottom:0;background:#040706}
 
 /* --- 달/해 핫스팟 --- */
 .moon{position:absolute;transform:translate(-50%,-50%);border-radius:50%;
-  width:clamp(36px,10vw,54px);height:clamp(36px,10vw,54px);
-  border:1px solid rgba(255,238,196,.22);cursor:pointer;padding:0;
-  background:radial-gradient(circle,rgba(255,240,205,.13),rgba(255,240,205,0) 65%);
-  box-shadow:0 0 0 3px rgba(255,238,196,.06);
-  transition:background .2s,border-color .2s}
-.moon:active{background:radial-gradient(circle,rgba(255,240,205,.3),rgba(255,240,205,0) 65%)}
-#v-home.sc.day .moon{border-color:rgba(255,230,160,.34);
-  background:radial-gradient(circle,rgba(255,226,150,.26),rgba(255,226,150,0) 66%)}
+  width:clamp(48px,13vw,64px);height:clamp(48px,13vw,64px);
+  border:0;outline:0;cursor:pointer;padding:0;background:transparent;
+  box-shadow:none;-webkit-appearance:none;appearance:none}
+.moon:active{background:transparent;box-shadow:none}
 
 /* --- 최하단 검정 반투명 밴딩 --- */
 .sc-bottom{position:absolute;left:0;right:0;bottom:0;z-index:6;
@@ -1068,7 +1070,8 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 .sct-k{display:block;white-space:nowrap}
 .sct-line{display:block;height:1.5px;margin:5px 0 3px;
   background:linear-gradient(90deg,rgba(255,226,160,0),#ffe2a0 16%,#c79a4e 84%,rgba(255,226,160,0))}
-.sct-e{display:block;align-self:flex-end;font-size:clamp(9.5px,2.9vw,14px);
+.sct-e{display:block;align-self:center;text-align:center;
+  font-size:clamp(9.5px,2.9vw,14px);
   letter-spacing:.18em;color:#d7b27a;line-height:1.2;text-transform:uppercase}
 .spot .sp-s{letter-spacing:.09em;font-weight:600;white-space:nowrap}
 .spot .sp-t{white-space:nowrap}
@@ -1164,6 +1167,11 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
             <rect x="3.4" y="3.4" width="13.2" height="13.2" rx="3"/><path d="M10 6.6v6.8M6.6 10h6.8"/>
           </svg>
         </button>
+        <button class="sic" id="scFull" aria-label="전체화면" title="전체화면">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.4 3.4H3.4v4.2M12.6 3.4h4v4.2M16.6 12.4v4.2h-4M3.4 12.4v4.2h4"/>
+          </svg>
+        </button>
         <button class="sic help" id="scHelp" aria-label="게임 설명서" title="게임 설명서">
           <span class="sic-q">?</span>
         </button>
@@ -1178,7 +1186,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 1.3</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 1.9</span>
   </div>
 
 
@@ -1193,16 +1201,16 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <div class="sc-core" id="scCore">
       <div class="sc-lampglow" id="scLamp"></div>
       <button class="moon" id="scMoon" aria-label="달을 눌러 낮으로 전환" title="달 / 해"></button>
-      <button class="spot s-market" data-view="shop" data-ax="0.661" data-ay="0.412">
+      <button class="spot s-market" data-view="shop" data-ax="0.575" data-ay="0.531">
         <span class="sp-t">원석 시장</span><span class="sp-s">RAW STONE</span>
       </button>
-      <button class="spot s-gear" data-view="gear" data-ax="0.360" data-ay="0.520">
+      <button class="spot s-gear" data-view="gear" data-ax="0.344" data-ay="0.528">
         <span class="sp-t">도구 상점</span><span class="sp-s">TOOL SHOP</span>
       </button>
-      <button class="spot s-hist" data-view="hist" data-ax="0.709" data-ay="0.642">
+      <button class="spot s-hist" data-view="hist" data-ax="0.645" data-ay="0.660">
         <span class="sp-t">히스토리</span><span class="sp-s">HISTORY</span>
       </button>
-      <button class="spot s-coll" data-view="coll" data-ax="0.496" data-ay="0.727">
+      <button class="spot s-coll" data-view="coll" data-ax="0.436" data-ay="0.746">
         <span class="sp-t">소장품</span><span class="sp-s">COLLECTION</span>
       </button>
     </div>
@@ -1457,6 +1465,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 <div id="stoneModal">
   <div class="sm">
     <div class="sm-h"><b id="smName">—</b><button id="smClose">닫기</button></div>
+    <div class="sm-tip" id="smTip" style="display:none"></div>
     <div class="sm-stage">
       <canvas id="smCv" width="192" height="192"></canvas>
       <canvas id="smGlow" width="192" height="192"></canvas>
@@ -2594,6 +2603,17 @@ function reliefApply(cv,shape,stone,mode){
 /* =========================================================
    표피 아틀라스 (8場口 × 20장) : 고정 스프라이트 + 별도 색필터 레이어
    ========================================================= */
+/* CDN(다른 오리진) 에셋을 캔버스에 그려도 오염되지 않도록 CORS 로드 */
+function mkImg(src){
+  var im=new Image();
+  var retried=false;
+  try{ im.crossOrigin='anonymous'; }catch(e){}
+  im.addEventListener('error',function(){
+    if(!retried && im.crossOrigin){ retried=true; try{ im.crossOrigin=null; }catch(e){} im.src=src; }
+  });
+  im.src=src;
+  return im;
+}
 var ATLAS_MAP={damakan:'damakan',hpakan:'pagan',moxisha:'moxisha',muna:'muna',
                huika:'huika',hujang:'houjiang',mowanji:'mowanji',nanqi:'nanqi'};
 var ATLAS_MIRROR={damakan:0,nanqi:0,mowanji:1,muna:1,moxisha:1,hpakan:1,huika:1,hujang:1};
@@ -2602,7 +2622,7 @@ var ATLAS_N=20, ATLAS_IMGS={}, ATLAS_ON=true;
   for(var k in ATLAS_MAP){
     var d=ATLAS_MAP[k], arr=[];
     for(var i=1;i<=ATLAS_N;i++){
-      var im=new Image(); im.src='atlas/'+d+'/'+d+'_'+(i<10?'0'+i:i)+'.png'; arr.push(im);
+      var im=mkImg('atlas/'+d+'/'+d+'_'+(i<10?'0'+i:i)+'.png'); arr.push(im);
     }
     ATLAS_IMGS[d]=arr;
   }
@@ -3276,9 +3296,9 @@ function paintJade(shape, stone, w, masks){
 /* ===== HYBRID : AI 텍스처 합성 ===== */
 var SKIN_IMGS=[], JADE_IMGS=[], SLAB_IMGS=[];
 (function(){
-  for(var i=0;i<SKIN_SRC.length;i++){ var im=new Image(); im.src=SKIN_SRC[i]; SKIN_IMGS.push(im); }
-  for(var j=0;j<JADE_SRC.length;j++){ var jm=new Image(); jm.src=JADE_SRC[j]; JADE_IMGS.push(jm); }
-  for(var s2=0;s2<SLAB_SRC.length;s2++){ var sl=new Image(); sl.src=SLAB_SRC[s2]; SLAB_IMGS.push(sl); }
+  for(var i=0;i<SKIN_SRC.length;i++){ SKIN_IMGS.push(mkImg(SKIN_SRC[i])); }
+  for(var j=0;j<JADE_SRC.length;j++){ JADE_IMGS.push(mkImg(JADE_SRC[j])); }
+  for(var s2=0;s2<SLAB_SRC.length;s2++){ SLAB_IMGS.push(mkImg(SLAB_SRC[s2])); }
 })();
 
 /* =========================================================
@@ -4407,6 +4427,34 @@ window.addEventListener('orientationchange', function(){ setTimeout(syncDockH,16
 var VIEWGO={home:'메인 가는중',shop:'이동중',open:'개창 가는중',report:'감정중',hist:'장부 가는중',coll:'소장품 가는중',gear:'도구 가는중'};
 var pageLoadT=null;
 /* 페이지 전환 로딩 : 최초 부트와 같은 스타일(#busy) · 원석/옥 시장 진입 2초, 나머지 1초 */
+/* ===== 전체화면 토글 (우측상단) ===== */
+(function(){
+  var b=document.getElementById('scFull'); if(!b) return;
+  function fsEl(){ return document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement||null; }
+  function sync(){ var on=!!fsEl(); b.classList.toggle('off',!on);
+    b.setAttribute('aria-label', on?'전체화면 해제':'전체화면');
+    b.setAttribute('title', on?'전체화면 해제':'전체화면'); }
+  function exitFs(){
+    try{ if(document.exitFullscreen) document.exitFullscreen();
+         else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+         else if(document.msExitFullscreen) document.msExitFullscreen(); }catch(e){}
+  }
+  function enterFs(){
+    var d=document.documentElement;
+    var fn=d.requestFullscreen||d.webkitRequestFullscreen||d.msRequestFullscreen;
+    if(!fn){ toast('이 환경에서는 전체화면을 사용할 수 없습니다'); return; }
+    try{ var r=fn.call(d); if(r&&r.catch) r.catch(function(){ toast('전체화면 전환이 차단되었습니다'); }); }catch(e){}
+  }
+  b.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(fsEl()){ exitFs(); toast('전체화면 해제'); } else { enterFs(); }
+    setTimeout(sync,120);
+  });
+  document.addEventListener('fullscreenchange',sync);
+  document.addEventListener('webkitfullscreenchange',sync);
+  sync();
+})();
+
 function pageLoad(v){
   var el=$('busy'), t=$('busyTxt');
   if(!el||!t) return;
@@ -4618,15 +4666,17 @@ function renderShop(){
         '<div class="snote">'+note+'</div>'+
       '</div>';
     row.addEventListener('click',function(){ openStone(st); });
-    var thumbCv=row.querySelector('canvas');
-    var tctx=thumbCv.getContext('2d');
-    tctx.imageSmoothingEnabled=false;
-    tctx.clearRect(0,0,86,86);
-    var img86;
-    if(st.blind){ img86=paintBlind(buildShape(st.seed,86,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,86); }
-    else { img86=paintShell(buildShape(st.seed,TW,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,TW); }
-    tctx.drawImage(img86,0,0,img86.width,img86.height,0,0,86,86);
     host.appendChild(row);
+    try{
+      var thumbCv=row.querySelector('canvas');
+      var tctx=thumbCv.getContext('2d');
+      tctx.imageSmoothingEnabled=false;
+      tctx.clearRect(0,0,86,86);
+      var img86;
+      if(st.blind){ img86=paintBlind(buildShape(st.seed,86,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,86); }
+      else { img86=paintShell(buildShape(st.seed,TW,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,TW); }
+      tctx.drawImage(img86,0,0,img86.width,img86.height,0,0,86,86);
+    }catch(e){ /* 썸네일 실패해도 목록은 유지 */ }
   });
 }
 
@@ -6404,6 +6454,7 @@ function smRefresh(){
 function openStone(st){
   uiClick();
   SM.st=st;
+  var _tp=$('smTip'); if(_tp){ _tp.style.display='none'; _tp.innerHTML=''; }
   var sh=st.shape||buildShape(st.seed,W,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd);
   var cv=$('smCv'); cv.width=W; cv.height=W;
   var ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
@@ -6415,7 +6466,8 @@ function openStone(st){
   smRefresh();
   $('stoneModal').classList.add('on');
 }
-function closeStone(){ $('stoneModal').classList.remove('on'); }
+function closeStone(){ $('stoneModal').classList.remove('on');
+  var tp=$('smTip'); if(tp){ tp.style.display='none'; tp.innerHTML=''; } }
 
 /* ---------- 라이트 투광 ---------- */
 function drawLightGlow(x,y,rgb){
@@ -6432,9 +6484,9 @@ function drawLightGlow(x,y,rgb){
   ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(x,y,R,0,6.2832); ctx.fill();
   /* 라이트 조사면: 크게, 대신 가장자리 페더는 최소 */
   var lmp=ctx.createRadialGradient(x,y,0,x,y,LAMP);
-  lmp.addColorStop(0,'rgba(255,255,249,.98)');
-  lmp.addColorStop(0.66,'rgba(255,255,242,.93)');
-  lmp.addColorStop(0.88,'rgba(255,252,232,.62)');
+  lmp.addColorStop(0,'rgba(255,255,249,.78)');
+  lmp.addColorStop(0.66,'rgba(255,255,242,.74)');
+  lmp.addColorStop(0.88,'rgba(255,252,232,.50)');
   lmp.addColorStop(1,'rgba(255,250,226,0)');
   ctx.fillStyle=lmp; ctx.beginPath(); ctx.arc(x,y,LAMP,0,6.2832); ctx.fill();
   if(SM.glowT) clearTimeout(SM.glowT);
@@ -6500,6 +6552,9 @@ function lightTap(x,y){
     title='무반응'; desc='빛이 표피에 먹혔다 · 이 두께에서는 아무 정보도 없다'; cls='n'; col=[210,205,180];
   }
   st.light.push({x:xi,y:yi,title:title,desc:desc,cls:cls});
+  var tp=$('smTip');
+  if(tp){ tp.className='sm-tip '+(cls||'n'); tp.innerHTML=title+(desc?'<em>'+desc+'</em>':''); tp.style.display='block'; }
+  else hazTip(title, desc, (pick==='color'), true);
   if(rng()<0.35) sNoise(0.08,0.02,520,0,'bandpass');
   drawLightGlow(xi,yi,col);
   buzz(12);
@@ -7399,7 +7454,7 @@ $('crSell').addEventListener('click',function(){
 
   /* 원본 아트 좌표(달) → 화면 좌표 (cover 크롭 반영) */
   var MX=0.513, MY=0.285;
-  var LGX=0.684, LGY=0.452;
+  var LGX=0.679, LGY=0.531;
   function fit(){
     var w=core.clientWidth, h=core.clientHeight;
     if(!w||!h) return;
