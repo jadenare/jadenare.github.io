@@ -853,7 +853,8 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 .sawwrap{display:flex;flex-direction:column;align-items:center;gap:5px;margin:12px 0 4px}
 .saw{width:104px;height:104px;padding:0;border:0;background:transparent;border-radius:50%;touch-action:none;display:block;
   filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transition:filter .18s}
-.saw canvas{width:104px;height:104px;display:block}
+.saw canvas,.saw img{width:104px;height:104px;display:block;image-rendering:pixelated}
+.saw img{object-fit:contain;will-change:transform}
 .saw.on{filter:drop-shadow(0 0 14px rgba(255,226,160,.5))}
 .saw:active{transform:scale(.97)}
 .sawlab{font-size:10px;color:#b7a081}
@@ -896,6 +897,52 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 .gown:last-child{border-bottom:0}
 .gown span{color:#b7a081;font-size:10.5px}
 .gtip{font-size:10px;color:#b7a081;line-height:1.5;margin-top:6px}
+/* ===== 도구 상점 · 2-3-3 그리드 ===== */
+.ggrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:7px}
+.gcard{grid-column:span 2;position:relative;border:1px solid #2a3a33;border-radius:12px;cursor:pointer;
+  background:linear-gradient(180deg,#122019 0%,#0c1512 100%);padding:8px 7px 9px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  transition:border-color .18s,transform .1s;-webkit-tap-highlight-color:transparent}
+.gcard:active{transform:scale(.982)}
+.gcard.w2{grid-column:span 3;flex-direction:row;align-items:center;gap:9px;padding:9px 10px}
+.gcard .gic{position:relative;flex:none;display:grid;place-items:center;width:100%;height:70px;border-radius:9px;
+  background:radial-gradient(58% 58% at 50% 48%,rgba(200,162,74,.17),rgba(200,162,74,0) 72%)}
+.gcard.w2 .gic{width:66px;height:66px}
+.gcard .gic img{width:auto;height:auto;max-width:90%;max-height:66px;image-rendering:pixelated;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.gcard.w2 .gic img{max-height:62px;max-width:60px}
+.gcard .ginfo{min-width:0;width:100%;text-align:center}
+.gcard.w2 .ginfo{text-align:left;flex:1}
+.gcard .gnm{font-size:10px;font-weight:700;color:#f2e7ce;letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard.w2 .gnm{font-size:11px}
+.gcard .gpz{font-size:10px;color:#e8c883;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard .gpz.dim{color:#7d8a88}
+.gcard .gtag{position:absolute;right:5px;top:5px;font-size:8px;letter-spacing:.05em;padding:1px 4px;border-radius:4px;line-height:1.5}
+.gcard .gtag.own{color:#9fcdb7;background:rgba(47,107,82,.3);border:1px solid rgba(47,107,82,.6)}
+.gcard .gtag.lock{color:#c08a72;background:rgba(138,60,36,.22);border:1px solid rgba(138,60,36,.55)}
+.gcard.owned{border-color:#356b52}
+.gcard.locked .gic img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)) saturate(.5) opacity(.72)}
+/* ===== 도구 상세 창 ===== */
+#gearModal{position:fixed;inset:0;z-index:118;background:rgba(4,10,8,.86);display:none;align-items:center;justify-content:center;padding:16px}
+#gearModal.on{display:flex}
+.gm2{width:100%;max-width:352px;max-height:88dvh;overflow:auto;background:#0e1a15;border:1px solid #2a3a33;border-radius:16px;padding:15px 16px 14px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.gm2 .gh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.gm2 .gh b{font-family:"Noto Serif KR",serif;font-size:12px;color:#cfe3d8;letter-spacing:.05em}
+.gm2 .gx{background:#1a150f;border:1px solid #2a3a33;color:#9fb0a8;border-radius:7px;padding:4px 10px;font-size:11px}
+.gm2 .gart{height:112px;display:grid;place-items:center;border-radius:12px;margin-bottom:9px;
+  background:radial-gradient(58% 58% at 50% 50%,rgba(200,162,74,.2),rgba(200,162,74,0) 74%)}
+.gm2 .gart img{width:auto;height:auto;max-width:76%;max-height:104px;image-rendering:pixelated}
+.gm2 .gt2{font-size:13px;font-weight:700;color:#f2e7ce;letter-spacing:-.01em}
+.gm2 .gp2{font-size:12px;color:#e8c883;margin-top:3px}
+.gm2 .gd{font-size:11px;color:#9fb0a8;line-height:1.7;margin-top:9px;padding-top:9px;border-top:1px dashed #2a3a33}
+.gm2 .gd b{color:#cfe3d8}
+.gm2 .gst{font-size:11px;margin-top:9px;color:#e8c883;line-height:1.5}
+.gm2 .gst.bad{color:#e08a7a}
+.gm2 .gbtns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.gm2 button.buy{border-radius:10px;padding:11px 0;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  background:linear-gradient(180deg,#e8c883,#c8a24a);color:#1c241d;border:0}
+.gm2 button.buy[disabled]{background:#22302a;color:#6f8a7e}
+.gm2 button.cancel{border-radius:10px;padding:11px 0;font-size:12.5px;font-weight:700;background:#1a150f;border:1px solid #3d3120;color:#f2e7ce}
 
 :root{
   --scN:url("assets/img/scene_night.jpg");
@@ -1194,7 +1241,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 2.3</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 2.6</span>
   </div>
 
 
@@ -1290,8 +1337,9 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <div class="gtip">기본 라이트(0.50배)는 처음부터 지급되고 건전지가 필요합니다. 전문가용 라이트는 <b>1→2→3단계 순서로 영구 해금</b>하며 범위가 1.00 → 1.45 → 1.90배로 넓어집니다. 투광은 원석당 3회 · 1회마다 건전지 1칸 소모.<br>전동 제단기는 <b>1단계(중앙 고정·느림·거침) → 2단계(좌우 이동·중간) → 3단계(좌우 이동·정상 속도·매끈)</b> 순서로 해금합니다. <b>수동 제단기를 포함한 모든 절단에는 톱날(내구 10회)</b>이 필요하고, 톱날이 없으면 절단할 수 없습니다.</div>
   </div>
   <div class="card tight">
-    <div class="gtitle">판매 품목</div>
-    <div id="gearList"></div>
+    <div class="gtitle">판매 품목 · 2-3-3 진열</div>
+    <div id="gearGrid" class="ggrid"></div>
+    <div class="gtip">항목을 누르면 설명과 함께 <b>구매 / 취소</b> 창이 열립니다. 라이트는 1→2→3단계, 제단기는 1→2→3단계 순서로만 해금됩니다.</div>
   </div>
 </section>
 
@@ -1396,6 +1444,13 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
   <div id="histGrid" class="hgrid"></div>
 </section>
 
+<div id="gearModal">
+  <div class="gm2">
+    <div class="gh"><b>도구 상세 · 道具</b><button class="gx" id="gmClose">닫기</button></div>
+    <div id="gmBody"></div>
+  </div>
+</div>
+
 <div id="kModal">
   <div class="km">
     <div class="km-h"><b>種 등장확률표 · 시세 5단계</b><button id="btnKindClose">닫기</button></div>
@@ -1448,7 +1503,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <span>절단 <b id="cutPct">0%</b></span>
   </div>
   <div class="sawwrap" id="sawWrap">
-    <button class="saw" id="btnDoCut" aria-label="절단"><canvas id="sawCv" width="112" height="112"></canvas></button>
+    <button class="saw" id="btnDoCut" aria-label="절단"><img id="sawImg" src="assets/img/gear/blade.png" alt="톱날"></button>
     <div class="sawlab">절단 切割 · 누르고 있으면 진행</div>
   </div>
   <button class="cutgear" id="cutGear">도구 상태 —</button>
@@ -1778,14 +1833,30 @@ var SAW_TIERS=[
 function sawTier(){ var lv=Math.min(3,Math.max(0,GEAR.saw||0)); return SAW_TIERS[lv]; }
 var BLADE_MAX=10, BATT_PACK=30;
 var GEAR_ITEMS=[
-  {id:'lamp1',name:'전문가용 라이트 1단계',price:500000,desc:'영구 해금 · 투광 범위 1.00배 · 기본 라이트의 2배',kind:'lamp',lv:1},
-  {id:'lamp2',name:'전문가용 라이트 2단계',price:1000000,desc:'영구 해금 · 투광 범위 1.45배 · 색 기운 포착률 상승',kind:'lamp',lv:2},
-  {id:'lamp3',name:'전문가용 라이트 3단계',price:10000000,desc:'영구 해금 · 투광 범위 1.90배 · 최대 관찰 범위',kind:'lamp',lv:3},
-  {id:'batt',name:'건전지 30회분',price:30000,desc:'소모품 · 투광 1회당 1칸 · 30회분씩 예비 누적 · 기본/전문가 라이트 공용',kind:'batt'},
-  {id:'saw1',name:'전동 제단기 1단계 · 거침',price:2500000,desc:'영구 · 중앙 고정 · 2배 느림 · 단면 감가 ×0.88',kind:'saw',lv:1},
-  {id:'saw2',name:'전동 제단기 2단계 · 약간거침',price:7000000,desc:'영구 · 좌우 이동 가능 · 중간 속도 · 감가 ×0.95',kind:'saw',lv:2},
-  {id:'saw3',name:'전동 제단기 3단계 · 매끈',price:20000000,desc:'영구 · 좌우 이동 가능 · 정상 속도 · 감가 없음',kind:'saw',lv:3},
-  {id:'blade',name:'톱날 1장',price:50000,desc:'소모품 · 내구 10회 · 수동/전동 제단기 공용',kind:'blade'}
+  {id:'batt',short:'건전지 30회분',name:'건전지 30회분',price:30000,icon:'assets/img/gear/batt.png',kind:'batt',
+   desc:'소모품 · 투광 1회당 1칸',
+   note:'기본 라이트와 전문가용 라이트 공용입니다. 투광 1회마다 1칸 소모되고 <b>30회분</b>이 예비로 누적됩니다. 예비 상한은 없습니다.',ih:52},
+  {id:'blade',short:'톱날 1장',name:'톱날 1장',price:50000,icon:'assets/img/gear/blade.png',kind:'blade',
+   desc:'소모품 · 내구 10회',
+   note:'수동·전동 제단기 공용입니다. 1장당 <b>10회 절단</b> 가능하며, 잔여 내구가 0이 되면 예비 톱날이 자동 장착됩니다. 톱날이 없으면 절단이 불가능합니다.',ih:58},
+  {id:'lamp1',short:'라이트 1Lv',name:'전문가용 라이트 1단계',price:500000,icon:'assets/img/gear/lamp1.png',kind:'lamp',lv:1,
+   desc:'영구 해금 · 범위 1.00배',
+   note:'기본 라이트(0.50배)의 <b>두 배</b> 관찰 범위. 영구 해금이며 1→2→3단계 순서로만 구입할 수 있습니다.',ih:64},
+  {id:'lamp2',short:'라이트 2Lv',name:'전문가용 라이트 2단계',price:1000000,icon:'assets/img/gear/lamp2.png',kind:'lamp',lv:2,
+   desc:'영구 해금 · 범위 1.45배',
+   note:'관찰 범위 <b>1.45배</b>. 색 기운 포착률이 올라가고, 한 번의 투광으로 더 넓은 단면을 봅니다.',ih:70},
+  {id:'lamp3',short:'라이트 3Lv',name:'전문가용 라이트 3단계',price:10000000,icon:'assets/img/gear/lamp3.png',kind:'lamp',lv:3,
+   desc:'영구 해금 · 범위 1.90배',
+   note:'최대 관찰 범위 <b>1.90배</b>. 4색 광원·이중 조사로 미세한 색층과 수선(水線)까지 확인합니다.',ih:74},
+  {id:'saw1',short:'제단기 1Lv',name:'전동 제단기 1단계 · 거침',price:2500000,icon:'assets/img/gear/saw1.png',kind:'saw',lv:1,
+   desc:'영구 · 중앙 고정 · 2배 느림',
+   note:'원석이 <b>중앙에 고정</b>되어 좌우 이동이 없습니다. 절단 속도는 수동의 절반 수준이며 단면 감가 <b>×0.88</b>.',ih:58},
+  {id:'saw2',short:'제단기 2Lv',name:'전동 제단기 2단계 · 약간거침',price:7000000,icon:'assets/img/gear/saw2.png',kind:'saw',lv:2,
+   desc:'영구 · 좌우 이동 · 중간',
+   note:'좌우 이동이 가능해 원하는 위치에서 절단할 수 있습니다. 속도 중간, 단면 감가 <b>×0.95</b>.',ih:54},
+  {id:'saw3',short:'제단기 3Lv',name:'전동 제단기 3단계 · 매끈',price:20000000,icon:'assets/img/gear/saw3.png',kind:'saw',lv:3,
+   desc:'영구 · 좌우 이동 · 정상 속도',
+   note:'좌우 이동 + 정상 속도. 단면이 매끈해 <b>절단 감가가 없습니다</b>.',ih:60}
 ];
 function gearLoad(){
   try{
@@ -1840,29 +1911,59 @@ function gearInvRows(){
   ];
   return rows.map(function(r){ return '<div class="gown"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'; }).join('');
 }
+function gearState(it){
+  var st={owned:false,locked:false,reason:''};
+  if(it.kind==='lamp'){
+    st.owned=GEAR.lamp>=it.lv;
+    if(!st.owned && (GEAR.lamp||0)<it.lv-1){ st.locked=true; st.reason='라이트 '+(it.lv-1)+'단계를 먼저 구입해야 합니다'; }
+  } else if(it.kind==='saw'){
+    st.owned=GEAR.saw>=it.lv;
+    if(!st.owned && (GEAR.saw||0)<it.lv-1){ st.locked=true; st.reason='제단기 '+(it.lv-1)+'단계를 먼저 구입해야 합니다'; }
+  } else if(it.kind==='blade'){
+    st.owned=(GEAR.blade||0)>=3; if(st.owned) st.reason='예비 톱날 3장까지 보유 중입니다';
+  }
+  return st;
+}
+function gearCardHTML(it,idx){
+  var st=gearState(it), price=gearPriceOf(it), wide=(idx<2);
+  var tag = st.owned ? '<span class="gtag own">보유</span>' : (st.locked?'<span class="gtag lock">잠김</span>':'');
+  var dim = (!st.owned && price>state.cap)?' dim':'';
+  return '<div class="gcard'+(wide?' w2':'')+(st.owned?' owned':'')+(st.locked?' locked':'')+'" data-gear="'+it.id+'">'+tag+
+    '<div class="gic"><img src="'+it.icon+'" alt="'+it.short+'" style="height:'+(it.ih||56)+'px"></div>'+
+    '<div class="ginfo"><div class="gnm">'+it.short+'</div>'+
+    '<div class="gpz'+dim+'">'+(st.owned?(it.kind==='batt'||it.kind==='blade'?'추가 구매':'(보유)'):won(price))+'</div></div></div>';
+}
 function renderGear(){
   var inv=$('invList'); if(inv) inv.innerHTML=gearInvRows();
   var h3=$('hCap3'); if(h3) h3.textContent=fmt(Math.round(state.cap||0))+' 원';
-  var list=$('gearList'); if(!list) return;
-  list.innerHTML=GEAR_ITEMS.map(function(it){
-    var owned=false, label='구입', dis='';
-    if(it.kind==='lamp'){
-      owned=GEAR.lamp>=it.lv; label=owned?'보유':'구입';
-      if(!owned && GEAR.lamp<it.lv-1){ dis='disabled'; label='이전 단계 필요'; }
-    }
-    else if(it.kind==='batt'){ owned=false; label='구매'; }
-    else if(it.kind==='saw'){
-      owned = GEAR.saw>=it.lv;
-      if(!owned && GEAR.saw<it.lv-1){ dis='disabled'; label='이전 단계 필요'; }
-    }
-    else if(it.kind==='blade'){ owned=GEAR.blade>=3; }
-    if(owned) dis='disabled';
-    var price=gearPriceOf(it);
-    var priceTxt = price<=0 ? '기본 지급' : (price>state.cap ? '<span style="color:#e08a7a">자본 부족</span>' : won(price));
-    return '<div class="gitem"><div class="gi-t"><b>'+it.name+'</b><span>'+it.desc+' · '+priceTxt+'</span></div>'+
-           '<button class="gbtn'+(owned?' own':'')+'" data-buy="'+it.id+'" '+dis+'>'+(owned?'보유':label)+'</button></div>';
-  }).join('');
+  var list=$('gearGrid'); if(!list) return;
+  list.innerHTML=GEAR_ITEMS.map(gearCardHTML).join('');
 }
+function openGearModal(id){
+  var it=null; for(var i=0;i<GEAR_ITEMS.length;i++){ if(GEAR_ITEMS[i].id===id){ it=GEAR_ITEMS[i]; break; } }
+  var body=$('gmBody'); if(!it||!body) return;
+  var st=gearState(it), price=gearPriceOf(it), cap=Math.round(state.cap||0);
+  var buyLabel='구매', dis='', status='', bad=false;
+  if(st.owned){
+    if(it.kind==='batt'||it.kind==='blade'){
+      buyLabel = (it.kind==='blade') ? '보유 3장' : '구매';
+      if(it.kind==='blade'){ dis='disabled'; }
+      status = (it.kind==='batt') ? ('보유 중 · 예비 '+(GEAR.batt||0)+'회분 · 구입 시 +'+BATT_PACK+'회분') : ('보유 중 · '+st.reason);
+    } else { dis='disabled'; buyLabel='보유 중'; status='이미 해금된 단계입니다'; }
+  } else if(st.locked){ dis='disabled'; buyLabel='잠김'; status=st.reason; bad=true; }
+  else if(price>cap){ dis='disabled'; buyLabel='자본 부족'; status='자본이 '+won(price-cap)+' 부족합니다 (보유 '+won(cap)+')'; bad=true; }
+  else { status='구매 후 자본 '+won(cap-price); }
+  body.innerHTML='<div class="gart"><img src="'+it.icon+'" alt=""></div>'+
+    '<div class="gt2">'+it.name+'</div>'+
+    '<div class="gp2">'+(price<=0?'기본 지급':won(price))+' · '+it.desc+'</div>'+
+    '<div class="gd">'+(it.note||it.desc)+'</div>'+
+    '<div class="gst'+(bad?' bad':'')+'">'+status+'</div>'+
+    '<div class="gbtns"><button class="buy" data-gbuy="'+it.id+'" '+dis+'>'+buyLabel+'</button>'+
+    '<button class="cancel" data-gcancel="1">취소</button></div>';
+  $('gearModal').classList.add('on');
+}
+function closeGearModal(){ var m=$('gearModal'); if(m) m.classList.remove('on'); }
+
 function syncCutGear(){
   var el=$('cutGear'); if(!el) return;
   if(gearBlades()<=0){ el.className='cutgear warn'; el.textContent='톱날 없음 · 절단 불가 · 상점에서 톱날 구입'; return; }
@@ -1876,7 +1977,9 @@ var TIERS_BY_BAND = [0,0,1,2,2,3,4,4];
 var PRICE_K = 0.122;
 var COLOR_W = 10;        /* 색 배율 가중치 : 색 발견 프리미엄 10배 */
 var COLOR_EXPO = 0.45;   /* 색 노출률(색 면적) 계수 : 1.0=기존, 낮을수록 색이 좁게 뜬다 */
-var SURF_AS_COLOR = {piaohua:'sky', feijin:'yellow', jinsi:'green', shuimo:'wuji'};  /* 표면색 = 동일 색 배율 적용 */
+var SURF_AS_COLOR = {piaohua:'sky', feijin:'yellow', jinsi:'yanglu', shuimo:'wuji'};  /* 표면색 계열 */
+/* 표면 색 요소의 자체 노출 기준(이 비율이면 최대 가산) — 가는 획/작은 결정이라 기준이 낮다 */
+var SURF_VISK = {piaohua:0.07, feijin:0.05, jinsi:0.09, shuimo:0.12};
 var COLBYKEY = {}; COLORS.forEach(function(c){ COLBYKEY[c.key]=c; });
 var COLOR_SCALE = 3.2;      /* (구)색 합배율 */
 var COLOR_GAIN = 3.0;       /* 색 상승 합산 계수 */         /* 색 합배율 강도(×10 강화) */
@@ -2150,6 +2253,51 @@ function putEllipse(mask,shape,w,cx,cy,rx,ry,rng,jag){
       if(nx*nx+ny*ny<=1+(rng()-0.5)*jag) mask[i]=1;
     }
   }
+}
+/* 飄花 : 가는 선(실처럼 얇은 획)이 띠 모양으로 군집된 무늬
+   ~ ~ ~ ~ / ~~~~~~ / ~ ~ ~ ~  형태를 완만한 곡선 띠 위에 짧은 획으로 흩뿌린다. */
+function piaoHuaMask(m, shape, w, rng, seed){
+  /* 飄花 = 표피 안쪽에서 올라온 '실 같은 가는 획'의 군집
+     ~ ~ ~ ~  /  ~~~~~~  /  ~ ~ ~ ~   (띠 위에 3~6획 묶음이 반복) */
+  var bands = 6 + Math.floor(rng()*5);        /* 6~10 개 띠 */
+  var baseAng = (rng()-0.5)*0.40;
+  var R = shape.R0, cx0 = shape.cx;
+  for(var b=0;b<bands;b++){
+    var cy = shape.cy - R*0.92 + ((b+0.5)/bands)*R*1.84 + (rng()-0.5)*R*0.10;
+    var amp  = R*(0.03+rng()*0.10);
+    var freq = 0.6+rng()*1.0;
+    var tilt = baseAng + (rng()-0.5)*0.16;
+    var len  = 1.6+rng()*2.0;                  /* 한 획 길이(1.6~3.6px) */
+    var thick= rng()<0.5 ? 2 : 1;              /* 획 두께 1~2px */
+    var x = cx0 - R*1.20;
+    while(x < cx0 + R*1.20){
+      var grp = 3 + Math.floor(rng()*4);       /* 한 묶음 = 3~6획 */
+      for(var k=0;k<grp && x<cx0+R*1.20;k++){
+        var dl = len*(0.7+rng()*0.9);
+        var yy = cy + Math.sin((x-cx0)/R*freq*2.4)*amp + (x-cx0)*tilt;
+        if(rng()>0.10){                        /* 10%는 획을 빼서 결을 흐트러뜨린다 */
+          for(var t=0;t<dl;t+=0.5){
+            var px=Math.round(x+t);
+            var py=Math.round(yy + Math.sin(t*1.7+b*1.3)*0.50);
+            if(px<0||py<0||px>=w||py>=w) continue;
+            var idx=py*w+px;
+            if(!shape.mask[idx]) continue;
+            var v=0.82+0.18*rng();
+            if(v>m[idx]) m[idx]=v;
+            if(thick===2){
+              var i2=idx+w;
+              if(py+1<w && shape.mask[i2] && m[i2]<0.45) m[i2]=0.45;
+            }
+          }
+        }
+        x += dl + 0.9 + rng()*1.1;
+      }
+      x += 2.2 + rng()*3.2;                    /* 묶음 사이 여백 */
+    }
+  }
+  gateMask(m, shape, w, seed+19, 0.20);       /* 한쪽으로 살짝 몰아 군집감 강화 */
+  /* [가는 획 유지] blur를 주면 1px 획이 흩어져 사라지므로 샤프한 마스크를 그대로 쓴다 */
+  return m;
 }
 function fillBlobs(mask,shape,w,rng,target,minB,maxB,radMin,radMax){
   var got=mcount(mask,0.5), guard=0;
@@ -3077,12 +3225,22 @@ function paintJadeProc(shape, stone, w, masks){
       var ef=Math.pow(t,6.0);
       if(ef>0.02){ var g4=Math.min(0.40,ef*0.36); c=[c[0]*(1-g4),c[1]*(1-g4),c[2]*(1-g4)]; }
       /* ---- 표면 명칭(색근) : 표화·쇄금·금사녹·수묵 ---- */
-      if(sm2.piaohua && sm2.piaohua[i]>0.05){
-        var pw=Math.min(1,sm2.piaohua[i]*2.05)*0.94;
-        var pv=ramp([[34,76,98],[72,126,150],[176,220,232]],0.28+hash2(x,y,seed+1201)*0.52);
+      if(sm2.piaohua && sm2.piaohua[i]>0.04){
+        /* [색 노출] 표화는 반투명 획 : 아래 색층(천공남 등)이 그대로 비쳐 보이게 한다 */
+        var pm=Math.min(1, sm2.piaohua[i]*1.65);
+        var pw=pm*0.66;
+        var pv;
+        if(stone.color && stone.color.key!=='none' && stone.color.stops){
+          /* 표화 = 색근 실 : 색층보다 진한 같은 계열 색으로 그어 색과 구분된다 */
+          var cs=stone.color.stops, cd=cs[Math.min(1,cs.length-1)], cm=cs[Math.min(2,cs.length-1)];
+          var lv2=0.30+0.45*hash2(x,y,seed+1201);
+          pv=[cd[0]+(cm[0]-cd[0])*lv2, cd[1]+(cm[1]-cd[1])*lv2, cd[2]+(cm[2]-cd[2])*lv2];
+        }else{
+          pv=ramp([[54,98,122],[108,156,182],[202,236,248]],0.30+hash2(x,y,seed+1201)*0.44);
+        }
         var pdf=hash2(x,y,seed+1203);
-        if(pdf>0.80){ pv=[pv[0]*0.50,pv[1]*0.50,pv[2]*0.48]; }
-        else if(pdf<0.14){ pv=[Math.min(255,pv[0]+58),Math.min(255,pv[1]+62),Math.min(255,pv[2]+66)]; }
+        if(pdf>0.88){ pv=[pv[0]*0.76,pv[1]*0.78,pv[2]*0.80]; }
+        else if(pdf<0.10){ pv=[Math.min(255,pv[0]+30),Math.min(pv[1]+34,255),Math.min(255,pv[2]+36)]; }
         c=[c[0]*(1-pw)+pv[0]*pw, c[1]*(1-pw)+pv[1]*pw, c[2]*(1-pw)+pv[2]*pw];
       }
       if(sm2.feijin && sm2.feijin[i]>0.02){
@@ -3616,15 +3774,26 @@ function paintJadeSprite(shape, stone, w, masks){
     var want=Math.min(0.95,Math.max(0.04,stone.cov))*nn, accn=0;
     for(var b5=63;b5>=0;b5--){ accn+=hist[b5]; if(accn>=want){ cth=b5/64; break; } }
     cth=Math.min(0.75, Math.max(0.02, cth));
+    /* [채움률 정합] 마스크 히스토그램과 실제 착색 임계의 오차를 보정해
+       '색 채움률 = 표시 커버리지'가 되도록 임계를 재계산한다 */
+    (function(){
+      var lo=0.0, hi=cth+0.06, best=cth;
+      for(var it3=0; it3<8; it3++){
+        var mid3=(lo+hi)/2, c3=0;
+        for(var q=0;q<w*w;q++){ if(shape.mask[q] && masks.color[q]>mid3) c3++; }
+        if(c3>want*1.02) lo=mid3; else { best=mid3; hi=mid3; }
+      }
+      cth=Math.max(0.02, best);
+    })();
   }
   for(var i=0;i<w*w;i++){
     if(!shape.mask[i]){ dd[i*4+3]=0; continue; }
     var mcol=(key!=='none'&&masks.color)?masks.color[i]:0;
     var a=0;
-    if(mcol>cth+0.035) a=1;
-    else if(mcol>cth-0.02){
+    if(mcol>cth+0.012) a=1;
+    else if(mcol>cth-0.028){
       var bay=((i/w)%2===0?((i%2)===0?0.25:0.75):((i%2)===0?0.75:0.25));
-      a=(bay<(mcol-cth)/0.055)?1:0;
+      a=(bay<(mcol-cth)/0.040)?1:0;
     }
     var r=pd[i*4]+(dd[i*4]-pd[i*4])*a;
     var g=pd[i*4+1]+(dd[i*4+1]-pd[i*4+1])*a;
@@ -3644,7 +3813,7 @@ function paintJadeSprite(shape, stone, w, masks){
     var smf=smx.piaohua?smx.piaohua[i]:0;
     if(smf>0.04){
       var sx3=i%w, sy3=(i/w)|0;
-      var pw=Math.min(1,smf*2.05)*0.94, pd2=hash2(sx3,sy3,stone.seed+1203);
+      var pw=Math.min(1,smf*1.65)*0.54, pd2=hash2(sx3,sy3,stone.seed+1203);
       /* 반점마다 밝기를 흔들어 반복 패턴을 깬다 */
       var pv2=nz?nz[i]:0.5;
       var base=44+pv2*54+(pd2-0.5)*22;
@@ -4158,9 +4327,7 @@ function buildStoneData(stone){
   stone.surf.forEach(function(sf){
     var m=new Float32Array(W*W);
     if(sf.key==='piaohua'){
-      fillBlobs(m, shape, W, rng, Math.round(shape.count*(0.10+rng()*0.10)), 3,6, 0.05,0.13);
-      gateMask(m,shape,W,stone.seed+2101,0.55);
-      masks.surf[sf.key]=blurMask(m,shape,1,W);
+      masks.surf[sf.key]=piaoHuaMask(m, shape, W, rng, stone.seed+2101);
     } else if(sf.key==='feijin'){
       fillBlobs(m, shape, W, rng, Math.round(shape.count*(0.03+rng()*0.05)), 4,9, 0.03,0.07);
       masks.surf[sf.key]=m;
@@ -4242,7 +4409,7 @@ function evalStone(st, s){
     if(!SURF_AS_COLOR[sf.key]) return;
     surfVis = Math.max(surfVis, (s.surfFrac && s.surfFrac[sf.key]) || 0);
   });
-  var hasSurfColor = (st.surf||[]).some(function(sf){ return !!SURF_AS_COLOR[sf.key]; });
+  var hasSurfColor = false;   /* 표면 색 요소는 색 프리미엄 게이트에 관여하지 않는다 */
   var cAmtEff = Math.max(cAmt, surfVis*0.30);
   /* [색 노출 게이트] 드러난 '색 픽셀'이 없으면 색 프리미엄 0.
      표화·쇄금 등 표면 색 요소는 색 프리미엄을 따로 올리지 않는다(명칭·힌트 전용). */
@@ -4253,12 +4420,7 @@ function evalStone(st, s){
   var colorOn = st.color.key!=='none';
   /* 색 배율 : 내부 색 + 내부 색상 요소(표화=천공남·쇄금=황비·금사녹=녹색·수묵) + 2차색 */
   var cRawBase = (colorOn ? st.color.mult : 0);
-  var colorSurf = [];
-  (st.surf||[]).forEach(function(sf){
-    var ck=SURF_AS_COLOR[sf.key]; if(!ck) return;
-    var co=COLBYKEY[ck]; if(!co) return;
-    cRawBase += co.mult; colorSurf.push({sf:sf, co:co, mult:co.mult});
-  });
+  var colorSurf = [];      /* 표면 색 요소는 '색'으로 표기/합산하지 않는다(별도 가산 경로) */
   var cMult = cRawBase + (st.color2 ? st.color2.mult*0.60 : 0) + surfAdd;
   var cNorm = 1.0;
   if(colorOn || cRawBase>0 || surfAdd!==0){ cNorm = 1 + cMult/50; }
@@ -4287,18 +4449,19 @@ function evalStone(st, s){
   if(nLine>0){
     var sPx=(st.stats&&st.stats.crackStrandPx)||null;
     var sSeen=(s&&s.crackStrandSeen)||null;
-    var perFull=0.70/nLine;                  /* 완전 노출 시 가닥당 상한 */
-    var perMid=Math.max(0.05, 0.50/nLine);   /* 5~40% 구간 상한 */
+    /* [가닥당 상한] 가닥 첫 발견 = −5%, 30% 이상 노출 = 가닥당 최대 −12%.
+       7가닥이면 이미 상한 −80% 도달. 가닥 수가 몇 개든 전체 상한은 −80% 고정. */
+    var PER_LINE = 0.12, LINE_FIRST = 0.05, FULL_AT = 0.30, CRACK_CAP = 0.80;
     var acc=0;
     for(var ci=0;ci<nLine;ci++){
       var tot=(sPx&&sPx[ci])||0; if(tot<=0) continue;
       var seen=(sSeen&&sSeen[ci])||0; if(seen<=0) continue;      /* 아직 안 보인 가닥은 감가 없음 */
       var p=(seen/tot);
-      if(p<=0.05) acc += 0.05;                                   /* 가닥 첫 발견 = -5% */
-      else if(p<0.40) acc += 0.05 + (perMid-0.05)*((p-0.05)/0.35); /* 5~40% 구간 : 서서히 상승 */
-      else acc += perFull;                                       /* 40% 이상 = 완전 노출 판정 */
+      if(p<=0.05) acc += LINE_FIRST;                                    /* 첫 발견 = −5% */
+      else if(p<FULL_AT) acc += LINE_FIRST + (PER_LINE-LINE_FIRST)*((p-0.05)/(FULL_AT-0.05)); /* 서서히 상승 */
+      else acc += PER_LINE;                                            /* 30% 이상 = 완전 노출 −10% */
     }
-    crackPen = Math.min(0.70, acc);
+    crackPen = Math.min(CRACK_CAP, acc);
     crackStrandSeenN = (function(){ var c=0; for(var i=0;i<nLine;i++){ var t=(sPx&&sPx[i])||0, se=(sSeen&&sSeen[i])||0; if(t>0&&se>0) c++; } return c; })();
   }
   /* 棉 : 설화면(雪花棉)은 가산, 그 외 면뭉침은 제거된 상태 */
@@ -4314,8 +4477,11 @@ function evalStone(st, s){
     var ck = SURF_AS_COLOR[sf.key];
     if(ck){
       var co=COLBYKEY[ck];
-      var add=(co&&colorVisible)?(co.mult*COLOR_W/50):0;
-      surfList.push({sf:sf, frac:frac, applied:1+add, part:'color',
+      var vk=SURF_VISK[sf.key]||0.10;
+      var visK=Math.min(1, frac/Math.max(0.01,vk));      /* 그 요소가 실제로 보인 만큼만 가산 */
+      var add=(co? co.mult/100*visK : 0);                /* 색 배율과 분리된 소폭 가산(최대 25~45%) */
+      surfAdj += add;
+      surfList.push({sf:sf, frac:frac, applied:1+add, part:'surf',
                      cname:co?co.name:'', ccn:co?co.cn:''});
       return;
     }
@@ -5072,12 +5238,14 @@ function refreshStats(force){
   if(G.stone.surf.length){
     var htm='';
     v.surfList.forEach(function(it){
-      if(it.frac<0.10) return;
+      if(it.part==='color' || it.part==='surf'){
+        if(it.frac<0.02) return;      /* 표화·쇄금은 가는 획/작은 결정이라 비율이 낮다 */
+      }else if(it.frac<0.10) return;
       if(it.part==='color'){
         htm+='<span class="chip g">'+it.sf.name+'</span>';
         return;
       }
-      var cls=it.sf.mult>=1?'g':'w';
+      var cls=(it.applied>=1)?'g':'w';
       htm+='<span class="chip '+cls+'">'+it.sf.name+' <b>'+it.sf.cn+'</b> '
         +((it.applied>=1?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%')+'</span>';
     });
@@ -5091,7 +5259,9 @@ function refreshStats(force){
   if(pRev>=2 && v.colorPrem>0.01){
     /* 색이 드러나면 퍼센트만 아니라 색 이름까지 함께 표기 */
     var cSt=G.stone.color&&G.stone.color.key!=='none' ? (G.stone.color.name+' '+G.stone.color.cn) : '';
-    var cSurf=(v.colorSurf||[]).filter(function(cs){ return cs.co; });
+    var cSurf=(v.colorSurf||[]).filter(function(cs){
+      return cs.co && cs.co.key!==(G.stone.color&&G.stone.color.key);   /* 색과 같은 계열은 중복 표기 제거 */
+    });
     var cNames=cSurf.length?cSurf.map(function(cs){return cs.co.name+' '+cs.co.cn;}).join('·'):'';
     var cLabel=[cSt,cNames].filter(function(x){return x;}).join(' · ');
     hz.push('색 色'+(cLabel?' '+cLabel:'')+' <b>+'+Math.round(v.colorPrem*100)+'%</b>');
@@ -5109,10 +5279,9 @@ function refreshStats(force){
     if(v.synBonus>0) hz.push('상승중첩 <b>+'+Math.round(v.synBonus*100)+'%</b>');
   }
   if(pRev>=1 && v.crackPen>0){
-    hz.push('크랙 裂 '+G.stone.crack.name+' '+G.stone.crack.cn
-      +(v.crackStrands?(' <span style="opacity:.7">'+v.crackStrands+'개</span>'):'')
+    hz.push('크랙'+(v.crackStrands?(' <span style="opacity:.7">'+v.crackStrands+'개</span>'):'')
       +' <b>−'+Math.round(v.crackPen*100)+'%</b>');
-    if(!G.hazShown.crack){ G.hazShown.crack=true; hzNew={t:'크랙 裂 '+G.stone.crack.name, d:'감정가 −'+Math.round(v.crackPen*100)+'%', keep:false}; }
+    if(!G.hazShown.crack){ G.hazShown.crack=true; hzNew={t:'크랙 발견', d:'감정가 −'+Math.round(v.crackPen*100)+'%', keep:false}; }
   }
   if(pRev>=1 && v.cottonPen>0){
     hz.push('면뭉침 棉 '+G.stone.cotton.name+' <b>−'+Math.round(v.cottonPen*100)+'%</b>');
@@ -5364,12 +5533,20 @@ function appraise(){
       +' · 농도 '+concPct2+'% · 노출 '+Math.round(Math.max(v.cFrac,v.surfVis||0)*100)+'%'
       +(st.color.key==='none' && (v.colorSurf||[]).length ? ' (내부 색상 요소)' : (v.cFrac<0.01?' (색 아직 미노출)':'')),
       hasColorRow ? '×'+r1(v.colorPart) : '—']);
+  /* 색상 요소(표화·쇄금·금사녹·수묵) : 하자가 아니라 '색' 그룹에 표기 */
+  v.surfList.forEach(function(it){
+    if(it.part!=='surf' && it.part!=='color') return;
+    if(it.frac<0.02) return;
+    rows.push([it.sf.name + (it.sf.cn?(' '+it.sf.cn):''),
+      '색상 요소 · '+(it.cname?it.cname+' 계열 · ':'')+'확인 '+Math.round(it.frac*100)+'%',
+      (it.applied>=1?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%']);
+  });
   if(v.synBonus>0){
     rows.push(['상승 중첩 보너스', '색·표면 '+v.upN+'종 중첩',
         '+'+Math.round(v.synBonus*100)+'%']);
   }
   if(v.crackPen>0){
-    rows.push(['크랙', st.crack.name+' '+st.crack.cn
+    rows.push(['크랙', '발견 '+(v.crackStrands||0)+'가닥'
         +' · 노출 '+Math.round(s.crack/Math.max(1,st.stats.crackPx)*100)+'%',
         '-'+Math.round(v.crackPen*100)+'%']);
   }
@@ -5377,15 +5554,6 @@ function appraise(){
   if(v.cottonPen<0) rows.push(['설화면','무나 특유의 눈꽃 면 · 입체 미학 가산',
       '+'+Math.round(-v.cottonPen*100)+'%']);
   if(st.fake) rows.push(['표피 진위','구운 표피 가짜 의심 · 표피만 옥처럼 보인다','가치 급락']);
-  v.surfList.forEach(function(it){
-    if(it.part==='color') return;
-    if(it.frac<0.05) return;
-    rows.push([it.sf.name,
-      it.part==='color'
-        ? ('내부 색상 요소 · '+(it.cname||'')+' 계열 · 확인 '+Math.round(it.frac*100)+'%')
-        : ('표면 명칭 · '+it.sf.extra+' · 확인 '+Math.round(it.frac*100)+'%'),
-      (it.applied>=1?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%']);
-  });
   v.signList.forEach(function(it){
     rows.push([it.label, it.note, (it.v>0?'+':'-')+Math.round(Math.abs(it.v)*100)+'%']);
   });
@@ -5849,7 +6017,7 @@ function hazText(st){
   var arr=[];
   /* 보이지 않는 내부 크랙은 하자로 적지 않는다(표피에 드러난 균열만 표기) */
   var crkSeen = (st.skinDef && st.skinDef.type==='裂') || (st.revealed && st.stats && st.stats.crackPx && st.crackVisPx>0);
-  if(st.crack && st.crack.mult<1 && crkSeen) arr.push('크랙 裂 '+st.crack.name);
+  if(st.crack && st.crack.mult<1 && crkSeen) arr.push('표피 균열');
   if(st.cotton && st.cotton.mult<1) arr.push('면뭉침 棉 '+st.cotton.name);
   if(st.sand && st.sand.area>0) arr.push('불순물');
   if(st.skinDef) arr.push(st.skinDef.name||'표피 하자');
@@ -6102,10 +6270,17 @@ $('btnGear2').addEventListener('click',openGear);
 $('cutGear').addEventListener('click',openGear);
 $('btnGearBack')&&$('btnGearBack').addEventListener('click',function(){ uiClick(); openMarket(); });
 $('btnGearHome').addEventListener('click',function(){ uiClick(); show('home'); });
-$('gearList').addEventListener('click',function(e){
-  var b=e.target&&e.target.closest?e.target.closest('[data-buy]'):null;
-  if(!b) return; if(b.disabled) return; uiClick(); gearBuy(b.getAttribute('data-buy'));
+$('gearGrid').addEventListener('click',function(e){
+  var c=e.target&&e.target.closest?e.target.closest('[data-gear]'):null;
+  if(!c) return; uiClick(); openGearModal(c.getAttribute('data-gear'));
 });
+$('gearModal').addEventListener('click',function(e){
+  if(e.target===$('gearModal')){ closeGearModal(); return; }
+  var b=e.target&&e.target.closest?e.target.closest('[data-gbuy]'):null;
+  if(b){ if(b.disabled) return; uiClick(); var id=b.getAttribute('data-gbuy'); gearBuy(id); openGearModal(id); return; }
+  if(e.target.closest&&e.target.closest('[data-gcancel]')){ uiClick(); closeGearModal(); }
+});
+$('gmClose').addEventListener('click',function(){ uiClick(); closeGearModal(); });
 $('btnHistBack').addEventListener('click',function(){ uiClick(); show('home'); });
 $('btnCollBack').addEventListener('click',function(){ uiClick(); show('home'); });
 $('btnHistClose').addEventListener('click',function(){ $('hModal').classList.remove('on'); });
@@ -6854,11 +7029,12 @@ function paintSaw(cv,hot){
   }
 }
 function drawSaw(angle,hot){
-  var cv=$('sawCv'); if(!cv) return;
-  if(!cv._painted){ paintSaw(cv,!!hot); cv._painted=1; cv._hot=!!hot; }
-  else if(cv._hot!==!!hot){ paintSaw(cv,!!hot); cv._hot=!!hot; }
-  cv.style.transformOrigin='50% 50%';
-  cv.style.transform='rotate('+((angle||0)*57.2958).toFixed(1)+'deg)';
+  var el=$('sawImg'); if(!el) return;
+  if(el._hot!==!!hot){ el.style.filter = hot
+      ? 'brightness(1.12) saturate(.9) drop-shadow(0 0 9px rgba(255,226,160,.55))'
+      : 'brightness(1)'; el._hot=!!hot; }
+  el.style.transformOrigin='50% 50%';
+  el.style.transform='rotate('+((angle||0)*57.2958).toFixed(1)+'deg)';
 }
 function bindCutDrag(){
   var cv=$('cutCv');
@@ -7211,7 +7387,7 @@ function performCut(p1,p2){
     }
     drawCracks(sh,st,st.jade.getContext('2d'),km,W);
     st.stats.crackPx=mcount(st.masks.crack,0.5);
-    notes.push(broken?('파손 破壞 · '+st.crack.name+' '+st.crack.cn):('절단 충격으로 '+st.crack.name+' '+st.crack.cn+' 발생'));
+    notes.push(broken?('파손 破壞 · 균열이 단면까지 이어졌다'):('절단 충격으로 새 균열 발생'));
   }
   if(!addColor && !addCrack) notes.push('절단면에 새로운 색도 크랙도 없다 · 종값 변동 없음');
   if(!hasCol) notes.push('단면 전체가 무색');
