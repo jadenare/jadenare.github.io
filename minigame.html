@@ -382,6 +382,8 @@ table.sheet th{font-size:9px;letter-spacing:.16em;color:#9aa79f;text-align:left;
 table.sheet th:last-child,table.sheet td:last-child{text-align:right;white-space:nowrap}
 table.sheet td{padding:7px 0;border-bottom:1px dashed rgba(21,43,37,.09);color:#3f574e;vertical-align:top}
 table.sheet td:nth-child(2){color:#7d8f86;font-size:10.5px;line-height:1.45}
+table.sheet td:nth-child(1){white-space:nowrap;padding-right:9px}
+table.sheet td:nth-child(2){padding-right:8px}
 table.sheet tr.tot td{border-bottom:0;padding-top:10px;font-weight:700;color:#16382c}
 table.sheet tr.tot td:last-child{font-family:"Noto Serif KR",serif;font-size:15px;color:#a0522a}
 .money{display:flex;gap:8px;margin:13px 0}
@@ -628,7 +630,7 @@ body{background-image:radial-gradient(1200px 600px at 50% -10%,rgba(168,120,58,.
 .rdbtn:active{transform:scale(.97);background:#2a2114}
 .rdbtn:active{transform:scale(.97);background:#2a2114}
 /* 확인 다이얼로그 */
-#askDlg{position:fixed;inset:0;z-index:130;background:rgba(4,3,2,.86);display:none;align-items:center;justify-content:center;padding:18px}
+#askDlg{position:fixed;inset:0;z-index:260;background:rgba(4,3,2,.86);display:none;align-items:center;justify-content:center;padding:18px}
 #askDlg.on{display:flex}
 .askcard{width:296px;max-width:94vw;background:linear-gradient(180deg,#1a150f,#0d0a07);border:1px solid #b98a4a;
   border-radius:14px;padding:15px 14px 12px;box-shadow:0 18px 42px rgba(0,0,0,.55)}
@@ -638,7 +640,7 @@ body{background-image:radial-gradient(1200px 600px at 50% -10%,rgba(168,120,58,.
 .askbtns button{flex:1;height:37px;border-radius:10px;font-family:inherit;font-size:12.5px;cursor:pointer;border:1px solid}
 .askno{background:#1a150f;border-color:#3b2d1c;color:#c3ab85}
 .askyes{background:#2f2415;border-color:#c79a4e;color:#ffe2a0}
-#rcDlg{position:fixed;inset:0;z-index:131;background:rgba(4,3,2,.86);display:none;align-items:center;justify-content:center;padding:18px}
+#rcDlg{position:fixed;inset:0;z-index:262;background:rgba(4,3,2,.86);display:none;align-items:center;justify-content:center;padding:18px}
 #rcDlg.on{display:flex}
 .rcin{width:100%;height:40px;border-radius:10px;border:1px solid #4a3a24;background:#14100a;color:#f6e6c2;
   font-family:inherit;font-size:14px;letter-spacing:.08em;text-align:center;text-transform:uppercase;outline:none;margin-bottom:9px}
@@ -838,6 +840,9 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 .sm-dots i.on{background:#f6e6c2;box-shadow:0 0 8px rgba(255,214,140,.6)}
 .sm-lhint{font-size:9.5px;color:#b7a081;line-height:1.55;margin:5px 0 0}
 .sm-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 9px}
+.sm-slots.multi{gap:5px;margin-bottom:7px}
+.sm-slots.multi .smslot{min-height:40px;padding:4px 5px}
+.sm-slots.multi .smslot.on em{-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 .smslot{min-height:48px;border:1px dashed #4a3a22;border-radius:10px;padding:5px 6px;
   display:flex;flex-direction:column;justify-content:center;background:rgba(20,32,24,.72);
   font-size:10px;color:#7d8a88;line-height:1.4;text-align:center}
@@ -1015,6 +1020,12 @@ body.home-mode{padding-bottom:0;background:#040706}
   color:#ffe2a0;letter-spacing:-.01em;line-height:1.12;white-space:nowrap;
   text-shadow:0 2px 6px rgba(0,0,0,.85)}
 .st-cap b em{font-style:normal;font-size:9.5px;color:#c39a5c;margin-left:3px;letter-spacing:0}
+.st-caprow{display:flex;align-items:baseline;gap:6px;min-width:0}
+.st-caprow b{min-width:0}
+.st-day{flex:none;font-size:8.5px;letter-spacing:.06em;color:#ffdf9e;
+  border:1px solid rgba(220,174,100,.42);border-radius:5px;padding:1px 5px 2px;
+  background:rgba(16,11,7,.78);line-height:1.1;white-space:nowrap;
+  font-family:"Noto Serif KR",serif;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .st-ico{flex:none;display:flex;gap:4px}
 .sic{width:clamp(29px,7vw,36px);height:clamp(29px,7vw,36px);padding:0;border-radius:9px;
   cursor:pointer;display:flex;align-items:center;justify-content:center;
@@ -1167,6 +1178,455 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
   78%{opacity:.97;transform:translate(-50%,-50%) scale(1.05)}
   90%{opacity:.86;transform:translate(-50%,-50%) scale(1)}
 }
+
+/* ================= ver 3.0 : 시장 3열 · 명성/신뢰 · 예측 · 개창 게이지 · 매대 ================= */
+.mktgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 10px}
+.mcard{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 6px 8px;
+  background:#171208;border:1px solid #3b2d1c;border-radius:14px;cursor:pointer;
+  transition:transform .1s,border-color .14s;-webkit-tap-highlight-color:transparent}
+.mcard:active{transform:scale(.97)}
+.mcard:hover{border-color:#c79a4e}
+.mcard.blind{border-style:dashed;border-color:#4a3a24}
+.mthumb{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+  border:1px solid #302517;border-radius:10px;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#1b2a21,#0c130e 76%)}
+.mthumb canvas{width:90%;height:90%;image-rendering:pixelated}
+.msize{font-size:9.5px;color:#b7a081;line-height:1.2;white-space:nowrap}
+.msize.unknown{color:#8a7f6b}
+.mweight{font-family:"Noto Serif KR",serif;font-size:11px;color:#f2e7ce;line-height:1.1}
+.mprice{font-family:"Noto Serif KR",serif;font-size:12.5px;font-weight:700;color:#f3cd6a;
+  line-height:1.15;white-space:nowrap}
+
+/* 상단 : 자본 박스 아래 등급 · 신뢰도 */
+.rankbar{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:9.5px;
+  letter-spacing:.02em;color:#c3ab85;line-height:1.2;white-space:nowrap}
+.rankbar .rg{font-family:"Noto Serif KR",serif;font-size:10px;font-weight:700;color:#ffe2a0}
+.rankbar .rg2{font-family:"Noto Serif KR",serif;font-size:10px;font-weight:700;color:#9fd8b9}
+.rankbar i{display:block;width:1px;height:9px;background:#4a3a24}
+
+/* 감별사 · 신뢰도 안내창 */
+#rankDlg{position:fixed;inset:0;z-index:132;background:rgba(4,3,2,.9);display:none;
+  align-items:center;justify-content:center;padding:14px}
+#rankDlg.on{display:flex}
+.rkwrap{width:100%;max-width:404px;max-height:88dvh;overflow:auto;
+  background:linear-gradient(180deg,#1a150f,#0d0a07);border:1px solid #b98a4a;border-radius:14px;
+  padding:13px 13px 15px;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.rk-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.rk-h b{font-family:"Noto Serif KR",serif;font-size:14.5px;color:#ffe6b8;letter-spacing:.06em}
+.rk-h button{border:1px solid #3b2d1c;background:#1a150f;color:#c3ab85;border-radius:9px;padding:6px 11px;font-size:11px}
+.rk-top{display:flex;gap:8px}
+.rk-box{flex:1;min-width:0;background:#141b14;border:1px solid #3b2d1c;border-radius:11px;padding:8px 10px}
+.rk-box span{display:block;font-size:9px;letter-spacing:.1em;color:#b7a081}
+.rk-box b{display:block;font-family:"Noto Serif KR",serif;font-size:17px;color:#ffe2a0;line-height:1.25}
+.rk-box i{display:block;font-style:normal;font-size:9.5px;color:#9fd8b9;margin-top:1px}
+.rk-sec{font-size:10px;letter-spacing:.12em;color:#c39a5c;margin:13px 0 5px}
+.rk-txt{font-size:11px;line-height:1.6;color:#c3ab85}
+.rk-list{margin-top:4px;border:1px solid #302517;border-radius:10px;overflow:hidden}
+.rk-row{display:flex;align-items:baseline;gap:8px;padding:6px 9px;font-size:10.5px;line-height:1.45;
+  border-bottom:1px solid #241c12}
+.rk-row:last-child{border-bottom:0}
+.rk-row.cur{background:#2a2214}
+.rk-row.lock{opacity:.55}
+.rk-row b{flex:none;width:42px;font-family:"Noto Serif KR",serif;color:#ffe2a0;font-size:10.5px}
+.rk-row span{color:#c3ab85}
+.rk-row em{margin-left:auto;font-style:normal;font-size:9px;color:#9fd8b9;white-space:nowrap}
+
+/* 원석 상세 : 개창 전 예측 */
+.sm-pred{margin-top:10px;padding-top:9px;border-top:1px dashed #2e2416}
+.spr-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.spr-h b{font-family:"Noto Serif KR",serif;font-size:12px;color:#f2e7ce}
+.spr-h span{font-size:9px;color:#c3ab85;text-align:right}
+.spr-row{display:flex;align-items:center;gap:5px;margin-top:5px}
+.spr-l{flex:none;width:32px;font-size:10px;color:#b7a081}
+.spr-row button{flex:1;font-family:inherit;font-size:10px;padding:6px 2px;cursor:pointer;
+  background:#1a150f;border:1px solid #3b2d1c;border-radius:8px;color:#c3ab85}
+.spr-row button.sel{background:#2f2415;border-color:#c79a4e;color:#ffe2a0;font-weight:700}
+.spr-row button.off{opacity:.34;text-decoration:line-through;border-color:#2a2016}
+.spr-note{font-size:9px;color:#9b8770;line-height:1.5;margin-top:6px}
+
+/* 개창률 게이지 */
+.ogauge{margin:7px 2px 3px}
+.og-track{position:relative;height:9px;border-radius:5px;background:#0f0b07;
+  border:1px solid #3b2d1c;overflow:hidden}
+.og-green{position:absolute;left:20%;width:10%;top:0;bottom:0;
+  background:linear-gradient(180deg,#59d792,#1c8a55)}
+.og-red{position:absolute;left:30%;right:0;top:0;bottom:0;
+  background:linear-gradient(180deg,#c4583f,#7a2a1c)}
+.og-mark{position:absolute;top:-2px;bottom:-2px;left:0;width:2px;background:#ffe2a0;
+  box-shadow:0 0 7px rgba(255,226,160,.9)}
+.og-lb{display:flex;justify-content:space-between;font-size:9.5px;color:#b7a081;margin-top:3px}
+.og-lb b{font-family:"Noto Serif KR",serif;color:#ffe2a0;font-size:10.5px}
+
+/* 매대 판매 */
+#stallModal{position:fixed;inset:0;z-index:131;background:rgba(4,3,2,.9);display:none;
+  align-items:center;justify-content:center;padding:14px}
+#stallModal.on{display:flex}
+.stall{width:100%;max-width:392px;background:linear-gradient(180deg,#1a150f,#0d0a07);
+  border:1px solid #b98a4a;border-radius:14px;padding:13px 13px 15px;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.st-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.st-h b{font-family:"Noto Serif KR",serif;font-size:14px;color:#ffe6b8;letter-spacing:.05em}
+.st-h button{border:1px solid #3b2d1c;background:#1a150f;color:#c3ab85;border-radius:9px;padding:6px 11px;font-size:11px}
+.st-mk{background:#141b14;border:1px solid #3b2d1c;border-radius:11px;padding:8px 10px}
+.st-row{display:flex;align-items:baseline;justify-content:space-between;font-size:11px;color:#c3ab85}
+.st-row b{font-family:"Noto Serif KR",serif;font-size:15px;color:#ffe2a0}
+.st-band{font-size:9px;color:#9b8770;margin-top:3px}
+.st-price{margin-top:10px}
+.st-pl{display:flex;align-items:baseline;justify-content:space-between;font-size:11px;color:#c3ab85}
+.st-pl b{font-family:"Noto Serif KR",serif;color:#ffe2a0}
+#stRange{width:100%;margin:5px 0 0;accent-color:#c79a4e}
+.st-tip{font-size:9.5px;color:#a08c69;margin-top:2px;line-height:1.35}
+.st-ask{display:block;text-align:center;font-family:"Noto Serif KR",serif;font-size:15px;color:#f3cd6a;margin-top:4px}
+.st-forge{display:flex;align-items:center;gap:6px;font-size:10px;line-height:1.45;margin-top:10px;
+  color:#c3ab85;cursor:pointer}
+.st-forge input{accent-color:#c79a4e}
+.st-prob{margin-top:8px;font-size:10px;text-align:center;color:#c3ab85;line-height:1.5}
+.st-acts{display:flex;margin-top:10px}
+.st-acts .btn{flex:1;padding:11px;font-size:13px}
+
+
+/* ===== 시장 : 3분류 탭 + 한 화면 압축 ===== */
+.mkttabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:7px 0 2px}
+.mkttabs button{font-family:inherit;font-size:11px;letter-spacing:.02em;height:33px;border-radius:9px;cursor:pointer;
+  background:#14100a;border:1px solid #3b2d1c;color:#b7a081;display:flex;align-items:center;justify-content:center;gap:4px}
+.mkttabs button b{font-family:"Noto Serif KR",serif;font-size:10px;color:#8a7a61}
+.mkttabs button.on{background:#2f2415;border-color:#c79a4e;color:#ffe2a0;font-weight:700}
+.mkttabs button.on b{color:#ffe2a0}
+.mktgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:4px 0 8px}
+.mcard{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 5px 6px;
+  background:#171208;border:1px solid #3b2d1c;border-radius:12px;cursor:pointer;
+  transition:transform .1s,border-color .14s;-webkit-tap-highlight-color:transparent}
+.mcard:active{transform:scale(.97)}
+.mcard:hover{border-color:#c79a4e}
+.mcard.blind{border-style:dashed;border-color:#4a3a24}
+.mcard.empty{cursor:default;opacity:.5;justify-content:center;min-height:96px}
+.mcard.empty:hover{border-color:#3b2d1c}
+.mthumb{width:100%;height:92px;display:flex;align-items:center;justify-content:center;
+  border:1px solid #302517;border-radius:9px;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#1b2a21,#0c130e 76%)}
+.mthumb canvas{width:86px;height:86px;image-rendering:pixelated}
+.msize{font-size:9.5px;color:#b7a081;line-height:1.15;white-space:nowrap}
+.msize.unknown{color:#8a7f6b}
+.mweight{font-family:"Noto Serif KR",serif;font-size:11px;color:#f2e7ce;line-height:1.1}
+.mprice{font-family:"Noto Serif KR",serif;font-size:12.5px;font-weight:700;color:#f3cd6a;
+  line-height:1.15;white-space:nowrap}
+/* 더치옥션 3점 */
+.aucgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:4px 0 8px}
+.acard{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 5px 7px;
+  background:#141b14;border:1px solid #8d6f38;border-radius:12px;
+  box-shadow:0 0 0 1px rgba(200,170,90,.12),0 6px 16px rgba(0,0,0,.34)}
+.acard.done{background:#0d0a07;border-style:dashed;border-color:#302517;justify-content:center;min-height:112px}
+.acard.done span{font-size:11px;color:#9b8770;text-align:center;line-height:1.5}
+.acard .mthumb{height:86px;background:radial-gradient(circle at 50% 42%,#1d2a1f,#0c130e 76%)}
+.acard .anm{font-size:9.5px;color:#c3ab85;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.acard .ap{font-family:"Noto Serif KR",serif;font-size:10.5px;font-weight:700;color:#ffe2a0;white-space:nowrap}
+.acard .ap.dn{color:#e9c9a0}
+.acard .abtn{margin-top:2px;width:100%;height:26px;border-radius:8px;font-family:inherit;font-size:10px;
+  background:#1a150f;border:1px solid #c79a4e;color:#ffe2a0;cursor:pointer}
+.acard .abtn:active{transform:scale(.97)}
+/* 하단 안내 박스 = 남은 원석 + 다음날 방문 */
+.stone.foot{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+.footlf{min-width:0}
+.footlf b{display:block;font-family:"Noto Serif KR",serif;font-size:12.5px;color:#f2e7ce}
+.footlf span{display:block;font-size:10px;color:#9b8770;margin-top:2px}
+
+.rsec td{font-size:9px;letter-spacing:.16em;color:#c49a5e;text-align:left;padding-top:7px!important;
+  border-top:1px dashed #3b2d1c}
+.aucgrid{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
+
+/* ===== v3.3 ===== */
+#v-open .ocard{height:168px!important;overflow:hidden;flex:none!important;display:flex!important;flex-direction:column!important}
+#v-open .chipflow{margin-top:4px;gap:3px!important;overflow:hidden;flex:1 1 auto;min-height:0}
+#v-open #oVarRow{height:auto!important;min-height:0;overflow:hidden}
+#v-open #oSigns{height:auto!important;min-height:0;overflow:hidden}
+#v-open .hazzone{height:auto!important;min-height:0;overflow:hidden}
+.onote{height:22px!important;flex:none!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;margin-top:4px}
+#v-open .stage canvas{max-width:none!important;max-height:none!important}
+#v-open .stage{overflow:hidden!important}
+.ohead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ohead b{font-family:"Noto Serif KR",serif;font-size:13px;color:#ffe6b8;letter-spacing:.06em}
+.ohead span{font-size:9.5px;color:#b7a081;text-align:right;line-height:1.35}
+/* 옥션 : 안내문 한 줄 + 압축 카드 */
+.aucnote{font-size:10px;color:#c3ab85;line-height:1.4;margin:2px 2px 6px;text-align:center}
+.aucgrid .stone.auc{height:118px;flex:none;overflow:hidden}
+.aucgrid .stone.auc.closed{height:118px;flex:none;display:flex;align-items:center;justify-content:center}
+.aucgrid .stone.auc .snote{display:none}
+/* 도구 상점 잔여 게이지 */
+.gbar{height:6px;border-radius:4px;background:#0f0b07;border:1px solid #3b2d1c;margin-top:4px;overflow:hidden}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,#7a5a2a,#f3cd6a);border-radius:3px}
+.gbar.low i{background:linear-gradient(90deg,#7a2a1c,#c4583f)}
+.gbl{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:9px;color:#a08c69;margin-top:3px}
+.gbl b{font-family:"Noto Serif KR",serif;font-size:10px;color:#ffe2a0;white-space:nowrap}
+.gstk{min-height:0}
+.gbl span{white-space:nowrap}
+.gbl b{font-size:9.5px}
+
+/* ===== v3.6 공방 · 작업대 ===== */
+.spot.s-ws .sp-t{font-size:clamp(10.5px,2.9vw,12.5px)}
+#v-ws.on{height:calc(100dvh - var(--hdr) - var(--bb) - 6px);margin:0 -15px;padding:0;position:relative;overflow:hidden}
+.ws-bg{position:absolute;inset:0;overflow:hidden;background:#0a0703}
+.ws-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;
+  -webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.ws-scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,4,2,.94) 0%,rgba(5,4,2,.72) 9%,rgba(5,4,2,.28) 22%,rgba(5,4,2,.06) 40%,rgba(5,4,2,.08) 54%,rgba(5,4,2,.42) 66%,rgba(5,4,2,.82) 78%,rgba(5,4,2,.96) 100%)}
+.ws-top{position:absolute;left:10px;right:10px;top:8px;z-index:12;display:flex;align-items:flex-start;gap:8px}
+.ws-lvbox{flex:1;min-width:0;border:1px solid rgba(214,176,108,.42);border-radius:9px;padding:5px 9px 6px;
+  background:linear-gradient(160deg,rgba(38,27,15,.86),rgba(12,8,5,.9))}
+.ws-lvt{display:flex;align-items:baseline;gap:5px;font-size:9.5px;color:#a9946e;letter-spacing:.08em}
+.ws-lvt b{font-family:"Noto Serif KR",serif;font-size:12px;color:#ffe2a0;letter-spacing:.02em}
+.ws-lvt em{font-style:normal;font-size:8.5px;color:#8b7852}
+.ws-lvx{display:flex;align-items:baseline;justify-content:space-between;margin-top:4px;font-size:8.5px;color:#9a8760;letter-spacing:.05em}
+.ws-lvx b{font-family:"Noto Serif KR",serif;font-size:9px;color:#d9c295}
+.ws-lvbar{height:3px;border-radius:2px;background:rgba(255,226,160,.12);margin-top:4px;overflow:hidden}
+.ws-lvbar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#8a6a2c,#e9c272)}
+.ws-home{flex:none;border:1px solid rgba(220,174,100,.55);border-radius:9px;cursor:pointer;
+  background:rgba(14,10,6,.86);color:#f4e6c6;font-size:11px;letter-spacing:.06em;padding:6px 10px;
+  display:flex;align-items:center;gap:3px;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.ws-home i{font-style:normal;font-size:12px;color:#e9c887;line-height:1}
+
+/* 진열장 */
+.ws-shelfwrap{position:absolute;left:10px;right:10px;top:16.5%;height:15.5%;min-height:92px;z-index:11;
+  display:flex;flex-direction:column;border:1px solid rgba(214,176,108,.3);border-radius:10px;
+  background:linear-gradient(180deg,rgba(26,18,10,.82),rgba(10,7,4,.86));padding:5px 7px 6px}
+.ws-shh{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:9px;color:#a9946e;letter-spacing:.06em;flex:none}
+.ws-shh b{font-family:"Noto Serif KR",serif;color:#ffe2a0;font-size:10px}
+.ws-shh em{font-style:normal;font-size:8px;color:#7f6c4a;letter-spacing:.04em}
+.ws-shelf{flex:1;min-height:0;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding-top:4px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ws-shelf::-webkit-scrollbar{display:none}
+.ws-shelf .ws-empty{display:flex;align-items:center;justify-content:center;width:100%;
+  font-size:9.5px;color:#8b7852;letter-spacing:.05em;text-align:center;line-height:1.5}
+.shcard{flex:none;width:64px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.shcard .th{width:64px;height:52px;border-radius:6px;overflow:hidden;
+  background:radial-gradient(circle at 50% 40%,#1a2230,#0a0d14);border:1px solid rgba(210,172,104,.34);
+  display:flex;align-items:center;justify-content:center}
+.shcard .th img{width:100%;height:100%;object-fit:contain;display:block}
+.shcard b{font-size:9px;color:#e7d3ab;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.shcard span{font-size:8.5px;color:#a98f56;line-height:1.1;white-space:nowrap}
+
+/* 작업대 */
+.ws-deskwrap{position:absolute;left:8px;right:8px;top:50.5%;height:27%;min-height:150px;z-index:11;
+  display:flex;flex-direction:column;padding:0 2px}
+.ws-dh{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:9px;
+  color:#b39a70;letter-spacing:.08em;padding:0 4px 4px;text-shadow:0 1px 2px #000}
+.ws-dh b{font-family:"Noto Serif KR",serif;color:#ffe2a0;font-size:10.5px}
+.ws-dh em{font-style:normal;font-size:8px;color:#8f7a55}
+.ws-slots{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ws-slots.n4{grid-template-columns:repeat(4,1fr);gap:5px}
+.wslot{position:relative;aspect-ratio:1/1;max-height:100%;border-radius:8px;cursor:pointer;
+  border:1px dashed rgba(214,176,108,.4);background:linear-gradient(160deg,rgba(30,21,12,.82),rgba(9,6,4,.88));
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,226,160,.09)}
+.wslot .in{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.wslot .ph{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8b7852}
+.wslot .ph i{font-style:normal;font-size:15px;color:#d9bd82;line-height:1}
+.wslot .ph span{font-size:8px;letter-spacing:.05em}
+.wslot .ph b{font-family:"Noto Serif KR",serif;font-size:8.5px;color:#a89066}
+.wslot img{width:100%;height:100%;object-fit:contain;display:block}
+.wslot .tag{position:absolute;left:0;right:0;bottom:0;padding:2px 0 3px;text-align:center;
+  font-size:8px;letter-spacing:.04em;color:#f0dcb2;background:linear-gradient(180deg,rgba(8,6,3,0),rgba(8,6,3,.9) 46%)}
+.wslot .tag b{font-family:"Noto Serif KR",serif;font-size:8.5px;color:#ffd98d}
+.wslot.busy{border-style:solid;border-color:rgba(201,164,98,.55)}
+.wslot.busy img{opacity:.72;filter:saturate(.8)}
+.wslot.lock{cursor:default;border-color:rgba(140,120,86,.26);background:linear-gradient(160deg,rgba(18,13,9,.7),rgba(7,5,3,.8))}
+.wslot.lock .ph i{font-size:13px;color:#6d5c40}
+.wslot.lock .ph span{color:#6d5c40;font-size:7.5px}
+.wslot.done{border:1px solid #ffd98d;
+  box-shadow:0 0 0 1px rgba(255,217,141,.4),0 0 14px rgba(255,203,110,.6),0 0 30px rgba(255,190,90,.32),inset 0 0 16px rgba(255,205,120,.22);
+  animation:wsGlow 1.9s ease-in-out infinite}
+.wslot.done .tag{color:#fff1cd}
+.wslot.done .tag b{color:#ffe9b0}
+@keyframes wsGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(255,217,141,.34),0 0 10px rgba(255,203,110,.42),inset 0 0 12px rgba(255,205,120,.16)}
+  50%{box-shadow:0 0 0 1px rgba(255,235,190,.62),0 0 20px rgba(255,203,110,.78),0 0 38px rgba(255,190,90,.42),inset 0 0 20px rgba(255,205,120,.3)}
+}
+.wslot .prog{position:absolute;left:5px;right:5px;bottom:12px;height:2px;border-radius:2px;background:rgba(255,226,160,.16);overflow:hidden}
+.wslot .prog i{display:block;height:100%;background:linear-gradient(90deg,#7d6229,#e2bd6f)}
+
+/* 하단 */
+.ws-foot{position:absolute;left:10px;right:10px;bottom:10px;z-index:12;display:flex;gap:8px}
+.wbtn{flex:1;border:1px solid rgba(214,176,108,.42);border-radius:10px;cursor:pointer;
+  background:linear-gradient(160deg,rgba(34,24,14,.9),rgba(11,8,5,.92));color:#f0e2c3;
+  font-family:"Noto Serif KR",serif;font-size:12px;font-weight:700;letter-spacing:.03em;
+  padding:9px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  box-shadow:0 5px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,226,160,.14)}
+.wbtn span{font-size:8.5px;font-weight:400;color:#a89066;letter-spacing:.04em}
+.wbtn:active{transform:scale(.985)}
+.wbtn.gold{border-color:rgba(240,200,124,.85);color:#fff0c8;
+  background:linear-gradient(160deg,rgba(92,64,26,.94),rgba(30,20,10,.95))}
+.wbtn.gold.on{box-shadow:0 0 14px rgba(255,203,110,.45),0 5px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,238,190,.3)}
+
+/* 원석창고 · 감정서 시트 */
+.wsheet{position:fixed;inset:0;z-index:150;background:rgba(4,3,2,.86);display:none;align-items:flex-end;justify-content:center}
+.wsheet.on{display:flex}
+.wsheet .sbx{width:100%;max-width:520px;max-height:88dvh;overflow:auto;border-radius:14px 14px 0 0;
+  border:1px solid rgba(214,176,108,.5);border-bottom:none;
+  background:linear-gradient(180deg,rgba(26,19,12,.99),rgba(12,9,6,.99));
+  padding:12px 14px 16px;box-shadow:0 -8px 30px rgba(0,0,0,.6);animation:wsUp .18s ease-out}
+@keyframes wsUp{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+.wsheet h3{margin:0;font-family:"Noto Serif KR",serif;font-size:14px;color:#ffe2a0;letter-spacing:.02em}
+.wsheet .sub{font-size:9px;color:#9a8760;letter-spacing:.1em;margin-top:2px;text-transform:uppercase}
+.wsheet .close{position:absolute;right:12px;top:10px}
+.stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.stcell{border:1px solid rgba(196,160,96,.34);border-radius:8px;padding:4px;cursor:pointer;
+  background:radial-gradient(circle at 50% 30%,#1b2431,#0a0d13 80%);position:relative}
+.stcell.on{border-color:#ffd98d;box-shadow:0 0 0 1px rgba(255,217,141,.5),0 0 12px rgba(255,203,110,.35)}
+.stcell img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+.stcell .nm{font-size:8.5px;color:#e4d2ac;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.stcell .vl{font-size:8px;color:#a89066;text-align:center;letter-spacing:.02em}
+.wrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10.5px;
+  color:#a9946e;padding:4px 0;border-bottom:1px solid rgba(196,160,96,.14);letter-spacing:.03em}
+.wrow b{font-family:"Noto Serif KR",serif;font-size:11px;color:#f3e6c9;font-weight:600;text-align:right}
+.wrow b.ok{color:#9fd8b9}.wrow b.bad{color:#e88a76}.wrow b.gold{color:#ffd98d}
+.wbig{margin:8px 0 2px;border:1px solid rgba(214,176,108,.4);border-radius:9px;padding:7px 10px;
+  display:flex;align-items:center;justify-content:space-between;background:rgba(255,226,160,.05)}
+.wbig span{font-size:10px;color:#b39a70;letter-spacing:.05em}
+.wbig b{font-family:"Noto Serif KR",serif;font-size:16px;color:#ffd98d}
+.wbtns2{display:flex;gap:8px;margin-top:10px}
+.wb2{flex:1;border:1px solid rgba(214,176,108,.5);border-radius:9px;cursor:pointer;padding:10px 6px;
+  background:linear-gradient(160deg,rgba(36,26,15,.92),rgba(12,9,6,.94));color:#eddcc0;
+  font-family:"Noto Serif KR",serif;font-size:12px;font-weight:700;letter-spacing:.03em}
+.wb2.gold{border-color:rgba(240,200,124,.85);background:linear-gradient(160deg,rgba(94,66,26,.94),rgba(30,20,10,.95));color:#fff0c8}
+.wb2.dis{opacity:.42;pointer-events:none}
+.wprod{margin:8px 0 0;border-radius:9px;overflow:hidden;border:1px solid rgba(214,176,108,.3);
+  background:radial-gradient(circle at 50% 40%,#171f2b,#080b10)}
+.wprod img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+.wlvrow{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid rgba(196,160,96,.14)}
+.wlvrow>b{font-family:"Noto Serif KR",serif;font-size:11px;color:#f3e6c9;width:62px;flex:none}
+.wlvrow span{font-size:9.5px;color:#a9946e;line-height:1.4}
+.wlvrow em{font-style:normal;font-size:8.5px;color:#8b7852;margin-left:auto;flex:none}
+.wlvrow.cur{border-bottom-color:rgba(255,217,141,.4)}
+.wlvrow.cur>b{color:#ffd98d}
+.wtip{font-size:9px;color:#8b7852;line-height:1.6;margin-top:8px}
+
+/* 가공 화면 */
+#v-craft.on{height:calc(100dvh - var(--hdr) - var(--bb) - 6px);margin:0 -15px;padding:0 10px 6px;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;gap:5px}
+.cf-head{display:flex;align-items:center;gap:8px;flex:none;padding-top:6px}
+.cf-back{border:1px solid rgba(220,174,100,.5);border-radius:8px;cursor:pointer;background:rgba(14,10,6,.9);
+  color:#e9d7b4;font-size:10.5px;letter-spacing:.05em;padding:5px 8px}
+.cf-title{font-family:"Noto Serif KR",serif;font-size:13px;color:#ffe2a0;letter-spacing:.04em;flex:1;text-align:center}
+.cf-title span{font-size:9px;color:#9a8760;letter-spacing:.12em;margin-left:4px}
+.cf-fee{flex:none;font-size:9.5px;color:#c8b18a;letter-spacing:.03em;text-align:right}
+.cf-fee b{font-family:"Noto Serif KR",serif;color:#ffd98d;font-size:11px}
+.cf-path{flex:none;display:flex;gap:4px}
+.cf-path .ps{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7.5px;
+  color:#6f5e42;letter-spacing:.02em;text-align:center}
+.cf-path .ps i{width:100%;height:2px;border-radius:1px;background:rgba(255,226,160,.12)}
+.cf-path .ps.done{color:#a98f56}.cf-path .ps.done i{background:linear-gradient(90deg,#8a6a2c,#d3ae63)}
+.cf-path .ps.act{color:#ffd98d}.cf-path .ps.act i{background:linear-gradient(90deg,#c49a45,#ffd98d);box-shadow:0 0 8px rgba(255,205,120,.55)}
+.cf-sw{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px 0}
+.cf-stg{position:relative;width:100%;max-width:430px;aspect-ratio:1/1;max-height:100%;
+  border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#151b24,#06080c 82%);
+  border:1px solid rgba(196,160,96,.32);box-shadow:inset 0 0 30px rgba(0,0,0,.7)}
+.cf-stg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cf-stg canvas#jcFx{pointer-events:none}
+.cf-bdg{position:absolute;left:7px;top:6px;font-size:8px;color:#c7b48e;line-height:1.45;letter-spacing:.02em;
+  background:rgba(6,4,2,.62);border:1px solid rgba(196,160,96,.22);border-radius:6px;padding:3px 6px;pointer-events:none}
+.cf-bdg b{font-family:"Noto Serif KR",serif;color:#ffe2a0;font-size:8.5px}
+.jhnd{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
+  border:1px solid rgba(255,226,160,.8);background:rgba(20,14,8,.8);box-shadow:0 0 8px rgba(0,0,0,.6);touch-action:none}
+.jhnd.scale::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid #ffd98d}
+.jhnd.rot::after{content:"↻";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:#ffd98d;line-height:1}
+.jhbtns{position:absolute;display:flex;gap:3px;margin:-11px 0 0 0;transform:translate(-50%,0)}
+.jhb{border:1px solid rgba(220,178,110,.6);border-radius:6px;background:rgba(12,9,6,.92);color:#f0dcb2;
+  font-size:8.5px;letter-spacing:.03em;padding:3px 6px;cursor:pointer;white-space:nowrap}
+.jhb.ok{border-color:rgba(160,220,180,.7);color:#c9efd8}
+.jhb.del{border-color:rgba(230,140,120,.5);color:#f2b3a4}
+.cf-tpl{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.jtpl{border:1px solid rgba(196,160,96,.36);border-radius:8px;cursor:pointer;padding:5px 2px 4px;
+  background:linear-gradient(160deg,rgba(30,21,12,.9),rgba(10,7,4,.92));color:#e3d1ae;
+  display:flex;flex-direction:column;align-items:center;gap:1px}
+.jtpl b{font-family:"Noto Serif KR",serif;font-size:9.5px;font-weight:700;letter-spacing:.01em}
+.jtpl span{font-size:7.5px;color:#8b7852}
+.jtpl.sel{border-color:#ffd98d;color:#fff0c8;box-shadow:0 0 10px rgba(255,203,110,.36)}
+.jtpl.sel span{color:#c8a061}
+.cf-sel{flex:none;font-size:8.5px;color:#a9946e;line-height:1.5;letter-spacing:.02em;min-height:14px;padding:0 2px}
+.cf-sel b{font-family:"Noto Serif KR",serif;color:#f3e6c9;font-size:9px}
+.cf-sel b.ok{color:#9fd8b9}.cf-sel b.bad{color:#e88a76}
+.cf-cost{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  border:1px solid rgba(196,160,96,.26);border-radius:8px;padding:4px 8px;background:rgba(255,226,160,.04)}
+.cf-cost .l{font-size:8.5px;color:#a9946e;letter-spacing:.02em;line-height:1.4}
+.cf-cost .l i{font-style:normal;color:#8b7852}
+.cf-cost .r{font-family:"Noto Serif KR",serif;font-size:11px;color:#ffd98d;white-space:nowrap}
+.cf-cost .r.bad{color:#e88a76}
+.cf-acts{flex:none;display:flex;gap:7px;padding-top:1px}
+.cbtn{flex:1;border:1px solid rgba(214,176,108,.45);border-radius:9px;cursor:pointer;padding:9px 6px;
+  font-family:"Noto Serif KR",serif;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:#e9d7b4;
+  background:linear-gradient(160deg,rgba(34,24,14,.92),rgba(11,8,5,.94))}
+.cbtn.g{flex:.62}
+.cbtn.p{border-color:rgba(240,200,124,.88);color:#fff0c8;background:linear-gradient(160deg,rgba(94,66,26,.94),rgba(30,20,10,.95))}
+.cbtn.dis{opacity:.45;pointer-events:none}
+.cf-why{flex:none;font-size:8px;color:#e0917f;letter-spacing:.02em;min-height:11px;text-align:center}
+.jtoast{position:fixed;left:50%;top:calc(var(--hdr) + 62px);bottom:auto;transform:translateX(-50%) translateY(6px);
+  z-index:170;max-width:80vw;border:1px solid rgba(220,180,110,.6);border-radius:9px;padding:7px 12px;
+  background:rgba(16,11,7,.95);color:#f6e7c6;font-size:10.5px;letter-spacing:.03em;opacity:0;
+  pointer-events:none;transition:opacity .18s,transform .18s;box-shadow:0 6px 20px rgba(0,0,0,.6);text-align:center}
+.jtoast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* v3.6 미세 조정 */
+.wslot .in img{width:84%;height:84%;object-fit:contain;margin-bottom:13%}
+.wprod img{width:100%;max-width:236px;margin:0 auto;aspect-ratio:1/1;object-fit:contain}
+#wsDeskNote{background:rgba(10,14,12,.72);border:1px solid rgba(214,176,108,.22);
+  border-radius:6px;padding:2px 7px;letter-spacing:.02em}
+
+.ws-slots{align-content:start;align-items:start}
+.wslot{aspect-ratio:1/1}
+
+/* 소장품 분류 탭 */
+.ctabs{display:flex;gap:5px;margin-top:7px}
+.ctab{flex:1;border:1px solid rgba(214,176,108,.32);border-radius:7px;background:rgba(14,10,6,.6);
+  color:#9d8a66;font-family:"Noto Serif KR",serif;font-size:10px;letter-spacing:.06em;padding:5px 0;cursor:pointer}
+.ctab.on{border-color:rgba(240,200,124,.8);color:#ffe9bd;background:linear-gradient(160deg,rgba(74,52,20,.9),rgba(24,16,8,.92))}
+
+/* ===== ver 3.7 보정 ===== */
+.ws-deskwrap{top:52%;height:34%;min-height:170px}
+.ws-shelfwrap{top:16%;height:17%}
+.cbtn{font-size:10.5px;padding:9px 4px}
+.cf-acts{gap:5px}
+.wslot.sel{border-color:rgba(255,217,141,.85);
+  box-shadow:0 0 0 1px rgba(255,217,141,.3) inset,0 0 12px rgba(255,206,120,.22)}
+.wslot.sel .ph i{color:#ffd98d}
+.shcard.sel .th{border-color:#ffd98d;box-shadow:0 0 8px rgba(255,206,120,.3)}
+.rdbtn.off{opacity:.42;filter:saturate(.35)}
+.jtpl.sel{border-color:#ffd98d}
+
+#jcHandles{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .14s}
+#jcHandles.on{opacity:1}
+#jcHandles.on .jhnd,#jcHandles.on .jhbtns{pointer-events:auto}
+/* ===== v3.10 형틀 조작 ===== */
+.cf-stg,.cf-stg canvas,#jcHandles{touch-action:none;overscroll-behavior:contain}
+.jhnd{width:26px;height:26px;margin:-13px 0 0 -13px}
+.jhnd.scale::after{inset:8px}
+.jhnd.rot::after{font-size:14px}
+.jhbtns{margin:-13px 0 0 0}
+
+/* ===== v3.9 스톤 모달 · 한 화면 + 산지/크기 오버레이 ===== */
+#stoneModal{padding:7px}
+.sm{max-height:calc(100dvh - 14px);display:flex;flex-direction:column;overflow:hidden;
+  padding:9px 11px 10px;border-radius:15px}
+.sm-h{margin-bottom:6px;flex:none}
+.sm-slots{flex:none;margin:0 0 6px;gap:5px}
+.smslot{min-height:32px;padding:3px 4px}
+.sm-stage{flex:0 0 auto;height:min(48dvh, calc(100vw - 44px));min-height:118px;aspect-ratio:auto;max-height:none}
+.sm-tag{position:absolute;left:0;right:0;margin:0;text-align:center;border:0;background:none;
+  font-size:10px;letter-spacing:.05em;color:#f6ead0;pointer-events:none;line-height:1.2;
+  font-family:"Noto Serif KR",serif;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 9px rgba(0,0,0,.9)}
+.sm-tag.top{top:5px}
+.sm-tag.bot{bottom:5px}
+.sm-chips{flex:none;margin-top:5px;gap:4px}
+.sm-light{flex:none;margin-top:6px;padding-top:5px}
+.sm-lh{font-size:10.5px}
+.sm-dots{margin-top:3px}
+.sm-dots i{width:16px;height:3px}
+.sm-lhint{font-size:9px;line-height:1.4;margin:3px 0 0}
+.sm-pred{flex:none;margin-top:6px;padding-top:5px}
+.spr-h{margin-bottom:4px;font-size:10px}
+.spr-row{margin-top:3px;gap:4px}
+.spr-row button{padding:5px 4px;font-size:10.5px}
+.spr-note{font-size:8.5px;line-height:1.45;margin:4px 0 0}
+.sm-acts{flex:none;margin-top:6px}
+.sm-acts .btn{padding:10px 0;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -1220,7 +1680,8 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <div class="st-row">
       <div class="st-cap" id="stCap" role="button" title="메인 화면으로" tabindex="0">
         <span class="st-k">자본 · CAPITAL</span>
-        <b id="hCap">—</b>
+        <div class="st-caprow"><b id="hCap">—</b><span class="st-day" id="hDay">DAY 1</span></div>
+        <div class="rankbar" id="rankBar"><span class="rg" id="rankLev">감별 1급</span><i></i><span class="rg2" id="rankTrust">신뢰 50</span><i></i><span id="rankXp">XP 0</span></div>
       </div>
       <div class="st-ico">
         <button class="sic" id="scBgm" aria-label="배경음악" title="배경음악">
@@ -1259,7 +1720,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 2.7</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 3.13</span>
   </div>
 
 
@@ -1285,6 +1746,9 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
       </button>
       <button class="spot s-coll" data-view="coll" data-ax="0.436" data-ay="0.746">
         <span class="sp-t">소장품</span><span class="sp-s">COLLECTION</span>
+      </button>
+      <button class="spot s-ws" data-view="ws" data-ax="0.183" data-ay="0.842">
+        <span class="sp-t">← 공방으로</span><span class="sp-s">WORKSHOP</span>
       </button>
     </div>
   </div>
@@ -1318,6 +1782,60 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 </div>
 
 <!-- ============ SHOP ============ -->
+<section id="v-ws" class="view wsview">
+  <div class="ws-bg"><img src="assets/img/workshop.jpg" alt="공방 工房"></div>
+  <div class="ws-scrim"></div>
+
+  <div class="ws-top">
+    <div class="ws-lvbox" id="wsLvBox">
+      <div class="ws-lvt"><span>공방</span><b id="wsLvName">아마추어</b><em id="wsLvCn">素人</em></div>
+      <div class="ws-lvx"><span id="wsLvBen">슬롯 1 · 가공비 100%</span><b id="wsLvXp">0 / 10 XP</b></div>
+      <div class="ws-lvbar"><i id="wsLvFill"></i></div>
+    </div>
+    <button class="ws-home" id="wsHome">홈<i>→</i></button>
+  </div>
+
+  <div class="ws-shelfwrap">
+    <div class="ws-shh"><b>소장 원석 진열장</b><em>관람 · 판매 전용</em></div>
+    <div class="ws-shelf" id="wsShelf"></div>
+  </div>
+
+  <div class="ws-deskwrap">
+    <div class="ws-dh"><b>작업대</b><em id="wsDeskNote">제작은 날짜가 필요합니다</em></div>
+    <div class="ws-slots" id="wsSlots"></div>
+  </div>
+
+</section>
+
+<section id="v-craft" class="view craftview">
+  <div class="cf-head">
+    <button class="cf-back" id="jcBack">← 공방</button>
+    <div class="cf-title">원석 가공<span>JADE CRAFT</span></div>
+    <div class="cf-fee" id="jcFeeLb">—</div>
+  </div>
+  <div class="cf-path" id="jcPath"></div>
+  <div class="cf-sw">
+    <div class="cf-stg" id="jcStage">
+      <canvas id="jcBase" width="192" height="192"></canvas>
+      <canvas id="jcFx" width="192" height="192"></canvas>
+      <div class="cf-bdg" id="jcBadge"></div>
+      <div id="jcHandles"></div>
+    </div>
+  </div>
+  <div class="cf-tpl" id="jcTbtns"></div>
+  <div class="cf-sel" id="jcSel"></div>
+  <div class="cf-cost"><div class="l" id="jcCostL">형틀 배치 시 예상 가공비가 표시됩니다</div><div class="r" id="jcCostR">—</div></div>
+  <div class="cf-acts">
+    <button class="cbtn g" id="jcPeel">표피 제거</button>
+    <button class="cbtn g" id="jcSwap">교체</button>
+    <button class="cbtn p" id="jcCraft">절단 가공</button>
+  </div>
+  <div class="cf-why" id="jcWhy"></div>
+</section>
+
+<div class="wsheet" id="wsSheet"><div class="sbx" id="wsSheetBox"></div></div>
+<div class="jtoast" id="jcToast"></div>
+
 <section id="v-shop" class="view">
   <div class="shophead" id="shopHead">
     <div class="topRow">
@@ -1331,7 +1849,11 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
     <div class="dayRow">
       <div id="newsBar"></div>
-      <button class="rdbtn" id="btnNextDay">다음날 다시 방문</button>
+    </div>
+    <div class="mkttabs" id="mktTabs">
+      <button data-t="normal" class="on">일반 원석 <b id="mkCntN">9</b></button>
+      <button data-t="blind">블라인드 <b id="mkCntB">9</b></button>
+      <button data-t="auc">더치옥션 <b id="mkCntA">3</b></button>
     </div>
   </div>
   <div id="shopList"></div>
@@ -1359,16 +1881,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 <!-- ============ OPEN ============ -->
 <section id="v-open" class="view">
   <div class="ocard">
-    <div class="oinfo">
-      <div style="min-width:0">
-        <div class="nm" id="oName">—</div>
-        <div class="mt" id="oMeta">—</div>
-      </div>
-      <div style="text-align:right;flex:none">
-        <div class="olab">매입가</div>
-        <div class="oprice" id="oPrice">—</div>
-      </div>
-    </div>
+    <div class="ohead"><b>개창 開窗</b><button class="optbtn home" id="btnOpenHome" style="margin-left:auto">← 홈</button><span id="oHeadNote">개창 전 표피 단서 확인</span></div>
     <div class="chipflow">
       <div class="chips" id="oVarRow"><span class="chip n" id="oVarChip">種 <b>?</b> 아직 미확인 未確認</span></div>
       <div class="chips" id="oSigns"></div>
@@ -1389,6 +1902,10 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
   </div>
   <canvas id="mag" width="512" height="512" style="display:none"></canvas>
 
+  <div class="ogauge">
+    <div class="og-track"><div class="og-green"></div><div class="og-red"></div><i class="og-mark" id="ogMark"></i></div>
+    <div class="og-lb"><span>개창률 <b id="ogTxt">0%</b></span><span>20% 감정가능 · 30%부터 감가</span></div>
+  </div>
   <div class="statsline">
     <span>표면 확인 <b id="sRev">0%</b></span>
     <span>색 노출 <b id="sCol">0%</b></span>
@@ -1436,8 +1953,11 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
       <button class="optbtn home" id="btnCollBack">← 홈</button>
     </div>
   </div>
-  <div class="card tight" style="padding:10px 13px;margin-top:0">
+  <div class="card tight" style="padding:10px 13px 11px;margin-top:0">
     <p class="small" id="collCount">소장 중인 원석입니다. 눌러서 자세히 봅니다.</p>
+    <div class="ctabs" id="collTabs">
+      <button class="ctab on" data-k="prod">작품</button>
+    </div>
   </div>
   <div id="collGrid" class="hgrid"></div>
 </section>
@@ -1552,14 +2072,23 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
       <canvas id="smCv" width="192" height="192"></canvas>
       <canvas id="smGlow" width="192" height="192"></canvas>
       <div class="sm-badge" id="smBadge" style="display:none">테이프 밀봉</div>
+      <div class="sm-tag top" id="smOrigin">—</div>
+      <div class="sm-tag bot" id="smSize">—</div>
     </div>
-    <div class="sm-meta" id="smMeta">—</div>
     <div class="sm-chips" id="smChips"></div>
     <div class="sm-light" id="smLightBox">
       <div class="sm-lh"><b>라이트 투광</b><span id="smLights">3 / 3</span></div>
       <div class="sm-dots" id="smDots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
       <p class="sm-lhint" id="smLightHint">돌 표면을 터치해 빛을 비추면 힌트를 얻습니다. 표피가 두꺼우면 빛이 막힙니다.</p>
       <div class="sm-hints" id="smHints"></div>
+    </div>
+    <div class="sm-pred" id="smPred" style="display:none">
+      <div class="spr-h"><b>개창 전 예측</b><span id="smPredHead">—</span></div>
+      <div class="spr-row" data-k="variety"><span class="spr-l">종</span><button data-v="0">하종</button><button data-v="1">중종</button><button data-v="2">상종</button></div>
+      <div class="spr-row" data-k="color"><span class="spr-l">색</span><button data-v="0">무</button><button data-v="1">유</button></div>
+      <div class="spr-row" data-k="crack"><span class="spr-l">크랙</span><button data-v="0">무</button><button data-v="1">소</button><button data-v="2">중</button><button data-v="3">다</button></div>
+      <p class="spr-note" id="sprHint" style="display:none"></p>
+      <p class="spr-note">선택 사항 · 감정서 발급 시 자동 채점 (종 3 · 색 2 · 크랙 3 XP) · 블라인드는 예측 불가</p>
     </div>
     <div class="sm-acts">
       <button class="btn" id="smBuy">구매</button>
@@ -1578,6 +2107,44 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
   </div>
 </div>
+<!-- 감별사 등급 · 신뢰도 안내 -->
+<div id="rankDlg">
+  <div class="rkwrap">
+    <div class="rk-h"><b>감별사 · 신뢰도</b><button id="rkClose">닫기</button></div>
+    <div class="rk-top">
+      <div class="rk-box"><span>감별사 등급</span><b id="rkGrade">1급</b><i id="rkXp">XP 0</i></div>
+      <div class="rk-box"><span>신뢰도</span><b id="rkTrust">50</b><i id="rkTrustLb">보통</i></div>
+    </div>
+    <div class="rk-sec">등급 올리는 방법</div>
+    <div class="rk-txt">원석 상세에서 개창 전 예측(종·색·크랙)을 고르고 감정서를 발급하면 자동으로 채점됩니다. 정답마다 종 3 · 색 2 · 크랙 3 XP, 하루 최대 12 XP.</div>
+    <div class="rk-sec">등급별 혜택</div>
+    <div id="rkList" class="rk-list"></div>
+    <div class="rk-sec">신뢰도 올리는 방법</div>
+    <div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가를 과하게 부르면 조금 내려갑니다. 가짜 감정서가 적발되면 크게 잃습니다. 신뢰도가 높으면 구매자가 더 비싸게 사갑니다.</div>
+    <div id="rkTrustList" class="rk-list"></div>
+  </div>
+</div>
+
+<!-- 매대 판매 -->
+<div id="stallModal">
+  <div class="stall">
+    <div class="st-h"><b>매대 판매</b><button id="stClose">닫기</button></div>
+    <div class="st-mk">
+      <div class="st-row"><span>평균 시장가</span><b id="stMkt">—</b></div>
+      <div class="st-band" id="stBand">—</div>
+    </div>
+    <div class="st-price">
+      <div class="st-pl"><span>판매 호가</span><b id="stPct">100%</b></div>
+      <input type="range" id="stRange" min="100" max="140" value="100">
+      <div class="st-tip">시세보다 높게만 부를 수 있습니다 · 높일수록 거절 위험이 커집니다</div>
+      <b class="st-ask" id="stAsk">—</b>
+    </div>
+    <label class="st-forge"><input type="checkbox" id="stForge"> 가짜 감정서 제작 · 주장 가치 +18% (적발 시 신뢰도 −15 · 벌금)</label>
+    <div class="st-prob" id="stProb">고객 수용 확률 —</div>
+    <div class="st-acts"><button class="btn" id="stSell">손님 맞이</button></div>
+  </div>
+</div>
+
 <!-- 리딤코드 -->
 <div id="rcDlg">
   <div class="askcard">
@@ -1943,11 +2510,14 @@ function gearState(it){
 }
 function gearStockTxt(it){
   if(it.kind==='batt'){
-    var packs=Math.floor((GEAR.batt||0)/BATT_PACK);
-    return '보유 '+packs+'개 · 잔여 '+(GEAR.batt||0)+'회';
+    var b=GEAR.batt||0, pct=Math.round(Math.min(1,b/BATT_PACK)*100);
+    return '<div class="gbar'+(b<10?' low':'')+'"><i style="width:'+pct+'%"></i></div>'
+      +'<div class="gbl"><span>건전지</span><b>'+b+'회</b></div>';
   }
   if(it.kind==='blade'){
-    return '보유 '+(GEAR.blade||0)+'장 · 장착 '+(GEAR.bladeDur||0)+'/'+BLADE_MAX;
+    var dur=GEAR.bladeDur||0, pct2=Math.round(Math.min(1,dur/BLADE_MAX)*100);
+    return '<div class="gbar'+(dur<=0?' low':'')+'"><i style="width:'+pct2+'%"></i></div>'
+      +'<div class="gbl"><span>톱날</span><b>'+dur+'/'+BLADE_MAX+' · 예비 '+(GEAR.blade||0)+'</b></div>';
   }
   return '';
 }
@@ -1976,8 +2546,8 @@ function openGearModal(id){
     if(it.kind==='batt'||it.kind==='blade'){
       buyLabel = (it.kind==='blade') ? '보유 3장' : '구매';
       if(it.kind==='blade'){ dis='disabled'; }
-      status = (it.kind==='batt') ? ('보유 '+Math.floor((GEAR.batt||0)/BATT_PACK)+'개 · 잔여 '+(GEAR.batt||0)+'회 · 구입 시 +'+BATT_PACK+'회')
-             : ('보유 '+(GEAR.blade||0)+'장 · 장착 '+(GEAR.bladeDur||0)+'/'+BLADE_MAX+' · 구입 시 예비 +1장');
+      status = (it.kind==='batt') ? ('건전지 잔여 '+(GEAR.batt||0)+'회 (구입 시 +'+BATT_PACK+'회)')
+             : ('톱날 장착 '+(GEAR.bladeDur||0)+'/'+BLADE_MAX+' · 예비 '+(GEAR.blade||0)+'장');
     } else { dis='disabled'; buyLabel='보유 중'; status='이미 해금된 단계입니다'; }
   } else if(st.locked){ dis='disabled'; buyLabel='잠김'; status=st.reason; bad=true; }
   else if(price>cap){ dis='disabled'; buyLabel='자본 부족'; status='자본이 '+won(price-cap)+' 부족합니다 (보유 '+won(cap)+')'; bad=true; }
@@ -1999,7 +2569,7 @@ function syncCutGear(){
   var tier=(GEAR.saw>0)?sawTier():SAW_TIERS[0];
   el.className='cutgear'+(GEAR.saw>0?'':' warn');
   el.textContent=(GEAR.saw>0?sawTier().name:'수동 제단기 · 거침')+' · 톱날 '+(GEAR.bladeDur||0)+'/'+BLADE_MAX+(GEAR.blade?(' (예비 '+GEAR.blade+')'):'')+
-    ' · '+(tier.pos?'좌우 이동':'중앙 고정')+' · '+gearLampName()+' · 배터리 '+(GEAR.batt||0);
+    ' · 좌우 자동 '+cutSweepLabel()+' · '+gearLampName()+' · 배터리 '+(GEAR.batt||0);
 }
 
 var TIERS_BY_BAND = [0,0,1,2,2,3,4,4];
@@ -2145,6 +2715,44 @@ function loadCap(){
 }
 function saveCap(){
   try{ localStorage.setItem(CAPKEY, String(Math.round(state.cap))); }catch(e){}
+}
+/* ===== 월드(날짜·시장) 영속화 ===== */
+var WORLDKEY='doseok_world_v1';
+function saveWorld(){
+  try{
+    var pk=function(st){
+      if(!st) return null;
+      return {s:st.seed, c:st._fc?1:0, t:(st._ft==null?null:st._ft), p:st.price};
+    };
+    localStorage.setItem(WORLDKEY, JSON.stringify({
+      day:state.day||1,
+      deals:state.deals||0,
+      news:state.news||[],
+      bought:state.boughtToday||0,
+      pool:(state.pool||[]).map(pk),
+      blind:(state.blindPool||[]).map(pk)
+    }));
+  }catch(e){}
+}
+function loadWorld(){
+  try{
+    var d=JSON.parse(localStorage.getItem(WORLDKEY)||'null');
+    if(!d||!d.day) return false;
+    var mk=function(o,bl){
+      if(!o) return null;
+      var st=null;
+      try{ st=makeStone(!!o.c, o.s, (o.t==null?null:o.t), bl); }catch(e){ st=null; }
+      if(st && o.p) st.price=o.p;
+      return st;
+    };
+    state.day=d.day;
+    if(d.news&&d.news.length) state.news=d.news;
+    if(d.pool&&d.pool.length) state.pool=d.pool.map(function(o){ return mk(o,false); });
+    if(d.blind&&d.blind.length) state.blindPool=d.blind.map(function(o){ return mk(o,true); });
+    state.boughtToday=d.bought||0;
+    if(typeof d.deals==='number' && d.deals>(state.deals||0)) state.deals=d.deals;
+    return true;
+  }catch(e){ return false; }
 }
 var state = {
   cap:loadCap(), deals:0, view:'home', pool:[], stone:null,
@@ -4421,7 +5029,7 @@ function crackFrac(s,st){
   var r=(s.crack||0)/Math.max(1,(st.stats&&st.stats.crackPx)||1);
   return Math.min(1, Math.pow(Math.max(0,r),1.35));
 }
-function evalStone(st, s){
+function evalStone(st, s, revLock){
   var tier = st.tier===undefined?1:st.tier;
   var base = st.baseV || Math.round((st.weight||0)*BASE_PER_G);   /* 기본가 = 중량 × 고정단가 */
   var eTier = TIER_E[tier]||12.1;
@@ -4454,7 +5062,7 @@ function evalStone(st, s){
   var cNorm = 1.0;
   if(colorOn || cRawBase>0 || surfAdd!==0){ cNorm = 1 + cMult/50; }
   var qMul = qFactor(st.rawQ ? st.rawQ.grade : 3);   /* 품질 1~5 → 50~100% */
-  var revFrac = Math.min(1, s.rev/s.total);
+  var revFrac = (revLock!=null) ? revLock : Math.min(1, s.rev/s.total);
 
   /* 색 표시용 */
   var cFrac = cFrac0;
@@ -4497,7 +5105,7 @@ function evalStone(st, s){
   var cottonPen = (st.cotton && st.cotton.good) ? -Math.min(0.16,(st.cotton.area||0)*1.15) : 0;
   /* 불순물 감가도 '보이는 알갱이' 비율에만 비례(안 보이면 감가 없음) */
   var sandVis = Math.min(1, (s.sand||0)/Math.max(1,(st.stats.sandPx||1)));
-  var sandPen = st.sand.mult<1 ? (1-st.sand.mult)*1.16*Math.min(1, sandVis*1.6) : 0;   /* 불순물 감가 20% 약화 */
+  var sandPen = st.sand.mult<1 ? Math.min(0.30,(1-st.sand.mult)*1.16*Math.min(1, sandVis*1.6)) : 0;   /* 불순물 감가 20% 약화 */
 
   /* 표면 명칭 : 표화는 색 배율에 합산했으므로 중복 제외 */
   var surfAdj = 0, surfList = [];
@@ -4678,7 +5286,7 @@ function syncDockH(){
 }
 window.addEventListener('resize', function(){ setTimeout(syncDockH,80); });
 window.addEventListener('orientationchange', function(){ setTimeout(syncDockH,160); });
-var VIEWGO={home:'메인 가는중',shop:'이동중',open:'개창 가는중',report:'감정중',hist:'장부 가는중',coll:'소장품 가는중',gear:'도구 가는중'};
+var VIEWGO={home:'메인 가는중',shop:'이동중',open:'개창 가는중',report:'감정중',hist:'장부 가는중',coll:'소장품 가는중',gear:'도구 가는중',ws:'공방 가는중',craft:'가공 준비중'};
 var pageLoadT=null;
 /* 페이지 전환 로딩 : 최초 부트와 같은 스타일(#busy) · 원석/옥 시장 진입 2초, 나머지 1초 */
 /* ===== 전체화면 토글 (우측상단) ===== */
@@ -4723,7 +5331,7 @@ function show(v){
   var _ov=$('crOverlay'); if(_ov && v!=='cut') _ov.classList.remove('on');
   if(v!=='shop') clearAuctionTimer();
   if(v==='shop'||v==='open'||v==='report') state.lastPlayView=v;
-  ['home','shop','open','report','hist','coll','cut','gear'].forEach(function(k){
+  ['home','shop','open','report','hist','coll','cut','gear','ws','craft'].forEach(function(k){
     var el=$('v-'+k);
     if(el) el.classList.toggle('on', k===v);
   });
@@ -4738,13 +5346,45 @@ function show(v){
 }
 
 /* 스마트폰 한 화면 : 남는 높이에 맞춰 원석을 정사각으로 */
+function shapeBBox(shape){
+  if(!shape||!shape.mask||!shape.w) return null;
+  if(shape._bb) return shape._bb;
+  var w=shape.w, x0=w, x1=-1, y0=w, y1=-1;
+  for(var y=0;y<w;y++){ for(var x=0;x<w;x++){ if(shape.mask[y*w+x]){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } } }
+  if(x1<0) return null;
+  shape._bb={x0:x0,y0:y0,w:x1-x0+1,h:y1-y0+1,sw:w};
+  return shape._bb;
+}
+function alphaBBox(cv){
+  if(!cv||!cv.getContext) return null;
+  var w=cv.width, d=null;
+  try{ d=cv.getContext('2d').getImageData(0,0,w,cv.height).data; }catch(e){ return null; }
+  var x0=w, x1=-1, y0=cv.height, y1=-1, h=cv.height;
+  for(var y=0;y<h;y++){ for(var x=0;x<w;x++){ if(d[(y*w+x)*4+3]>24){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } } }
+  if(x1<0) return null;
+  return {x0:x0,y0:y0,w:x1-x0+1,h:y1-y0+1,sw:w,sh:h};
+}
 function fitStage(){
   var st=$('stage'), cv=$('cv');
   if(!st || !cv) return;
   var w=st.clientWidth-8, h=st.clientHeight-8;
   var side=Math.max(120, Math.min(w, h));
-  cv.style.width=side+'px';
-  cv.style.height=side+'px';
+  if(state.view==='open'){
+    var stn=(typeof G!=='undefined'&&G&&G.stone)?G.stone:null;
+    /* 그림자·잔여 픽셀까지 포함한 실제 스프라이트 범위로 배율 결정 */
+    var bb=(typeof G!=='undefined'&&G&&G.shell)?alphaBBox(G.shell):null;
+    if(!bb && stn&&stn.shape) bb=shapeBBox(stn.shape);
+    if(bb){
+      var sw=bb.sw, sh=bb.sh||bb.sw;
+      var cx=(bb.x0+bb.w/2)/sw, cy=(bb.y0+bb.h/2)/sh;
+      var dx=Math.max(Math.abs(bb.x0/sw-cx),Math.abs((bb.x0+bb.w)/sw-cx));
+      var dy=Math.max(Math.abs(bb.y0/sh-cy),Math.abs((bb.y0+bb.h)/sh-cy));
+      var fit=Math.min((w*0.90)/(2*dx+0.0001),(h*0.90)/(2*dy+0.0001));
+      side=Math.max(Math.min(w,h)*0.9, Math.min(fit, Math.min(w,h)*1.9));
+    }
+  }
+  cv.style.width=Math.round(side)+'px';
+  cv.style.height=Math.round(side)+'px';
   fitFx();
   magSetup();
 }
@@ -4771,7 +5411,7 @@ document.addEventListener('visibilitychange', function(){
   if(document.hidden){ if(bgmEl) bgmEl.pause(); }
   else if(bgmOn){ startBgm(); }
 });
-window.addEventListener('resize', function(){ syncHdr(); fitStage(); });
+window.addEventListener('resize', function(){ syncHdr(); fitStage(); fitWs(); });
 setTimeout(syncHdr,60); setTimeout(syncHdr,320);
 ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){
   document.addEventListener(ev, function(){ setTimeout(function(){ syncHdr(); syncDockH(); fitStage(); },260); });
@@ -4787,6 +5427,9 @@ function updateHud(){
   if(h2) h2.textContent=fmt(Math.round(state.cap||0))+' 원';
   var h3=document.getElementById('hCap3');
   if(h3) h3.textContent=fmt(Math.round(state.cap||0))+' 원';
+  var hd=document.getElementById('hDay');
+  if(hd) hd.textContent='DAY '+Math.max(1,Math.round(state.day||1));
+  try{ syncRankBar(); }catch(e){}
   try{ renderGear(); }catch(e){}
 }
 var toastT=null;
@@ -4802,40 +5445,39 @@ function toast(msg){
 function rollShop(){
   var cap = Math.max(10000, state.cap);
   var bands = [0.012, 0.020, 0.028, 0.038, 0.052, 0.066, 0.080, 0.094];
-  var out=[];
-  for(var b=0;b<8;b++){
-    var st=null, limit=cap*0.94;
-    for(var tryN=0;tryN<40;tryN++){
-      var cand=makeStone(tryN>=14 ? true : false, undefined, TIERS_BY_BAND[b%TIERS_BY_BAND.length]);
-      if(cand.price<=limit){ st=cand; break; }
+  var limit = cap*0.94;
+  /* 일반 원석 9점 */
+  var pool=[];
+  for(var i=0;i<9;i++){
+    var st=null;
+    for(var t=0;t<40;t++){
+      var cand=makeStone(t>=12, undefined, TIERS_BY_BAND[(i+1)%TIERS_BY_BAND.length]);
+      if(cand && cand.price<=limit){ st=cand; break; }
     }
-    if(st) out.push(st);
+    if(!st){
+      st=makeStone(true, undefined, 0);
+      if(st.price>limit) st.price=Math.max(10000, Math.round(limit*0.92/500)*500);
+    }
+    pool.push(st);
   }
-  /* 盲包料 2개 : 무게 외 모든 정보 은닉 */
-  var blinds=[];
-  for(var k=0;k<2;k++){
+  pool.sort(function(a,b){ return a.price-b.price; });
+  state.pool=pool;
+  /* 블라인드 원석 9점 */
+  var bp=[];
+  for(var k=0;k<9;k++){
     var bs=null;
     for(var t2=0;t2<40;t2++){
       var bc=makeStone(false, undefined, undefined, true);
-      if(bc.price<=cap*0.94){ bs=bc; break; }
+      if(bc && bc.price<=limit){ bs=bc; break; }
     }
-    if(bs) blinds.push(bs);
+    if(!bs){
+      bs=makeStone(false, undefined, undefined, true);
+      if(bs.price>limit) bs.price=Math.max(10000, Math.round(limit*0.9/500)*500);
+    }
+    bp.push(bs);
   }
-  out.sort(function(a,b){ return a.price-b.price; });
-  var pool=[], ni=0, bi=0;
-  for(var i=0;i<SHOP_N;i++){
-    if((i===3||i===7) && bi<blinds.length) pool.push(blinds[bi++]);
-    else if(ni<out.length) pool.push(out[ni++]);
-    else if(bi<blinds.length) pool.push(blinds[bi++]);
-  }
-  /* 자본이 작아 10개를 못 채우면 싼 원석으로 채운다 */
-  var guard=0;
-  while(pool.length<SHOP_N && guard++<60){
-    var f=makeStone(true, undefined, 0);
-    if(f.price>cap*0.94) f.price=Math.max(10000, Math.round(cap*0.86/500)*500);
-    pool.push(f);
-  }
-  state.pool=pool;
+  bp.sort(function(a,b){ return a.price-b.price; });
+  state.blindPool=bp;
 }
 
 function renderNewsBar(){
@@ -4902,75 +5544,134 @@ function renderAucSlot(){
   }
   return true;
 }
+function cardHtml(st){
+  var sizeLine=st.blind ? '<div class="msize unknown">사이즈 미상</div>'
+                        : '<div class="msize">'+st.L+'×'+st.Wd+'×'+st.T+'mm</div>';
+  return '<div class="mthumb"><canvas width="86" height="86"></canvas></div>'
+    +sizeLine
+    +'<div class="mweight">'+fmtWeight(st.weight)+'</div>'
+    +'<div class="mprice">'+won(st.price)+'</div>';
+}
+function paintThumb(cv,st){
+  try{
+    var tc=cv.getContext('2d'); tc.imageSmoothingEnabled=false;
+    tc.clearRect(0,0,86,86);
+    var img86 = st.blind
+      ? paintBlind(buildShape(st.seed,86,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,86)
+      : paintShell(buildShape(st.seed,TW,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,TW);
+    tc.drawImage(img86,0,0,img86.width,img86.height,0,0,86,86);
+  }catch(e){}
+}
+function stoneCell(st){
+  var card=document.createElement('div');
+  card.className='mcard'+(st.blind?' blind':'');
+  card.innerHTML=cardHtml(st);
+  card.addEventListener('click',function(){ openStone(st); });
+  paintThumb(card.querySelector('canvas'),st);
+  return card;
+}
+function emptyCell(){
+  var c=document.createElement('div');
+  c.className='mcard empty';
+  c.innerHTML='<div class="mprice" style="font-size:10px;color:#8a7a61;font-weight:400">품절</div>';
+  return c;
+}
+function aucSlotEl(si){
+  var slot=(state.aucSlots||[])[si];
+  var wrap=document.createElement('div');
+  if(!slot || slot.closed){
+    wrap.className='stone auc closed';
+    wrap.innerHTML='<div class="soldtxt">금일 옥션 종료<span>'+AUC_MAX+'/'+AUC_MAX+'회 완료 · 다음날 다시 오세요</span></div>';
+    return wrap;
+  }
+  if(!slot.a){
+    wrap.className='stone auc closed';
+    wrap.innerHTML='<div class="soldtxt">다음 출품 준비 중<span>잠시 후 새 원석이 올라옵니다</span></div>';
+    return wrap;
+  }
+  var a=slot.a, st=a.st;
+  wrap.className='stone auc';
+  wrap.innerHTML=
+    '<div class="thumb"><canvas width="86" height="86"></canvas></div>'+
+    '<div class="sinfo">'+
+      '<div class="srow1"><div class="sname">경매 출품 <em>'+st.chang.name+' '+st.chang.cn+'</em></div>'+
+        '<div class="sprice" id="aucP'+si+'">'+won(a.price)+'</div></div>'+
+      '<div class="smeta">'+st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)+' · '+st.origin.name+'</div>'+
+      '<div class="chips"><span class="chip g">더치옥션</span><span class="chip n">'+Math.min(AUC_MAX,(slot.round||0)+1)+' / '+AUC_MAX+'회</span></div>'+
+      '<div class="aucbtns"><button class="btn" id="aucBuy'+si+'">낙찰받기 · 현재가</button></div>'+
+    '</div>';
+  var cv=wrap.querySelector('canvas');
+  try{
+    var img86=paintShell(buildShape(st.seed,TW,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,TW);
+    var tc=cv.getContext('2d'); tc.imageSmoothingEnabled=false;
+    tc.drawImage(img86,0,0,img86.width,img86.height,0,0,86,86);
+  }catch(e){}
+  wrap.querySelector('#aucBuy'+si).addEventListener('click',function(e){
+    e.stopPropagation(); uiClick(); aucBuy(si);
+  });
+  return wrap;
+}
 function renderShop(){
   updateHud();
-  state.pool.forEach(function(s,i){ if(s) s.idx=i; });
+  (state.pool||[]).forEach(function(s,i){ if(s) s.pIdx=i; });
+  (state.blindPool||[]).forEach(function(s,i){ if(s) s.bIdx=i; });
   var host=$('shopList'); if(!host) return;
   host.innerHTML='';
   renderNewsBar();
   aucDaySync();
-  var slot=document.createElement('div');
-  slot.id='aucSlot'; slot.className='aucslot';
-  host.appendChild(slot);
-  renderAucSlot();
-  if(state.auction && !state.auction.done){ if(!aucTimer) aucTimer=setInterval(aucTick,900); }
-  else { clearAuctionTimer(); }
+  if(!state.aucList) makeAuction();
+  var tab = state.mktTab || 'normal';
+  if($('mktTabs')){
+    $('mktTabs').querySelectorAll('button').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-t')===tab);
+    });
+    if($('mkCntN')) $('mkCntN').textContent=(state.pool||[]).filter(Boolean).length;
+    if($('mkCntB')) $('mkCntB').textContent=(state.blindPool||[]).filter(Boolean).length;
+    if($('mkCntA')) $('mkCntA').textContent=aucLiveCount();
+  }
+  var grid=document.createElement('div');
+  if(tab==='auc'){
+    var nt=document.createElement('div');
+    nt.className='aucnote';
+    nt.textContent='가격이 계속 내려갑니다 · 라이벌이 먼저 잡으면 사라집니다';
+    host.appendChild(nt);
+    grid.className='aucgrid';
+    for(var j=0;j<3;j++) grid.appendChild(aucSlotEl(j));
+  } else {
+    grid.className='mktgrid';
+    var arr=(tab==='blind')?state.blindPool:state.pool;
+    for(var i=0;i<9;i++){
+      var st=arr&&arr[i];
+      grid.appendChild(st?stoneCell(st):emptyCell());
+    }
+  }
+  host.appendChild(grid);
+  if(aucLiveCount() && !aucTimer) aucTimer=setInterval(aucTick,900);
 
-  state.pool.forEach(function(st,idx){
-    if(!st) return;                       /* 품절된 원석은 목록에서 제거 */
-    var row=document.createElement('div');
-    row.className='stone'+(st.blind?' blind':'');
-    var signsHtml = st.blind ? '' : st.signs.map(function(k){
-      var i2=SIGNINFO[k];
-      return '<span class="chip '+i2.kind+'">'+i2.label+' <b>'+i2.cn+'</b></span>';
-    }).join('');
-    var skinChip = st.blind
-      ? '<span class="chip w">테이프 밀봉 · 표피 확인 불가</span>'
-      : '<span class="chip n">표피 <b>'+st.chang.skinKo+'</b> '+st.chang.skinName+'</span>';
-    var nm = st.blind ? '블라인드 원석 <em>盲包料</em>' : (st.chang.name+' <em>'+st.chang.cn+'</em>');
-    var mt = st.blind
-      ? ('무게 '+fmtWeight(st.weight)+' · 산지 미상')
-      : (st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)+' · '+st.origin.name);
-    var note = st.blind ? '테이프로 밀봉되어 표피를 볼 수 없다. 무게만이 단서다.' : st.chang.note;
-    row.innerHTML =
-      '<div class="thumb"><canvas width="86" height="86"></canvas></div>'+
-      '<div class="sinfo">'+
-        '<div class="srow1"><div class="sname">'+nm+'</div>'+
-        '<div class="sprice">'+won(st.price)+'</div></div>'+
-        '<div class="smeta">'+mt+'</div>'+
-        '<div class="chips">'+skinChip+signsHtml+'</div>'+
-        '<div class="snote">'+note+'</div>'+
-      '</div>';
-    row.addEventListener('click',function(){ openStone(st); });
-    host.appendChild(row);
-    try{
-      var thumbCv=row.querySelector('canvas');
-      var tctx=thumbCv.getContext('2d');
-      tctx.imageSmoothingEnabled=false;
-      tctx.clearRect(0,0,86,86);
-      var img86;
-      if(st.blind){ img86=paintBlind(buildShape(st.seed,86,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,86); }
-      else { img86=paintShell(buildShape(st.seed,TW,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd),st,TW); }
-      tctx.drawImage(img86,0,0,img86.width,img86.height,0,0,86,86);
-    }catch(e){ /* 썸네일 실패해도 목록은 유지 */ }
-  });
-  /* 목록 하단 안내 박스 : 품절 현황 */
+  /* 하단 안내 박스 : 남은 원석 + 다음날 다시 방문 */
   var left=poolLeft();
+  var needB=3, gotB=(state.boughtToday||0), canB=(typeof nextDayNeed!=='function'||nextDayNeed()<=0);
   var foot=document.createElement('div');
-  foot.className='stone sold'+(left?'':' allout');
-  foot.innerHTML='<div class="soldtxt">'
-    +(left? ('남은 원석 '+left+'점<span>품절된 원석은 목록에서 제거되었습니다</span>')
-           : '원석이 모두 품절되었습니다<span>다음날 다시 오세요</span>')
-    +'</div>';
+  foot.className='stone foot';
+  foot.innerHTML='<div class="footlf"><b>남은 원석 '+left+'점</b>'
+    +'<span>'+(canB?'품절된 원석은 목록에서 빠집니다':'오늘 구입 '+gotB+' / '+needB+'점 · '+needB+'점 이상 사면 다음날로')+'</span></div>'
+    +'<button class="rdbtn'+(canB?'':' off')+'" id="btnNextDay2"'+(canB?'':' disabled')+'>'
+    +(canB?'다음날 다시 방문':'원석 '+gotB+'/'+needB+'점 구입 필요')+'</button>';
   host.appendChild(foot);
+  var nd=$('btnNextDay2');
+  if(nd) nd.addEventListener('click',function(){ uiClick(); nextDayVisit(); });
 }
 
 function buy(st){
   if(st.price>state.cap){ errSound(); toast('자본이 부족합니다'); return; }
-  state.soldPoolIdx = state.pool.indexOf(st);
-  if(state.soldPoolIdx>=0) state.pool[state.soldPoolIdx]=null;   /* 매입 즉시 목록에서 제거(품절) */
+  var arr = st.blind ? state.blindPool : state.pool;
+  state.soldArr = st.blind ? 'blind' : 'normal';
+  state.soldPoolIdx = arr.indexOf(st);
+  if(state.soldPoolIdx>=0) arr[state.soldPoolIdx]=null;   /* 매입 즉시 목록에서 제거(품절) */
   pickStone();
   state.cap-=st.price;
+  state.boughtToday=(state.boughtToday||0)+1;
+  try{ saveWorld(); }catch(e){}
   state.spent=st.price;
   state.stone=st;
   saveCap();
@@ -4985,11 +5686,9 @@ function openGrind(st){
   sNoise(0.2,0.045,700,0,'bandpass');
   sTone(420,0.26,0.04,'sawtooth',0,760);
   show('open');
-  $('oName').textContent = (st.blind && !st.revealed) ? '블라인드 원석 盲包料' : (st.chang.name+' '+st.chang.cn);
-  $('oMeta').textContent = (st.blind && !st.revealed)
-    ? ('무게 '+fmtWeight(st.weight)+' · 산지 미상 · 표피 미상')
-    : (st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)+' · '+st.origin.name);
-  $('oPrice').textContent = won(st.price);
+  if($('oHeadNote')) $('oHeadNote').textContent = (st.blind && !st.revealed)
+    ? '밀봉 상태 · 문질러 개창하면 정체가 드러납니다'
+    : '개창 전 표피 단서 확인 · 20%부터 감정 가능';
   $('oSigns').innerHTML = (st.blind && !st.revealed)
     ? '<span class="chip w">테이프 밀봉 · 표피 확인 불가</span><span class="chip n">첫 개창에서 정체 공개</span>'
     : ('<span class="chip n">표피 <b>'+st.chang.skinKo+'</b> '+st.chang.skinName+'</span>'+
@@ -5131,8 +5830,6 @@ function unveilBlind(g){
   var st=g.stone; st.revealed=true;
   if(st.blindBase) g.shell=st.blindBase;   /* 봉인 때와 동일한 실루엣 유지 */
   else g.shell = st.shellCv || (HYB ? paintShell(st.shape,st,W) : pixelateMasked(st.shape, paintShell(st.shape,st,W), W, 2));
-  $('oName').textContent = st.chang.name+' '+st.chang.cn;
-  $('oMeta').textContent = st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)+' · '+st.origin.name;
   $('oSigns').innerHTML = '<span class="chip n">표피 <b>'+st.chang.skinKo+'</b> '+st.chang.skinName+'</span>'+
     (st.cotton&&st.cotton.good?'<span class="chip g">설화면 <b>雪花棉</b></span>':'')+
     st.signs.map(function(k){
@@ -5197,6 +5894,30 @@ function redrawStone(){
   var g=G; if(!g) return;
   drawLayers(g.ctx, g.stone, g.rev, g.shell, W, g.shadow, true);
   if(PEEL.on && PEEL.g===g && PEEL.bands) drawTape(g.ctx, PEEL.bands, PEEL.t);
+  if(state.view==='open') scheduleOpenFit();
+}
+var _ofitT=null;
+function scheduleOpenFit(){
+  if(_ofitT) return;
+  _ofitT=setTimeout(function(){ _ofitT=null; try{ fitOpenBySprite(); }catch(e){} }, 40);
+}
+function fitOpenBySprite(){
+  if(state.view!=='open') return;
+  var stg=$('stage'), cv=$('cv');
+  if(!stg||!cv) return;
+  var w=stg.clientWidth-8, h=stg.clientHeight-8;
+  var bb=alphaBBox(cv);
+  if(!bb||!bb.w) return;
+  var cx=cv.width/2, cy=cv.height/2;
+  var dx=Math.max(Math.abs(bb.x0-cx),Math.abs(bb.x0+bb.w-cx))/cv.width;
+  var dy=Math.max(Math.abs(bb.y0-cy),Math.abs(bb.y0+bb.h-cy))/cv.height;
+  if(dx<0.02||dy<0.02) return;
+  var side=Math.min((w*0.90)/(2*dx),(h*0.90)/(2*dy));
+  var base=Math.min(w,h);
+  side=Math.max(base*0.8, Math.min(side, base*2.6));
+  cv.style.width=Math.round(side)+'px';
+  cv.style.height=Math.round(side)+'px';
+  try{ fitFx(); }catch(e){}
 }
 
 /* 하자 발견 안내 */
@@ -5270,6 +5991,17 @@ function statsNow(){
           cottonPxTotal:st.cottonPx};
 }
 
+/* 100% 개창(전개) 기준 통계 : 표피를 다 벗겼을 때 보이는 전부 */
+function statsFull(st){
+  var stt=st.stats||{}, frac={}, spx=stt.surfPx||{};
+  Object.keys(spx).forEach(function(k){ frac[k]=(spx[k]||0)/Math.max(1,stt.total||1); });
+  var seen=(stt.crackStrandPx||[]).slice(0);
+  return {rev:stt.total||W*W, color:stt.colorPx||0, crack:stt.crackPx||0,
+          cotton:stt.cottonPx||0, sand:stt.sandPx||0, surfFrac:frac,
+          crackStrandSeen:seen, crackStrandPx:stt.crackStrandPx||null,
+          total:stt.total||1, colorPxTotal:stt.colorPx||0, crackPxTotal:stt.crackPx||0,
+          cottonPxTotal:stt.cottonPx||0};
+}
 function refreshStats(force){
   if(!G) return;
   var s=statsNow();
@@ -5279,6 +6011,7 @@ function refreshStats(force){
   $('sRev').textContent=pRev+'%';
   $('sCol').textContent=pCol+'%';
   $('sCrk').textContent=pCrk+'%';
+  updateGauge(pRev);
   var v=evalStone(G.stone,s);
   G.live={stat:s,val:v};
   var host=$('oSurf');
@@ -5543,6 +6276,14 @@ function appraise(){
   v.paid=Math.max(1000, Math.round(v.paid/1000)*1000);   /* 1,000원 단위, 최소 1,000원 */
   var pnl=v.paid-st.price;
   var ratio=pnl/st.price;
+  scorePrediction(st);   /* 개창 전 예측 채점 (선택 사항) */
+
+  /* [전개 기준 재감정] 표피를 완전히 벗긴 상태의 값. 색이 드러나면 오르고, 숨은 균열·棉이 드러나면 내린다. */
+  var vFull=null;
+  try{
+    vFull=evalStone(st, statsFull(st), 0.30);   /* 개창률 감가는 걸지 않고, 드러난 색·하자만 반영 */
+    vFull.paid=Math.max(1000, Math.round(vFull.paid/1000)*1000);
+  }catch(e){ vFull=null; }
 
   /* 결과 화면 */
   var rcv=$('rcv'); rcv.width=W; rcv.height=W;
@@ -5569,48 +6310,61 @@ function appraise(){
   (v.colorSurf||[]).forEach(function(cs){ colPartsTxt.push(impT+(cs.sf?cs.sf.name:'')); });
   if(st.color2) colPartsTxt.push(st.color2.name+' '+st.color2.cn);
   var colText = colPartsTxt.length ? colPartsTxt.join(' + ') : '무색';
-  var rows=[];
-  rows.push(['기본가', BASE_PER_G+'원/g × '+fmtWeight(st.weight)+' · '+st.L+'×'+st.Wd+'×'+st.T+'mm', won(v.base)]);
-  rows.push(['종', st.variety.name+' '+st.variety.cn+' · 배율 ×'+st.variety.mult,
-      '×'+st.variety.mult]);
-  rows.push(['품질', st.rawQ.name+' '+st.rawQ.cn+' · 등급 '+st.rawQ.grade+'/5 (1=50% / 5=100%)', '×'+r1(qFactor(st.rawQ.grade))]);
-  if(st.chang) rows.push(['산지', st.chang.name, '']);   /* 산지 이름만 표기(설명 없음) */
   var hasColorRow = (st.color.key!=='none' || (v.colorSurf&&v.colorSurf.length) || (v.cRaw||0)>0);
-  rows.push(['색', colText
+  /* ---- 항목 분류 후 지정 순서: 기본가·산지·종·색·품질·하자·개창률·예측 ---- */
+  var rBase=[], rOrigin=[], rVar=[], rColor=[], rQ=[], rDefect=[], rConf=[], rPred=[];
+  rBase.push(['기본가', BASE_PER_G+'원/g × '+fmtWeight(st.weight)+' · '+st.L+'×'+st.Wd+'×'+st.T+'mm', won(v.base)]);
+  if(st.chang) rOrigin.push(['산지', st.chang.name, '']);
+  rVar.push(['종', st.variety.name+' '+st.variety.cn+' · 배율 ×'+st.variety.mult, '×'+st.variety.mult]);
+  /* 색 : 본색·색상 요소·중첩·설화면을 한 행으로 통합 */
+  var colItems=[colText
       +' · 농도 '+concPct2+'% · 노출 '+Math.round(Math.max(v.cFrac,v.surfVis||0)*100)+'%'
-      +(st.color.key==='none' && (v.colorSurf||[]).length ? ' (내부 색상 요소)' : (v.cFrac<0.01?' (색 아직 미노출)':'')),
-      hasColorRow ? '×'+r1(v.colorPart) : '—']);
-  /* 색상 요소(표화·쇄금·금사녹·수묵) : 하자가 아니라 '색' 그룹에 표기 */
+      +(st.color.key==='none' && (v.colorSurf||[]).length ? ' · 내부 색상 요소' : (v.cFrac<0.01?' · 색 미노출':''))];
+  var colMul=v.colorPart||1;
   v.surfList.forEach(function(it){
     if(it.part!=='surf' && it.part!=='color') return;
     if(it.frac<0.02) return;
-    rows.push([it.sf.name + (it.sf.cn?(' '+it.sf.cn):''),
-      '색상 요소 · '+(it.cname?it.cname+' 계열 · ':'')+'확인 '+Math.round(it.frac*100)+'%',
-      (it.applied>=1?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%']);
+    colItems.push(it.sf.name+(it.sf.cn?(' '+it.sf.cn):'')+' '+(it.applied>=1?'+':'−')+Math.round(Math.abs(it.applied-1)*100)+'%');
+    colMul*=it.applied;
   });
   if(v.synBonus>0){
-    rows.push(['상승 중첩 보너스', '색·표면 '+v.upN+'종 중첩',
-        '+'+Math.round(v.synBonus*100)+'%']);
+    colItems.push('상승 중첩 '+v.upN+'종 +'+Math.round(v.synBonus*100)+'%');
+    colMul*=(1+v.synBonus);
   }
-  if(v.crackPen>0){
-    rows.push(['크랙', '발견 '+(v.crackStrands||0)+'가닥'
-        +' · 노출 '+Math.round(s.crack/Math.max(1,st.stats.crackPx)*100)+'%',
-        '-'+Math.round(v.crackPen*100)+'%']);
+  if(v.cottonPen<0){
+    colItems.push('설화면 +'+Math.round(-v.cottonPen*100)+'%');
+    colMul*=(1-v.cottonPen);
   }
-  if(v.sandPen>0) rows.push(['불순물', '있음', '-'+Math.round(v.sandPen*100)+'%']);
-  if(v.cottonPen<0) rows.push(['설화면','무나 특유의 눈꽃 면 · 입체 미학 가산',
-      '+'+Math.round(-v.cottonPen*100)+'%']);
-  if(st.fake) rows.push(['표피 진위','구운 표피 가짜 의심 · 표피만 옥처럼 보인다','가치 급락']);
+  rColor.push(['색', colItems.join(' + '), (Math.abs(colMul-1)>0.005?('×'+r1(colMul)):'—')]);
+  rQ.push(['품질', st.rawQ.name+' '+st.rawQ.cn+' · 등급 '+st.rawQ.grade+'/5 (1=50% / 5=100%)', '×'+r1(qFactor(st.rawQ.grade))]);
+  /* 하자 : 크랙·불순물·표피 하자를 하나의 행으로 통합 (무 / 크랙 3가닥 −40% + 불순물 −20%) */
+  var hazItems=[], hazMul=1;
+  function hazPush(txt,pen){
+    if(pen===undefined){ hazItems.push(txt); return; }
+    if(pen<=0.005){ hazItems.push(txt); return; }
+    hazItems.push(txt+' −'+Math.round(pen*100)+'%');
+    hazMul*=Math.max(0,1-pen);
+  }
+  if(st.fake) hazItems.push('표피 진위 · 가짜 의심(가치 급락)');
+  if(v.crackPen>0) hazPush('크랙 '+(v.crackStrands||0)+'가닥', v.crackPen);
+  if(v.sandPen>0) hazPush('불순물', v.sandPen);
+  if(v.skinPen>0) hazPush('표피 하자 '+(st.skinDef?st.skinDef.name:'')+'('+Math.round(v.conf*100)+'%)', v.skinPen);
   v.signList.forEach(function(it){
-    rows.push([it.label, it.note, (it.v>0?'+':'-')+Math.round(Math.abs(it.v)*100)+'%']);
+    if(it.v<0) hazPush(it.label, -it.v);
+    else if(it.v>0) hazItems.push(it.label+' +'+Math.round(it.v*100)+'%');
   });
-  if(v.skinPen>0){
-    rows.push(['표피 하자', (st.skinDef?st.skinDef.name:'')+' · 개창 '+Math.round(v.conf*100)+'%',
-        '-'+Math.round(v.skinPen*100)+'%']);
+  var hazPct=(hazItems.length && hazMul<0.999) ? ('−'+Math.round((1-hazMul)*100)+'%') : '—';
+  rDefect.push(['하자', hazItems.length?hazItems.join(' + '):'무', hazPct]);
+  rConf.push(['개창률', Math.round(v.conf*100)+'%', '']);
+  if(st.predRes){
+    var pr=st.predRes;
+    rPred.push(['예측 현황', pr.line, (pr.gain?'+':'')+pr.gain+'XP']);
   }
-  rows.push(['개창률', Math.round(v.conf*100)+'%', '']);   /* 개창률 수치만 */
+  var rows = rBase.concat(rOrigin, rVar, rColor, rQ, rDefect);
+  rows = rows.concat(rConf, rPred);
   var html='<tr><th>항목</th><th>판정</th><th>배율</th></tr>';
   rows.forEach(function(r){
+    if(r[0]==='__SEC__'){ html+='<tr class="rsec"><td colspan="3">'+r[1]+'</td></tr>'; return; }
     html+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
   });
   html+='<tr class="tot"><td>감정가</td><td>기본가 × 種 × 색(농도·노출) × 품질 − 하자</td><td>'+won(v.paid)+'</td></tr>';
@@ -5641,6 +6395,7 @@ function appraise(){
     hazTxt:hazText(st), sizeTxt:st.L+'×'+st.Wd+'×'+st.T+'mm · '+st.weight+'g',
     seed:st.seed, tier:st.tier, blind:st.blind?1:0, revFrac:Math.min(1,G.revN/Math.max(1,st.stats.total)),
     originKey:st.chang.key, colorKey:st.color.key,
+    valueFull:(vFull?vFull.paid:v.paid),
     stone:st, shell:G.shell, rev:new Uint8Array(G.rev), shadow:G.shadow
   });
   state.pendingIdx=DEX.length-1;
@@ -5654,15 +6409,32 @@ function appraise(){
 /* =========================================================
    11. 판매 / 소장 · 상점 진행
    ========================================================= */
+/* 파산 · 자본 초기화 페널티 : 자본 리셋을 '돈 벌기'로 악용하지 못하게 등급을 깎는다 */
+function resetCapPenalty(){
+  var parts=[];
+  try{
+    if(WS.xp>0){ WS.xp=Math.floor(WS.xp*0.6); wsSave(); parts.push('공방 XP −40%'); }
+  }catch(e){}
+  try{
+    if(APPR.xp>0){ APPR.xp=Math.floor(APPR.xp*0.6); parts.push('감별 XP −40%'); }
+    APPR.trust=Math.max(0,(APPR.trust||50)-6);
+    APPR.xpToday=0;
+    apprSave(); parts.push('신뢰 −6');
+  }catch(e){}
+  try{ wsRender(); }catch(e){}
+  try{ updateHud(); }catch(e){}
+  return parts.length?parts.join(' · '):'페널티 없음';
+}
 function bankruptGo(){
   if(COLL.length){
     renderColl(); show('coll');
     setTimeout(function(){ toast('자본 1만원 미만 · 소장 원석을 팔아 자본을 회복하세요'); },70);
     return;
   }
+  var pen=resetCapPenalty();
   state.cap=BASE_CAP; saveCap(); updateHud();
   show('home');
-  setTimeout(function(){ toast('파산 · 자본 1억원으로 다시 시작합니다'); },70);
+  setTimeout(function(){ toast('파산 · 자본 '+won(BASE_CAP)+'으로 재시작 · '+pen); },70);
 }
 function afterDeal(){
   state.stone=null; G=null; state.pendingIdx=-1;
@@ -5670,15 +6442,18 @@ function afterDeal(){
   try{ if(window.CUT){ CUT.rec=null; CUT.done=false; CUT.st=null; CUT.i=-1; } }catch(e){}
   if(state.cap<10000){ bankruptGo(); return; }
   var idx=state.soldPoolIdx;
+  var arr=(state.soldArr==='blind')?state.blindPool:state.pool;
   /* 자동 리필 없음 : 진열대는 다음날 다시 방문(또는 전체 소진)까지 비어 있는다 */
-  if(idx>=0 && idx<state.pool.length) state.pool[idx]=null;
-  state.soldPoolIdx=-1;
+  if(idx>=0 && arr && idx<arr.length) arr[idx]=null;
+  state.soldPoolIdx=-1; state.soldArr=null;
+  try{ saveWorld(); }catch(e){}
   renderShop(); show('shop');
   setTimeout(afterSellRefresh, 400);
 }
 function poolLeft(){
-  var n=0;
-  for(var i=0;i<(state.pool||[]).length;i++){ if(state.pool[i]) n++; }
+  var n=0, i;
+  for(i=0;i<(state.pool||[]).length;i++){ if(state.pool[i]) n++; }
+  for(i=0;i<(state.blindPool||[]).length;i++){ if(state.blindPool[i]) n++; }
   return n;
 }
 function afterSellRefresh(){
@@ -5708,13 +6483,24 @@ function settleKeep(){
 }
 function keepToColl(rec){
   saveDEX();
+  /* 전개(표피 제거) 후 모습 : 지금 메모리에 있는 실제 원석 지오메트리로 미리 만든다(형상 불일치 원천 차단) */
+  var imgPeel='';
+  try{
+    if(rec.stone){
+      var pv=document.createElement('canvas'); pv.width=W; pv.height=W;
+      var fullRev=new Uint8Array(W*W); fullRev.fill(1);   /* 전개 = 표피 없는 전면 노출 */
+      drawLayers(pv.getContext('2d'), rec.stone, fullRev, null, W, rec.shadow, true);
+      imgPeel=pv.toDataURL('image/png');
+    }
+  }catch(e){ imgPeel=''; }
   COLL.push({
     n:rec.n, name:rec.name, cn:rec.cn, value:rec.value, price:rec.price, pnl:rec.pnl,
     verdict:rec.verdict, act:'소장', img:rec.img, vg:rec.vg, t:rec.t, colorTxt:rec.colorTxt,
     hazTxt:rec.hazTxt, sizeTxt:rec.sizeTxt, savedAt:Date.now(),
     seed:rec.seed||0, tier:rec.tier, blind:rec.blind?1:0, revFrac:rec.revFrac||0,
     colorKey:rec.colorKey||'', originKey:rec.originKey||'', crackIdx:rec.crackIdx, cov:rec.cov||0,
-    cutDone:rec.cutDone?1:0, cutNote:rec.cutNote||'', sectNote:rec.sectNote||''
+    cutDone:rec.cutDone?1:0, cutNote:rec.cutNote||'', sectNote:rec.sectNote||'',
+    imgPeel:imgPeel, valueFull:(rec.valueFull||rec.value||0)
   });
   saveCOLL();
   keepSound();
@@ -5931,82 +6717,129 @@ function advanceDay(payCost, label){
   state.cap-=cost; saveCap();
   state.day=(state.day||1)+1;
   state.news=rollNews();
-  state.pool=[]; state.soldPoolIdx=-1;
+  state.pool=[]; state.blindPool=[]; state.aucList=null; state.soldPoolIdx=-1; state.soldArr=null; state.boughtToday=0;
   makeAuction();
   try{ rollShop(); }catch(e){}
   updateHud(); renderShop();
+  try{ wsDayPass(); }catch(e){}
+  try{ saveWorld(); }catch(e){}
   if(cost) coinSound();
   toast((label||('DAY '+state.day))+(cost?(' · 교통비 -'+won(cost)):' · 무료 입고'));
   return true;
 }
+function nextDayNeed(){
+  var needB=3, gotB=(state.boughtToday||0);
+  if(gotB>=needB) return 0;
+  var any=false, cheapest=Infinity;
+  for(var i0=0;i0<(state.pool||[]).length;i0++){
+    var x0=state.pool[i0];
+    if(x0){ any=true; if(x0.price<cheapest) cheapest=x0.price; }
+  }
+  if(!any) return 0;
+  if(state.cap<cheapest) return 0;
+  return needB-gotB;
+}
 function nextDayVisit(){
+  var lack=nextDayNeed();
+  if(lack>0){
+    errSound();
+    toast('다음날로 넘어가려면 원석을 3점 이상 구입해야 합니다 ('+(state.boughtToday||0)+'/3 · '+lack+'점 더)');
+    return;
+  }
   askDialog('다음날 다시 방문',
     '교통비 '+won(DAY_COST)+' 지출\n원석 구성과 시세 뉴스가 새로 갱신됩니다',
     function(){ advanceDay(true); });
 }
 
-/* ============ 더치옥션 : 하루 1점, 가격이 내려가고 라이벌이 먼저 낙찰 ============ */
+/* ============ 더치옥션 : 3칸 × 칸당 3회, 원래 박스 형태 ============ */
 var aucTimer=null;
-var AUC_MAX=3;                      /* 하루 3회 연속 시행 */
+var AUC_MAX=3;
 function clearAuctionTimer(){ if(aucTimer){ clearInterval(aucTimer); aucTimer=null; } }
 function aucDaySync(){
-  if(state.aucDay!==state.day){ state.aucDay=state.day; state.aucRound=0; state.auction=null; }
+  if(state.aucDay!==state.day){ state.aucDay=state.day; state.aucSlots=null; state.auction=null; }
 }
-function aucDoneOne(){
-  state.aucRound=Math.min(AUC_MAX,(state.aucRound||0)+1);
-  if((state.aucRound||0)>=AUC_MAX){ state.auction=null; clearAuctionTimer(); return false; }
-  state.auction=null; clearAuctionTimer();
-  setTimeout(function(){
-    if(!state.auction) makeAuction();
-    try{ if(!renderAucSlot()) renderShop(); }catch(e){}
-    if(state.auction && !state.auction.done && !aucTimer) aucTimer=setInterval(aucTick,900);
-  },1400);
-  return true;
+function aucLiveCount(){
+  var n=0;
+  (state.aucSlots||[]).forEach(function(sl){ if(sl&&!sl.closed&&sl.a&&!sl.a.done) n++; });
+  return n;
+}
+function makeAuctionFor(slot){
+  var st=null;
+  for(var t=0;t<30;t++){
+    var cand=makeStone(false, undefined, 4);
+    if(cand){ st=cand; break; }
+  }
+  if(!st) return;
+  st.auct=true;
+  var base=Math.round((st.baseV||st.price)/1000)*1000;
+  var start=Math.round(base*3.0/1000)*1000;
+  slot.a={st:st, base:base, start:start,
+    floor:Math.round(base*1.8/1000)*1000, price:start,
+    t0:Date.now(), dur:42000,
+    rivalAt:16000+Math.random()*22000, done:false};
 }
 function makeAuction(){
   aucDaySync();
-  clearAuctionTimer();
-  state.auction=null;
-  if((state.aucRound||0)>=AUC_MAX) return;     /* 금일 3회 종료 */
-  try{
-    var st=makeStone(false, undefined, 4);
-    if(!st) return;
-    st.auct=true;
-    var base=Math.round((st.baseV||st.price)/1000)*1000;   /* 그람×단가 = 1배 시세 */
-    state.auction={st:st, base:base,
-      start:Math.round(base*3.0/1000)*1000,
-      floor:Math.round(base*1.8/1000)*1000,
-      price:Math.round(base*3.0/1000)*1000,
-      t0:Date.now(), dur:42000,
-      rivalAt:16000+Math.random()*22000, done:false};
-  }catch(e){ state.auction=null; }
+  if(!state.aucSlots){
+    state.aucSlots=[
+      {round:0,a:null,closed:false},
+      {round:0,a:null,closed:false},
+      {round:0,a:null,closed:false}
+    ];
+  }
+  state.aucSlots.forEach(function(sl){
+    if(!sl.closed && (!sl.a||sl.a.done)) makeAuctionFor(sl);
+  });
 }
 function aucTick(){
-  var a=state.auction; if(!a||a.done) return;
-  var el=Date.now()-a.t0;
-  if(el>=a.rivalAt){
-    a.done=true; clearAuctionTimer();
-    toast('라이벌이 먼저 낙찰했습니다 · 이 원석은 놓쳤습니다');
-    aucDoneOne();
-    try{ if(!renderAucSlot()) renderShop(); }catch(e){}
+  var any=false;
+  (state.aucSlots||[]).forEach(function(sl,si){
+    if(sl.closed||!sl.a||sl.a.done) return;
+    var a=sl.a, el=Date.now()-a.t0;
+    if(el>=a.rivalAt){
+      a.done=true;
+      toast('라이벌이 먼저 낙찰했습니다 · '+a.st.chang.name+'을 놓쳤습니다');
+      aucDoneOne(si);
+      return;
+    }
+    any=true;
+    var k=Math.min(1, el/a.dur);
+    a.price=Math.round((a.start+(a.floor-a.start)*k)/1000)*1000;
+    var pe=$('aucP'+si);
+    if(pe) pe.textContent=won(a.price);
+  });
+  if(!any) clearAuctionTimer();
+}
+function aucDoneOne(si){
+  var slot=(state.aucSlots||[])[si];
+  if(!slot) return;
+  slot.round=Math.min(AUC_MAX,(slot.round||0)+1);
+  slot.a=null;
+  if(slot.round>=AUC_MAX){
+    slot.closed=true;
+    renderShop();
     return;
   }
-  var k=Math.min(1, el/a.dur);
-  var p=Math.round((a.start+(a.floor-a.start)*k)/1000)*1000;
-  a.price=p;
-  var pe=$('aucPrice');
-  if(pe) pe.textContent=won(p);
+  setTimeout(function(){
+    var s2=(state.aucSlots||[])[si];
+    if(!s2||s2.closed) return;
+    makeAuctionFor(s2);
+    renderShop();
+    if(aucLiveCount()&&!aucTimer) aucTimer=setInterval(aucTick,900);
+  },1400);
 }
-function aucBuy(){
-  var a=state.auction; if(!a||a.done) return;
+function aucBuy(si){
+  var slot=(state.aucSlots||[])[si];
+  if(!slot||!slot.a||slot.a.done) return;
+  var a=slot.a;
   if(a.price>state.cap){ errSound(); toast('자본이 부족합니다 · 현재가 '+won(a.price)); return; }
   var st=a.st, price=a.price;
-  a.done=true; clearAuctionTimer();
-  state.soldPoolIdx=-1;
+  a.done=true;
+  state.soldPoolIdx=-1; state.soldArr=null;
   state.cap-=price; saveCap(); updateHud();
   state.spent=price;
   state.stone=st;
-  aucDoneOne();
+  aucDoneOne(si);
   openGrind(st);
   toast('낙찰 · '+won(price));
 }
@@ -6025,7 +6858,7 @@ function saveDEX(){
         verdict:r.verdict,act:r.act||'판매',img:r.img||'',vg:r.vg||'',t:r.t||'',colorTxt:r.colorTxt||'',
         hazTxt:r.hazTxt||'',sizeTxt:r.sizeTxt||'',
         seed:r.seed||0,tier:(r.tier===undefined?1:r.tier),blind:r.blind?1:0,revFrac:r.revFrac||0,
-        cutDone:r.cutDone?1:0,cutNote:r.cutNote||'',sectNote:r.sectNote||'',
+        cutDone:r.cutDone?1:0,cutNote:r.cutNote||'',sectNote:r.sectNote||'',valueFull:r.valueFull||0,
         originKey:r.originKey||'',colorKey:r.colorKey||'',crackIdx:(r.crackIdx==null?-1:r.crackIdx),cov:r.cov||0};
     });
     localStorage.setItem(DEXKEY, JSON.stringify(arr));
@@ -6046,7 +6879,7 @@ function saveCOLL(){
         verdict:r.verdict,img:r.img||'',vg:r.vg||'',t:r.t||'',colorTxt:r.colorTxt||'',
         hazTxt:r.hazTxt||'',sizeTxt:r.sizeTxt||'',savedAt:r.savedAt||0,
         seed:r.seed||0,tier:(r.tier===undefined?1:r.tier),blind:r.blind?1:0,revFrac:r.revFrac||0,
-        cutDone:r.cutDone?1:0,cutNote:r.cutNote||'',sectNote:r.sectNote||'',
+        cutDone:r.cutDone?1:0,cutNote:r.cutNote||'',sectNote:r.sectNote||'',imgPeel:r.imgPeel||'',valueFull:r.valueFull||0,
         originKey:r.originKey||'',colorKey:r.colorKey||'',crackIdx:(r.crackIdx==null?-1:r.crackIdx),cov:r.cov||0};
     });
     localStorage.setItem(COLLKEY, JSON.stringify(arr));
@@ -6111,19 +6944,23 @@ function renderHist(){
 }
 function renderColl(){
   var g=$('collGrid'); if(!g) return;
-  if($('collN')) $('collN').textContent=COLL.length;
-  if($('collN2')) $('collN2').textContent=COLL.length;
-  $('collCount').textContent = COLL.length
-    ? '소장 중인 원석 '+COLL.length+'개 · 눌러서 상세 보기'
-    : '아직 소장한 원석이 없습니다. 감정서 화면에서 「소장하기」를 누르면 이곳에 보관됩니다.';
+  var prN=0;
+  for(var i0=0;i0<COLL.length;i0++){ if(COLL[i0] && COLL[i0].kind==='prod') prN++; }
+  if($('collN')) $('collN').textContent=prN;
+  if($('collN2')) $('collN2').textContent=prN;
+  var list=[];
+  for(var i=COLL.length-1;i>=0;i--){
+    if(COLL[i] && COLL[i].kind==='prod') list.push(i);
+  }
+  $('collCount').textContent = prN
+    ? ('완성 작품 '+prN+'점 · 원석은 공방 「소장함」에서 관리합니다')
+    : '아직 완성 작품이 없습니다 · 완성품은 이곳에, 원석은 공방 「소장함」에 보관됩니다';
   g.innerHTML='';
-  if(!COLL.length){
-    g.innerHTML='<div class="histempty" style="grid-column:1/-1">소장품이 비어 있습니다.<br>감정이 끝난 원석을 소장하면 이곳에 남습니다.</div>';
+  if(!list.length){
+    g.innerHTML='<div class="histempty" style="grid-column:1/-1">완성 작품이 없습니다.<br>공방에서 원석을 가공해 완성하면 이곳에 보관됩니다.</div>';
     return;
   }
-  for(var i=COLL.length-1;i>=0;i--){
-    (function(idx){ g.appendChild(tile(COLL[idx], function(){ openDetail('coll',idx); })); })(i);
-  }
+  list.forEach(function(idx){ g.appendChild(tile(COLL[idx], function(){ openDetail('coll',idx); })); });
 }
 function openDetail(kind, i){
   uiClick();
@@ -6146,23 +6983,23 @@ function openDetail(kind, i){
     '</div>'+
     '<div class="hm-btns">'+
       (kind==='coll'?'<button class="btn" id="btnSellOne">감정가로 판매</button>':'')+
-      (kind==='coll' && rec.seed && !rec.cutDone ? '<button class="btn" id="btnCutOne">커팅 切割</button>' : '')+
+      (kind==='coll' && rec.kind!=='prod' && rec.seed && !rec.cutDone ? '<button class="btn" id="btnCutOne">커팅 切割</button>' : '')+
       '<button class="btn danger" id="btnDelOne">삭제</button>'+
       '<button class="btn ghost" id="btnCloseOne">닫기</button></div>';
   $('hModal').classList.add('on');
   if(kind==='coll' && $('btnSellOne')){
     $('btnSellOne').addEventListener('click',function(){
       var val=sellValueOf(rec), nb=newsBonus(rec);
-      if(!confirm('이 원석을 '+won(val)+'에 팔까요?'+(nb?('  (시세 프리미엄 '+Math.round(nb*100)+'%)'):''))) return;
-      state.cap+=val; saveCap(); updateHud();
-      COLL.splice(i,1); saveCOLL();
-      var d=DEX.length-1;
-      for(var q=DEX.length-1;q>=0;q--){ if((DEX[q].n||0)===(rec.n||0)){ DEX[q].act='판매'; break; } }
-      saveDEX();
-      $('hModal').classList.remove('on');
-      renderColl();
-      coinSound();
-      toast('소장 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
+      askDialog('감정가로 판매', '이 원석을 '+won(val)+'에 팔까요?'+(nb?(' · 시세 프리미엄 '+Math.round(nb*100)+'%'):''), function(){
+        state.cap+=val; saveCap(); updateHud();
+        COLL.splice(i,1); saveCOLL();
+        for(var q=DEX.length-1;q>=0;q--){ if((DEX[q].n||0)===(rec.n||0)){ DEX[q].act='판매'; break; } }
+        saveDEX();
+        $('hModal').classList.remove('on');
+        renderColl();
+        coinSound();
+        toast('소장 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
+      });
     });
   }
   if(kind==='coll' && $('btnCutOne')){
@@ -6171,12 +7008,13 @@ function openDetail(kind, i){
     });
   }
   $('btnDelOne').addEventListener('click',function(){
-    if(!confirm('이 원석을 삭제할까요?')) return;
-    if(kind==='coll'){ COLL.splice(i,1); saveCOLL(); }
-    else { DEX.splice(i,1); saveDEX(); if(state.pendingIdx>i) state.pendingIdx--; }
-    $('hModal').classList.remove('on');
-    delSound();
-    if(kind==='coll') renderColl(); else renderHist();
+    askDialog('삭제 확인','이 기록을 삭제할까요?',function(){
+      if(kind==='coll'){ COLL.splice(i,1); saveCOLL(); }
+      else { DEX.splice(i,1); saveDEX(); if(state.pendingIdx>i) state.pendingIdx--; }
+      $('hModal').classList.remove('on');
+      delSound();
+      if(kind==='coll') renderColl(); else renderHist();
+    });
   });
   $('btnCloseOne').addEventListener('click',function(){ $('hModal').classList.remove('on'); });
 }
@@ -6307,11 +7145,1736 @@ $('btnKindClose').addEventListener('click',kClose);
 $('kModal').addEventListener('click',function(e){ if(e.target===$('kModal')) kClose(); });
 function openHist(){ renderHist(); show('hist'); }
 function openColl(){ renderColl(); show('coll'); }
-$('btnHist').addEventListener('click',function(){ uiClick(); openHist(); });
-var bHome2=document.getElementById('btnShopHome');
-if(bHome2) bHome2.addEventListener('click',function(){ uiClick(); show('home'); });
-$('btnColl').addEventListener('click',function(){ uiClick(); openColl(); });
-$('btnColl2').addEventListener('click',function(){ uiClick(); openColl(); });
+/* =========================================================
+   ver 3.7 — 공방 : 진열장 · 작업대(1~4슬롯) · 원석창고 · 공방 레벨
+   ========================================================= */
+var WSKEY='doseok_ws_v1';
+var collTab='prod';
+function wsClamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function wsHex(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
+function wsRGB(c){ if(typeof c==='string') return wsHex(c); if(c&&c.length>=3) return [c[0],c[1],c[2]]; return [110,150,120]; }
+
+var WLVS=[
+  {k:'ama',n:'아마추어',cn:'素人',xp:0, slots:1,fee:1.00,cut:0,bn:'슬롯 1 · 가공비 100%'},
+  {k:'pro',n:'프로',    cn:'能手',xp:12,slots:2,fee:.95, cut:0,bn:'슬롯 2 · 가공비 95%'},
+  {k:'mas',n:'명인',    cn:'名人',xp:36,slots:3,fee:.90, cut:1,bn:'슬롯 3 · 가공비 90% · 제작 −1일'},
+  {k:'art',n:'장인',    cn:'匠人',xp:84,slots:4,fee:.84, cut:1,bn:'슬롯 4 · 가공비 84% · 제작 −1일'}
+];
+var WPROD_DAY={cab:1,wushi:1,pingan:1,bangle:1};
+var WPROD_XP={cab:2,wushi:3,pingan:4,bangle:5};
+var WS={xp:0,slots:[null,null,null,null],sel:null};
+var wsSrc=null;   /* 가공 중인 원석 레퍼런스(완료 시 소모) */
+
+function wsLoad(){
+  WS={xp:0,slots:[null,null,null,null],sel:null};
+  try{
+    var d=JSON.parse(localStorage.getItem(WSKEY)||'null');
+    if(d&&typeof d==='object'){
+      if(typeof d.xp==='number') WS.xp=d.xp;
+      if(Object.prototype.toString.call(d.slots)==='[object Array]'){
+        for(var i=0;i<4;i++) WS.slots[i]=d.slots[i]||null;
+      }
+    }
+  }catch(e){}
+}
+function wsSave(){
+  try{ localStorage.setItem(WSKEY, JSON.stringify({xp:WS.xp,slots:WS.slots})); }catch(e){}
+}
+function wsLvIdx(){
+  var i=0;
+  for(var k=0;k<WLVS.length;k++){ if(WS.xp>=WLVS[k].xp) i=k; }
+  return i;
+}
+function wsLv(){ return WLVS[wsLvIdx()]; }
+function wsSlotCap(){ return wsLv().slots; }
+function wsBusyN(){
+  var n=0;
+  for(var i=0;i<WS.slots.length;i++) if(WS.slots[i]) n++;
+  return n;
+}
+function wsFreeN(){ return Math.max(0,wsSlotCap()-wsBusyN()); }
+function wsFirstFree(){
+  var cap=wsSlotCap();
+  for(var i=0;i<Math.min(cap,WS.slots.length);i++) if(!WS.slots[i]) return i;
+  return -1;
+}
+/* JC 훅 */
+function WSCAP(){ return Math.round(state.cap||0); }
+function WSPAY(v){
+  v=Math.round(v||0);
+  if(v<=0) return true;
+  if(WSCAP()<v) return false;
+  state.cap-=v; saveCap(); updateHud(); return true;
+}
+
+/* ---------- 렌더 ---------- */
+function wsRender(){
+  var li=wsLvIdx(), L=WLVS[li], nx=WLVS[li+1];
+  if($('wsLvName')) $('wsLvName').textContent=L.n;
+  if($('wsLvCn')) $('wsLvCn').textContent=L.cn;
+  if($('wsLvBen')) $('wsLvBen').textContent=L.bn;
+  if($('wsLvXp')) $('wsLvXp').textContent = nx ? (WS.xp+' / '+nx.xp+' XP') : (WS.xp+' XP · 최고 등급');
+  if($('wsLvFill')){
+    var pct = nx ? wsClamp((WS.xp-L.xp)/Math.max(1,nx.xp-L.xp)*100,0,100) : 100;
+    $('wsLvFill').style.width=pct.toFixed(0)+'%';
+  }
+  wsShelfRender();
+  wsSlotsRender();
+  if($('wsDeskNote')){
+    var done=0,busy=0;
+    for(var i=0;i<wsSlotCap();i++){
+      var sl=WS.slots[i];
+      if(sl){ if(state.day>=sl.fd) done++; else busy++; }
+    }
+    var s=wsSelRec();
+    $('wsDeskNote').textContent = s
+      ? ('선택 · '+(s.vg||s.name||'원석')+' → 빈 슬롯 탭')
+      : ('완성 '+done+' · 제작중 '+busy+' · 빈 슬롯 '+wsFreeN());
+  }
+}
+
+function wsStoneList(){
+  var arr=[];
+  for(var i=0;i<COLL.length;i++){
+    var r=COLL[i];
+    if(!r || r.kind==='prod' || r.crafted) continue;   /* 완성 작품 · 소모 원석 제외 */
+    arr.push({i:i, rec:r});
+  }
+  return arr;
+}
+function wsShelfRender(){
+  var g=$('wsShelf'); if(!g) return;
+  var list=wsStoneList();
+  g.innerHTML='';
+  if(!list.length){
+    g.innerHTML='<div class="ws-empty">소장 원석이 없습니다 · 감정서에서 「소장」한 원석이 여기 진열됩니다</div>';
+    return;
+  }
+  list.slice().reverse().forEach(function(o){
+    var rec=o.rec, d=document.createElement('div');
+    d.className='shcard'+(wsIsSel(rec)?' sel':'');
+    d.innerHTML='<div class="th"><img src="'+(rec.img||'')+'" alt=""></div>'+
+      '<b>'+(rec.vg||rec.name||'원석')+'</b>'+
+      '<span>'+won(rec.value)+'</span>';
+    d.addEventListener('click',function(){ wsObserve(o.i); });
+    g.appendChild(d);
+  });
+}
+function wsSlotsRender(){
+  var g=$('wsSlots'); if(!g) return;
+  var cap=wsSlotCap();
+  g.className='ws-slots'+(cap>3?' n4':'');
+  g.innerHTML='';
+  var total=Math.max(3,cap);
+  for(var i=0;i<total;i++){
+    var d=document.createElement('div');
+    var sl=WS.slots[i];
+    if(i>=cap){
+      d.className='wslot lock';
+      d.innerHTML='<div class="in"><div class="ph"><i>🔒</i><b>'+WLVS[i].n+'</b><span>'+WLVS[i].xp+' XP</span></div></div>';
+      (function(idx){ d.addEventListener('click',function(){
+        uiClick(); toast((WLVS[idx].n)+' 등급에서 슬롯이 해금됩니다 (XP '+WLVS[idx].xp+')');
+      }); })(i);
+      g.appendChild(d); continue;
+    }
+    if(!sl){
+      var sel=wsSelRec();
+      d.className='wslot'+(sel?' sel':'');
+      d.innerHTML='<div class="in"><div class="ph"><i>＋</i><span>'+(sel?'가공 시작':'원석 선택')+'</span><b>'+(sel?'빈 슬롯':'비어 있음')+'</b></div></div>';
+      (function(){ d.addEventListener('click',function(){
+        uiClick();
+        if(wsSelRec()) wsGoCraft();
+        else wsOpenStore();
+      }); })();
+      g.appendChild(d); continue;
+    }
+    var ready = state.day>=sl.fd;
+    if(ready){
+      d.className='wslot done';
+      d.innerHTML='<div class="in"><img src="'+((sl.prod&&sl.prod.img)||'')+'" alt="">'+
+        '<div class="tag"><b>완성</b></div></div>';
+      (function(idx){ d.addEventListener('click',function(){ uiClick(); wsCert(idx); }); })(i);
+    }else{
+      var left=Math.max(1,sl.fd-state.day), pr=Math.min(100,Math.round((sl.days-left)/Math.max(1,sl.days)*100));
+      d.className='wslot busy';
+      d.innerHTML='<div class="in"><img src="'+((sl.rec&&sl.rec.img)||'')+'" alt="">'+
+        '<div class="prog"><i style="width:'+pr+'%"></i></div>'+
+        '<div class="tag">가공중 <b>D-'+left+'</b></div></div>';
+      (function(idx){ d.addEventListener('click',function(){ uiClick(); wsProgress(idx); }); })(i);
+    }
+    g.appendChild(d);
+  }
+}
+
+/* ---------- 시트 공통 ---------- */
+function wsSheetOpen(html){
+  var b=$('wsSheetBox'); if(!b) return;
+  b.innerHTML='<button class="optbtn close" id="wsSheetX">닫기</button>'+html;
+  $('wsSheet').classList.add('on');
+  var x=$('wsSheetX'); if(x) x.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
+}
+function wsSheetClose(){ var el=$('wsSheet'); if(el) el.classList.remove('on'); }
+
+/* ---------- 레벨 안내 ---------- */
+function wsOpenLv(){
+  uiClick();
+  var li=wsLvIdx(), nx=WLVS[li+1], h='';
+  h+='<h3>공방 등급</h3><div class="sub">WORKSHOP LEVEL</div>';
+  h+='<div class="wbig"><span>현재 XP</span><b>'+WS.xp+' XP</b></div>';
+  WLVS.forEach(function(L,i){
+    h+='<div class="wlvrow'+(i===li?' cur':'')+'"><b>'+L.n+' '+L.cn+'</b><span>'+L.bn+
+       (i<li?' · 달성':(i===li?' · 현재':' · XP '+L.xp))+'</span></div>';
+  });
+  h+='<div class="wtip">· 작품을 완성하면 XP가 오릅니다 (케보션 +2 · 무사패 +3 · 평안구 +4 · 뱅글 +5).<br>'+
+     '· 등급이 오르면 슬롯이 늘고 가공비가 할인되며, 명인부터 제작 기간이 1일 줄어듭니다.<br>'+
+     '· 형틀은 종류별로 하나씩, 슬롯 수만큼만 배치할 수 있습니다.<br>'+
+     '· 원석은 가공 중 잠기므로 진열장에서 판매할 수 없습니다(이중 판매 차단).</div>';
+  if(nx) h+='<div class="wtip">다음 등급까지 <b style="color:#ffd98d">'+(nx.xp-WS.xp)+' XP</b></div>';
+  wsSheetOpen(h);
+}
+
+/* ---------- 원석창고 ---------- */
+function wsOpenStore(){
+  uiClick();
+  var list=wsStoneList();
+  if(!list.length){
+    wsSheetOpen('<h3>공방 소장함</h3><div class="sub">RAW STONE STORAGE</div>'+
+      '<div class="wtip">보관 중인 원석이 없습니다.<br>원석 시장에서 사서 개창·감정한 뒤 「소장」하면 이곳 공방 소장함에 쌓입니다.</div>');
+    return;
+  }
+  var h='<h3>공방 소장함</h3><div class="sub">RAW STONE STORAGE · 원석 '+list.length+'점</div>';
+  h+='<div class="stgrid">';
+  list.slice().reverse().forEach(function(o){
+    var rec=o.rec, sel=wsIsSel(rec);
+    h+='<div class="stcell'+(sel?' on':'')+'" data-n="'+(rec.n||0)+'" data-t="'+(rec.savedAt||0)+'">'+
+       '<img src="'+(rec.img||'')+'" alt="">'+
+       '<div class="nm">'+(rec.vg||rec.name||'원석')+'</div>'+
+       '<div class="vl">'+won(rec.value)+'</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="wbtns2"><button class="wb2" id="wsStClose">닫기</button>'+
+     '<button class="wb2 gold" id="wsStGo">이 원석 가공하기</button></div>';
+  wsSheetOpen(h);
+  var cells=$('wsSheetBox').querySelectorAll('.stcell');
+  for(var c=0;c<cells.length;c++){
+    (function(el){
+      el.addEventListener('click',function(){
+        uiClick();
+        WS.sel={n:parseInt(el.getAttribute('data-n')||'0',10), t:parseFloat(el.getAttribute('data-t')||'0')};
+        wsSave(); wsRender(); wsOpenStore();
+      });
+    })(cells[c]);
+  }
+  var g=$('wsStGo'); if(g) g.addEventListener('click',function(){ uiClick(); if(wsSelRec()) wsGoCraft(); else toast('원석을 먼저 고르세요'); });
+  var c2=$('wsStClose'); if(c2) c2.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
+}
+function wsFindSel(){
+  if(!WS.sel) return -1;
+  for(var i=0;i<COLL.length;i++){
+    var r=COLL[i];
+    if(r && r.kind!=='prod' && (r.n||0)===WS.sel.n && (r.savedAt||0)===WS.sel.t) return i;
+  }
+  return -1;
+}
+function wsIsSel(rec){ return !!(WS.sel && (rec.n||0)===WS.sel.n && (rec.savedAt||0)===WS.sel.t); }
+function wsSelRec(){ var i=wsFindSel(); return i>=0?COLL[i]:null; }
+
+/* ---------- 관람 / 판매 ---------- */
+function wsObserve(i){
+  uiClick();
+  var rec=COLL[i]; if(!rec) return;
+  var val=sellValueOf(rec), nb=newsBonus(rec);
+  var h='<h3>'+(rec.name||'원석')+' '+(rec.cn||'')+'</h3><div class="sub">OBSERVATION · 觀覽</div>';
+  h+='<div class="wprod"><img src="'+(rec.img||'')+'" alt=""></div>';
+  h+='<div class="wrow"><span>種 種水</span><b>'+(rec.vg||'—')+'</b></div>';
+  h+='<div class="wrow"><span>색 色</span><b>'+(rec.colorTxt||'—')+'</b></div>';
+  h+='<div class="wrow"><span>하자 瑕疵</span><b>'+(rec.hazTxt||'—')+'</b></div>';
+  h+='<div class="wrow"><span>크기 · 무게</span><b>'+(rec.sizeTxt||'—')+'</b></div>';
+  h+='<div class="wrow"><span>감정가</span><b class="gold">'+won(rec.value)+'</b></div>';
+  if(nb) h+='<div class="wrow"><span>시세 적용</span><b class="ok">'+won(val)+' (+'+Math.round(nb*100)+'%)</b></div>';
+  h+='<div class="wbtns2"><button class="wb2" id="wsObsX">닫기</button>'+
+     '<button class="wb2 gold" id="wsObsS">감정가로 판매</button></div>';
+  wsSheetOpen(h);
+  var x=$('wsObsX'); if(x) x.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
+  var s=$('wsObsS'); if(s) s.addEventListener('click',function(){
+    uiClick(); wsSheetClose();
+    askDialog('감정가로 판매','이 원석을 '+won(val)+'에 팔까요?',function(){
+      state.cap+=val; saveCap(); updateHud();
+      COLL.splice(i,1); saveCOLL(); renderColl();
+      for(var q=DEX.length-1;q>=0;q--){ if((DEX[q].n||0)===(rec.n||0)){ DEX[q].act='판매'; break; } }
+      saveDEX();
+      if(wsIsSel(rec)) WS.sel=null;
+      wsSave(); wsRender();
+      coinSound(); toast('소장 원석 판매 · +'+won(val));
+    });
+  });
+}
+
+/* ---------- 표피 완전 제거 (전개) ---------- */
+/* 전개 = 표피를 완전히 벗긴 상태. 감정가는 이미 種·색·품질 기준값이므로
+   개창률 역수(1/rf)로 불려 올리지 않는다(가격 폭등 방지). */
+function wsPeel(rec){
+  /* [전개 재감정] 표피를 완전히 벗기면 '100% 개창 기준'으로 다시 매긴다.
+     감정 시점(부분 개창)과 값이 달라질 수 있다 — 색 발견은 상승, 숨은 균열·棉 노출은 하락. */
+  var before=Math.max(1000, Math.round((rec.value||0)/1000)*1000);
+  var full=(rec.valueFull!=null && rec.valueFull>0) ? rec.valueFull : before;
+  full=Math.max(1000, Math.round(full/1000)*1000);
+  rec.value=full; rec.revFrac=1; rec.peeled=1;
+  var img=(rec.imgPeel||wsPeelImg(rec));
+  if(img) rec.img=img;
+  for(var q=DEX.length-1;q>=0;q--){
+    if((DEX[q].n||0)===(rec.n||0)){ DEX[q].value=full; DEX[q].revFrac=1; if(img) DEX[q].img=img; break; }
+  }
+  saveCOLL(); saveDEX(); renderColl(); wsRender();
+  if(full!==before){
+    var dp=Math.round(Math.abs(full-before)/Math.max(1000,before)*100);
+    toast('전개 재감정 · '+won(before)+' → '+won(full)+' ('+(full>before?'+':'−')+dp+'%)');
+  }else{
+    toast('전개 재감정 · '+won(full));
+  }
+  return {value:full, img:img};
+}
+/* 전개된 원석의 옥육 스프라이트 생성(표피 제거 후 모습) */
+function wsPeelImg(rec){
+  /* [형상 불일치 수정] 표피를 벗겨도 원석 실루엣은 그대로여야 한다.
+     · 1순위 : 원석 보관 시점에 실제 지오메트리(stone)로 만들어 둔 imgPeel
+     · 2순위 : seed·tier·품종·색이 모두 일치하는 후보 생성(불일치하면 기존 이미지 유지) */
+  try{
+    var cands=[], seed=(rec.seed||1), blind=rec.blind?true:false;
+    var vgName=String(rec.vg||'').split(' ')[0];
+    for(var pass=0;pass<2;pass++){
+      var st;
+      try{ st=makeStone(pass===1, seed, rec.tier, blind); }catch(e){ st=null; }
+      if(!st||!st.jade) continue;
+      if(vgName && String(st.variety.name)!==vgName) continue;
+      if(rec.colorKey && st.color && st.color.key!==rec.colorKey) continue;
+      cands.push(st);
+    }
+    /* sizeTxt(예 51×35×29mm · 170.82g)로 지오메트리 동일성 판정 */
+    var m=/([\d.]+)×([\d.]+)×([\d.]+)mm/.exec(rec.sizeTxt||'');
+    var g=/([\d.]+)g/.exec(rec.sizeTxt||'');
+    var best=null, bestD=1e9;
+    for(var q=0;q<cands.length;q++){
+      var c0=cands[q], d=0;
+      if(m){
+        d+=Math.abs(c0.L-parseFloat(m[1]))+Math.abs(c0.Wd-parseFloat(m[2]))+Math.abs(c0.T-parseFloat(m[3]));
+      }
+      if(g) d+=Math.abs(c0.weight-parseFloat(g[1]))*0.4;
+      if(d<bestD){ bestD=d; best=c0; }
+    }
+    if(!best) return '';
+    if(m && bestD>4.0) return '';            /* 다른 원석 형태 → 기존 이미지 유지 */
+    var cv=document.createElement('canvas'); cv.width=W; cv.height=W;
+    var c=cv.getContext('2d');
+    c.clearRect(0,0,W,W);
+    c.drawImage(best.jade,0,0);              /* 옥면만 : 표피 레이어 제외 */
+    return cv.toDataURL('image/png');
+  }catch(e){ return ''; }
+}
+
+/* ---------- 가공 시작 ---------- */
+function wsGoCraft(){
+  var i=wsFindSel();
+  if(i<0){ toast('공방 소장함에서 원석을 고르세요'); wsOpenStore(); return; }
+  var free=wsFreeN();
+  if(free<1){ toast('작업대 빈 슬롯이 없습니다 · 완성 후 다시'); return; }
+  var rec=COLL[i];
+  if(rec.kind==='prod'){ toast('완성 작품은 재가공할 수 없습니다'); return; }
+  if(rec.crafted){ toast('이미 가공된 원석입니다 · 다른 원석을 고르세요'); return; }
+  wsSrc=rec;
+  var start=function(cv){
+    var cfg={rec:rec, fee:wsLv().fee, slots:free, stone:jcStoneCfg(rec,cv),
+      canPeel:(rec.revFrac==null?1:(rec.revFrac<1&&!rec.peeled)),
+      onPeel:function(){ return wsPeel(rec); }};
+    wsSheetClose(); show('craft');
+    if(window.JC) JC.open(cfg,wsCraftDone);
+  };
+  if(rec.img){
+    var im=new Image();
+    im.onload=function(){ try{ start(wsImgCv(im)); }catch(e){ start(null); } };
+    im.onerror=function(){ start(null); };
+    im.src=rec.img;
+  }else start(null);
+}
+function wsImgCv(im){
+  var cv=document.createElement('canvas');
+  cv.width=Math.max(1,im.naturalWidth||im.width);
+  cv.height=Math.max(1,im.naturalHeight||im.height);
+  cv.getContext('2d').drawImage(im,0,0);
+  return cv;
+}
+function jcStoneCfg(rec, imgCv){
+  var vgName=String(rec.vg||'').split(' ')[0];
+  var v=null;
+  for(var i=0;i<VARS.length;i++){ if(VARS[i].name===vgName){ v=VARS[i]; break; } }
+  if(!v) v=VARS[1]||VARS[0];
+  var col={key:'none',name:'무색',cn:'無色',mult:0,stops:['#4a5a52','#6d8078','#9fb0a6','#dfe9e2']};
+  if(rec.colorKey && COLBYKEY[rec.colorKey]) col=COLBYKEY[rec.colorKey];
+  var m=/([\d.]+)\s*(?:mm)?\s*[×x]\s*([\d.]+)/.exec(rec.sizeTxt||'');
+  var wmm=m?parseFloat(m[1]):40;
+  return {
+    seed:(rec.seed||rec.n||7),
+    imgCv:imgCv||null,
+    value:(rec.value||0),
+    variety:{name:v.name,cn:v.cn,mult:v.mult,mat:v.mat.map(wsRGB)},
+    color:{key:col.key,name:col.name,cn:col.cn,mult:col.mult,
+           stops:(col.key==='none'?['#3a4a44','#5d6f66','#8ea49a','#dbe6df']:col.stops).map(wsRGB)},
+    grade:(rec.tier||1)+1,
+    crackTier:(rec.crackIdx==null||rec.crackIdx<0?0:Math.min(4,rec.crackIdx+1)),
+    wmm:wmm,
+    cov:(rec.cov==null?.6:rec.cov)
+  };
+}
+function wsCraftDone(prods){
+  prods=prods||[];
+  var rec=wsSrc; wsSrc=null;
+  var i=rec?COLL.indexOf(rec):-1;
+  if(i>=0){ rec.crafted=1; COLL.splice(i,1); saveCOLL(); renderColl(); }
+  if(WS.sel) WS.sel=null;
+  var cut=wsLv().cut;
+  prods.forEach(function(p){
+    var slot=wsFirstFree();
+    if(slot<0) return;
+    var d=Math.max(1,(WPROD_DAY[p.type]||p.days||2)-cut);
+    WS.slots[slot]={rec:{n:(rec&&rec.n)||p.srcNo, vg:(rec&&rec.vg)||'', img:(rec&&rec.img)||p.srcImg,
+      colorTxt:(rec&&rec.colorTxt)||p.colorTxt, value:(rec&&rec.value)||0, seed:(rec&&rec.seed)||0,
+      originKey:(rec&&rec.originKey)||'', price:(rec&&rec.price)||0, revFrac:(rec&&rec.revFrac)||1,
+      peeled:(rec&&rec.peeled)||0, sizeTxt:(rec&&rec.sizeTxt)||'', hazTxt:(rec&&rec.hazTxt)||''},
+      days:d, fd:state.day+d, prod:p};
+  });
+  wsSave(); wsRender(); show('ws');
+  var nm=prods.length?(WPROD_DAY[prods[0].type]||2):0;
+  setTimeout(function(){ toast(nm?('제작 시작 · '+nm+'일 후 완성'):'제작 시작'); },80);
+}
+
+/* ---------- 슬롯 상세 ---------- */
+var WSEMI_N=4;
+function wsSemiVal(sl){
+  var v=((sl&&sl.prod&&sl.prod.value)||0)/WSEMI_N;
+  return Math.max(1000, Math.round(v/1000)*1000);
+}
+function wsScrap(i){
+  var sl=WS.slots[i];
+  if(!sl||!sl.prod) return;
+  var v=wsSemiVal(sl);
+  askDialog('반제품으로 판매',
+    '가공을 중단하고 반제품으로 넘깁니다. 예상 판매가 '+won(sl.prod.value)+'의 1/'+WSEMI_N+' → '+won(v)+' 정산 (슬롯이 비워집니다).',
+    function(){
+      state.cap=(state.cap||0)+v; saveCap(); updateHud();
+      WS.slots[i]=null; wsSave();
+      try{ saveWorld(); }catch(e){}
+      wsSheetClose(); wsRender();
+      try{ renderShop(); }catch(e){}
+      keepSound();
+      toast('반제품 판매 · '+won(v)+' 정산');
+    });
+}
+function wsProgress(i){
+  var sl=WS.slots[i]; if(!sl) return;
+  var left=Math.max(1,sl.fd-state.day);
+  var semi=wsSemiVal(sl), full=(sl.prod&&sl.prod.value)||0;
+  wsSheetOpen('<h3>가공 중</h3><div class="sub">IN PROGRESS</div>'+
+    '<div class="wprod"><img src="'+((sl.rec&&sl.rec.img)||'')+'" alt=""></div>'+
+    '<div class="wrow"><span>원석</span><b>'+((sl.rec&&sl.rec.vg)||'—')+'</b></div>'+
+    '<div class="wrow"><span>형틀</span><b>'+(sl.prod?sl.prod.name+' '+sl.prod.cn:'—')+'</b></div>'+
+    '<div class="wrow"><span>시작</span><b>DAY '+Math.round(sl.fd-sl.days)+'</b></div>'+
+    '<div class="wrow"><span>완성</span><b class="gold">DAY '+sl.fd+' · D-'+left+'</b></div>'+
+    '<div class="wrow"><span>예상 판매가</span><b>'+won(full)+'</b></div>'+
+    '<div class="wrow"><span>반제품 정산 (1/'+WSEMI_N+')</span><b class="gold">'+won(semi)+'</b></div>'+
+    '<div class="wtip">완성까지 기다리면 예상가 전액을 받습니다. 도중에 그만두면 「반제품으로 판매」로 예상가의 1/'+WSEMI_N+'을 정산하고 슬롯을 비울 수 있습니다.</div>'+
+    '<div class="wbtns2"><button class="wb2" id="wsPrScrap">반제품으로 판매</button>'+
+    '<button class="wb2" id="wsPrX">닫기</button></div>');
+  var x=$('wsPrX'); if(x) x.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
+  var sc=$('wsPrScrap');
+  if(sc) sc.addEventListener('click',function(){ uiClick(); wsScrap(i); });
+}
+
+/* ---------- 완성 감정서 ---------- */
+function wsOriginTxt(k){
+  for(var i=0;i<ORIGINS.length;i++){ if(ORIGINS[i].key===k) return ORIGINS[i].name+' '+ORIGINS[i].cn; }
+  return (ORIGINS[0]&&(ORIGINS[0].name+' '+ORIGINS[0].cn))||'미얀마';
+}
+function wsCert(i){
+  var sl=WS.slots[i]; if(!sl||!sl.prod) return;
+  var p=sl.prod, src=sl.rec||{};
+  var h='<h3>'+(p.name||'작품')+' '+(p.cn||'')+'</h3><div class="sub">PRODUCT CERTIFICATE · 신규 발행</div>';
+  h+='<div class="wprod"><img src="'+(p.img||'')+'" alt=""></div>';
+  h+='<div class="wrow"><span>감정번호</span><b>'+(p.certNo||'—')+'</b></div>';
+  h+='<div class="wrow"><span>산지 產地</span><b>'+wsOriginTxt(src.originKey||p.originKey)+'</b></div>';
+  h+='<div class="wrow"><span>치수 · 중량</span><b>'+(p.dimW+'×'+p.dimH+'mm · '+p.weight+'g')+'</b></div>';
+  h+='<div class="wrow"><span>種 승계</span><b>'+(p.vg||'—')+'</b></div>';
+  h+='<div class="wrow"><span>색 승계</span><b>'+(p.colorTxt||'—')+' · 사용면 '+p.colAvg+'%</b></div>';
+  h+='<div class="wrow"><span>원석 대비</span><b>면적 '+p.areaPct+'% 사용</b></div>';
+  h+='<div class="wrow"><span>재료값 기준</span><b>'+won(p.material||0)+' × '+((p.marginPct||1).toFixed(2))+'</b></div>';
+  h+='<div class="wrow"><span>가공비 반영</span><b>재단·연마 '+won(p.feeIn||0)+' 포함</b></div>';
+  h+='<div class="wrow"><span>하자 瑕疵</span><b class="'+((p.failed||p.defect)?'bad':'ok')+'">'+(p.hazTxt||'없음')+'</b></div>';
+  h+='<div class="wrow"><span>가공 품질</span><b class="'+((p.failed||p.defect)?'bad':'ok')+'">'+(p.gradeTxt||'—')+' · '+p.craftScore+'</b></div>';
+  h+='<div class="wbig"><span>감정가</span><b>'+won(p.value)+'</b></div>';
+  h+='<div class="wbtns2"><button class="wb2" id="wsCertKeep">소장</button>'+
+     '<button class="wb2 gold" id="wsCertSell">판매 '+won(p.value)+'</button></div>';
+  h+='<div class="wtip">· 소장하면 메인 「소장품 · 작품」 탭으로 이동합니다. · 판매는 즉시 자본으로 들어옵니다.</div>';
+  wsSheetOpen(h);
+  var k=$('wsCertKeep'); if(k) k.addEventListener('click',function(){
+    uiClick(); wsSheetClose();
+    COLL.push({n:(src.n||p.srcNo||0), name:p.name, cn:p.cn, value:p.value, price:(src.price||0),
+      pnl:p.value-(src.price||0), verdict:'작품', img:p.img, vg:p.vg, t:'작품 '+(p.gradeTxt||''),
+      colorTxt:p.colorTxt, hazTxt:p.hazTxt, sizeTxt:p.dimW+'×'+p.dimH+'mm · '+p.weight+'g',
+      savedAt:Date.now(), seed:0, tier:0, blind:0, revFrac:1, act:'소장', kind:'prod', pname:p.name,
+      cutDone:1, crackIdx:-1, colorKey:p.colorKey||'', originKey:src.originKey||'', cov:0,
+      certNo:p.certNo, areaPct:p.areaPct});
+    saveCOLL(); renderColl();
+    WS.slots[i]=null; wsSave(); wsRender();
+    keepSound(); toast('소장품에 보관 · '+p.name+' (작품 탭)');
+  });
+  var s=$('wsCertSell'); if(s) s.addEventListener('click',function(){
+    uiClick(); wsSheetClose();
+    var val=p.value;
+    state.cap+=val; saveCap(); updateHud();
+    DEX.push({n:(src.n||0), name:p.name, cn:p.cn, price:(src.price||0), value:val,
+      pnl:val-(src.price||0), verdict:'작품 판매 · '+p.name, act:'판매', img:p.img,
+      vg:p.vg, t:'작품 '+(p.gradeTxt||''), colorTxt:p.colorTxt, hazTxt:p.hazTxt,
+      sizeTxt:p.dimW+'×'+p.dimH+'mm · '+p.weight+'g', savedAt:Date.now(), seed:0, tier:0, kind:'prod'});
+    saveDEX();
+    WS.slots[i]=null; wsSave(); wsRender();
+    coinSound(); toast('작품 판매 · +'+won(val));
+  });
+}
+
+/* ---------- 날짜 진행 ---------- */
+function wsDayPass(){
+  var up=null, n=0, before=wsLvIdx();
+  for(var i=0;i<WS.slots.length;i++){
+    var sl=WS.slots[i]; if(!sl) continue;
+    if(state.day>=sl.fd && !sl.fx){
+      sl.fx=1; n++;
+      WS.xp+=(WPROD_XP[sl.prod&&sl.prod.type]||3);
+    }
+  }
+  var after=wsLvIdx();
+  if(after>before) up=WLVS[after].n;
+  if(n){ wsSave(); wsRender();
+    setTimeout(function(){ toast('제작 완성 · 슬롯 '+n+'개'); },60);
+    if(up) setTimeout(function(){ toast('공방 등급 상승 · '+up+' · 슬롯이 늘었습니다'); },2200);
+  } else wsRender();
+}
+
+/* ---------- 진입 ---------- */
+function openWs(){ wsRender(); show('ws'); }
+window.WSCAP=WSCAP; window.WSPAY=WSPAY;
+window.WS_STORE=wsOpenStore;
+window.WS_BACK=function(){ wsSheetClose(); show('ws'); wsRender(); };
+window.WS_PEEL=wsPeel;
+
+/* =========================================================
+   ver 3.6 — 공방 가공 엔진 (JC)
+   ========================================================= */
+(function(){
+"use strict";
+var N=192;
+/* 형틀: 실치수(mm) 범위 */
+var TEMPLATES={
+  cab:   {name:'케보션',cn:'卡博仲',kind:'oval',circle:true,
+          minD:10,maxD:30, minW:10,maxW:30, minH:10,maxH:30},
+  bangle:{name:'뱅글팔찌',cn:'手鐲',kind:'ring',inner:.60,minD:45,maxD:65},
+  pingan:{name:'평안구',cn:'平安扣',kind:'ring',inner:.28,minD:15,maxD:30},
+  wushi: {name:'무사패',cn:'無事牌',kind:'rect',
+          minW:20,maxW:40, minH:25,maxH:45}
+};
+var TKEYS=['cab','wushi','pingan','bangle'];
+var TDAYS={cab:1,wushi:1,pingan:1,bangle:1};
+var TYPE_RISK={cab:1.6,bangle:3.0,pingan:2.2,wushi:1.4};
+var TYPE_BASEFAIL={cab:.03,bangle:.05,pingan:.04,wushi:.03};
+var TYPE_PREM={cab:1.00,bangle:1.15,pingan:1.05,wushi:0.95};   /* 형태 부가계수(참고용) */
+/* === 비취계산기(index.html) 색·품목 배율 ===
+   계산기의 색상표를 게임 팔레트 키로 매핑한 값. 계산기에 없는 색은 원석 계산식 배율을 그대로 승계. */
+var CLC_C={none:.20,baibing:.20,wuji:.40,laoqing:.45,shuimo:.55,sky:.50,
+  hushui:.30,youqing:.30,nan:.30,blue:.70,qingshui:.82,
+  green:1.00,yanglu:1.00,lalu:1.00,bocai:1.00,pingguo:1.00,doulu:1.00,jinsi:1.00,
+  molu:.60,doulv:.70,diwangzi:.76,qiezi:.76,fenzi:.76,lavender:.76,
+  red:.70,chenghong:.60,yellow:.60,juhuang:.60};
+var CLC_I={cab:10,bangle:4,pingan:6.5,wushi:2.2};   /* 품목 배율(일반조각 1.5 기준) */
+
+/* ---- 가공비 모델 ----
+   재단비 = 난이도계수 × √(제품 면적) × 균열 할증 , 하한/상한 클램프
+   연마비 = 재단비의 45% (최소 5,000원)
+   저급 원석(種 낮음)은 가공비가 제품가치를 넘어 손실 → 남발 방지 하한선 역할 */
+var FEE_K={cab:200,bangle:380,pingan:280,wushi:340};
+var FEE_MIN=6000,FEE_MAX=120000,POL_RATE=.45,POL_MIN=5000;
+
+function rngFrom(seed){ var s=(seed>>>0)||1; return function(){ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function hash2(x,y,s){ var h=(x*374761393 + y*668265263 + s*1442695041)>>>0; h=(h^(h>>>13))*1274126177>>>0; return ((h^(h>>>16))>>>0)/4294967296; }
+function vnoise(x,y,s){ var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+  var u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  var a=hash2(xi,yi,s),b=hash2(xi+1,yi,s),c=hash2(xi,yi+1,s),d=hash2(xi+1,yi+1,s);
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v; }
+function fbm(x,y,s){ return vnoise(x,y,s)*.62+vnoise(x*2.1,y*2.1,s+77)*.26+vnoise(x*4.3,y*4.3,s+9)*.12; }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function r1(v){ return Math.round(v*10)/10; }
+function hx(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
+function mkCv(w,h){ var c=document.createElement('canvas'); c.width=w; c.height=h||w; return c; }
+function feeFor(type,wmm,hmm,crackRatio){
+  var a=Math.max(1,wmm*hmm),k=FEE_K[type]||800;
+  var v=k*Math.sqrt(a)*(1+clamp(crackRatio||0,0,.6)*.5);
+  v=Math.round(v/500)*500;
+  return clamp(v,FEE_MIN,FEE_MAX);
+}
+function layoutCrack(L){
+  var a=0,c=0;
+  for(var i=0;i<N*N;i++) if(L._m[i]>0){a++;if(stone.crackM[i]>.5)c++;}
+  return a?c/a:0;
+}
+function layoutFee(L){
+  var mp=stone.mmPerPx,cut=feeFor(L.type,2*L.hw*mp,2*L.hh*mp,layoutCrack(L));
+  return {cut:cut,pol:Math.max(POL_MIN,Math.round(cut*POL_RATE/500)*500)};
+}
+function bboxOf(mask){
+  var x0=N,y0=N,x1=0,y1=0;
+  for(var i=0;i<N*N;i++) if(mask[i]){
+    var x=i%N,y=(i/N)|0;
+    if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+  }
+  return {x0:x0,y0:y0,x1:x1,y1:y1};
+}
+function chamferDist(mask){
+  var d=new Float32Array(N*N), BIG=1e5;
+  for(var i=0;i<N*N;i++) d[i]=mask[i]?BIG:0;
+  function at(x,y){ return (x<0||y<0||x>=N||y>=N)?BIG:d[y*N+x]; }
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    var id=y*N+x; if(!mask[id])continue;
+    d[id]=Math.min(d[id],at(x-1,y)+1,at(x,y-1)+1,
+      at(x-1,y-1)+1.414,at(x+1,y-1)+1.414);
+  }
+  for(var y2=N-1;y2>=0;y2--)for(var x2=N-1;x2>=0;x2--){
+    var id2=y2*N+x2; if(!mask[id2])continue;
+    d[id2]=Math.min(d[id2],at(x2+1,y2)+1,at(x2,y2+1)+1,
+      at(x2+1,y2+1)+1.414,at(x2-1,y2+1)+1.414);
+  }
+  return d;
+}
+function drawLine(m,x0,y0,x1,y1,w){
+  x0=clamp(x0,0,N);y0=clamp(y0,0,N);x1=clamp(x1,0,N);y1=clamp(y1,0,N);
+  var dx=x1-x0,dy=y1-y0,steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))));
+  for(var i=0;i<=steps;i++){
+    var x=Math.round(x0+dx*i/steps),y=Math.round(y0+dy*i/steps);
+    for(var oy=-1;oy<=1;oy++)for(var ox=-1;ox<=1;ox++){
+      var d=Math.sqrt(ox*ox+oy*oy);
+      if(d>w) continue;
+      var id=(y+oy)*N+(x+ox);
+      if(id>=0&&id<N*N&&m[id]<1) m[id]=clamp(1-d*.35,.3,1);
+    }
+  }
+}
+function renderJade(s){
+  var cv=mkCv(N),ctx=cv.getContext('2d'),img=ctx.createImageData(N,N);
+  var vmat=s.variety.mat;
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    var id=y*N+x,o=id*4;
+    if(!s.mask[id]){img.data[o+3]=0;continue;}
+    var vn=.5+(fbm(x*.03,y*.03,s.seed+3)-.5)*.75;
+    var base=vn<.5?lerpC(vmat[0],vmat[1],vn*2):lerpC(vmat[1],vmat[2],(vn-.5)*2);
+    var r=base[0],g=base[1],b=base[2];
+    var cf=s.colorM[id];
+    if(cf>0&&s.color.key!=='none'){
+      var t=clamp(cf*1.15,0,1);
+      var cstops=s.color.stops,ti=Math.min(2,Math.floor(t*cstops.length)),cc=cstops[ti];
+      r=lerp(r,cc[0],t);g=lerp(g,cc[1],t);b=lerp(b,cc[2],t);
+    }
+    var spark=(hash2(x,y,s.seed+5)-.5)*3+(fbm(x*.08,y*.08,s.seed+9)-.5)*7;
+    r+=spark;g+=spark;b+=spark;
+    var ck=s.crackM[id];
+    if(ck>0){var dk=1-ck*.85;r*=dk;g*=dk;b*=dk;}
+    img.data[o]=clamp(r,0,255);img.data[o+1]=clamp(g,0,255);img.data[o+2]=clamp(b,0,255);img.data[o+3]=255;
+  }
+  ctx.putImageData(img,0,0);
+  return cv;
+}
+function lerpC(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];}
+function templateMask(L){
+  var t=TEMPLATES[L.type],m=new Float32Array(N*N);
+  var cos=Math.cos(L.rot),sin=Math.sin(L.rot);
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    var dx=x-L.cx,dy=y-L.cy;
+    var rx=dx*cos+dy*sin,ry=-dx*sin+dy*cos,inS=false;
+    if(t.kind==='oval'){
+      if((rx*rx)/(L.hw*L.hw)+(ry*ry)/(L.hh*L.hh)<=1) inS=true;
+    }else if(t.kind==='ring'){
+      var d=Math.sqrt(rx*rx+ry*ry);
+      if(d<=L.hw&&d>=L.hw*t.inner) inS=true;
+    }else if(t.kind==='rect'){
+      var rad=Math.min(L.hw,L.hh)*.35;
+      if(Math.abs(rx)<=L.hw&&Math.abs(ry)<=L.hh){
+        var ax=Math.max(0,Math.abs(rx)-(L.hw-rad)),
+            ay=Math.max(0,Math.abs(ry)-(L.hh-rad));
+        if(ax*ax+ay*ay<=rad*rad) inS=true;
+      }
+    }
+    if(inS) m[y*N+x]=1;
+  }
+  return m;
+}
+function fitOf(L){
+  var inside=0,tot=0;
+  for(var i=0;i<N*N;i++) if(L._m[i]>0){tot++;if(stone.mask[i])inside++;}
+  return {fit:tot?inside/tot:0};
+}
+function overlapOf(L,idx){
+  for(var j=0;j<layouts.length;j++){ if(j===idx)continue;
+    var om=layouts[j]._m;
+    for(var i=0;i<N*N;i++) if(L._m[i]>0&&om[i]>0) return true;
+  }
+  return false;
+}
+function edgeOf(L,thick){
+  if(L._edgeSrc===L._m&&L._edge&&L._edgeTh===thick)return L._edge;
+  var m=L._m,band=new Uint8Array(N*N);
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    var id=y*N+x; if(!m[id])continue;
+    var isEdge=false;
+    for(var oy=-1;oy<=1&&!isEdge;oy++)for(var ox=-1;ox<=1;ox++){
+      var nx=x+ox,ny=y+oy;
+      if(nx<0||ny<0||nx>=N||ny>=N||!m[ny*N+nx]){isEdge=true;break;}
+    }
+    if(isEdge)band[id]=1;
+  }
+  for(var s=1;s<thick;s++){
+    var nb=new Uint8Array(N*N);
+    for(var i=0;i<N*N;i++) if(band[i])nb[i]=1;
+    for(var y2=0;y2<N;y2++)for(var x2=0;x2<N;x2++){
+      if(!band[y2*N+x2])continue;
+      for(var oy2=-1;oy2<=1;oy2++)for(var ox2=-1;ox2<=1;ox2++){
+        var nx2=x2+ox2,ny2=y2+oy2;
+        if(nx2>=0&&ny2>=0&&nx2<N&&ny2<N&&m[ny2*N+nx2])nb[ny2*N+nx2]=1;
+      }
+    }
+    band=nb;
+  }
+  L._edge=band;L._edgeSrc=m;L._edgeTh=thick;
+  return band;
+}
+function overlapMask(){
+  var m=new Uint8Array(N*N);
+  for(var i=0;i<N*N;i++){
+    var c=0;
+    for(var j=0;j<layouts.length;j++){
+      if(layouts[j]._m[i]>0){c++;if(c>1)break;}
+    }
+    if(c>1)m[i]=1;
+  }
+  return m;
+}
+function alphaMask(m){
+  var c=mkCv(N),ctx=c.getContext('2d'),img=ctx.createImageData(N,N);
+  for(var i=0;i<N*N;i++){var o=i*4,a=m[i]>0?255:0;
+    img.data[o]=255;img.data[o+1]=255;img.data[o+2]=255;img.data[o+3]=a;}
+  ctx.putImageData(img,0,0);
+  return c;
+}
+function clippedBase(L){
+  var cv=mkCv(N),ctx=cv.getContext('2d');
+  ctx.drawImage(stone.jade,0,0);
+  ctx.globalCompositeOperation='destination-in';
+  ctx.drawImage(alphaMask(L._m),0,0);
+  ctx.globalCompositeOperation='source-over';
+  return cv;
+}
+function applyMatte(cv,L){
+  var ctx=cv.getContext('2d');
+  var ov=mkCv(N),oc=ov.getContext('2d'),img=oc.createImageData(N,N);
+  for(var i=0;i<N*N;i++){
+    var o=i*4;
+    if(L._m[i]>0){
+      var n=(hash2(i%N,(i/N)|0,7)-.5)*16;
+      img.data[o]=clamp(128+n,0,255);
+      img.data[o+1]=clamp(132+n,0,255);
+      img.data[o+2]=clamp(126+n,0,255);
+      img.data[o+3]=30;
+    }
+  }
+  oc.putImageData(img,0,0);
+  oc.globalCompositeOperation='destination-in';
+  oc.drawImage(alphaMask(L._m),0,0);
+  ctx.drawImage(ov,0,0);
+  var g=ctx.createRadialGradient(L.cx,L.cy,Math.min(L.hw,L.hh)*.5,
+    L.cx,L.cy,Math.max(L.hw,L.hh)*1.05);
+  g.addColorStop(.7,'rgba(0,0,0,0)');
+  g.addColorStop(1,'rgba(0,8,5,.12)');
+  var sh=mkCv(N),sc=sh.getContext('2d');
+  sc.fillStyle=g;sc.fillRect(0,0,N,N);
+  sc.globalCompositeOperation='destination-in';
+  sc.drawImage(alphaMask(L._m),0,0);
+  ctx.drawImage(sh,0,0);
+}
+function tlOf(v){ /* 種 배율 → 투명도 0~1 */
+  return clamp(Math.log10(1+(v||30))/Math.log10(501),.07,1);
+}
+function glowRGB(r,g,b,k){
+  var avg=(r+g+b)/3;
+  var nr=clamp(avg+(r-avg)*1.3,0,255),
+      ng=clamp(avg+(g-avg)*1.3,0,255),
+      nb=clamp(avg+(b-avg)*1.3,0,255);
+  nr=nr+(255-nr)*(k*.5);ng=ng+(255-ng)*(k*.5);nb=nb+(255-nb)*(k*.5);
+  return Math.round(nr)+','+Math.round(ng)+','+Math.round(nb);
+}
+function applyPolish(cv,L){
+  var ctx=cv.getContext('2d');
+  /* 1) 재단 부위 평균색 → 광원색 베이스 */
+  var dd=ctx.getImageData(0,0,N,N).data,ar=0,ag=0,ab=0,an=0;
+  for(var i=0;i<N*N;i++) if(L._m[i]>0){var o=i*4;ar+=dd[o];ag+=dd[o+1];ab+=dd[o+2];an++;}
+  if(an){ar/=an;ag/=an;ab/=an;}else{ar=180;ag=200;ab=180;}
+  var tl=tlOf(L.vmul),t=TEMPLATES[L.type];
+  var glow=glowRGB(ar,ag,ab,tl*.38);
+  /* 몸체가 밝을수록 가산광이 포화되므로 세기 자동 감쇠 */
+  var bl=(.299*ar+.587*ag+.114*ab)/255;
+  var gMul=Math.max(.34,1-bl*.82);
+  var R=Math.max(L.hw,L.hh)||8;
+  function layer(fn,comp){
+    var c=mkCv(N),cc=c.getContext('2d');
+    fn(cc);
+    cc.globalCompositeOperation='destination-in';
+    cc.drawImage(alphaMask(L._m),0,0);
+    ctx.save();
+    ctx.globalCompositeOperation=comp||'source-over';
+    ctx.drawImage(c,0,0);
+    ctx.restore();
+  }
+  /* 2) 투명재일수록 몸체가 살짝 허옇게(빛 통과) */
+  layer(function(c){
+    c.fillStyle='rgba(246,255,252,'+(.04*tl)+')';
+    c.fillRect(0,0,N,N);
+  });
+  /* 3) 상단 깊이 음영 → 하단 발광과 대비 */
+  layer(function(c){
+    var g=c.createLinearGradient(0,L.cy-L.hh,0,L.cy+L.hh*.45);
+    g.addColorStop(0,'rgba(3,24,17,'+(.26*tl)+')');
+    g.addColorStop(.5,'rgba(3,24,17,'+(.1*tl)+')');
+    g.addColorStop(1,'rgba(3,24,17,0)');
+    c.fillStyle=g;c.fillRect(0,0,N,N);
+  });
+  /* 4) 하단 형광 */
+  var ringF=(t.kind==='ring')?.78:1;
+  layer(function(c){
+    var g=c.createRadialGradient(L.cx,L.cy+L.hh*1.3,R*.08,L.cx,L.cy+L.hh*1.3,R*1.28);
+    g.addColorStop(0,'rgba('+glow+','+(.52*tl*ringF*gMul)+')');
+    g.addColorStop(.32,'rgba('+glow+','+(.26*tl*ringF*gMul)+')');
+    g.addColorStop(.62,'rgba('+glow+','+(.07*tl*ringF*gMul)+')');
+    g.addColorStop(1,'rgba('+glow+',0)');
+    c.fillStyle=g;c.fillRect(0,0,N,N);
+    var g2=c.createRadialGradient(L.cx,L.cy+L.hh*.55,R*.04,L.cx,L.cy+L.hh*.55,R*.7);
+    g2.addColorStop(0,'rgba('+glow+','+(.15*tl)+')');
+    g2.addColorStop(1,'rgba('+glow+',0)');
+    c.fillStyle=g2;c.fillRect(0,0,N,N);
+  },'lighter');
+
+  var bw=Math.max(1,L.hw-L.hw*(t.inner||.45));
+
+  /* 5) 형태별 입체 음영 */
+  if(t.kind==='ring'){
+    /* 뱅글·평안구: 밴드 단면을 원통으로 — 안/밖 어둡게, 크라운 밝게 */
+    var r0=L.hw*(t.inner||.45),r1=L.hw,bwid=Math.max(1.2,r1-r0);
+    layer(function(c){
+      var g=c.createRadialGradient(L.cx,L.cy,r0,L.cx,L.cy,r1);
+      g.addColorStop(0,'rgba(2,18,12,.66)');
+      g.addColorStop(.09,'rgba(2,18,12,.22)');
+      g.addColorStop(.3,'rgba(255,255,255,.16)');
+      g.addColorStop(.52,'rgba(255,255,255,.36)');
+      g.addColorStop(.72,'rgba(255,255,255,.1)');
+      g.addColorStop(.9,'rgba(2,18,12,.18)');
+      g.addColorStop(1,'rgba(2,18,12,.6)');
+      c.fillStyle=g;c.fillRect(0,0,N,N);
+    });
+    /* 크라운 상단 아치 하이라이트 */
+    var acv=mkCv(N),ac=acv.getContext('2d');
+    ac.lineWidth=bwid*.66;ac.lineCap='butt';
+    ac.strokeStyle='rgba(255,255,255,.82)';
+    ac.beginPath();ac.arc(L.cx,L.cy,r0+bwid*.5,Math.PI*1.13,Math.PI*1.87);ac.stroke();
+    ac.globalCompositeOperation='destination-in';
+    var vg=ac.createLinearGradient(0,L.cy-L.hh*1.02,0,L.cy+L.hh*.3);
+    vg.addColorStop(0,'rgba(255,255,255,1)');
+    vg.addColorStop(.66,'rgba(255,255,255,.32)');
+    vg.addColorStop(1,'rgba(255,255,255,0)');
+    ac.fillStyle=vg;ac.fillRect(0,0,N,N);
+    ctx.drawImage(acv,0,0);
+    /* 하단 크라운 반사광(약) */
+    var acv2=mkCv(N),a2=acv2.getContext('2d');
+    a2.lineWidth=bwid*.55;a2.strokeStyle='rgba(255,255,255,.34)';
+    a2.beginPath();a2.arc(L.cx,L.cy,r0+bwid*.5,Math.PI*.16,Math.PI*.84);a2.stroke();
+    a2.globalCompositeOperation='destination-in';
+    var vg2=a2.createLinearGradient(0,L.cy+L.hh*1.02,0,L.cy+L.hh*.16);
+    vg2.addColorStop(0,'rgba(255,255,255,1)');
+    vg2.addColorStop(1,'rgba(255,255,255,0)');
+    a2.fillStyle=vg2;a2.fillRect(0,0,N,N);
+    ctx.drawImage(acv2,0,0);
+    /* 크라운 위 작은 스펙큘러 점 */
+    var spC=mkCv(N),spc=spC.getContext('2d'),rm=r0+bwid*.5;
+    for(var si2=0;si2<2;si2++){
+      var ang=-2.42+si2*.42,
+        px=L.cx+Math.cos(ang)*rm,py=L.cy+Math.sin(ang)*rm,
+        pr2=Math.max(1.2,bwid*(.12+si2*.05));
+      var g4=spc.createRadialGradient(px,py,0,px,py,pr2*2.2);
+      g4.addColorStop(0,'rgba(255,255,255,.95)');
+      g4.addColorStop(1,'rgba(255,255,255,0)');
+      spc.fillStyle=g4;spc.beginPath();spc.arc(px,py,pr2*2.2,0,7);spc.fill();
+    }
+    spc.globalCompositeOperation='destination-in';
+    spc.drawImage(alphaMask(L._m),0,0);
+    ctx.drawImage(spC,0,0);
+  }else if(t.kind==='oval'){
+    /* 케보션: 돔(볼록) 형태 음영 */
+    layer(function(c){
+      var g=c.createRadialGradient(L.cx-L.hw*.18,L.cy-L.hh*.24,Math.min(L.hw,L.hh)*.03,
+        L.cx,L.cy,Math.max(L.hw,L.hh)*1.04);
+      g.addColorStop(0,'rgba(255,255,255,.34)');
+      g.addColorStop(.4,'rgba(255,255,255,.09)');
+      g.addColorStop(.76,'rgba(2,18,12,.14)');
+      g.addColorStop(1,'rgba(2,18,12,.5)');
+      c.fillStyle=g;c.fillRect(0,0,N,N);
+    });
+    windowFallback();
+  }else{
+    windowFallback();
+  }
+
+  /* 판형(무사패) 창 반사: 사선 유리 패널 */
+  function windowFallback(){
+    layer(function(c){
+      var w=2*L.hw,h=2*L.hh;
+      var g=c.createLinearGradient(L.cx-w*.52,L.cy-h*.6,L.cx+w*.02,L.cy+h*.14);
+      g.addColorStop(0,'rgba(255,255,255,0)');
+      g.addColorStop(.07,'rgba(255,255,255,0)');
+      g.addColorStop(.085,'rgba(255,255,255,.58)');
+      g.addColorStop(.26,'rgba(255,255,255,.3)');
+      g.addColorStop(.5,'rgba(255,255,255,.1)');
+      g.addColorStop(1,'rgba(255,255,255,0)');
+      c.fillStyle=g;c.fillRect(0,0,N,N);
+      var g2=c.createLinearGradient(L.cx+w*.06,L.cy-h*.55,L.cx+w*.46,L.cy+h*.45);
+      g2.addColorStop(0,'rgba(255,255,255,0)');
+      g2.addColorStop(.36,'rgba(255,255,255,0)');
+      g2.addColorStop(.385,'rgba(255,255,255,.34)');
+      g2.addColorStop(.43,'rgba(255,255,255,.24)');
+      g2.addColorStop(.47,'rgba(255,255,255,0)');
+      g2.addColorStop(1,'rgba(255,255,255,0)');
+      c.fillStyle=g2;c.fillRect(0,0,N,N);
+      var hx=L.cx-L.hw*.30,hy=L.cy-L.hh*.34,hr=Math.max(2.6,Math.min(L.hw,L.hh)*.19);
+      var sg=c.createRadialGradient(hx,hy,0,hx,hy,hr);
+      sg.addColorStop(0,'rgba(255,255,255,1)');
+      sg.addColorStop(.5,'rgba(255,255,255,.6)');
+      sg.addColorStop(1,'rgba(255,255,255,0)');
+      c.fillStyle=sg;c.beginPath();c.arc(hx,hy,hr,0,7);c.fill();
+      for(var si=0;si<3;si++){
+        var a=si*2.1+L.cx*.07,
+          px=L.cx+Math.cos(a)*L.hw*.55,py=L.cy+Math.sin(a)*L.hh*.48,
+          pr=1.1+(hash2(si,3,L.seed||7)*1.4);
+        var g3=c.createRadialGradient(px,py,0,px,py,pr*2.1);
+        g3.addColorStop(0,'rgba(255,255,255,.9)');
+        g3.addColorStop(1,'rgba(255,255,255,0)');
+        c.fillStyle=g3;c.beginPath();c.arc(px,py,pr*2.1,0,7);c.fill();
+      }
+    });
+  }
+
+  /* 6) 림 라이트: 외곽선 따라 상단 밝게 / 하단은 투명도에 따라 발광 */
+  var rimA=t.kind==='ring'?.34:.5;
+  var th2=Math.max(1.4,Math.min(L.hw,L.hh)*.06);
+  var band=mkCv(N),bc=band.getContext('2d');
+  bc.drawImage(alphaMask(L._m),0,0);
+  bc.globalCompositeOperation='destination-out';
+  bc.drawImage(alphaMask(L._m),0,th2);
+  bc.globalCompositeOperation='source-in';
+  var bg=bc.createLinearGradient(0,L.cy-L.hh,0,L.cy+L.hh*.2);
+  bg.addColorStop(0,'rgba(255,255,255,'+rimA+')');
+  bg.addColorStop(.55,'rgba(255,255,255,'+(rimA*.5)+')');
+  bg.addColorStop(1,'rgba(255,255,255,0)');
+  bc.fillStyle=bg;bc.fillRect(0,0,N,N);
+  ctx.drawImage(band,0,0);
+
+  var band2=mkCv(N),bc2=band2.getContext('2d');
+  bc2.drawImage(alphaMask(L._m),0,0);
+  bc2.globalCompositeOperation='destination-out';
+  bc2.drawImage(alphaMask(L._m),0,-th2);
+  bc2.globalCompositeOperation='source-in';
+  var botCol=tl>.42?('rgba('+glow+','+(.55*tl)+')'):'rgba(2,16,10,.5)',
+      botEnd=tl>.42?('rgba('+glow+',0)'):'rgba(2,16,10,0)';
+  var bg2=bc2.createLinearGradient(0,L.cy+L.hh,0,L.cy-L.hh*.1);
+  bg2.addColorStop(0,botCol);
+  bg2.addColorStop(1,botEnd);
+  bc2.fillStyle=bg2;bc2.fillRect(0,0,N,N);
+  ctx.drawImage(band2,0,0);
+}
+function encPng(cv){
+  try{
+    var u=cv.toDataURL('image/webp',.88);
+    if(u.indexOf('data:image/webp')===0)return u;
+  }catch(e){}
+  return cv.toDataURL('image/png');
+}
+function displayCv(srcCv,L){
+  var bx0=L.cx-L.hw,bx1=L.cx+L.hw,by0=L.cy-L.hh,by1=L.cy+L.hh;
+  var bw=bx1-bx0,bh=by1-by0,size=Math.max(bw,bh),pad=size*.12;
+  var sx=bx0-(size-bw)/2-pad,sy=by0-(size-bh)/2-pad;
+  var DS=N*2,out=document.createElement('canvas');
+  out.width=DS;out.height=DS;
+  var oc=out.getContext('2d');
+  oc.imageSmoothingEnabled=true;oc.imageSmoothingQuality='high';
+  try{oc.filter='blur(0.6px)';}catch(e){}
+  oc.drawImage(srcCv,sx,sy,size+pad*2,size+pad*2,0,0,DS,DS);
+  if(oc.filter)oc.filter='none';
+  return out;
+}
+function drawCutFx(L,cb){
+  /* 형틀 형상대로 잘라지는 모션 : 테두리를 따라 절단선이 돌고, 돌 파편이 튄다 (1.1초) */
+  var ctx=ID('Fx').getContext('2d'), t0=performance.now(), DUR=1080;
+  var cx=L.cx, cy=L.cy, edges=[], i, x, y;
+  for(i=0;i<N*N;i++){
+    if(L._m[i]>0){
+      x=i%N; y=(i/N)|0;
+      var edge=false;
+      for(var oy=-1;oy<=1&&!edge;oy++){
+        for(var ox=-1;ox<=1;ox++){
+          var nid=(y+oy)*N+(x+ox);
+          if(nid<0||nid>=N*N||!L._m[nid]){ edge=true; break; }
+        }
+      }
+      if(edge) edges.push([x,y,Math.atan2(y-cy,x-cx)]);
+    }
+  }
+  var rng=rngFrom((((L.cx*7919)|0)+((L.cy*104729)|0)+((L.hw*31)|0))+33), chips=[];
+  for(var b=0;b<44;b++){
+    var e=edges.length?edges[Math.floor(rng()*edges.length)]:[cx,cy,0];
+    chips.push({x:e[0],y:e[1],a:e[2],v:0.5+rng()*1.9,s:1+rng()*1.5,t:0.26+rng()*0.36});
+  }
+  function frame(now){
+    var p=clamp((now-t0)/DUR,0,1), cutP=clamp(p/0.60,0,1);
+    ctx.clearRect(0,0,N,N);
+    /* 절단선 : 각도 순으로 훑는다 */
+    for(var e2=0;e2<edges.length;e2++){
+      var ed=edges[e2], an=(ed[2]+Math.PI)/(Math.PI*2);
+      if(an<=cutP){
+        ctx.fillStyle='rgba(255,238,176,'+(0.6+0.4*Math.sin(p*11))+')';
+        ctx.fillRect(ed[0],ed[1],1,1);
+      }else if(an<cutP+0.035){
+        ctx.fillStyle='rgba(255,255,235,.95)';   /* 커터 날 끝 하이라이트 */
+        ctx.fillRect(ed[0],ed[1],1.4,1.4);
+      }
+    }
+    /* 잘려 나간 면 하이라이트 */
+    if(p>0.48){
+      var g=clamp((p-0.48)/0.28,0,1);
+      ctx.globalAlpha=0.09*g; ctx.fillStyle='#ffeab4';
+      for(var k=0;k<N*N;k++) if(L._m[k]>0) ctx.fillRect(k%N,(k/N)|0,1,1);
+      ctx.globalAlpha=1;
+    }
+    /* 돌 파편 */
+    if(p>0.16){
+      var tt=p-0.16;
+      for(var c=0;c<chips.length;c++){
+        var ch=chips[c], q=clamp(tt/ch.t,0,1);
+        var bx=ch.x+Math.cos(ch.a)*ch.v*q*15;
+        var by=ch.y+Math.sin(ch.a)*ch.v*q*15+q*q*10;
+        ctx.fillStyle='rgba(212,232,206,'+(0.9*(1-q))+')';
+        ctx.fillRect(bx,by,ch.s,ch.s);
+        ctx.fillStyle='rgba(250,214,140,'+(0.45*(1-q))+')';
+        ctx.fillRect(bx+1,by-1,1,1);
+      }
+    }
+    if(p<1) requestAnimationFrame(frame);
+    else { ctx.clearRect(0,0,N,N); cb(); }
+  }
+  requestAnimationFrame(frame);
+}
+function buildHandles(){
+  var box=ID('Handles');box.innerHTML='';
+  var sh=document.createElement('div');
+  sh.className='jhnd scale';sh.setAttribute('data-dir','scale');box.appendChild(sh);
+  var rh=document.createElement('div');
+  rh.className='jhnd rot';rh.setAttribute('data-dir','rot');box.appendChild(rh);
+  var hb=document.createElement('div');hb.className='jhbtns';
+  hb.innerHTML=
+    '<button class="jhb ok" data-act="ok">확인</button>'+
+    '<button class="jhb cx" data-act="cx">취소</button>';
+  box.appendChild(hb);
+  box.querySelectorAll('.jhnd').forEach(function(h){
+    h.addEventListener('pointerdown',handleDown);
+  });
+  hb.querySelectorAll('.jhb').forEach(function(b){
+    b.addEventListener('pointerdown',function(e){e.stopPropagation();});
+    b.addEventListener('click',hbtnAct);
+  });
+}
+function placeEl(el,p){
+  el.style.left=(p.x/N*100)+'%';el.style.top=(p.y/N*100)+'%';
+  el.style.transform='translate(-50%,-50%)';
+}
+function updateHandles(){
+  var box=ID('Handles');
+  if(selIdx<0){box.classList.remove('on');return;}
+  var L=layouts[selIdx],t=TEMPLATES[L.type];
+  box.classList.add('on');
+  var cos=Math.cos(L.rot),sin=Math.sin(L.rot);
+  function wpos(lx,ly){return {x:L.cx+cos*lx-sin*ly,y:L.cy+sin*lx+cos*ly};}
+  placeEl(box.querySelector('.scale'),wpos(L.hw,L.hh));
+  var rot=box.querySelector('.rot');
+  if(t.kind==='rect'){rot.style.display='flex';placeEl(rot,wpos(0,-L.hh-16));}
+  else rot.style.display='none';
+  /* 액션 버튼: 위쪽 공간이 좁으면 아래로 */
+  var hb=box.querySelector('.jhbtns'),top=wpos(0,-L.hh);
+  var p=(top.y>=46)?{x:L.cx,y:top.y-14}:wpos(0,L.hh+16);
+  placeEl(hb,p);
+}
+var handleDrag=null;
+function handleDown(e){
+  e.stopPropagation();e.preventDefault();
+  var h=e.currentTarget,L=layouts[selIdx];
+  if(!L) return;
+  try{h.setPointerCapture(e.pointerId);}catch(err){}
+  handleDrag={dir:h.getAttribute('data-dir'),
+    hw0:L.hw,hh0:L.hh,d0:Math.sqrt(L.hw*L.hw+L.hh*L.hh)};
+  window.addEventListener('pointermove',handleMove,{passive:false});
+  window.addEventListener('pointerup',handleUp);
+  window.addEventListener('pointercancel',handleUp);
+}
+function handleMove(e){
+  if(!handleDrag)return;
+  e.preventDefault();
+  var L=layouts[selIdx],t=TEMPLATES[L.type],mp=stone.mmPerPx,pt=stagePt(e);
+  if(handleDrag.dir==='rot'){
+    L.rot=Math.atan2(pt.y-L.cy,pt.x-L.cx)+Math.PI/2;
+  }else{
+    var cos=Math.cos(L.rot),sin=Math.sin(L.rot),
+      dx=pt.x-L.cx,dy=pt.y-L.cy,
+      lx=dx*cos+dy*sin,ly=-dx*sin+dy*cos;
+    var d=Math.sqrt(lx*lx+ly*ly),ratio=d/handleDrag.d0;
+    if(t.kind==='ring'||t.circle){
+      var R=clamp(handleDrag.hw0*ratio,t.minD/2/mp,t.maxD/2/mp);
+      L.hw=L.hh=R;
+    }else{
+      var rLo=Math.max(t.minW/2/mp/handleDrag.hw0,t.minH/2/mp/handleDrag.hh0),
+          rHi=Math.min(t.maxW/2/mp/handleDrag.hw0,t.maxH/2/mp/handleDrag.hh0);
+      ratio=clamp(ratio,rLo,rHi);
+      L.hw=handleDrag.hw0*ratio;L.hh=handleDrag.hh0*ratio;
+    }
+  }
+  L._m=templateMask(L);
+  drawOverlays();renderSelInfo();updateHandles();refreshFee();
+}
+function handleUp(e){
+  if(!handleDrag) return;
+  handleDrag=null;
+  window.removeEventListener('pointermove',handleMove);
+  window.removeEventListener('pointerup',handleUp);
+  window.removeEventListener('pointercancel',handleUp);
+}
+function hbtnAct(e){
+  var act=e.currentTarget.getAttribute('data-act');
+  if(act==='ok'){ selIdx=-1; renderAll(); return; }
+  if(act==='cx'){ if(selIdx>=0){ layouts.splice(selIdx,1); selIdx=-1; renderAll(); } return; }
+}
+function stagePt(e){
+  var r=ID('Stage').getBoundingClientRect(),cl=e.touches?e.touches[0]:e;
+  return {x:(cl.clientX-r.left)/r.width*N,y:(cl.clientY-r.top)/r.height*N};
+}
+function hitLayout(pt){
+  for(var i=layouts.length-1;i>=0;i--){
+    var x=Math.round(pt.x),y=Math.round(pt.y);
+    if(x>=0&&y>=0&&x<N&&y<N&&layouts[i]._m[y*N+x]>0)return i;
+  }
+  return -1;
+}
+function stageMoveEv(e){
+  if(!drag||selIdx<0) return;
+  if(typeof state!=='undefined' && state.view!=='craft'){ drag=null; return; }
+  e.preventDefault();
+  var pt=stagePt(e),L=layouts[selIdx];
+  if(!L) return;
+  L.cx=pt.x-drag.dx;L.cy=pt.y-drag.dy;
+  L._m=templateMask(L);
+  drawOverlays();renderSelInfo();updateHandles();refreshFee();
+}
+function stageEnd(){ drag=null; }
+function bindStage(){
+  var st=ID('Stage');
+  st.addEventListener('pointerdown',function(e){
+    if(craftBusy)return;
+    e.preventDefault();
+    var pt=stagePt(e),hit=hitLayout(pt);
+    if(hit>=0){selIdx=hit;var L=layouts[hit];
+      drag={dx:pt.x-L.cx,dy:pt.y-L.cy};
+    }else if(selAddType){
+      if(addLayout(selAddType,pt.x,pt.y)){selAddType=null;updateTplBtns();}
+    }else selIdx=-1;
+    renderAll();
+  });
+  window.addEventListener('pointermove',stageMoveEv,{passive:false});
+  window.addEventListener('pointerup',stageEnd);
+  window.addEventListener('pointercancel',stageEnd);
+}
+function addLayout(type,wx,wy){
+  for(var e=0;e<layouts.length;e++){
+    if(layouts[e].type===type){
+      selIdx=e;
+      toast2(TEMPLATES[type].name+' 형틀은 하나만 쓸 수 있습니다');
+      return false;
+    }
+  }
+  if(layouts.length>=maxN){
+    toast2('빈 작업대 슬롯이 '+maxN+'개 · 형틀은 '+maxN+'개까지입니다');
+    return false;
+  }
+  var t=TEMPLATES[type],mp=stone.mmPerPx,hw,hh;
+  var mn=Math.min(stone.stoneWmm||40,stone.stoneHmm||40);
+  if(t.kind==='ring'||t.circle){
+    var D=Math.max(t.minD,Math.min(t.maxD,mn*.62));
+    D=Math.min(D,mn*.88);
+    hw=hh=(D/2)/mp;
+  }else{
+    var W=Math.max(t.minW,Math.min(t.maxW,(stone.stoneWmm||40)*.55));
+    var H=Math.max(t.minH,Math.min(t.maxH,(stone.stoneHmm||40)*.55));
+    W=Math.min(W,(stone.stoneWmm||40)*.86); H=Math.min(H,(stone.stoneHmm||40)*.86);
+    hw=(W/2)/mp; hh=(H/2)/mp;
+  }
+  hw=Math.min(hw,N*.44); hh=Math.min(hh,N*.44);
+  var L={type:type,cx:wx,cy:wy,rot:0,hw:hw,hh:hh};
+  L._m=templateMask(L);
+  layouts.push(L);selIdx=layouts.length-1;
+  return true;
+}
+function drawOverlays(){
+  var ctx=ID('Fx').getContext('2d');
+  ctx.clearRect(0,0,N,N);
+  /* 안전선(4%) */
+  for(var i=0;i<N*N;i++) if(stone.safe[i]){
+    var x=i%N,y=(i/N)|0,edge=false;
+    for(var oy=-1;oy<=1;oy++)for(var ox=-1;ox<=1;ox++){
+      var nid=(y+oy)*N+(x+ox);
+      if(nid<0||nid>=N*N||!stone.safe[nid])edge=true;
+    }
+    if(edge){ctx.fillStyle='rgba(216,184,106,.5)';ctx.fillRect(x,y,1,1);}
+  }
+  var ovM=overlapMask();
+  layouts.forEach(function(L,idx){
+    var sel=idx===selIdx;
+    /* 내부 채움 : 정상은 옥색, 원석 밖/겹침은 경고색 */
+    for(var k=0;k<N*N;k++) if(L._m[k]>0){
+      var bad=(!stone.mask[k])||ovM[k];
+      ctx.fillStyle=bad?'rgba(224,82,66,.46)':(sel?'rgba(255,226,150,.18)':'rgba(110,230,175,.18)');
+      ctx.fillRect(k%N,(k/N)|0,1,1);
+    }
+    /* 테두리 3px */
+    var ed=edgeOf(L,2);
+    for(var k2=0;k2<N*N;k2++) if(ed[k2]){
+      var warn2=(!stone.mask[k2])||ovM[k2];
+      ctx.fillStyle=warn2?'rgba(255,110,96,1)':(sel?'rgba(255,226,150,1)':'rgba(52,205,142,.9)');
+      ctx.fillRect(k2%N,(k2/N)|0,1,1);
+    }
+    /* 선택 : 코너 틱 + 중심 십자 */
+    if(sel){
+      var bx0=Math.max(0,L.cx-L.hw),bx1=Math.min(N-1,L.cx+L.hw),
+          by0=Math.max(0,L.cy-L.hh),by1=Math.min(N-1,L.cy+L.hh),tk=6;
+      ctx.fillStyle='rgba(255,224,138,1)';
+      for(var t1=0;t1<tk;t1++){
+        ctx.fillRect(Math.round(bx0)+t1,Math.round(by0),1,2);
+        ctx.fillRect(Math.round(bx1)-t1,Math.round(by1),1,2);
+        ctx.fillRect(Math.round(bx0),Math.round(by0)+t1,2,1);
+        ctx.fillRect(Math.round(bx1),Math.round(by1)-t1,2,1);
+      }
+    }
+  });
+}
+/* ==== 공방 가공 엔진 custom ==== */
+/* =========================================================
+   게임 연결
+   ========================================================= */
+function ID(id){ return document.getElementById('jc'+id); }
+function capNow(){ try{ return WSCAP(); }catch(e){ return 0; } }
+function payNow(v){ try{ WSPAY(v); }catch(e){} }
+function won(n){ return Math.round(n||0).toLocaleString('ko-KR')+'원'; }
+function toast2(m){
+  var t=ID('Toast'); if(!t) return;
+  t.textContent=m; t.classList.add('on');
+  clearTimeout(toast2._t); toast2._t=setTimeout(function(){ t.classList.remove('on'); },2100);
+}
+
+var drag=null;
+var rec=null, stone=null, layouts=[], selIdx=-1, selAddType=null, craftBusy=false, pathStage=1;
+var feeMul=1, maxN=1, onDone=null, bound=false, canPeel=0, onPeel=null, peeled=0;
+var PATH_STEPS=['원석','형틀','절단','연마'];
+
+/* ---------- 원석 구성(감정서 기록 → 가공용 원석) ---------- */
+function buildStone(cfg){
+  if(cfg.imgCv) return buildStoneFromImg(cfg);
+  var seed=(cfg.seed>>>0)||13, rng=rngFrom(seed+13);
+  var rad0=57+rng()*21, cx=N/2+(rng()-.5)*8, cy=N/2+(rng()-.5)*8;
+  var mask=new Uint8Array(N*N), colorM=new Float32Array(N*N), crackM=new Float32Array(N*N);
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    var ang=Math.atan2(y-cy,x-cx), rr=Math.sqrt((x-cx)*(x-cx)+(y-cy)*(y-cy));
+    var edge=rad0*(.92+.16*fbm(Math.cos(ang)*2.2+4,Math.sin(ang)*2.2+4,seed));
+    if(rr<=edge) mask[y*N+x]=1;
+  }
+  var cov=clamp(cfg.cov==null?.6:cfg.cov,0,1);
+  if(cfg.color && cfg.color.key!=='none' && cov>0.02){
+    var nBlob=1+Math.floor(rng()*3);
+    var k=(.32+.62*Math.sqrt(cov));
+    for(var b=0;b<nBlob;b++){
+      var bx=cx+(rng()-.5)*rad0*1.0, by=cy+(rng()-.5)*rad0*1.0, br=(9+rng()*22)*k+6;
+      for(var yy=Math.max(0,by-br-3);yy<Math.min(N,by+br+3);yy++){
+        for(var xx=Math.max(0,bx-br-3);xx<Math.min(N,bx+br+3);xx++){
+          var dd=Math.sqrt((xx-bx)*(xx-bx)+(yy-by)*(yy-by));
+          if(dd>br) continue;
+          var f=Math.min(1,(1-dd/br)*(.55+.45*fbm(xx*.05,yy*.05,seed+b*31))*Math.min(1,cov*1.6));
+          var id2b=yy*N+xx; if(mask[id2b]&&colorM[id2b]<f) colorM[id2b]=f;
+        }
+      }
+    }
+  }
+  var tier=clamp(cfg.crackTier||0,0,4);
+  var lines=tier===0?0:(tier===1?1+(rng()*2|0):(tier===2?3+(rng()*3|0):(tier===3?6+(rng()*3|0):10)));
+  for(var cl=0;cl<lines;cl++){
+    var sx=cx+(rng()-.5)*rad0*1.15, sy=cy+(rng()-.5)*rad0*1.15, dir=rng()*Math.PI*2;
+    var steps=6+Math.floor(rng()*8), px=sx, py=sy;
+    for(var st=0;st<steps;st++){
+      dir+=(rng()-.5)*.9;
+      var nx2=px+Math.cos(dir)*(5+rng()*6), ny2=py+Math.sin(dir)*(5+rng()*6);
+      drawLine(crackM,px,py,nx2,ny2,.5);
+      px=nx2; py=ny2;
+      if(px<0||py<0||px>N||py>N) break;
+    }
+  }
+  for(var kk=0;kk<N*N;kk++) if(!mask[kk]) crackM[kk]=0;
+  var bb=bboxOf(mask);
+  var stoneWmm=r1(cfg.wmm||40);
+  var mmPerPx=stoneWmm/Math.max(1,(bb.x1-bb.x0));
+  var stoneHmm=r1((bb.y1-bb.y0)*mmPerPx);
+  var dist=chamferDist(mask);
+  var erodePx=Math.max(2,(bb.x1-bb.x0)*.04);
+  var safe=new Uint8Array(N*N);
+  for(var k3=0;k3<N*N;k3++) if(dist[k3]>=erodePx) safe[k3]=1;
+  var st={seed:seed, variety:cfg.variety, color:cfg.color, rawGrade:cfg.grade||3,
+    crackTier:tier, crackLines:lines, mask:mask, colorM:colorM, crackM:crackM, safe:safe,
+    bb:bb, mmPerPx:mmPerPx, stoneWmm:stoneWmm, stoneHmm:stoneHmm, erodePx:erodePx};
+  st.faceMm2=stoneWmm*stoneHmm;
+  st.value=(cfg.value||0);
+  st.covTotal=cov;
+  st.jade=renderJade(st);
+  return st;
+}
+
+function buildStoneFromImg(cfg){
+  var src=cfg.imgCv, o=mkCv(N), oc=o.getContext('2d');
+  var sw=src.width, sh=src.height, pad=N*.05;
+  var sc=Math.min((N-pad*2)/Math.max(1,sw),(N-pad*2)/Math.max(1,sh));
+  var dw=sw*sc, dh=sh*sc, dx=(N-dw)/2, dy=(N-dh)/2;
+  oc.drawImage(src,dx,dy,dw,dh);
+  var d=oc.getImageData(0,0,N,N).data;
+  var mask=new Uint8Array(N*N), colorM=new Float32Array(N*N), crackM=new Float32Array(N*N);
+  var lum=new Float32Array(N*N), sum=0, cnt=0;
+  for(var i=0;i<N*N;i++){
+    var o4=i*4, a=d[o4+3];
+    if(a>55){
+      mask[i]=1;
+      var l=(.299*d[o4]+.587*d[o4+1]+.114*d[o4+2]);
+      lum[i]=l; sum+=l; cnt++;
+    }
+  }
+  var mean=cnt?(sum/cnt):120;
+  var mat=(cfg.variety.mat&&cfg.variety.mat[1])||[150,190,160];
+  for(var i2=0;i2<N*N;i2++){
+    if(!mask[i2]) continue;
+    var o5=i2*4, r=d[o5], g=d[o5+1], b=d[o5+2];
+    if(lum[i2]<mean*.58) crackM[i2]=clamp((mean*.58-lum[i2])/(mean*.42),.25,1);
+    var dr=r-mat[0], dg=g-mat[1], db=b-mat[2];
+    var dist=Math.sqrt(dr*dr+dg*dg+db*db);
+    colorM[i2]=clamp((dist-42)/95,0,1);
+  }
+  var bb=bboxOf(mask);
+  var stoneWmm=r1(cfg.wmm||40);
+  var mmPerPx=stoneWmm/Math.max(1,(bb.x1-bb.x0));
+  var stoneHmm=r1((bb.y1-bb.y0)*mmPerPx);
+  var dist2=chamferDist(mask);
+  var erodePx=Math.max(2,(bb.x1-bb.x0)*.04);
+  var safe=new Uint8Array(N*N);
+  for(var k3=0;k3<N*N;k3++) if(dist2[k3]>=erodePx) safe[k3]=1;
+  var covAll=0;
+  for(var k4=0;k4<N*N;k4++) if(mask[k4]) covAll+=colorM[k4];
+  covAll=cnt?clamp(covAll/cnt,0,1):0;
+  var jade=mkCv(N), jc=jade.getContext('2d');
+  jc.drawImage(o,0,0);
+  jc.globalCompositeOperation='destination-in';
+  jc.drawImage(alphaMask(mask),0,0);
+  jc.globalCompositeOperation='source-over';
+  return {seed:cfg.seed||0, variety:cfg.variety, color:cfg.color, rawGrade:cfg.grade||3,
+    crackTier:clamp(cfg.crackTier||0,0,4), crackLines:0,
+    mask:mask, colorM:colorM, crackM:crackM, safe:safe,
+    bb:bb, mmPerPx:mmPerPx, stoneWmm:stoneWmm, stoneHmm:stoneHmm, erodePx:erodePx,
+    faceMm2:stoneWmm*stoneHmm, value:(cfg.value||0), covTotal:covAll, fromImg:1, jade:jade};
+}
+/* ---------- 렌더 ---------- */
+function renderStage(){
+  var b=ID('Base'), f=ID('Fx');
+  if(!b||!f) return;
+  b.width=N; b.height=N; f.width=N; f.height=N;
+  var c=b.getContext('2d'); c.clearRect(0,0,N,N);
+  if(stone && stone.jade) c.drawImage(stone.jade,0,0);
+  drawOverlays(); renderBadge();
+}
+function renderPath(){
+  var el=ID('Path'); if(!el) return;
+  el.innerHTML='';
+  PATH_STEPS.forEach(function(s,i){
+    var d=document.createElement('div');
+    d.className='ps'+(i===pathStage-1?' act':(i<pathStage-1?' done':''));
+    d.innerHTML='<i></i>'+s; el.appendChild(d);
+  });
+}
+function renderBadge(){
+  var el=ID('Badge'); if(!el||!stone) return;
+  el.innerHTML='<b>'+stone.variety.name+' '+stone.variety.cn+'</b> · '+
+    (stone.color.key==='none'?'무색 無色':(stone.color.name+' '+stone.color.cn))+'<br>'+
+    '가로×세로 <b>'+stone.stoneWmm+'×'+stone.stoneHmm+'mm</b> · 균열 '+
+    (['없음','소','중','다','특대'][stone.crackTier]||'없음')+
+    ' · 전개가 <b class="gold" style="color:#ffd98d">'+(stone.value?won(stone.value):'—')+'</b>';
+}
+function renderSelInfo(){
+  var el=ID('Sel'); if(!el) return;
+  if(!stone){ el.innerHTML=''; return; }
+  if(selIdx<0){
+    el.innerHTML='위 형틀을 고른 뒤 원석을 탭하면 배치됩니다 · 테두리 안전선 4%';
+    return;
+  }
+  var L=layouts[selIdx], t=TEMPLATES[L.type], f=fitOf(L), mp=stone.mmPerPx;
+  var wmm=r1(2*L.hw*mp), hmm=r1(2*L.hh*mp), ov=overlapOf(L,selIdx);
+  el.innerHTML='<b>'+t.name+'</b> '+wmm+'×'+hmm+'mm · 적합도 <b class="'+
+    (f.fit>=.98?'ok':'bad')+'">'+Math.round(f.fit*100)+'%</b>'+
+    (ov?' · <b class="bad">겹침</b>':'')+
+    (f.fit<.98?' · <b class="bad">원석 밖</b>':'');
+}
+function renderAll(){
+  renderStage(); renderSelInfo(); updateHandles(); renderPath(); refreshFee();
+}
+
+/* ---------- 비용 ---------- */
+function feeNow(){
+  var c=0,p=0;
+  for(var i=0;i<layouts.length;i++){
+    var f=layoutFee(layouts[i]); c+=f.cut; p+=f.pol;
+  }
+  c=Math.round(c*feeMul/500)*500; p=Math.round(p*feeMul/500)*500;
+  return {cut:c,pol:p,total:c+p,n:layouts.length};
+}
+function craftStatus(){
+  var s=feeNow();
+  if(!layouts.length) return {ok:false,reason:'형틀을 먼저 배치하세요',fee:0};
+  for(var i=0;i<layouts.length;i++){
+    if(fitOf(layouts[i]).fit<.98) return {ok:false,reason:'원석 밖으로 나온 형틀을 안쪽으로 옮기세요',fee:s.total};
+  }
+  for(var j=0;j<layouts.length;j++){
+    if(overlapOf(layouts[j],j)) return {ok:false,reason:'겹친 형틀을 서로 떨어뜨려 놓으세요',fee:s.total};
+  }
+  if(layouts.length>maxN) return {ok:false,reason:'빈 작업대 슬롯이 '+maxN+'개입니다 · 형틀을 줄이세요',fee:s.total};
+  if(capNow()<s.total) return {ok:false,reason:'가공비 '+won(s.total)+' 부족 (보유 '+won(capNow())+')',fee:s.total};
+  return {ok:true,fee:s.total,cut:s.cut,pol:s.pol,n:s.n};
+}
+function refreshFee(){
+  var s=feeNow(), cl=ID('CostL'), cr=ID('CostR');
+  if(cl&&cr){
+    if(!layouts.length){ cl.textContent='형틀 배치 시 예상 가공비가 표시됩니다'; cr.textContent='—'; cr.classList.remove('bad'); }
+    else{
+      cl.innerHTML='재단 '+won(s.cut)+' · 연마 '+won(s.pol)+
+        (feeMul<1?(' <i>공방 '+Math.round(feeMul*100)+'%</i>'):'');
+      cr.textContent='합계 '+won(s.total);
+      cr.classList.toggle('bad', capNow()<s.total);
+    }
+  }
+  var fl=ID('FeeLb'); if(fl) fl.innerHTML='보유 <b>'+won(capNow())+'</b>';
+  var b=ID('Craft');
+  var st=craftStatus();
+  if(b) b.classList.toggle('dis',!st.ok);
+  var wy=ID('Why'); if(wy) wy.textContent=st.ok?'':('* '+st.reason);
+}
+
+/* ---------- 제품 생성 ---------- */
+function makeProduct(L,area,colAvg,crackFrac,failed,defect,defectName,craftScore){
+  var t=TEMPLATES[L.type], mp=stone.mmPerPx;
+  var dimW=r1(2*L.hw*mp), dimH=r1(2*L.hh*mp);
+  var shapeF=t.kind==='ring'?((Math.PI/4)*(1-Math.pow(t.inner||.28,2))):(t.circle?Math.PI/4:1);
+  var prodFace=dimW*dimH*shapeF;
+  var face=Math.max(1,stone.faceMm2||1000);
+  var areaR=clamp(prodFace/face,.02,.95);
+  var th=r1(clamp(dimH*.45,4,14));
+  var weight=r1(prodFace*th/1000*3.3);
+  /* === 비취계산기(index.html) 구조 병합 ===
+     완성품 = (사용 재료값 + 가공비) × 품목·품질 배율
+     · 재료값 : 원석 감정가 × 사용부피비율 → 種·색·산지·품질 배율을 원석 계산식에서 그대로 승계
+       (계산기에 없는 게임 색상·산지 요소는 원석 배율로만 반영, 제품에 이중 곱셈 없음)
+     · 품목 배율 : 계산기 품목표(일반조각 1.5 = 1.0 기준, 상한 압축) — 케보션 10 / 평안구 6.5 / 뱅글 4 / 무사패 2.2
+     · 품질·하자 : 계산기 조각품질(1.00~1.20)·하자 배율을 그대로 사용
+     · 가공비(재단+연마)는 완성가에 포함 → 제작비 회수 보장 */
+  var swG=0;
+  try{ var mw=/·\s*([\d.]+)\s*g/.exec(((rec&&rec.sizeTxt)||'')+' '); if(mw) swG=parseFloat(mw[1]); }catch(e){}
+  if(!swG||!isFinite(swG)){
+    var Wm=stone.stoneWmm||40, Hm=stone.stoneHmm||30;
+    swG=Math.max(1, Wm*Hm*Math.min(Wm,Hm)*0.60*3.3/1000);
+  }
+  var vol=prodFace*th;                                   /* 제품 부피 mm³ */
+  var stoneVolMM=Math.max(1, swG/3.3*1000);              /* 원석 전체 부피 mm³ */
+  /* 사용한 재료 몫 : 부피비의 제곱근 → 원석에서 좋은 부분만 골라 쓰는 이점(단위부피당 가치 상승) 반영 */
+  var matShare=(stone.value||0)*clamp(Math.pow(clamp(vol/stoneVolMM,0,1),0.5),0,1);
+  var itemRaw=CLC_I[L.type]||1.5;                        /* 계산기 품목 배율 */
+  var itemScore=Math.pow(itemRaw/1.5,0.5);               /* 상한 압축 */
+  var cutF=clamp(1+(clamp(craftScore,.8,1.35)-.8)*0.55,1,1.2);      /* 조각 품질 */
+  var defF=failed?.25:(defect?[1,.82,.66,.50][Math.min(3,defect)]:1);  /* 하자 */
+  var margin=clamp((0.70+0.33*itemScore)*(0.62+0.38*cutF)*defF,0.15,1.85);
+  var lf=layoutFee(L);
+  var feeIn=Math.round((lf.cut+lf.pol)*(feeMul==null?1:feeMul));   /* 재단+연마 가공비(레벨 할인 반영) */
+  var value=Math.max(1000, Math.round((matShare*margin+feeIn)/1000)*1000);
+  var gradeTxt=failed?'파손':(defect?(['미세 하자','경미 하자','심한 하자'][Math.min(2,defect-1)]):'우수');
+  var cv=clippedBase(L);
+  L.vmul=stone.variety.mult;
+  applyPolish(cv,L);
+  var img=encPng(displayCv(cv,L));
+  var no='JC-'+String((rec&&rec.n)||0).padStart(4,'0')+'-'+Math.floor(Math.random()*900+100);
+  return {id:'P'+Date.now()+Math.floor(Math.random()*999), type:L.type, name:t.name, cn:t.cn,
+    dimW:dimW, dimH:dimH, weight:weight, img:img, value:value, failed:failed?1:0,
+    defect:defect, defectName:defectName, gradeTxt:gradeTxt, days:TDAYS[L.type]||2,
+    craftScore:Math.round(craftScore*100), certNo:no,
+    vg:(rec&&rec.vg)||'', colorTxt:(rec&&rec.colorTxt)||'',
+    hazTxt:(failed?'파손 破損':(defect?defectName:'없음')),
+    srcNo:(rec&&rec.n)||0, srcImg:(rec&&rec.img)||'', colorKey:(rec&&rec.colorKey)||'',
+    originKey:(rec&&rec.originKey)||'', colAvg:Math.round(colAvg*100),
+    crackFrac:r1(crackFrac*100), areaPct:Math.round(areaR*100),
+    material:Math.round(matShare), craftMult:Math.round(cutF*100)/100,
+    calcBase:Math.round(matShare), feeIn:Math.round(feeIn), vol:Math.round(vol),
+    marginPct:Math.round(margin*100)/100};
+}
+
+function alphaBB(cv){
+  var d=cv.getContext('2d').getImageData(0,0,N,N).data, x0=N,y0=N,x1=-1,y1=-1;
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    if(d[(y*N+x)*4+3]>40){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  }
+  return {w:x1-x0+1,h:y1-y0+1};
+}
+function maskBB(m){
+  var x0=N,y0=N,x1=-1,y1=-1;
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    if(m[y*N+x]){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  }
+  return {w:x1-x0+1,h:y1-y0+1};
+}
+/* 전개 이미지가 현재 마스크와 같은 실루엣인지(±8%) 검사 */
+function beforePeelImg(cv){
+  try{
+    if(!stone || !stone.mask) return true;
+    var a=alphaBB(cv), b=maskBB(stone.mask);
+    var tw=Math.max(3,b.w*0.08), th=Math.max(3,b.h*0.08);
+    return Math.abs(a.w-b.w)<=tw && Math.abs(a.h-b.h)<=th;
+  }catch(e){ return false; }
+}
+/* 원석 스프라이트를 스테이지 좌표계에 맞춰 그린다(buildStoneFromImg와 동일한 5% 여백·비율) */
+function drawFit(ctx,im){
+  var sw=im.width||im.naturalWidth||N, sh2=im.height||im.naturalHeight||N, pad=N*.05;
+  var sc=Math.min((N-pad*2)/Math.max(1,sw),(N-pad*2)/Math.max(1,sh2));
+  var dw=sw*sc, dh=sh2*sc;
+  ctx.drawImage(im,(N-dw)/2,(N-dh)/2,dw,dh);
+}
+/* 표피 전개 모션 : 중앙에서 원형으로 퍼지는 광륜 + 표피 파편 (0.8초) */
+function peelFx(cb){
+  var ctx=ID('Fx').getContext('2d'), t0=performance.now(), DUR=820;
+  var cx=N/2, cy=N/2, R=N*0.47, rng=rngFrom(((stone&&stone.seed)||7)+6161);
+  var bits=[];
+  for(var i=0;i<52;i++){
+    var a=rng()*Math.PI*2, r=0.40+rng()*0.60;
+    bits.push({a:a,r:r,vx:(rng()-.5)*3.2,vy:(rng()-.5)*3.2,s:1+rng()*1.6,t:0.10+rng()*0.40});
+  }
+  function frame(now){
+    var p=clamp((now-t0)/DUR,0,1), rad=R*Math.pow(p,.62);
+    ctx.clearRect(0,0,N,N);
+    /* 퍼져 나가는 링 */
+    var cnt=Math.max(10,Math.round(Math.PI*2*rad*1.45));
+    for(var k=0;k<cnt;k++){
+      var ang=k/cnt*Math.PI*2;
+      var x=cx+Math.cos(ang)*rad, y=cy+Math.sin(ang)*rad*0.93;
+      ctx.fillStyle='rgba(255,241,196,'+(0.9*(1-p*0.65))+')';
+      ctx.fillRect(x,y,1.2,1.2);
+      if(k%4===0){ ctx.fillStyle='rgba(226,196,132,'+(0.55*(1-p))+')'; ctx.fillRect(x-1,y-1,1,1); }
+    }
+    /* 안쪽 잔광(표피가 걷혀 옥면이 드러나는 느낌) */
+    ctx.globalAlpha=0.12*(1-p);
+    ctx.fillStyle='#ffeec2';
+    ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=1;
+    /* 표피 파편 */
+    for(var b=0;b<bits.length;b++){
+      var o=bits[b]; if(p<o.t) continue;
+      var q=(p-o.t)/(1-o.t);
+      var rr=R*o.r*(1+q*0.55);
+      var bx=cx+Math.cos(o.a)*rr+o.vx*q*9;
+      var by=cy+Math.sin(o.a)*rr*0.93+o.vy*q*9+q*q*7;
+      ctx.fillStyle='rgba(150,122,84,'+(0.85*(1-q))+')';
+      ctx.fillRect(bx,by,o.s+1,o.s*0.75);
+      if(b%3===0){ ctx.fillStyle='rgba(214,190,150,'+(0.5*(1-q))+')'; ctx.fillRect(bx,by-1,1,1); }
+    }
+    if(p<1) requestAnimationFrame(frame);
+    else { ctx.clearRect(0,0,N,N); if(cb) cb(); }
+  }
+  requestAnimationFrame(frame);
+}
+function brighten(){
+  if(!stone||!stone.jade||stone._br) return;
+  var c=stone.jade.getContext('2d');
+  c.save(); c.globalCompositeOperation='overlay';
+  c.fillStyle='rgba(255,255,255,.09)'; c.fillRect(0,0,N,N);
+  c.restore(); stone._br=1;
+}
+function peelStone(){
+  if(craftBusy) return;
+  if(!canPeel||peeled){
+    toast2('표피가 이미 모두 제거되었습니다');
+    return;
+  }
+  var r=null;
+  try{ r=onPeel?onPeel():null; }catch(e){ r=null; }
+  peeled=1; canPeel=0;
+  if(r&&r.value){
+    if(stone) stone.value=r.value;
+    if(rec) rec.value=r.value;
+  }
+  craftBusy=true;                       /* 모션 동안 입력 잠금 */
+  var done=function(){ craftBusy=false; renderAll(); renderBadge(); toast2('표피 제거 완료 · 전개가 반영'); };
+  peelFx(function(){
+    if(r&&r.img){
+      var im=new Image();
+      im.onload=function(){
+        try{
+          var cv=mkCv(N); drawFit(cv.getContext('2d'), im);
+          /* [안전장치] 전개 이미지의 실루엣이 현재 원석과 다르면 교체하지 않는다(형상 변형 원천 차단) */
+          if(stone && beforePeelImg(cv)) stone.jade=cv; else brighten();
+        }catch(e){}
+        done();
+      };
+      im.onerror=function(){ brighten(); done(); };
+      im.src=r.img;
+    }else{
+      brighten(); done();
+    }
+  });
+}
+/* ---------- 실행 ---------- */
+function runCraft(){
+  if(craftBusy) return;
+  var st=craftStatus();
+  if(!st.ok){ toast2(st.reason); return; }
+  craftBusy=true;
+  payNow(st.fee);
+  pathStage=2; renderPath();
+  var prods=[], rng=rngFrom(stone.seed+9001);
+  layouts.forEach(function(L){
+    var area=0,colSum=0,crackHit=0;
+    for(var i=0;i<N*N;i++) if(L._m[i]>0){ area++; colSum+=stone.colorM[i]; if(stone.crackM[i]>.5) crackHit++; }
+    var crackFrac=crackHit/Math.max(1,area), colAvg=colSum/Math.max(1,area);
+    var failP=clamp(TYPE_BASEFAIL[L.type]+crackFrac*TYPE_RISK[L.type],0,.9);
+    var failed=rng()<failP, defect=0, defectName='없음';
+    if(!failed){
+      if(crackFrac>.06){ defect=3; defectName='관통 균열'; }
+      else if(crackFrac>.025){ defect=2; defectName='표면 균열'; }
+      else if(crackFrac>.008){ defect=1; defectName='미세 균열'; }
+      if(defect===0&&rng()<.08){ defect=1; defectName='면(棉) 뭉침'; }
+    }
+    var craftScore=clamp(.82+rng()*.32,.8,1.35);
+    prods.push(makeProduct(L,area,colAvg,crackFrac,failed,defect,defectName,craftScore));
+  });
+  refreshFee();
+  var i=0;
+  (function next(){
+    if(i>=layouts.length){
+      craftBusy=false; pathStage=4; renderPath();
+      var f=onDone; onDone=null;
+      if(f) f(prods);
+      return;
+    }
+    var L=layouts[i];
+    drawCutFx(L,function(){ i++; next(); });
+  })();
+  renderStage();
+}
+
+/* ---------- 열기 ---------- */
+function openCraft(cfg,cb){
+  if(!bound){ bindAll(); bound=true; }
+  rec=cfg.rec||null;
+  feeMul=(cfg.fee==null?1:cfg.fee);
+  maxN=(cfg.slots==null?1:cfg.slots);
+  onDone=cb||null;
+  onPeel=(typeof cfg.onPeel==='function')?cfg.onPeel:null;
+  canPeel=cfg.canPeel?1:0; peeled=0;
+  stone=buildStone(cfg.stone||cfg);
+  layouts=[]; selIdx=-1; selAddType=null; craftBusy=false; pathStage=1;
+  if(ID('Tbtns')) ID('Tbtns').querySelectorAll('.jtpl').forEach(function(b){ b.classList.remove('sel'); });
+  renderAll();
+}
+
+/* ---------- UI 바인딩 ---------- */
+function bindAll(){
+  buildTplBtns(); buildHandles(); bindStage();
+  var cr=ID('Craft'); if(cr) cr.addEventListener('click',function(e){ e.preventDefault(); runCraft(); });
+  var pl=ID('Peel'); if(pl) pl.addEventListener('click',function(e){ e.preventDefault(); peelStone(); });
+  var sw=ID('Swap'); if(sw) sw.addEventListener('click',function(e){
+    e.preventDefault();
+    if(craftBusy) return;
+    if(typeof window.WS_STORE==='function') window.WS_STORE();
+  });
+  var bk=ID('Back'); if(bk) bk.addEventListener('click',function(e){
+    e.preventDefault();
+    if(craftBusy) return;
+    if(typeof window.WS_BACK==='function') window.WS_BACK();
+  });
+}
+function buildTplBtns(){
+  var el=ID('Tbtns'); if(!el) return;
+  el.innerHTML='';
+  TKEYS.forEach(function(k){
+    var t=TEMPLATES[k], b=document.createElement('button');
+    b.className='jtpl';
+    b.innerHTML='<b>'+t.name+'</b><span>'+t.cn+' · '+(TDAYS[k]||2)+'일</span>';
+    b.onclick=function(){
+      if(craftBusy) return;
+      selAddType=selAddType===k?null:k; selIdx=-1;
+      updateTplBtns(); renderSelInfo(); updateHandles(); refreshFee(); renderAll();
+    };
+    el.appendChild(b);
+  });
+}
+function updateTplBtns(){
+  var el=ID('Tbtns'); if(!el) return;
+  var c=el.children;
+  for(var i=0;i<c.length;i++) c[i].classList.toggle('sel',TKEYS[i]===selAddType);
+}
+
+window.JC={
+  open:openCraft,
+  refresh:refreshFee,
+  isBusy:function(){ return craftBusy; }
+};
+})();
+
+
+function fitWs(){ /* v3.7 : 배경은 CSS cover로 처리 */ }
+(function bindWs(){
+  var home=$('wsHome'); if(home) home.addEventListener('click',function(){ uiClick(); show('home'); });
+  var lv=$('wsLvBox'); if(lv) lv.addEventListener('click',function(){ wsOpenLv(); });
+  var sh=$('wsSheet'); if(sh) sh.addEventListener('click',function(e){ if(e.target===sh) wsSheetClose(); });
+  var ctabs=$('collTabs'); if(ctabs) ctabs.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('.ctab'):null;
+    if(!b) return;
+    uiClick(); collTab=b.getAttribute('data-k'); renderColl();
+  });
+})();
+(function bindHome2(){
+  var sh0=document.getElementById('btnShopHome');
+  if(sh0) sh0.addEventListener('click',function(){ uiClick(); show('home'); });
+  var c2=$('btnColl2'); if(c2) c2.addEventListener('click',function(){ uiClick(); openColl(); });
+  var o=$('btnOpenHome'); if(o) o.addEventListener('click',function(){ uiClick(); show('home'); });
+  var r=$('btnRepHome'); if(r) r.addEventListener('click',function(){ uiClick(); show('home'); });
+})();
 function openGear(){ uiClick(); renderGear(); show('gear'); }
 $('btnGear').addEventListener('click',openGear);
 ['btnDoCut','sawImg'].forEach(function(id){
@@ -6340,13 +8903,15 @@ $('btnHistClose').addEventListener('click',function(){ $('hModal').classList.rem
 $('hModal').addEventListener('click',function(e){ if(e.target===$('hModal')) $('hModal').classList.remove('on'); });
 $('btnClearHist').addEventListener('click',function(){
   if(!DEX.length){ toast('기록이 없습니다'); return; }
-  if(!confirm('히스토리 '+DEX.length+'개를 모두 삭제할까요?')) return;
-  DEX.length=0; state.pendingIdx=-1; saveDEX(); renderHist(); delSound(); toast('히스토리를 비웠습니다');
+  askDialog('히스토리 삭제','히스토리 '+DEX.length+'개를 모두 삭제할까요?',function(){
+    DEX.length=0; state.pendingIdx=-1; saveDEX(); renderHist(); delSound(); toast('히스토리를 비웠습니다');
+  });
 });
 $('btnClearColl').addEventListener('click',function(){
   if(!COLL.length){ toast('소장품이 비어 있습니다'); return; }
-  if(!confirm('소장품 '+COLL.length+'개를 모두 삭제할까요?')) return;
-  COLL.length=0; saveCOLL(); renderColl(); delSound(); toast('소장품을 비웠습니다');
+  askDialog('소장품 삭제','소장품 '+COLL.length+'개를 모두 삭제할까요?',function(){
+    COLL.length=0; saveCOLL(); renderColl(); delSound(); toast('소장품을 비웠습니다');
+  });
 });
 /* ===== 바로가기(앱 설치) 토글 ===== */
 (function(){
@@ -6419,16 +8984,24 @@ $('btnClearColl').addEventListener('click',function(){
 })();
 
 $('btnResetCap').addEventListener('click',function(){
-  if(!confirm('자본을 10만원으로 초기화할까요? 저장된 자본이 바뀝니다.')) return;
-  delSound();
-  state.cap=BASE_CAP; saveCap(); updateHud(); toast('자본을 '+won(BASE_CAP)+'으로 초기화했습니다');
+  askDialog('자본 초기화', '자본을 '+won(BASE_CAP)+'으로 초기화합니다. 페널티: 공방 XP −40% · 감별 XP −40% · 신뢰 −6 (등급 강등)', function(){
+    delSound();
+    var pen=resetCapPenalty();
+    state.cap=BASE_CAP; saveCap(); updateHud();
+    toast('자본 초기화 · '+won(BASE_CAP)+' · '+pen);
+  });
 });
 /* 다음날 방문 리롤 */
 $('btnNextDay')&&$('btnNextDay').addEventListener('click',function(){ uiClick(); nextDayVisit(); });
+$('mktTabs')&&$('mktTabs').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button'):null; if(!b) return;
+  var t=b.getAttribute('data-t'); if(!t||state.mktTab===t) return;
+  uiClick(); state.mktTab=t; try{ renderShop(); }catch(err){}
+});
 $('askYes')&&$('askYes').addEventListener('click',function(){ uiClick(); askClose(true); });
 $('askNo')&&$('askNo').addEventListener('click',function(){ uiClick(); askClose(false); });
 $('askDlg')&&$('askDlg').addEventListener('click',function(e){ if(e.target===$('askDlg')) askClose(false); });
-$('btnSell').addEventListener('click',settleSell);
+bindStall();
 $('btnKeep').addEventListener('click',settleKeep);
 $('btnCutR').addEventListener('click',function(){ openCutLive(); });
 $('btnAppraise').addEventListener('click',function(){
@@ -6440,6 +9013,8 @@ $('btnAppraise').addEventListener('click',function(){
 bindGrind();
 loadDEX();
 loadCOLL();
+try{ wsLoad(); }catch(e){}
+try{ if(!loadWorld()){ rollShop(); } }catch(e){}
 gearLoad();
 (function(){
   var mx=0;
@@ -6448,6 +9023,353 @@ gearLoad();
 })();
 updateHud();
 syncDockH();
+
+/* =========================================================
+   ver 3.0 — 감별사 등급 · 신뢰도 · 매대 판매 · 커팅 스윕
+   ========================================================= */
+var APPRKEY='doseok_appr_v2';
+var APPR={xp:0,trust:50,predN:0,predHit:0,sellN:0,forgeN:0,forgeCaught:0,xpDay:'',xpToday:0};
+function apprLoad(){
+  try{
+    var d=JSON.parse(localStorage.getItem(APPRKEY)||'null');
+    if(d&&typeof d==='object'){ Object.keys(d).forEach(function(k){ APPR[k]=d[k]; }); }
+  }catch(e){}
+  if(typeof APPR.trust!=='number') APPR.trust=50;
+  if(typeof APPR.xp!=='number') APPR.xp=0;
+}
+function apprSave(){ try{ localStorage.setItem(APPRKEY,JSON.stringify(APPR)); }catch(e){} }
+function clampNum(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+var GRADE_XP=[0,10,25,45,70,100,135,175,220,270];
+var GRADE_BENEFIT=[
+  '기본 감정 · 개창 전 예측 가능',
+  '라이트 투광 +1회 (총 4회)',
+  "크랙 예측 힌트 · '다' 제외",
+  '3종 완전 정답 보너스 +2XP',
+  '시장가 오차 ±12% 로 축소',
+  '라이트 투광 +1회 (총 5회)',
+  "크랙 예측 힌트 · '다·소' 제외",
+  '3종 완전 정답 보너스 +4XP',
+  '시장가 오차 ±6% 로 축소',
+  '라이트 투광 +1회 (총 6회) · 단골 보너스 +5%'
+];
+var TRUST_BAND=[
+  [0,20,0.80,'냉대'], [21,40,0.90,'의심'], [41,60,1.00,'보통'],
+  [61,75,1.08,'호감'], [76,90,1.15,'신뢰'], [91,100,1.25,'명가']
+];
+function gradeOf(){
+  var g=1;
+  for(var i=0;i<GRADE_XP.length;i++){ if(APPR.xp>=GRADE_XP[i]) g=i+1; }
+  return g;
+}
+function gradeNextInfo(){
+  var g=gradeOf();
+  if(g>=10) return null;
+  return {grade:g+1, need:GRADE_XP[g]-APPR.xp, at:GRADE_XP[g]};
+}
+function lightMaxOf(){ return 3+(gradeOf()>=2?1:0)+(gradeOf()>=6?1:0)+(gradeOf()>=10?1:0); }
+function trustCoef(t){
+  t=(typeof t==='number')?t:APPR.trust;
+  for(var i=0;i<TRUST_BAND.length;i++){
+    if(t<=TRUST_BAND[i][1]) return TRUST_BAND[i][2];
+  }
+  return 1.25;
+}
+function trustBandName(t){
+  t=(typeof t==='number')?t:APPR.trust;
+  for(var i=0;i<TRUST_BAND.length;i++){ if(t<=TRUST_BAND[i][1]) return TRUST_BAND[i][3]; }
+  return '명가';
+}
+function marketBandOf(){
+  var g=gradeOf();
+  if(g>=9) return 0.06;
+  if(g>=5) return 0.12;
+  return 0.18;
+}
+
+/* ---------- 상단 HUD ---------- */
+function syncRankBar(){
+  var g=gradeOf();
+  if($('rankLev')) $('rankLev').textContent='감별 '+g+'급';
+  if($('rankTrust')) $('rankTrust').textContent='신뢰 '+Math.round(APPR.trust);
+  if($('rankXp')){
+    var n=gradeNextInfo();
+    $('rankXp').textContent = n ? ('XP '+APPR.xp+' / '+n.at) : ('XP '+APPR.xp+' · 최고급');
+  }
+}
+function openRank(){
+  var g=gradeOf(), n=gradeNextInfo();
+  $('rkGrade').textContent=g+'급';
+  $('rkXp').textContent=n?('XP '+APPR.xp+' · 다음급까지 '+n.need):('XP '+APPR.xp+' · 최고급');
+  $('rkTrust').textContent=Math.round(APPR.trust);
+  $('rkTrustLb').textContent='구매자 지불 ×'+trustCoef().toFixed(2)+' · '+trustBandName();
+  var h='';
+  GRADE_BENEFIT.forEach(function(txt,i){
+    var lv=i+1, cls=(lv===g?'cur':(lv>g?'lock':''));
+    h+='<div class="rk-row '+cls+'"><b>'+lv+'급</b><span>'+txt+'</span>'
+      +(lv===g?'<em>현재</em>':(lv<g?'<em>달성</em>':''))+'</div>';
+  });
+  $('rkList').innerHTML=h;
+  var h2='';
+  TRUST_BAND.forEach(function(b){
+    var t=Math.round(APPR.trust), cur=(t>=b[0]&&t<=b[1]);
+    h2+='<div class="rk-row '+(cur?'cur':'')+'"><b>'+b[3]+'</b><span>'+b[0]+'~'+b[1]+'</span>'
+      +'<em>×'+b[2].toFixed(2)+'</em></div>';
+  });
+  $('rkTrustList').innerHTML=h2;
+  $('rankDlg').classList.add('on');
+}
+
+/* ---------- 예측 ---------- */
+function predEnsure(st){ if(!st.pred) st.pred={variety:null,color:null,crack:null}; return st.pred; }
+function predSet(st,k,v){ predEnsure(st)[k]=v; }
+function trueVarietyClass(st){
+  var ix=VARS.indexOf(st.variety);
+  if(ix<=1) return 0;
+  if(ix<=4) return 1;
+  return 2;
+}
+function trueColorClass(st){ return st.color.key!=='none'?1:0; }
+function trueCrackClass(st){
+  var k=st.crack.key;
+  if(k==='none') return 0;
+  if(k==='s') return 1;
+  if(k==='m') return 2;
+  return 3;
+}
+var PRED_LABEL={variety:['종','하종','중종','상종'],color:['색','무','유'],crack:['크랙','무','소','중','다']};
+function scorePrediction(st){
+  if(!st||st.predScored||!st.pred) return;
+  st.predScored=true;
+  var p=st.pred, gain=0, hits=0, asked=0, items=[];
+  var defs=[['variety',trueVarietyClass(st),3],['color',trueColorClass(st),2],['crack',trueCrackClass(st),3]];
+  defs.forEach(function(d){
+    if(p[d[0]]===null||p[d[0]]===undefined) return;
+    asked++;
+    var ok=(p[d[0]]===d[1]);
+    if(ok){ gain+=d[2]; hits++; }
+    items.push({key:d[0], label:PRED_LABEL[d[0]][0], ok:ok, ans:PRED_LABEL[d[0]][d[1]+1], xp:ok?d[2]:0});
+  });
+  if(!asked) return;
+  var bonusApplied=0;
+  if(asked===3 && hits===3){
+    var g0=gradeOf();
+    if(g0>=8){ gain+=4; bonusApplied=4; }
+    else if(g0>=4){ gain+=2; bonusApplied=2; }
+  }
+  /* 하루 XP 상한 12 */
+  var today=new Date().toISOString().slice(0,10);
+  if(APPR.xpDay!==today){ APPR.xpDay=today; APPR.xpToday=0; }
+  var allow=Math.max(0,12-(APPR.xpToday||0));
+  var applied=Math.min(gain,allow);
+  var lvFrom=gradeOf();
+  APPR.xp+=applied; APPR.xpToday=(APPR.xpToday||0)+applied;
+  APPR.predN+=asked; APPR.predHit+=hits;
+  apprSave(); syncRankBar();
+  var lvTo=gradeOf(), nx=gradeNextInfo();
+  var kord=['color','variety','crack'], line=[];
+  kord.forEach(function(k){
+    for(var q=0;q<items.length;q++){ if(items[q].key===k) line.push(PRED_LABEL[k][0]+' '+(items[q].ok?'정답':'오답')); }
+  });
+  if(bonusApplied) line.push('완전 정답 +'+bonusApplied);
+  st.predRes={items:items, gain:applied, rawGain:gain, hits:hits, asked:asked, line:line.join(' · '),
+              lvFrom:lvFrom, lvTo:lvTo, xpAfter:APPR.xp, next:(nx?nx.need:null)};
+  if(lvTo>lvFrom) toast('감별사 '+lvTo+'급 승급! · 혜택이 열렸습니다');
+  else toast('예측 '+hits+'/'+asked+' 정답 · +'+applied+'XP'+(applied<gain?' (일일 상한)':''));
+}
+function crackExcluded(){
+  var g=gradeOf();
+  if(g>=7) return [3,1];
+  if(g>=3) return [3];
+  return [];
+}
+function renderPredBlock(st){
+  var box=$('smPred'); if(!box) return;
+  box.style.display = (st && !st.blind) ? '' : 'none';
+  if(!st||st.blind) return;
+  predEnsure(st);
+  var n=gradeNextInfo();
+  $('smPredHead').textContent='감별 '+gradeOf()+'급 · XP '+APPR.xp+(n?(' / '+n.at):'')
+    +' · 신뢰 '+Math.round(APPR.trust);
+  var ex=crackExcluded();
+  box.querySelectorAll('.spr-row').forEach(function(row){
+    var k=row.getAttribute('data-k');
+    row.querySelectorAll('button').forEach(function(b){
+      var v=Number(b.getAttribute('data-v'));
+      var dead=(k==='crack'&&ex.indexOf(v)>=0);
+      b.classList.toggle('off',dead);
+      b.classList.toggle('sel', !dead && st.pred[k]===v);
+    });
+  });
+  var note=$('sprHint');
+  if(note){
+    if(ex.length){
+      var names=ex.map(function(v){return PRED_LABEL.crack[v+1];}).join('·');
+      note.textContent='감별 '+gradeOf()+'급 힌트 · 크랙 '+names+' 은 확률이 낮습니다';
+      note.style.display='';
+    } else { note.style.display='none'; }
+  }
+}
+function bindPredClicks(){
+  var box=$('smPred'); if(!box||box._bound) return;
+  box._bound=1;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button'):null;
+    if(!b) return;
+    var row=b.closest('.spr-row'); if(!row) return;
+    var st=SM.st; if(!st) return;
+    var k2=row.getAttribute('data-k'), v2=Number(b.getAttribute('data-v'));
+    if(k2==='crack'&&crackExcluded().indexOf(v2)>=0){ toast('감별 힌트로 제외된 선택지입니다'); return; }
+    predSet(st,k2,v2);
+    try{ uiClick(); }catch(err){}
+    renderPredBlock(st);
+  });
+}
+
+/* ---------- 개창률 게이지 ---------- */
+function updateGauge(pRev){
+  var k=$('ogMark'); if(k) k.style.left=Math.max(0,Math.min(100,pRev))+'%';
+  if($('ogTxt')) $('ogTxt').textContent=pRev+'%';
+}
+
+/* ---------- 매대 판매 ---------- */
+var STALL={rec:null,mkt:0,band:0,askPct:100,forge:false};
+function openStall(){
+  var i=state.pendingIdx, rec=i>=0?DEX[i]:null;
+  if(!rec||rec.act!=='미정') return;
+  try{ uiClick(); }catch(e){}
+  STALL.rec=rec;
+  STALL.band=marketBandOf();
+  STALL.mkt=Math.round(rec.value*(1+newsBonus(rec))*(1+(Math.random()*2-1)*STALL.band)/1000)*1000;
+  STALL.askPct=100; STALL.forge=false;
+  if($('stRange')) $('stRange').value=100;
+  if($('stForge')) $('stForge').checked=false;
+  $('stMkt').textContent=won(STALL.mkt);
+  $('stBand').textContent='시장가 오차 ±'+Math.round(STALL.band*100)+'% · 감별사 등급이 높을수록 좁아집니다';
+  refreshStall();
+  $('stallModal').classList.add('on');
+}
+function closeStall(){ var m=$('stallModal'); if(m) m.classList.remove('on'); }
+function claimedValueOf(){ return STALL.rec.value*(STALL.forge?1.18:1); }
+function askPctSafe(){ return Math.max(100, Math.min(140, Math.round(STALL.askPct||100))); }
+function askMoneyOf(){
+  var mult=askPctSafe()/100*(STALL.forge?1.18:1);
+  var raw=Math.round(STALL.mkt*mult/1000)*1000;      /* 1000원 단위 반올림 */
+  return Math.max(raw, Math.round(STALL.mkt));       /* 시세 아래로는 절대 못 내려감 */
+}
+function acceptProbOf(){
+  var ratio=askMoneyOf()/Math.max(1,STALL.mkt);
+  var bonus=(gradeOf()>=10?0.05:0);
+  return clampNum(0.96-(ratio-1)*1.35+(APPR.trust-50)*0.002+bonus,0.08,0.97);
+}
+function refreshStall(){
+  $('stAsk').textContent=won(askMoneyOf())+(STALL.forge?' · 가짜 감정서':'');
+  $('stPct').textContent=STALL.askPct+'%';
+  $('stProb').textContent='고객 수용 확률 '+Math.round(acceptProbOf()*100)+'%'
+    +' · 신뢰 지불 ×'+trustCoef().toFixed(2)+' ('+trustBandName()+')';
+}
+function doStallSell(){
+  var rec=STALL.rec; if(!rec) return;
+  if(STALL.forge){
+    APPR.forgeN++;
+    if(Math.random()<0.35){
+      APPR.forgeCaught++;
+      APPR.trust=Math.max(0,APPR.trust-15);
+      var fine=Math.round(rec.value*0.20/1000)*1000;
+      state.cap=Math.max(0,state.cap-fine); saveCap(); updateHud();
+      apprSave(); syncRankBar();
+      errSound();
+      toast('가짜 감정서 적발 · 신뢰 −15 · 벌금 -'+won(fine));
+      STALL.forge=false; if($('stForge')) $('stForge').checked=false;
+      refreshStall(); return;
+    }
+  }
+  if(Math.random()>acceptProbOf()){
+    APPR.trust=Math.max(0,APPR.trust-1); apprSave(); syncRankBar();
+    STALL.tries=(STALL.tries||0)+1;
+    var msg='손님이 가격을 보고 돌아갔다 · 신뢰 −1';
+    toast(msg);
+    refreshStall(); return;
+  }
+  var coef=trustCoef(), money=Math.round(askMoneyOf()*coef/1000)*1000;
+  var ratio=askMoneyOf()/Math.max(1,STALL.mkt);
+  var dT=(ratio<=1)?4:(ratio<=1.1?1:-2);
+  APPR.trust=Math.min(100,APPR.trust+dT);
+  APPR.sellN++;
+  apprSave(); syncRankBar();
+  rec.act='판매'; rec.saleMoney=money; rec.trustAt=Math.round(APPR.trust);
+  closeStall();
+  busyShow('[판매중]',1500,function(){
+    state.cap+=money; saveCap(); saveDEX(); updateHud();
+    coinSound();
+    toast('판매 +'+won(money)+' · 신뢰 '+(dT>=0?'+':'')+dT);
+    afterDeal();
+  });
+}
+function bindStall(){
+  var b=$('btnSell');
+  if(b){ b.onclick=null; b.addEventListener('click',openStall); }
+  var c=$('stClose'); if(c) c.addEventListener('click',function(){ try{uiClick();}catch(e){} closeStall(); });
+  var m=$('stallModal');
+  if(m) m.addEventListener('click',function(e){ if(e.target===m) closeStall(); });
+  var r=$('stRange');
+  if(r) r.addEventListener('input',function(){
+    STALL.askPct=Math.max(100,Math.min(140,Number(r.value)||100));
+    if(Number(r.value)!==STALL.askPct) r.value=STALL.askPct;
+    refreshStall();
+  });
+  var f=$('stForge');
+  if(f) f.addEventListener('change',function(){ STALL.forge=f.checked; refreshStall(); });
+  var go=$('stSell'); if(go) go.addEventListener('click',function(){ try{uiClick();}catch(e){} doStallSell(); });
+  var rc=$('rkClose'); if(rc) rc.addEventListener('click',function(){ $('rankDlg').classList.remove('on'); });
+  var rd=$('rankDlg'); if(rd) rd.addEventListener('click',function(e){ if(e.target===rd) rd.classList.remove('on'); });
+  var capEl=$('stCap'); if(capEl) capEl.addEventListener('click',function(e){ e.stopPropagation(); try{uiClick();}catch(err){} openRank(); });
+  bindPredClicks();
+}
+
+/* ---------- 커팅 : 좌우 자동 이동 · 터치 고정 ---------- */
+var CUT_SWEEP=[84,66,50,34];   /* px/s : 수동 92 → 3단계 36 (등급이 높을수록 느림) */
+function cutSweepLabel(){
+  var lv=(typeof CUT!=='undefined'&&CUT&&typeof CUT.sawLv==='number')?CUT.sawLv:0;
+  return ['빠름','보통','느림','아주 느림'][Math.min(3,Math.max(0,lv))];
+}
+var _sweepHintT=0;
+function cutSweepHint(force){
+  if(!CUT||!CUT.st) return;
+  var now=Date.now();
+  if(!force && now-_sweepHintT<130) return;
+  _sweepHintT=now;
+  var spot=cutSpotInfo(CUT.cutX||CUT.bbox.cx);
+  var hint=$('cutHint'); if(!hint) return;
+  var base = CUT.settled ? '위치 고정됨 · 길게 누르면 절단 시작'
+                         : '절단 위치가 좌우로 흐릅니다 · 터치한 순간 그 자리에 고정';
+  hint.textContent=base+' · 중앙 이탈 '+Math.round(spot.d*100)+'% · 재감정 감가 −'+Math.round((1-spot.posF)*100)+'%';
+}
+function toggleCutLock(){
+  if(!CUT||!CUT.st||CUT.done||CUT.cutting) return;
+  CUT.settled=CUT.settled?0:1;
+  try{ uiClick(); }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+  cutSweepHint(true);
+}
+function cutSweepStep(dt){
+  if(!CUT||!CUT.st||CUT.done||CUT.cutting||CUT.settled) return;
+  var b=CUT.bbox||{x0:8,x1:W-8};
+  var lim=13, lo=(b.x0||8)+lim, hi=(b.x1||W-8)-lim;
+  if(hi<=lo) return;
+  var x=(CUT.cutX||lo)+(CUT.sweepDir||1)*(CUT.sweepSpeed||60)*dt/1000;
+  if(x>=hi){ x=hi-(x-hi); CUT.sweepDir=-1; }
+  if(x<=lo){ x=lo+(lo-x); CUT.sweepDir=1; }
+  CUT.cutX=Math.round(Math.max(lo,Math.min(hi,x)));
+  if(CUT.p1) CUT.p1.x=CUT.cutX;
+  if(CUT.p2) CUT.p2.x=CUT.cutX;
+  cutSweepHint(false);
+}
+
+/* ---------- 부트 ---------- */
+apprLoad();
+syncRankBar();
+
 
 /* 로딩 화면 : 2.1초 뒤 자동 사라짐, 탭하면 즉시 */
 (function(){
@@ -6573,6 +9495,14 @@ function blindUnder(shape,st,w){
     /* 남은 명암 대비(스프라이트 이음선)까지 눌러 '테이프 밀봉' 느낌으로 */
     ctx.globalAlpha=0.26; ctx.fillStyle='rgba(198,152,72,1)'; ctx.fillRect(0,0,w,w); ctx.globalAlpha=1;
   }catch(e){}
+  /* 채도 강화 : 테이프는 진한 호박색 필름 */
+  try{
+    ctx.globalCompositeOperation='saturation';
+    ctx.fillStyle='hsl(36,88%,50%)'; ctx.fillRect(0,0,w,w);
+    ctx.globalCompositeOperation='source-atop';
+    ctx.fillStyle='rgba(226,150,44,0.30)'; ctx.fillRect(0,0,w,w);
+    ctx.globalCompositeOperation='source-over';
+  }catch(e){}
   /* 실루엣 복원 : 원석과 완전히 같은 알파로 잘라낸다(위치·크기 불일치 제거) */
   try{
     ctx.globalCompositeOperation='destination-in';
@@ -6677,6 +9607,41 @@ function paintBlind(shape,st,w){
   var bands=tapeBands(shape,st,w);
   for(var i=0;i<bands.length;i++) ctx.drawImage(bands[i].cv,0,0);
   ctx.drawImage(tapeOverlap(bands,w),0,0);
+  /* 글로시 : 필름 표면의 사선 하이라이트 + 스페큘러 점광 */
+  try{
+    ctx.save();
+    ctx.globalCompositeOperation='source-atop';
+    var sd=(st.seed||1);
+    var gx0=shape.cx-shape.R0*0.9, gy0=shape.cy-shape.R0*1.0;
+    var g=ctx.createLinearGradient(gx0,gy0,shape.cx+shape.R0*0.9,shape.cy+shape.R0*0.9);
+    g.addColorStop(0,'rgba(255,248,224,0)');
+    g.addColorStop(0.34,'rgba(255,250,232,0.34)');
+    g.addColorStop(0.40,'rgba(255,255,246,0.62)');
+    g.addColorStop(0.46,'rgba(255,246,214,0.22)');
+    g.addColorStop(1,'rgba(255,240,200,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,w);
+    /* 테이프 결을 따라 흐르는 얇은 광택선 */
+    for(var q=0;q<bands.length;q++){
+      var b=bands[q]; if(!b.msk) continue;
+      var hgt=makeCanvas(w), hc=hgt.getContext('2d'), im=hc.createImageData(w,w), d=im.data;
+      for(var z=0;z<w*w;z++){ if(!b.msk[z]) continue; d[z*4]=255; d[z*4+1]=252; d[z*4+2]=236; d[z*4+3]=26; }
+      hc.putImageData(im,0,0);
+      ctx.globalAlpha=0.85;
+      ctx.drawImage(hgt,0,0);
+      ctx.globalAlpha=1;
+    }
+    /* 스페큘러 점광 2개 */
+    var r2=rngFrom(sd+4242);
+    for(var k2=0;k2<2;k2++){
+      var px=shape.cx+(r2()-0.5)*shape.R0*1.1, py=shape.cy+(r2()-0.5)*shape.R0*1.1;
+      var rg=Math.max(2,w*0.016);
+      var rad=ctx.createRadialGradient(px,py,0,px,py,rg);
+      rad.addColorStop(0,'rgba(255,255,245,0.62)');
+      rad.addColorStop(1,'rgba(255,255,245,0)');
+      ctx.fillStyle=rad; ctx.beginPath(); ctx.arc(px,py,rg,0,6.284); ctx.fill();
+    }
+    ctx.restore();
+  }catch(e){}
   return cv;
 }
 
@@ -6760,16 +9725,20 @@ function stoneChips(st){
 function smRefresh(){
   var st=SM.st; if(!st) return;
   $('smName').innerHTML = st.blind ? ('블라인드 원석 <em>盲包料</em>') : (st.chang.name+' <em>'+st.chang.cn+'</em>');
-  $('smMeta').textContent = st.blind
-    ? ('무게 '+fmtWeight(st.weight)+' · 산지 미상 · 크기 미상')
-    : (st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)+' · '+st.origin.name);
+  var _so=$('smOrigin'), _ss=$('smSize');
+  if(_so) _so.textContent = st.blind ? '산지 미상 產地未詳'
+    : ((st.origin?st.origin.name:'미얀마')+' '+(st.origin?st.origin.cn:'緬甸'));
+  if(_ss) _ss.textContent = st.blind ? ('크기 미상 · '+fmtWeight(st.weight))
+    : (st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight));
+  if($('smMeta')) $('smMeta').textContent='';
   $('smChips').innerHTML = stoneChips(st);
-  var used=st.lightUsed||0, left=Math.max(0,LIGHT_MAX-used);
-  $('smLights').textContent = left+' / '+LIGHT_MAX+' · '+gearLampName()+'('+gearLampRange().toFixed(2)+'배) · 배터리 '+(GEAR.batt||0);
+  var used=st.lightUsed||0, lm=lightMaxOf(), left=Math.max(0,lm-used);
+  $('smLights').textContent = left+' / '+lm+' · '+gearLampName()+'('+gearLampRange().toFixed(2)+'배) · 배터리 '+(GEAR.batt||0);
   var dots=$('smDots');
   if(dots){
     var hh='';
-    for(var i=0;i<LIGHT_MAX;i++) hh+='<i class="'+(i<left?'on':'')+'"></i>';
+
+    for(var i=0;i<lm;i++) hh+='<i class="'+(i<left?'on':'')+'"></i>';
     dots.innerHTML=hh;
   }
   $('smLightHint').textContent = st.blind
@@ -6785,8 +9754,21 @@ function smRefresh(){
 }
 function smSlotReset(){
   var box=$('smSlots'); if(!box) return;
-  var cells=box.querySelectorAll('.smslot');
-  for(var i=0;i<cells.length;i++){ cells[i].className='smslot'; cells[i].innerHTML='<span class="q">[ ? ]</span>'; }
+  var n=Math.max(3, Math.min(6, lightMaxOf()));
+  box.classList.toggle('multi', n>3);
+  if(box.dataset.n!==String(n) || !box.querySelector('.smslot')){
+    box.dataset.n=String(n);
+    box.innerHTML='';
+    for(var k=0;k<n;k++){
+      var c=document.createElement('div');
+      c.className='smslot';
+      c.innerHTML='<span class="q">[ ? ]</span>';
+      box.appendChild(c);
+    }
+  }else{
+    var cells=box.querySelectorAll('.smslot');
+    for(var i=0;i<cells.length;i++){ cells[i].className='smslot'; cells[i].innerHTML='<span class="q">[ ? ]</span>'; }
+  }
 }
 function smSlotFill(i,title,desc,cls){
   var box=$('smSlots'); if(!box) return;
@@ -6810,8 +9792,9 @@ function openStone(st){
   var lb=$('smLightBox'); if(lb) lb.style.display = st.blind ? 'none' : '';
   var sl=$('smSlots'); if(sl) sl.style.display = st.blind ? 'none' : 'grid';
   smSlotReset();
+  renderPredBlock(st);
   if(!st.blind && st.light && st.light.length){
-    for(var li=0; li<st.light.length && li<LIGHT_MAX; li++){
+    for(var li=0; li<st.light.length && li<lightMaxOf(); li++){
       var rec2=st.light[li]; smSlotFill(li, rec2.title, rec2.desc, rec2.cls);
     }
   }
@@ -6848,7 +9831,7 @@ function lightTap(x,y){
   var st=SM.st;
   if(!st||st.blind) return;
   if((GEAR.batt||0)<=0){ errSound(); toast('건전지가 없습니다 · 상점에서 구입하세요'); return; }
-  if((st.lightUsed||0)>=LIGHT_MAX){ toast('투광은 원석당 3회까지입니다'); return; }
+  if((st.lightUsed||0)>=lightMaxOf()){ toast('투광 한도를 모두 사용했습니다'); return; }
   var xi=Math.round(x), yi=Math.round(y);
   if(xi<0||yi<0||xi>=W||yi>=W) return;
   var sh=st.shape;
@@ -6877,7 +9860,7 @@ function lightTap(x,y){
   var pSC=st.skinDef?0.13:0;
   var pCol=(dCol<reach) ? Math.min(0.44,0.46*(1-dCol/(reach*2))) : 0;
   var pCr=(dCrk<reach) ? Math.min(0.22,0.26*(1-dCrk/(reach*2))) : 0;
-  var forceCol=(st.lightUsed>=LIGHT_MAX)&&(st.color.key!=='none')&&!st.light.some(function(h){return h.title==='내부 색 기운';});
+  var forceCol=(st.lightUsed>=lightMaxOf())&&(st.color.key!=='none')&&!st.light.some(function(h){return h.title==='내부 색 기운';});
   var r=rng(), pick='none';
   if(forceCol && Math.random()<0.86) pick='color';
   else if(r<pSkin) pick='skin';
@@ -6886,22 +9869,22 @@ function lightTap(x,y){
   else if(r<pSkin+pSC+pCol+pCr) pick='ccrack';
   var title='', desc='', cls='', col=[236,226,190];
   if(pick==='skin'){
-    var skinTxt=['표피에 황갈색 물기가 번진다 · 표피색일 뿐, 속색과 다를 수 있다',
-                 '표피가 밝게 뜬다 · 빛이 표피에서 반사된 것뿐',
-                 '표피 안쪽에 안개 같은 흰 기운이 흐른다'][Math.floor(rng()*3)];
+    var skinTxt=['물기 번짐 · 표피색일 뿐',
+                 '밝게 뜸 · 표피 반사',
+                 '흰 안개 · 속색 미상'][Math.floor(rng()*3)];
     title='표피 반응'; desc=skinTxt; cls='n'; col=[226,200,150];
   } else if(pick==='scrack'){
-    title='표피 균열'; desc='표피를 따라 가는 금이 보인다 · 안쪽까지 이어질 수 있다'; cls='w'; col=[150,120,70];
+    title='표피 균열'; desc='가는 금 · 내부 연결 위험'; cls='w'; col=[150,120,70];
   } else if(pick==='color'){
     var key=st.color.key;
     var inten=bestC>0.55?'짙은':(bestC>0.28?'옅은':'희미한');
     title='내부 색 기운';
-    desc=(LIGHT_FAM[key]||'옅은')+' 계열의 '+inten+' 기운이 비친다 · 확신 아님';
+    desc=(LIGHT_FAM[key]||'옅은')+' 기운 · '+(bestC>0.55?'선명':(bestC>0.28?'옅음':'희미'));
     cls='g'; col=LIGHT_TINT[key]||[150,200,170];
   } else if(pick==='ccrack'){
-    title='내부 음영'; desc='빛이 막히는 어두운 선이 지나간다 · 크랙 가능'; cls='w'; col=[70,80,74];
+    title='내부 음영'; desc='어두운 선 · 크랙 의심'; cls='w'; col=[70,80,74];
   } else {
-    title='무반응'; desc='빛이 표피에 먹혔다 · 이 두께에서는 아무 정보도 없다'; cls='n'; col=[210,205,180];
+    title='무반응'; desc='정보 없음 · 두께 한계'; cls='n'; col=[210,205,180];
   }
   st.light.push({x:xi,y:yi,title:title,desc:desc,cls:cls});
   smSlotFill((st.lightUsed||1)-1, title, desc, cls);
@@ -6985,15 +9968,15 @@ function startCutView(st,rec,i,shell,rev){
   CUT.manual = (GEAR.saw||0)<=0;              /* 전동 제단기가 없으면 수동 제단기 */
   var tier = CUT.manual ? SAW_TIERS[0] : sawTier();
   CUT.sawLv = CUT.manual ? 0 : (GEAR.saw||0);
+  CUT.sweepSpeed = CUT_SWEEP[CUT.sawLv||0] || 60;   /* 좌우 자동 이동 속도(px/s) */
+  CUT.sweepDir = 1;
+  CUT.settled = 0;
   CUT.speedMs = tier.speed;
   CUT.sawF = tier.factor;
   CUT.sawBr = tier.br;
   CUT.sawNote = tier.note;
-  CUT.locked = (CUT.manual || !tier.pos) ? 1 : 0;
-  $('cutHint').textContent = CUT.locked
-    ? (CUT.manual ? '수동 제단기 · 중앙 고정 · 느림 · 버튼을 누르고 있으면 절단'
-                  : '1단계 전동 제단기 · 중앙 고정 · 버튼을 누르고 있으면 절단')
-    : '좌우로 드래그해 절단 위치 조정 · 버튼을 누르고 있으면 절단';
+  CUT.locked = 0;
+  $('cutHint').textContent='절단 위치가 좌우로 흐릅니다 · 터치하면 고정 · 길게 누르면 절단';
   syncCutGear();
   CUT.colorBest=0;
   try{
@@ -7046,7 +10029,7 @@ function cutSpotInfo(x){
   return {posF:posF, cur:cur, colorRel:colorRel, best:best, d:cutPosD(x), floor:cutFloorOf(x)};
 }
 function setCutX(x){
-  if(CUT.done||CUT.locked) return;
+  if(CUT.done||CUT.cutting) return;
   var b=CUT.bbox||{x0:8,x1:W-8,cx:W/2};
   var lim=13;
   var lo=(b.x0||8)+lim, hi=(b.x1||W-8)-lim;
@@ -7110,25 +10093,29 @@ function bindCutDrag(){
   var cv=$('cutCv');
   if(!cv) return;
   cv.style.touchAction='none';
-  if(cv._bind) return;
-  cv._bind=1;
-  var sx=0, sc=0, on=0;
+  if(cv._bind3) return;
+  cv._bind3=1;
+  var holdT=0, down=0, cutByCv=0;
   cv.addEventListener('pointerdown',function(e){
-    if(CUT.done||CUT.locked||!CUT.st||CUT.cutting) return;
-    on=1; sx=cutCanvasPt(e).x; sc=CUT.cutX||0;
+    if(CUT.done||!CUT.st) return;
+    down=1; cutByCv=0;
+    /* 터치 시점 그 자리에 즉시 고정 */
+    if(!CUT.settled){ CUT.settled=1; cutSweepHint(true); }
     try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    clearTimeout(holdT);
+    holdT=setTimeout(function(){ if(down&&!CUT.done){ cutByCv=1; beginCut(); } },380);
     e.preventDefault();
   });
-  cv.addEventListener('pointermove',function(e){
-    if(!on) return;
-    var dx=(cutCanvasPt(e).x-sx)/CUT_VIEW;
-    setCutX(sc+dx);
+  cv.addEventListener('pointerup',function(e){
+    if(!down) return; down=0;
+    clearTimeout(holdT);
+    if(cutByCv){ pauseCut(); cutByCv=0; e.preventDefault(); return; }
+    /* 터치한 지점에서 완전 정지 : 손을 떼도 다시 흐르지 않는다 */
     e.preventDefault();
   });
-  var stop=function(){ on=0; };
-  cv.addEventListener('pointerup',stop);
-  cv.addEventListener('pointercancel',stop);
-  cv.addEventListener('pointerleave',stop);
+  cv.addEventListener('pointercancel',function(){
+    down=0; clearTimeout(holdT); if(cutByCv){ pauseCut(); cutByCv=0; }
+  });
 }
 function openCutLive(){
   if(!G||!state.stone) return;
@@ -7276,6 +10263,7 @@ function pauseCut(){
 }
 function cutAnim(now){
   var dt=Math.min(64, now-(CUT.last||now)); CUT.last=now;
+  cutSweepStep(dt);
   if(CUT.cutting){
     CUT.prog=Math.min(1,(CUT.prog||0)+dt/(CUT.speedMs||6600));
     spawnCutFx(dt);
@@ -7410,7 +10398,7 @@ function performCut(p1,p2){
   var sawAdj = [0.06,0.03,-0.10,-0.18][Math.min(3,Math.max(0,CUT.sawLv||0))];
   var colPass = spot.colorRel>=0.55;
   var edgeCut = spot.d>=0.75;
-  var pBr = brkBase + sawAdj + (colPass?0.02:0) + (edgeCut?0.03:0);
+  var pBr = brkBase + sawAdj + (colPass?0.02:0);
   pBr = Math.max(0, Math.min(0.88, pBr));
   var broken = r3 < pBr;
   var addCrack = broken || (r2 < (0.22+(st.crack.mult<1?0.07:0)));
@@ -7490,6 +10478,12 @@ function performCut(p1,p2){
     else notes.push('색맥을 일부 스쳤다');
   }
   if((CUT.sawF||1)<1){ factor*=(CUT.sawF||1); if(CUT.sawNote) notes.unshift(CUT.sawNote+' · 감가 반영'); }
+  /* 절단 위치 리스크 : 중앙 0% → 측면 최대. 손실은 파손이 아니라 재감정 감가로 반영 */
+  if(spot.d>0.10){
+    notes.unshift('절단 위치 중앙 이탈 '+Math.round(spot.d*100)+'% · 재감정 감가 −'+Math.round((1-spot.posF)*100)+'%');
+  } else {
+    notes.unshift('중앙 절단 · 위치 리스크 최소');
+  }
   /* 場口 고유 특성 : 번색(後江) · 색 편차(會卡) · 烤皮 가짜(大馬坎) */
   var ckp=st.chang||{};
   if(ckp.deepen && hasCol){
@@ -7888,6 +10882,7 @@ $('crSell').addEventListener('click',function(){
       else if(v==='gear') openGear();
       else if(v==='hist') openHist();
       else if(v==='coll') openColl();
+      else if(v==='ws') openWs();
     }catch(err){}
   });
 
@@ -7920,17 +10915,7 @@ $('crSell').addEventListener('click',function(){
   if(hp) hp.addEventListener('click',function(e){ if(e.target===hp) closeHelp(); });
   if(hr) hr.addEventListener('click',function(e){ e.stopPropagation(); hit('btnResetCap'); });
 
-  /* 자본 영역 → 메인 화면 */
-  var capEl=document.getElementById('stCap');
-  if(capEl){
-    var goHome=function(e){
-      if(document.body.classList.contains('home-mode')) return;
-      e.stopPropagation();
-      try{ uiClick(); }catch(err){}
-      try{ hit('btnMain'); }catch(err){}
-    };
-    capEl.addEventListener('click',goHome);
-  }
+  /* 자본 영역 클릭 핸들러는 감별사 안내창(bindStall)에서만 연결 */
 })();
 
 </script>
