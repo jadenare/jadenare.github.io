@@ -1685,6 +1685,45 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
   padding:9px 4px;font-size:11.5px;cursor:pointer}
 .pf-btnrow button:active{transform:translateY(1px)}
 
+/* ===== [3.17] 동기화 칩 위치 · 프로필 아바타 · 랭킹 배너 ===== */
+/* 1) 동기화 칩 : 우측 상단 토글 아이콘 5개 바로 아래 */
+#cloudChip{top:calc(max(env(safe-area-inset-top,0px),26px) + 38px);right:10px}
+
+/* 2) 프로필 아바타 (자본 정보 왼쪽 · 임시) */
+.pf-ava{width:36px;height:36px;flex:none;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(220,174,100,.55);
+  background:radial-gradient(circle at 34% 28%,#33452f 0%,#16241a 58%,#0b120d 100%);
+  box-shadow:0 3px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,226,160,.30)}
+.pf-ava::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(220,174,100,.18)}
+.pf-ava{position:relative;top:12px}
+.pf-ava span{font-family:"Noto Serif KR",serif;font-size:15px;line-height:1;color:#ffe2a0;
+  letter-spacing:0;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.pf-ava.on{box-shadow:0 0 0 2px rgba(232,192,122,.22),0 3px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,226,160,.36)}
+.pf-ava:active{transform:scale(.94)}
+
+/* 3) 메인화면 랭킹 배너 : 다른 항목 버튼과 같은 규격 */
+.spot.s-rank{box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,226,160,.20),
+  0 0 0 1px rgba(232,192,122,.10);background:linear-gradient(160deg,rgba(44,33,18,.92),rgba(12,9,6,.94))}
+.spot.s-rank .sp-t{color:#ffe2a0}
+
+/* 4) 랭킹 창 위치 : 상단 밴딩 바로 아래로 이동 */
+#profDlg{align-items:flex-start;justify-content:center;
+  padding:calc(var(--hdr,56px) + 8px) 14px 14px}
+#profDlg .rkwrap{max-height:calc(100dvh - var(--hdr,56px) - 26px)}
+
+/* 5) 프로필 패널 : 오프라인일 때 로그인 진입 */
+.pf-login{margin-top:10px;text-align:center;font-size:10.5px;color:#c9a86a;
+  text-decoration:underline;cursor:pointer;padding:6px;display:none;letter-spacing:.02em}
+.pf-login.on{display:block}
+
+/* ===== [3.18] 자본 랭킹 전용 창 ===== */
+#rkBoard{position:fixed;inset:0;z-index:134;background:rgba(4,3,2,.9);display:none;
+  align-items:flex-start;justify-content:center;
+  padding:calc(var(--hdr,56px) + 8px) 14px 14px}
+#rkBoard.on{display:flex}
+#rkBoard .rkwrap{max-height:calc(100dvh - var(--hdr,56px) - 26px)}
+
 </style>
 </head>
 <body>
@@ -1736,6 +1775,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 <!-- ===== 전역 밴딩 (모든 화면 공통 고정) ===== -->
   <div class="sc-top">
     <div class="st-row">
+      <div class="pf-ava" id="pfAva" role="button" tabindex="0" title="프로필 · 랭킹"><span id="pfAvaT">玉</span></div>
       <div class="st-cap" id="stCap" role="button" title="프로필 · 랭킹" tabindex="0">
         <span class="st-k">자본 · CAPITAL</span>
         <div class="st-caprow"><b id="hCap">—</b><span class="st-day" id="hDay">DAY 1</span></div>
@@ -1778,7 +1818,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 3.16</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 3.18</span>
   </div>
 
 
@@ -1805,8 +1845,11 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
       <button class="spot s-coll" data-view="coll" data-ax="0.436" data-ay="0.746">
         <span class="sp-t">소장품</span><span class="sp-s">COLLECTION</span>
       </button>
-      <button class="spot s-ws" data-view="ws" data-ax="0.183" data-ay="0.842">
+      <button class="spot s-ws" data-view="ws" data-ax="0.183" data-ay="0.285">
         <span class="sp-t">← 공방으로</span><span class="sp-s">WORKSHOP</span>
+      </button>
+      <button class="spot s-rank" id="btnRank" data-ax="0.690" data-ay="0.330">
+        <span class="sp-t">랭킹 보기</span><span class="sp-s">RANKING</span>
       </button>
     </div>
   </div>
@@ -2178,10 +2221,26 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
   </div>
 </div>
 <div id="cloudChip"><span id="cloudTxt">☁</span></div>
-<!-- ===== [3.15] 프로필 · 닉네임 · 자본 랭킹 ===== -->
+<!-- ===== [3.18] 자본 랭킹 (랭킹 전용 창) ===== -->
+<div id="rkBoard">
+  <div class="rkwrap">
+    <div class="rk-h"><b>자본 랭킹 · TOP 20</b><button id="rkbClose">닫기</button></div>
+    <div class="rk-top">
+      <div class="rk-box"><span>내 닉네임</span><b id="rkbNick">—</b><i id="rkbMail">오프라인 모드</i></div>
+      <div class="rk-box"><span>내 자본</span><b id="rkbCap">—</b><i id="rkbDay">DAY 1</i></div>
+    </div>
+    <div class="rk-sec">자본 많은 순 <span style="color:#7f7059;letter-spacing:0">클라우드 기록 기준</span></div>
+    <div id="rkbList" class="rk-list"><div class="pf-empty">불러오는 중…</div></div>
+    <div class="pf-btnrow">
+      <button id="rkbRefresh">새로고침</button>
+    </div>
+    <div class="pf-login" id="rkbLogin">로그인해서 랭킹 보기 →</div>
+  </div>
+</div>
+<!-- ===== [3.18] 프로필 (닉네임 · 자본) ===== -->
 <div id="profDlg">
   <div class="rkwrap">
-    <div class="rk-h"><b>프로필 · 랭킹</b><button id="pfClose">닫기</button></div>
+    <div class="rk-h"><b>프로필</b><button id="pfClose">닫기</button></div>
     <div class="rk-top">
       <div class="rk-box"><span>닉네임</span><b id="pfNick">—</b><i id="pfMail">오프라인 모드</i></div>
       <div class="rk-box"><span>자본</span><b id="pfCap">—</b><i id="pfDay">DAY 1</i></div>
@@ -2191,12 +2250,11 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
       <input id="pfNickIn" maxlength="12" placeholder="닉네임 입력" autocomplete="off">
       <button id="pfNickSave">저장</button>
     </div>
-    <div class="rk-sec">자본 랭킹 · TOP 20</div>
-    <div id="pfList" class="rk-list"><div class="pf-empty">불러오는 중…</div></div>
     <div class="pf-btnrow">
-      <button id="pfRefresh">새로고침</button>
+      <button id="pfRank">자본 랭킹</button>
       <button id="pfGrade">감별사 등급 · 신뢰도</button>
     </div>
+    <div class="pf-login" id="pfLogin">로그인해서 클라우드 저장 · 랭킹 사용하기 →</div>
   </div>
 </div>
 <div id="askDlg">
@@ -5444,6 +5502,7 @@ function show(v){
   if(v==='open'){ requestAnimationFrame(fitStage); setTimeout(fitStage,60); }
   if(v==='home') updateStartLabel();
   requestAnimationFrame(syncHdr); setTimeout(syncHdr,80);
+  setTimeout(function(){ try{ chipPlace(); }catch(e){} },90);
   if(v!==_prev && v!=='cut') pageLoad(v);
 }
 
@@ -9561,8 +9620,8 @@ function cloudBoot(){
       }
     }catch(e){ loginShow('초기화 실패: '+((e&&e.message)||e)); return; }
     CLOUD.auth.onAuthStateChanged(function(u){
-      if(u){ CLOUD.user=u; loginHide(); chipOn(u); cloudPull(); setTimeout(function(){ try{ if(!nickGet()) toast('자본을 눌러 닉네임을 설정하세요'); }catch(e){} },1800); }
-      else { CLOUD.user=null; loginShow(''); }
+      if(u){ CLOUD.user=u; loginHide(); chipOn(u); chipPlace(); cloudPull(); setTimeout(function(){ try{ if(!nickGet()) toast('자본을 눌러 닉네임을 설정하세요'); }catch(e){} },1800); }
+      else { CLOUD.user=null; if(!CLOUD.offline) loginShow(''); }
     });
     setTimeout(function(){
       if(!CLOUD.user && $('loginView') && $('loginView').classList.contains('on')){
@@ -9574,6 +9633,18 @@ function cloudBoot(){
 }
 
 /* --- 계정 상태 칩 --- */
+function chipPlace(){
+  var c=$('cloudChip'); if(!c) return;
+  var band=document.querySelector('.sc-top'), ico=document.querySelector('.st-ico');
+  var t=64;
+  if(band){
+    var br=band.getBoundingClientRect();
+    if(br.height>120){ t=(ico&&ico.offsetHeight?ico.getBoundingClientRect().bottom+6:br.top+64); }
+    else { t=br.bottom+6; }
+  }
+  c.style.top=Math.round(t)+'px';
+  c.style.display=((window.state&&state.view==='home')?'flex':'none');
+}
 function chipOn(u){
   var c=$('cloudChip'); if(!c) return;
   c.classList.add('on');
@@ -9817,7 +9888,7 @@ function cloudBind(){
   if(pass) pass.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go('in'); } });
 }
 
-/* ===== [3.15] 닉네임 · 자본 랭킹 ===== */
+/* ===== [3.18] 닉네임 · 프로필 · 자본 랭킹(전용 창) ===== */
 var NICKKEY='doseok_nick_v1';
 function nickGet(){ try{ return localStorage.getItem(NICKKEY)||''; }catch(e){ return ''; } }
 function nickFallback(){
@@ -9831,16 +9902,21 @@ function nickPut(v){
   var n=nickClean(v);
   if(n.length<2) return '';
   try{ localStorage.setItem(NICKKEY,n); }catch(e){}
-  try{ if(state.nick!==undefined) state.nick=n; }catch(e){}
   return n;
 }
 function pfBase(){
   var n=nickGet();
   if($('pfNick')) $('pfNick').textContent=n||'미설정';
+  if($('pfAvaT')) $('pfAvaT').textContent=n?n.charAt(0):'玉';
+  if($('pfAva')){ if(CLOUD.user) $('pfAva').classList.add('on'); else $('pfAva').classList.remove('on'); }
   if($('pfMail')) $('pfMail').textContent=CLOUD.user?(CLOUD.user.email||''):'오프라인 모드';
   if($('pfCap')) $('pfCap').textContent=(typeof won==='function')?won(state.cap||0):String(state.cap||0);
   if($('pfDay')) $('pfDay').textContent='DAY '+(state.day||1);
   if($('pfNickIn') && !$('pfNickIn').value) $('pfNickIn').value=n||'';
+  if($('rkbNick')) $('rkbNick').textContent=n||'미설정';
+  if($('rkbMail')) $('rkbMail').textContent=CLOUD.user?(CLOUD.user.email||''):'오프라인 모드';
+  if($('rkbCap')) $('rkbCap').textContent=(typeof won==='function')?won(state.cap||0):String(state.cap||0);
+  if($('rkbDay')) $('rkbDay').textContent='DAY '+(state.day||1);
 }
 /* 랭킹 문서 갱신 (saves/{uid} 와 별개) */
 async function rankPush(){
@@ -9863,14 +9939,18 @@ function pfRowHtml(i,r,me){
     +'<span class="nm">'+nm+(me?' (나)':'')+'</span></span>'
     +'<span class="rv">'+rv+(r.day?('<small>D'+r.day+'</small>'):'')+'</span></div>';
 }
-async function profLoadRank(){
-  var box=$('pfList'); if(!box) return;
+async function rankLoad(boxId){
+  var box=$(boxId||'rkbList'); if(!box) return;
   if(!CLOUD.user){
-    box.innerHTML='<div class="pf-empty">로그인하면 자본 랭킹이 표시됩니다.<br>오프라인 모드는 기록되지 않습니다.</div>';
+    box.innerHTML='<div class="pf-empty">로그인하면 자본 랭킹이 표시됩니다<br>오프라인 모드는 기록되지 않습니다</div>';
+    return;
+  }
+  if(!CLOUD.db){
+    box.innerHTML='<div class="pf-empty">서버 연결 전입니다 · 잠시 후 새로고침을 눌러 주세요</div>';
     return;
   }
   if(!nickGet()){
-    box.innerHTML='<div class="pf-empty">닉네임을 설정하면 랭킹에 기록됩니다</div>';
+    box.innerHTML='<div class="pf-empty">닉네임을 먼저 설정하면 랭킹에 이름이 올라갑니다</div>';
     return;
   }
   box.innerHTML='<div class="pf-empty">불러오는 중…</div>';
@@ -9896,20 +9976,30 @@ async function profLoadRank(){
     rows.forEach(function(r,i){ h+=pfRowHtml(i+1,r,r.me); });
     box.innerHTML=h;
   }catch(e){
-    box.innerHTML='<div class="pf-empty">랭킹을 불러오지 못했습니다<br>'+fbErrMsg(e)+'</div>';
+    var msg=fbErrMsg(e); if(!/^[가-힣]/.test(msg)) msg='서버 연결을 확인한 뒤 다시 시도해 주세요';
+    box.innerHTML='<div class="pf-empty">랭킹을 불러오지 못했습니다<br>'+msg+'</div>';
   }
 }
 function profOpen(){
   var d=$('profDlg'); if(!d) return;
   pfBase();
   d.classList.add('on');
-  profLoadRank();
-  var missing=!nickGet();
-  if(missing){
-    var box=$('pfList');
-    if(box) box.innerHTML='<div class="pf-empty">닉네임을 먼저 설정하면 랭킹에 이름이 올라갑니다</div>';
-    if($('pfNickIn')){ $('pfNickIn').value=''; try{ $('pfNickIn').focus(); }catch(e){} }
+  if(!nickGet() && $('pfNickIn')){
+    $('pfNickIn').value='';
+    try{ $('pfNickIn').focus(); }catch(e){}
   }
+}
+function rankBoardOpen(){
+  var d=$('rkBoard'); if(!d) return;
+  pfBase();
+  d.classList.add('on');
+  if($('rkbLogin')) $('rkbLogin').classList.toggle('on', !CLOUD.user);
+  if(!nickGet()){
+    var box=$('rkbList');
+    if(box) box.innerHTML='<div class="pf-empty">닉네임을 먼저 설정하면 랭킹에 이름이 올라갑니다<br>프로필에서 설정할 수 있어요</div>';
+    return;
+  }
+  rankLoad('rkbList');
 }
 function profBind(){
   var c=$('pfClose'); if(c) c.addEventListener('click',function(){ try{uiClick();}catch(e){} $('profDlg').classList.remove('on'); });
@@ -9921,13 +10011,26 @@ function profBind(){
     pfBase();
     if($('pfNickIn')) $('pfNickIn').value=n;
     toast('닉네임 저장 · '+n);
-    rankPush().then(function(){ profLoadRank(); });
+    rankPush();
   });
   var inp=$('pfNickIn');
   if(inp) inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); var s2=$('pfNickSave'); if(s2) s2.click(); } });
-  var r=$('pfRefresh'); if(r) r.addEventListener('click',function(){ try{uiClick();}catch(e){} pfBase(); profLoadRank(); });
+  var r=$('pfRank'); if(r) r.addEventListener('click',function(){
+    try{uiClick();}catch(e){} $('profDlg').classList.remove('on'); rankBoardOpen();
+  });
   var g=$('pfGrade'); if(g) g.addEventListener('click',function(){
     try{uiClick();}catch(e){} $('profDlg').classList.remove('on'); openRank();
+  });
+  var av=$('pfAva'); if(av) av.addEventListener('click',function(e){ e.stopPropagation(); try{uiClick();}catch(err){} profOpen(); });
+  var rb=$('btnRank'); if(rb) rb.addEventListener('click',function(e){ e.stopPropagation(); try{uiClick();}catch(err){} rankBoardOpen(); });
+  /* --- 랭킹 전용 창 --- */
+  var rc=$('rkbClose'); if(rc) rc.addEventListener('click',function(){ try{uiClick();}catch(e){} $('rkBoard').classList.remove('on'); });
+  var rd=$('rkBoard'); if(rd) rd.addEventListener('click',function(e){ if(e.target===rd) rd.classList.remove('on'); });
+  var rr=$('rkbRefresh'); if(rr) rr.addEventListener('click',function(){ try{uiClick();}catch(e){} pfBase(); rankLoad('rkbList'); });
+  var rl=$('rkbLogin'); if(rl) rl.addEventListener('click',function(){
+    try{uiClick();}catch(e){}
+    CLOUD.offline=false; $('rkBoard').classList.remove('on');
+    if(CLOUD.auth){ loginShow(''); } else { CLOUD.booted=false; cloudBoot(); }
   });
 }
 
