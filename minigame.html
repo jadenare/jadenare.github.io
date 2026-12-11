@@ -1657,6 +1657,34 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
   border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cloudChip.on{display:flex}
 
+/* ===== [3.15] 프로필 · 닉네임 · 자본 랭킹 ===== */
+#profDlg{position:fixed;inset:0;z-index:133;background:rgba(4,3,2,.9);display:none;
+  align-items:center;justify-content:center;padding:14px}
+#profDlg.on{display:flex}
+.pf-nick{display:flex;align-items:center;gap:8px;margin-top:6px}
+.pf-nick input{flex:1;min-width:0;background:#141b14;border:1px solid #3b2d1c;border-radius:9px;
+  color:#ffe6b8;font-size:13px;padding:8px 10px;outline:none;font-family:inherit;letter-spacing:.02em}
+.pf-nick input:focus{border-color:#b98a4a}
+.pf-nick input::placeholder{color:#7d7058;font-size:11.5px}
+.pf-nick button{border:1px solid #b98a4a;background:linear-gradient(180deg,#e9c07a,#c6933f);color:#231606;
+  font-weight:700;border-radius:9px;padding:8px 13px;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.pf-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;font-size:10.5px;
+  border-bottom:1px solid #302517;color:#c3ab85}
+.pf-row:last-child{border-bottom:0}
+.pf-row .pfl{display:flex;align-items:center;gap:8px;min-width:0}
+.pf-row .rno{width:20px;text-align:center;color:#8b7a5e;font-size:10px;flex:none}
+.pf-row .nm{color:#ffe6b8;font-family:"Noto Serif KR",serif;font-size:11.5px;max-width:44vw;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-row.me{background:#2a2214}
+.pf-row.me .nm{color:#ffd88a}
+.pf-row .rv{color:#ffe2a0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pf-row .rv small{color:#8f7f63;font-size:8.5px;margin-left:3px}
+.pf-empty{padding:15px 10px;text-align:center;font-size:11px;line-height:1.65;color:#9a8760}
+.pf-btnrow{display:flex;gap:8px;margin-top:11px}
+.pf-btnrow button{flex:1;border:1px solid #3b2d1c;background:#1a150f;color:#c3ab85;border-radius:9px;
+  padding:9px 4px;font-size:11.5px;cursor:pointer}
+.pf-btnrow button:active{transform:translateY(1px)}
+
 </style>
 </head>
 <body>
@@ -1708,7 +1736,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 <!-- ===== 전역 밴딩 (모든 화면 공통 고정) ===== -->
   <div class="sc-top">
     <div class="st-row">
-      <div class="st-cap" id="stCap" role="button" title="메인 화면으로" tabindex="0">
+      <div class="st-cap" id="stCap" role="button" title="프로필 · 랭킹" tabindex="0">
         <span class="st-k">자본 · CAPITAL</span>
         <div class="st-caprow"><b id="hCap">—</b><span class="st-day" id="hDay">DAY 1</span></div>
         <div class="rankbar" id="rankBar"><span class="rg" id="rankLev">감별 1급</span><i></i><span class="rg2" id="rankTrust">신뢰 50</span><i></i><span id="rankXp">XP 0</span></div>
@@ -1750,7 +1778,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 3.14</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 3.16</span>
   </div>
 
 
@@ -2140,7 +2168,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
     <div class="lg-st" id="lgSt"></div>
     <div class="lg-link">
-      <button id="lgCfgT">Firebase 설정</button>
+      <button id="lgCfgT">프로젝트 변경</button>
       <button id="lgOff">오프라인으로 시작</button>
     </div>
     <div class="lg-cfg" id="lgCfg">
@@ -2150,6 +2178,27 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
   </div>
 </div>
 <div id="cloudChip"><span id="cloudTxt">☁</span></div>
+<!-- ===== [3.15] 프로필 · 닉네임 · 자본 랭킹 ===== -->
+<div id="profDlg">
+  <div class="rkwrap">
+    <div class="rk-h"><b>프로필 · 랭킹</b><button id="pfClose">닫기</button></div>
+    <div class="rk-top">
+      <div class="rk-box"><span>닉네임</span><b id="pfNick">—</b><i id="pfMail">오프라인 모드</i></div>
+      <div class="rk-box"><span>자본</span><b id="pfCap">—</b><i id="pfDay">DAY 1</i></div>
+    </div>
+    <div class="rk-sec">닉네임 설정 <span style="color:#7f7059;letter-spacing:0">2~12자 · 랭킹에 표시됩니다</span></div>
+    <div class="pf-nick">
+      <input id="pfNickIn" maxlength="12" placeholder="닉네임 입력" autocomplete="off">
+      <button id="pfNickSave">저장</button>
+    </div>
+    <div class="rk-sec">자본 랭킹 · TOP 20</div>
+    <div id="pfList" class="rk-list"><div class="pf-empty">불러오는 중…</div></div>
+    <div class="pf-btnrow">
+      <button id="pfRefresh">새로고침</button>
+      <button id="pfGrade">감별사 등급 · 신뢰도</button>
+    </div>
+  </div>
+</div>
 <div id="askDlg">
   <div class="askcard">
     <div class="askt" id="askT">다음날 방문</div>
@@ -9377,7 +9426,7 @@ function bindStall(){
   var go=$('stSell'); if(go) go.addEventListener('click',function(){ try{uiClick();}catch(e){} doStallSell(); });
   var rc=$('rkClose'); if(rc) rc.addEventListener('click',function(){ $('rankDlg').classList.remove('on'); });
   var rd=$('rankDlg'); if(rd) rd.addEventListener('click',function(e){ if(e.target===rd) rd.classList.remove('on'); });
-  var capEl=$('stCap'); if(capEl) capEl.addEventListener('click',function(e){ e.stopPropagation(); try{uiClick();}catch(err){} openRank(); });
+  var capEl=$('stCap'); if(capEl) capEl.addEventListener('click',function(e){ e.stopPropagation(); try{uiClick();}catch(err){} profOpen(); });
   bindPredClicks();
 }
 
@@ -9421,6 +9470,15 @@ function cutSweepStep(dt){
 }
 
 /* ===== [3.14] 클라우드 로그인 · 동기화 (Firebase Spark) ===== */
+var DEFAULT_CFG = {
+  apiKey: "AIzaSyC92Uqjhk7aZfHiFUzBNmyZV9Q0cjewBpQ",
+  authDomain: "jadenare-a57bb.firebaseapp.com",
+  projectId: "jadenare-a57bb",
+  storageBucket: "jadenare-a57bb.firebasestorage.app",
+  messagingSenderId: "1023107294494",
+  appId: "1:1023107294494:web:71835ba034c4ba7c72950f",
+  measurementId: "G-H7M31KGTCX"
+};
 var FBKEY='doseok_fb_cfg_v1';
 var CLOUD={app:null,auth:null,db:null,user:null,busy:false,sig:'',booted:false,offline:false,pulled:false,holdPush:false,lastAt:0,timer:null};
 
@@ -9490,7 +9548,7 @@ function fbLoadSdk(cb){
 /* --- 부트 : 스플래시가 사라진 뒤 로그인 화면 --- */
 function cloudBoot(){
   if(CLOUD.booted) return; CLOUD.booted=true;
-  var cfg=fbCfgLoad();
+  var cfg=fbCfgLoad()||DEFAULT_CFG;
   if(!cfg){ loginShow('Firebase 설정을 먼저 붙여넣어 주세요'); loginCfgOpen(true); return; }
   loginShow('연결 중...');
   fbLoadSdk(function(err){
@@ -9503,12 +9561,12 @@ function cloudBoot(){
       }
     }catch(e){ loginShow('초기화 실패: '+((e&&e.message)||e)); return; }
     CLOUD.auth.onAuthStateChanged(function(u){
-      if(u){ CLOUD.user=u; loginHide(); chipOn(u); cloudPull(); }
+      if(u){ CLOUD.user=u; loginHide(); chipOn(u); cloudPull(); setTimeout(function(){ try{ if(!nickGet()) toast('자본을 눌러 닉네임을 설정하세요'); }catch(e){} },1800); }
       else { CLOUD.user=null; loginShow(''); }
     });
     setTimeout(function(){
       if(!CLOUD.user && $('loginView') && $('loginView').classList.contains('on')){
-        loginStatus('인증 서버 응답이 지연됩니다\n(중국 본토 네트워크에서는 구글 서비스 접속이 제한될 수 있습니다)');
+        loginStatus('인증 서버 응답이 지연됩니다 · 잠시 후 다시 시도해 주세요');
       }
     },9000);
     if(!CLOUD.timer) CLOUD.timer=setInterval(cloudTick,4000);
@@ -9596,6 +9654,7 @@ async function cloudPush(force){
       raw=JSON.stringify(p);
     }
     await CLOUD.db.collection('saves').doc(CLOUD.user.uid).set(p);
+    try{ rankPush(); }catch(e){}
     CLOUD.sig=cloudSig(); CLOUD.lastAt=p.at;
     chipSync('동기화 '+hhmm(p.at));
   }catch(e){
@@ -9657,6 +9716,7 @@ function cloudApply(p){
     if(typeof k.ws==='string') localStorage.setItem(WSKEY,k.ws);
   }catch(e){}
   cloudReload();
+  try{ CLOUD.db.collection('ranks').doc(CLOUD.user.uid).get().then(function(d){ if(d.exists && !nickGet()){ var v=d.data()||{}; if(v.nick){ nickPut(v.nick); pfBase(); } } }); }catch(e){}
   CLOUD.holdPush=false;
   CLOUD.sig=cloudSig();
   CLOUD.lastAt=p.at||0;
@@ -9736,7 +9796,7 @@ function cloudBind(){
     var cfg=fbCfgLoad();
     if($('lgCfgTx') && cfg) $('lgCfgTx').value=JSON.stringify(cfg,null,2);
     var open=!($('lgCfg')&&$('lgCfg').style.display==='block');
-    loginCfgOpen(open); if(open) loginStatus('Firebase 콘솔 > 프로젝트 설정 > 내 앱 의 firebaseConfig 를 붙여넣기');
+    loginCfgOpen(open); if(open) loginStatus('기본 프로젝트(jadenare-a57bb)로 연결됩니다\n다른 프로젝트로 바꿀 때만 붙여넣으세요 · 비우면 기본값 사용');
   });
   var b4=$('lgCfgS'); if(b4) b4.addEventListener('click',function(){
     uiClick();
@@ -9755,6 +9815,120 @@ function cloudBind(){
   var chip=$('cloudChip'); if(chip) chip.addEventListener('click',function(){ uiClick(); cloudSheet(); });
   var pass=$('lgPass');
   if(pass) pass.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go('in'); } });
+}
+
+/* ===== [3.15] 닉네임 · 자본 랭킹 ===== */
+var NICKKEY='doseok_nick_v1';
+function nickGet(){ try{ return localStorage.getItem(NICKKEY)||''; }catch(e){ return ''; } }
+function nickFallback(){
+  var u=CLOUD.user;
+  return u?('감별사'+String(u.uid||'').slice(-4)):'감별사';
+}
+function nickClean(v){
+  return String(v==null?'':v).replace(/[<>&"'\\]/g,'').replace(/[\r\n\t]/g,' ').trim().slice(0,12);
+}
+function nickPut(v){
+  var n=nickClean(v);
+  if(n.length<2) return '';
+  try{ localStorage.setItem(NICKKEY,n); }catch(e){}
+  try{ if(state.nick!==undefined) state.nick=n; }catch(e){}
+  return n;
+}
+function pfBase(){
+  var n=nickGet();
+  if($('pfNick')) $('pfNick').textContent=n||'미설정';
+  if($('pfMail')) $('pfMail').textContent=CLOUD.user?(CLOUD.user.email||''):'오프라인 모드';
+  if($('pfCap')) $('pfCap').textContent=(typeof won==='function')?won(state.cap||0):String(state.cap||0);
+  if($('pfDay')) $('pfDay').textContent='DAY '+(state.day||1);
+  if($('pfNickIn') && !$('pfNickIn').value) $('pfNickIn').value=n||'';
+}
+/* 랭킹 문서 갱신 (saves/{uid} 와 별개) */
+async function rankPush(){
+  if(!CLOUD.user || !CLOUD.db) return;
+  try{
+    await CLOUD.db.collection('ranks').doc(CLOUD.user.uid).set({
+      nick: nickGet()||nickFallback(),
+      cap: Math.round(state.cap||0),
+      day: state.day||1,
+      g: (typeof gradeOf==='function'?gradeOf():1),
+      at: Date.now()
+    }, {merge:true});
+  }catch(e){}
+}
+function pfRowHtml(i,r,me){
+  var cls='pf-row'+(me?' me':'');
+  var rv=(typeof won==='function')?won(r.cap||0):String(r.cap||0);
+  var nm=nickClean(r.nick)||'무명';
+  return '<div class="'+cls+'"><span class="pfl"><span class="rno">'+i+'</span>'
+    +'<span class="nm">'+nm+(me?' (나)':'')+'</span></span>'
+    +'<span class="rv">'+rv+(r.day?('<small>D'+r.day+'</small>'):'')+'</span></div>';
+}
+async function profLoadRank(){
+  var box=$('pfList'); if(!box) return;
+  if(!CLOUD.user){
+    box.innerHTML='<div class="pf-empty">로그인하면 자본 랭킹이 표시됩니다.<br>오프라인 모드는 기록되지 않습니다.</div>';
+    return;
+  }
+  if(!nickGet()){
+    box.innerHTML='<div class="pf-empty">닉네임을 설정하면 랭킹에 기록됩니다</div>';
+    return;
+  }
+  box.innerHTML='<div class="pf-empty">불러오는 중…</div>';
+  try{
+    await rankPush();
+    var snap=await CLOUD.db.collection('ranks').orderBy('cap','desc').limit(20).get();
+    var rows=[], mine=false;
+    snap.forEach(function(d){
+      var v=d.data()||{};
+      var me=(d.id===CLOUD.user.uid);
+      if(me) mine=true;
+      rows.push({id:d.id,nick:v.nick,cap:v.cap||0,day:v.day||1,me:me});
+    });
+    if(!mine){
+      var meD=await CLOUD.db.collection('ranks').doc(CLOUD.user.uid).get();
+      if(meD.exists){
+        var mv=meD.data()||{};
+        rows.push({id:CLOUD.user.uid,nick:mv.nick,cap:mv.cap||0,day:mv.day||1,me:true});
+      }
+    }
+    if(!rows.length){ box.innerHTML='<div class="pf-empty">아직 기록이 없습니다 · 첫 기록을 남겨보세요</div>'; return; }
+    var h='';
+    rows.forEach(function(r,i){ h+=pfRowHtml(i+1,r,r.me); });
+    box.innerHTML=h;
+  }catch(e){
+    box.innerHTML='<div class="pf-empty">랭킹을 불러오지 못했습니다<br>'+fbErrMsg(e)+'</div>';
+  }
+}
+function profOpen(){
+  var d=$('profDlg'); if(!d) return;
+  pfBase();
+  d.classList.add('on');
+  profLoadRank();
+  var missing=!nickGet();
+  if(missing){
+    var box=$('pfList');
+    if(box) box.innerHTML='<div class="pf-empty">닉네임을 먼저 설정하면 랭킹에 이름이 올라갑니다</div>';
+    if($('pfNickIn')){ $('pfNickIn').value=''; try{ $('pfNickIn').focus(); }catch(e){} }
+  }
+}
+function profBind(){
+  var c=$('pfClose'); if(c) c.addEventListener('click',function(){ try{uiClick();}catch(e){} $('profDlg').classList.remove('on'); });
+  var d=$('profDlg'); if(d) d.addEventListener('click',function(e){ if(e.target===d) d.classList.remove('on'); });
+  var s=$('pfNickSave'); if(s) s.addEventListener('click',function(){
+    try{uiClick();}catch(e){}
+    var n=nickPut(($('pfNickIn')&&$('pfNickIn').value)||'');
+    if(!n){ toast('닉네임은 2~12자로 입력하세요'); if($('pfNickIn')) $('pfNickIn').focus(); return; }
+    pfBase();
+    if($('pfNickIn')) $('pfNickIn').value=n;
+    toast('닉네임 저장 · '+n);
+    rankPush().then(function(){ profLoadRank(); });
+  });
+  var inp=$('pfNickIn');
+  if(inp) inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); var s2=$('pfNickSave'); if(s2) s2.click(); } });
+  var r=$('pfRefresh'); if(r) r.addEventListener('click',function(){ try{uiClick();}catch(e){} pfBase(); profLoadRank(); });
+  var g=$('pfGrade'); if(g) g.addEventListener('click',function(){
+    try{uiClick();}catch(e){} $('profDlg').classList.remove('on'); openRank();
+  });
 }
 
 /* ---------- 부트 ---------- */
@@ -9806,6 +9980,7 @@ var splashGuard=false;
   }, true);
 });
 try{ cloudBind(); }catch(e){}
+try{ profBind(); }catch(e){}
 updateAudioUI();
 updateHaptUI();
 if(!haptOK && $('btnHapt')) $('btnHapt').style.display='none';
