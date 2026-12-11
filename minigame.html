@@ -1627,6 +1627,36 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 .spr-note{font-size:8.5px;line-height:1.45;margin:4px 0 0}
 .sm-acts{flex:none;margin-top:6px}
 .sm-acts .btn{padding:10px 0;font-size:12.5px}
+/* ===== [3.14] 클라우드 로그인 · 계정 칩 ===== */
+#loginView{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:18px;background:radial-gradient(120% 78% at 50% -10%,#13241c 0%,#0a100d 62%,#060a08 100%)}
+#loginView.on{display:flex}
+#loginView .lg-card{width:100%;max-width:352px;border:1px solid rgba(206,172,112,.40);border-radius:16px;
+  background:rgba(13,22,18,.90);box-shadow:0 18px 44px rgba(0,0,0,.55);padding:20px 16px 14px}
+#loginView .lg-t{font-family:"Noto Serif KR",serif;font-size:20px;color:#ffe2a0;letter-spacing:.10em;text-align:center}
+#loginView .lg-s{font-size:9px;color:#9a8760;letter-spacing:.16em;text-align:center;margin-top:5px;text-transform:uppercase}
+#loginView .lg-in{width:100%;margin-top:11px;background:rgba(0,0,0,.36);border:1px solid rgba(206,172,112,.30);
+  border-radius:10px;color:#f4e8ce;font-size:14px;padding:11px 12px;outline:none;font-family:inherit}
+#loginView .lg-in:focus{border-color:rgba(240,200,130,.72)}
+#loginView .lg-in::placeholder{color:#7c6f57}
+#loginView .lg-row{display:flex;gap:8px;margin-top:13px}
+#loginView .lg-btn{flex:1;border:1px solid rgba(206,172,112,.42);background:rgba(255,255,255,.05);color:#efdfbe;
+  font-family:"Noto Serif KR",serif;font-size:13px;letter-spacing:.06em;border-radius:10px;padding:11px 4px;cursor:pointer}
+#loginView .lg-btn.gold{background:linear-gradient(180deg,#e9c07a,#c6933f);border-color:#f0d199;color:#231606;font-weight:700}
+#loginView .lg-btn:active{transform:translateY(1px)}
+#loginView .lg-st{min-height:16px;margin-top:10px;font-size:10.5px;line-height:1.5;color:#e0b887;text-align:center;white-space:pre-line;opacity:0;transition:opacity .2s}
+#loginView .lg-link{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+#loginView .lg-link button{background:none;border:none;color:#8d8168;font-size:10px;letter-spacing:.04em;text-decoration:underline;cursor:pointer;padding:4px}
+#loginView .lg-cfg{display:none;margin-top:10px}
+#loginView .lg-cfg textarea{width:100%;height:112px;background:rgba(0,0,0,.42);border:1px solid rgba(206,172,112,.26);
+  border-radius:10px;color:#dcd0b8;font-size:11px;line-height:1.5;padding:9px 10px;outline:none;resize:none;font-family:ui-monospace,monospace}
+#loginView .lg-cfg button{margin-top:8px;width:100%}
+
+#cloudChip{position:fixed;right:9px;top:calc(var(--hdr,44px) + 5px);z-index:58;display:none;align-items:center;
+  max-width:46vw;font-size:10px;color:#cdb990;background:rgba(10,18,15,.84);border:1px solid rgba(206,172,112,.34);
+  border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cloudChip.on{display:flex}
+
 </style>
 </head>
 <body>
@@ -1720,7 +1750,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 3.13</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 3.14</span>
   </div>
 
 
@@ -2097,6 +2127,29 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 </div>
 
 <!-- 확인 다이얼로그 (다음날 방문 등) -->
+<!-- ===== [3.14] 로그인 화면 · 계정 칩 ===== -->
+<div id="loginView">
+  <div class="lg-card">
+    <div class="lg-t">도석의 길</div>
+    <div class="lg-s">JADENARE · CLOUD SAVE</div>
+    <input class="lg-in" id="lgMail" type="email" inputmode="email" autocomplete="username" placeholder="이메일">
+    <input class="lg-in" id="lgPass" type="password" autocomplete="current-password" placeholder="비밀번호 (6자 이상)">
+    <div class="lg-row">
+      <button class="lg-btn gold" id="lgIn">로그인</button>
+      <button class="lg-btn" id="lgUp">회원가입</button>
+    </div>
+    <div class="lg-st" id="lgSt"></div>
+    <div class="lg-link">
+      <button id="lgCfgT">Firebase 설정</button>
+      <button id="lgOff">오프라인으로 시작</button>
+    </div>
+    <div class="lg-cfg" id="lgCfg">
+      <textarea id="lgCfgTx" placeholder="Firebase 콘솔의 firebaseConfig { ... } 를 그대로 붙여넣기"></textarea>
+      <button class="lg-btn gold" id="lgCfgS">설정 저장</button>
+    </div>
+  </div>
+</div>
+<div id="cloudChip"><span id="cloudTxt">☁</span></div>
 <div id="askDlg">
   <div class="askcard">
     <div class="askt" id="askT">다음날 방문</div>
@@ -6580,17 +6633,18 @@ function enterShop(){ openMarket(); }
 function startGame(){ enterShop(); }
 
 /* ============ 확인 다이얼로그 ============ */
-function askDialog(title, body, onOk){
+function askDialog(title, body, onOk, onNo){
   var dlg=$('askDlg'); if(!dlg) return;
   if($('askT')) $('askT').textContent=title;
   if($('askB')) $('askB').textContent=body;
   dlg._ok=onOk||null;
+  dlg._no=onNo||null;
   dlg.classList.add('on');
 }
 function askClose(ok){
   var dlg=$('askDlg'); if(!dlg||!dlg.classList.contains('on')) return;
-  var cb=dlg._ok; dlg._ok=null; dlg.classList.remove('on');
-  if(ok && cb) cb();
+  var cb=ok?dlg._ok:dlg._no; dlg._ok=null; dlg._no=null; dlg.classList.remove('on');
+  if(cb) cb();
 }
 
 /* ============ 리딤코드 (자본 지급 · 1회용) ============ */
@@ -9366,6 +9420,343 @@ function cutSweepStep(dt){
   cutSweepHint(false);
 }
 
+/* ===== [3.14] 클라우드 로그인 · 동기화 (Firebase Spark) ===== */
+var FBKEY='doseok_fb_cfg_v1';
+var CLOUD={app:null,auth:null,db:null,user:null,busy:false,sig:'',booted:false,offline:false,pulled:false,holdPush:false,lastAt:0,timer:null};
+
+function fbCfgLoad(){
+  try{ var d=JSON.parse(localStorage.getItem(FBKEY)||'null'); return (d&&d.apiKey&&d.projectId)?d:null; }catch(e){ return null; }
+}
+function fbCfgParse(txt){
+  var t=String(txt||''), out={}, keys=['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'];
+  keys.forEach(function(k){
+    var m=new RegExp(k+'\\s*:\\s*"([^"]+)"').exec(t) || new RegExp(k+"\\s*:\\s*'([^']+)'").exec(t);
+    if(m) out[k]=m[1];
+  });
+  return (out.apiKey&&out.projectId)?out:null;
+}
+function fbErrMsg(e){
+  var c=(e&&e.code)||'';
+  var m={
+    'auth/invalid-email':'이메일 형식이 올바르지 않습니다',
+    'auth/user-not-found':'등록된 계정이 없습니다',
+    'auth/wrong-password':'비밀번호가 틀렸습니다',
+    'auth/invalid-credential':'이메일 또는 비밀번호가 틀렸습니다',
+    'auth/invalid-login-credentials':'이메일 또는 비밀번호가 틀렸습니다',
+    'auth/email-already-in-use':'이미 가입된 이메일입니다',
+    'auth/weak-password':'비밀번호는 6자 이상이어야 합니다',
+    'auth/too-many-requests':'시도가 너무 많습니다 · 잠시 후 다시',
+    'auth/operation-not-allowed':'콘솔에서 이메일/비밀번호 로그인을 켜세요',
+    'auth/network-request-failed':'네트워크 오류 · 연결을 확인하세요',
+    'auth/unauthorized-domain':'승인된 도메인에 이 주소를 추가하세요',
+    'permission-denied':'Firestore 보안 규칙을 확인하세요',
+    'unavailable':'서버에 연결할 수 없습니다'
+  };
+  return m[c]||((e&&e.message)||'알 수 없는 오류');
+}
+
+/* --- 로그인 화면 제어 --- */
+function loginShow(msg){
+  var v=$('loginView'); if(v) v.classList.add('on');
+  loginStatus(msg||'');
+}
+function loginHide(){ var v=$('loginView'); if(v) v.classList.remove('on'); }
+function loginStatus(t){ var e=$('lgSt'); if(e){ e.textContent=t||''; e.style.opacity=t?1:0; } }
+function loginCfgOpen(open){
+  var b=$('lgCfg'); if(!b) return;
+  b.style.display = open?'block':'none';
+  if(open) loginStatus('');
+}
+
+/* --- SDK 로더 --- */
+function fbLoadSdk(cb){
+  if(window.firebase && firebase.auth && firebase.firestore){ CLOUD.sdkLoaded=true; return cb(null); }
+  var urls=[
+    'https://fastly.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js',
+    'https://fastly.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js',
+    'https://fastly.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js'
+  ];
+  var i=0;
+  (function next(){
+    if(i>=urls.length){ CLOUD.sdkLoaded=true; return cb(null); }
+    var s=document.createElement('script');
+    s.src=urls[i++]; s.async=true;
+    s.onload=next;
+    s.onerror=function(){ cb('SDK를 불러오지 못했습니다 · 네트워크를 확인하세요'); };
+    document.head.appendChild(s);
+  })();
+}
+
+/* --- 부트 : 스플래시가 사라진 뒤 로그인 화면 --- */
+function cloudBoot(){
+  if(CLOUD.booted) return; CLOUD.booted=true;
+  var cfg=fbCfgLoad();
+  if(!cfg){ loginShow('Firebase 설정을 먼저 붙여넣어 주세요'); loginCfgOpen(true); return; }
+  loginShow('연결 중...');
+  fbLoadSdk(function(err){
+    if(err){ loginShow(err); return; }
+    try{
+      if(!CLOUD.app){
+        CLOUD.app=firebase.initializeApp(cfg);
+        CLOUD.auth=firebase.auth();
+        CLOUD.db=firebase.firestore();
+      }
+    }catch(e){ loginShow('초기화 실패: '+((e&&e.message)||e)); return; }
+    CLOUD.auth.onAuthStateChanged(function(u){
+      if(u){ CLOUD.user=u; loginHide(); chipOn(u); cloudPull(); }
+      else { CLOUD.user=null; loginShow(''); }
+    });
+    setTimeout(function(){
+      if(!CLOUD.user && $('loginView') && $('loginView').classList.contains('on')){
+        loginStatus('인증 서버 응답이 지연됩니다\n(중국 본토 네트워크에서는 구글 서비스 접속이 제한될 수 있습니다)');
+      }
+    },9000);
+    if(!CLOUD.timer) CLOUD.timer=setInterval(cloudTick,4000);
+  });
+}
+
+/* --- 계정 상태 칩 --- */
+function chipOn(u){
+  var c=$('cloudChip'); if(!c) return;
+  c.classList.add('on');
+  var t=$('cloudTxt'); if(t) t.textContent='☁ '+String((u&&u.email)||'').split('@')[0];
+}
+function chipOff(){ var c=$('cloudChip'); if(c) c.classList.remove('on'); }
+
+/* --- 썸네일(전송량 절감) --- */
+function thumbOf(src,sz,q){
+  return new Promise(function(res){
+    if(!src || String(src).length<320) return res(src||'');
+    var im=new Image();
+    im.onload=function(){
+      try{
+        var cv=document.createElement('canvas'); cv.width=sz||96; cv.height=sz||96;
+        var x=cv.getContext('2d'); x.imageSmoothingEnabled=true;
+        x.clearRect(0,0,cv.width,cv.height);
+        var sc=Math.max(cv.width/(im.naturalWidth||im.width),cv.height/(im.naturalHeight||im.height));
+        var w=(im.naturalWidth||im.width)*sc, h=(im.naturalHeight||im.height)*sc;
+        x.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);
+        res(cv.toDataURL('image/webp',q||0.55));
+      }catch(e){ res(''); }
+    };
+    im.onerror=function(){ res(''); };
+    im.src=src;
+  });
+}
+async function shrinkList(jsonStr,fields,maxN,sz,q){
+  var arr=[];
+  try{ arr=JSON.parse(jsonStr||'[]'); }catch(e){ return jsonStr||'[]'; }
+  if(!Array.isArray(arr)) return '[]';
+  if(maxN && arr.length>maxN) arr=arr.slice(-maxN);
+  await Promise.all(arr.map(async function(r){
+    if(!r) return;
+    for(var i=0;i<fields.length;i++){
+      var f=fields[i];
+      if(r[f]) r[f]=await thumbOf(r[f],sz,q);
+    }
+  }));
+  return JSON.stringify(arr);
+}
+async function shrinkWs(jsonStr,sz,q){
+  var d=null;
+  try{ d=JSON.parse(jsonStr||'null'); }catch(e){ return jsonStr||''; }
+  if(!d||!Array.isArray(d.slots)) return jsonStr||'';
+  await Promise.all(d.slots.map(async function(sl){
+    if(!sl||!sl.prod) return;
+    if(sl.prod.img) sl.prod.img=await thumbOf(sl.prod.img,sz,q);
+    if(sl.rec && sl.rec.img) sl.rec.img=await thumbOf(sl.rec.img,sz,q);
+  }));
+  return JSON.stringify(d);
+}
+
+/* --- 업로드 --- */
+async function buildPayload(){
+  var keys={
+    cap: localStorage.getItem(CAPKEY)||'',
+    world: localStorage.getItem(WORLDKEY)||'',
+    appr: localStorage.getItem(APPRKEY)||'',
+    gear: localStorage.getItem(GEARKEY)||'',
+    dex: await shrinkList(localStorage.getItem(DEXKEY)||'[]',['img'],40,96,0.50),
+    coll: await shrinkList(localStorage.getItem(COLLKEY)||'[]',['img','imgPeel'],60,96,0.50),
+    ws: await shrinkWs(localStorage.getItem(WSKEY)||'',96,0.50)
+  };
+  return {at:Date.now(), ver:'3.14', keys:keys};
+}
+async function cloudPush(force){
+  if(!CLOUD.user || CLOUD.busy) return;
+  if(CLOUD.holdPush && !force) return;
+  CLOUD.busy=true;
+  try{
+    var p=await buildPayload();
+    var raw=JSON.stringify(p);
+    if(raw.length>920000){
+      /* 1MiB 문서 한도 대비 안전장치 : 오래된 기록부터 잘라 재시도 */
+      p.keys.coll=await shrinkList(localStorage.getItem(COLLKEY)||'[]',['img','imgPeel'],30,80,0.42);
+      p.keys.dex=await shrinkList(localStorage.getItem(DEXKEY)||'[]',['img'],20,80,0.42);
+      raw=JSON.stringify(p);
+    }
+    await CLOUD.db.collection('saves').doc(CLOUD.user.uid).set(p);
+    CLOUD.sig=cloudSig(); CLOUD.lastAt=p.at;
+    chipSync('동기화 '+hhmm(p.at));
+  }catch(e){
+    chipSync('저장 실패');
+    loginStatus('저장 실패: '+fbErrMsg(e));
+  }
+  CLOUD.busy=false;
+}
+function cloudSig(){
+  var cs=0; try{ COLL.forEach(function(r){ cs+=(r.value||0)+(r.n||0); }); }catch(e){}
+  try{
+    return [Math.round(state.cap||0), state.day||0, COLL.length, cs, DEX.length,
+            WS.xp||0, WS.slots.filter(Boolean).length, APPR.xp||0, APPR.trust||0,
+            (GEAR&&GEAR.v)||0].join('|');
+  }catch(e){ return ''; }
+}
+function hhmm(ts){
+  try{
+    var d=new Date(ts||Date.now());
+    return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  }catch(e){ return ''; }
+}
+function chipSync(txt){
+  var t=$('cloudTxt'); if(!t) return;
+  var em=CLOUD.user&&CLOUD.user.email ? String(CLOUD.user.email).split('@')[0] : '☁';
+  t.textContent='☁ '+em+(txt?(' · '+txt):'');
+}
+
+/* --- 다운로드 --- */
+function cloudReload(){
+  try{ state.cap=loadCap(); }catch(e){}
+  try{ loadDEX(); }catch(e){}
+  try{ loadCOLL(); }catch(e){}
+  try{ wsLoad(); }catch(e){}
+  try{ if(!loadWorld()){ rollShop(); } }catch(e){}
+  try{ gearLoad(); }catch(e){}
+  try{ apprLoad(); }catch(e){}
+  try{
+    var mx=0; DEX.concat(COLL).forEach(function(r){ if((r.n||0)>mx) mx=r.n||0; });
+    if(mx>(state.deals||0)) state.deals=mx;
+  }catch(e){}
+  try{ updateHud(); }catch(e){}
+  try{ syncRankBar(); }catch(e){}
+  try{ syncDockH(); }catch(e){}
+  try{ renderColl(); }catch(e){}
+  try{ renderHist(); }catch(e){}
+  try{ renderShop(); }catch(e){}
+  try{ wsRender(); }catch(e){}
+}
+function cloudApply(p){
+  var k=(p&&p.keys)||{};
+  try{
+    if(typeof k.cap==='string') localStorage.setItem(CAPKEY,k.cap);
+    if(typeof k.world==='string') localStorage.setItem(WORLDKEY,k.world);
+    if(typeof k.appr==='string') localStorage.setItem(APPRKEY,k.appr);
+    if(typeof k.gear==='string') localStorage.setItem(GEARKEY,k.gear);
+    if(typeof k.dex==='string') localStorage.setItem(DEXKEY,k.dex);
+    if(typeof k.coll==='string') localStorage.setItem(COLLKEY,k.coll);
+    if(typeof k.ws==='string') localStorage.setItem(WSKEY,k.ws);
+  }catch(e){}
+  cloudReload();
+  CLOUD.holdPush=false;
+  CLOUD.sig=cloudSig();
+  CLOUD.lastAt=p.at||0;
+  chipSync('불러옴 '+hhmm(p.at||Date.now()));
+  toast('클라우드 세이브를 불러왔습니다');
+}
+function cloudPull(){
+  if(!CLOUD.user || CLOUD.pulled) return;
+  CLOUD.pulled=true;
+  CLOUD.busy=true;
+  chipSync('확인 중');
+  CLOUD.db.collection('saves').doc(CLOUD.user.uid).get().then(function(snap){
+    CLOUD.busy=false;
+    if(snap.exists){
+      var d=snap.data()||{};
+      askDialog('클라우드 세이브',
+        '클라우드 기록('+hhmm((d.at||0))+' · '+((d.at?new Date(d.at).toLocaleDateString():'')||'')+')이 있습니다. 불러올까요?\n취소하면 이 기기 데이터로 시작하고 자동 저장이 꺼집니다.',
+        function(){ cloudApply(d); },
+        function(){ CLOUD.holdPush=true; chipSync('수동 동기화 대기'); toast('클라우드 데이터는 그대로 두었습니다 · 칩을 눌러 수동 동기화'); });
+    }else{
+      toast('새 계정입니다 · 이 기기 데이터를 올립니다');
+      cloudPush(true);
+    }
+  }).catch(function(e){
+    CLOUD.busy=false; CLOUD.holdPush=true;
+    chipSync('연결 실패');
+    loginStatus('불러오기 실패: '+fbErrMsg(e));
+    toast('클라우드 연결 실패 · '+fbErrMsg(e));
+  });
+}
+
+/* --- 자동 저장 틱 --- */
+function cloudTick(){
+  if(!CLOUD.user || CLOUD.busy || CLOUD.offline || CLOUD.holdPush) return;
+  var s=cloudSig();
+  if(s && s!==CLOUD.sig) cloudPush();
+}
+
+/* --- 계정 시트 --- */
+function cloudSheet(){
+  if(!CLOUD.user){ loginShow(''); return; }
+  var h='<h3>계정 · 클라우드</h3><div class="sub">CLOUD SAVE</div>'+
+    '<div class="wrow"><span>이메일</span><b>'+CLOUD.user.email+'</b></div>'+
+    '<div class="wrow"><span>마지막 동기화</span><b class="gold">'+(CLOUD.lastAt?hhmm(CLOUD.lastAt):'—')+(CLOUD.holdPush?' (자동 꺼짐)':'')+'</b></div>'+
+    '<div class="wrow"><span>저장 위치</span><b>Firestore · saves/'+CLOUD.user.uid.slice(0,6)+'…</b></div>'+
+    '<div class="wtip">· 자동 저장은 4초마다 변경을 감지해 올립니다.<nobr>· 원석 이미지는 96px 썸네일로 압축 전송합니다.</div>'+
+    '<div class="wbtns2"><button class="wb2" id="cdSync">지금 동기화</button><button class="wb2" id="cdOut">로그아웃</button></div>'+
+    '<div class="wbtns2" style="margin-top:8px"><button class="wb2" id="cdClose">닫기</button></div>';
+  wsSheetOpen(h);
+  var a=$('cdSync'); if(a) a.addEventListener('click',function(){ uiClick(); CLOUD.holdPush=false; cloudPush(true); wsSheetClose(); });
+  var b=$('cdOut'); if(b) b.addEventListener('click',function(){
+    uiClick(); wsSheetClose();
+    askDialog('로그아웃','이 기기의 로컬 데이터는 그대로 둡니다. 로그아웃할까요?',function(){
+      try{ CLOUD.auth.signOut(); }catch(e){}
+      CLOUD.user=null; CLOUD.pulled=false; CLOUD.sig=''; chipOff(); loginShow('');
+    });
+  });
+  var c=$('cdClose'); if(c) c.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
+}
+
+/* --- 로그인 화면 바인딩 --- */
+function cloudBind(){
+  var v=$('loginView'); if(!v) return;
+  var go=function(kind){
+    var mail=($('lgMail')&&$('lgMail').value||'').trim();
+    var pass=($('lgPass')&&$('lgPass').value||'');
+    if(!mail||!pass){ loginStatus('이메일과 비밀번호를 입력하세요'); return; }
+    if(!CLOUD.auth){ loginStatus('연결을 준비하고 있습니다 · 잠시 후 다시 눌러 주세요'); if(CLOUD.sdkLoaded) cloudBoot(); return; }
+    loginStatus(kind==='up'?'가입 중...':'로그인 중...');
+    var p=(kind==='up')?CLOUD.auth.createUserWithEmailAndPassword(mail,pass):CLOUD.auth.signInWithEmailAndPassword(mail,pass);
+    p.then(function(){ loginStatus(''); }).catch(function(e){ loginStatus(fbErrMsg(e)); });
+  };
+  var b1=$('lgIn'); if(b1) b1.addEventListener('click',function(){ uiClick(); go('in'); });
+  var b2=$('lgUp'); if(b2) b2.addEventListener('click',function(){ uiClick(); go('up'); });
+  var b3=$('lgCfgT'); if(b3) b3.addEventListener('click',function(){
+    uiClick();
+    var cfg=fbCfgLoad();
+    if($('lgCfgTx') && cfg) $('lgCfgTx').value=JSON.stringify(cfg,null,2);
+    var open=!($('lgCfg')&&$('lgCfg').style.display==='block');
+    loginCfgOpen(open); if(open) loginStatus('Firebase 콘솔 > 프로젝트 설정 > 내 앱 의 firebaseConfig 를 붙여넣기');
+  });
+  var b4=$('lgCfgS'); if(b4) b4.addEventListener('click',function(){
+    uiClick();
+    var txt=($('lgCfgTx')&&$('lgCfgTx').value)||'';
+    var cfg=txt.trim()?fbCfgParse(txt):fbCfgLoad();
+    if(!cfg){ loginStatus('apiKey · projectId 가 보이지 않습니다 · 다시 확인'); return; }
+    if(txt.trim()) localStorage.setItem(FBKEY, JSON.stringify(cfg));
+    loginStatus('설정 저장 · 연결 중...');
+    loginCfgOpen(false);
+    CLOUD.booted=false; CLOUD.pulled=false; CLOUD.sig='';
+    cloudBoot();
+  });
+  var b5=$('lgOff'); if(b5) b5.addEventListener('click',function(){
+    uiClick(); CLOUD.offline=true; loginHide(); chipOff(); toast('오프라인 모드 · 로컬에만 저장합니다');
+  });
+  var chip=$('cloudChip'); if(chip) chip.addEventListener('click',function(){ uiClick(); cloudSheet(); });
+  var pass=$('lgPass');
+  if(pass) pass.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go('in'); } });
+}
+
 /* ---------- 부트 ---------- */
 apprLoad();
 syncRankBar();
@@ -9379,7 +9770,7 @@ syncRankBar();
     if(sp && sp.getAttribute('data-bye')) return;
     if(sp){ sp.setAttribute('data-bye','1'); sp.style.pointerEvents='none'; }
     splashGuard=true; setTimeout(function(){ splashGuard=false; },700);
-    bgmUnmute(); impactSound(); goFullscreen(); if(!sp||!sp.parentNode) return; sp.classList.add('off'); setTimeout(function(){ if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); },460); }
+    bgmUnmute(); impactSound(); goFullscreen(); if(!sp||!sp.parentNode) return; sp.classList.add('off'); setTimeout(function(){ if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); },460); try{ cloudBoot(); }catch(e){} }
   sp.addEventListener('click', bye);
   sp.addEventListener('touchstart', bye, {passive:true});
   ['pointerdown','touchstart','click'].forEach(function(ev){
@@ -9414,6 +9805,7 @@ var splashGuard=false;
     if(splashGuard){ e.stopPropagation(); e.preventDefault(); }
   }, true);
 });
+try{ cloudBind(); }catch(e){}
 updateAudioUI();
 updateHaptUI();
 if(!haptOK && $('btnHapt')) $('btnHapt').style.display='none';
