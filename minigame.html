@@ -401,12 +401,14 @@ table.sheet tr.tot td:last-child{font-family:"Noto Serif KR",serif;font-size:15p
   background:#f8f5ec;border:1px solid rgba(21,43,37,.09);border-radius:10px;color:#4c6459}
 .hrow b{font-family:"Noto Serif KR",serif}
 .tw{color:#c79a4e}.tl{color:#d17a5e}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);opacity:0;
-  background:rgba(24,48,38,.94);color:#f6efd8;font-size:12px;padding:9px 16px;border-radius:999px;
-  pointer-events:none;transition:all .22s;z-index:60;box-shadow:0 10px 24px rgba(0,0,0,.24)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.toast.top{bottom:auto;top:76px;transform:translate(-50%,-14px)}
-.toast.top.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:10px;right:auto;top:186px;bottom:auto;max-width:66vw;
+  transform:translate(-6px,-4px);opacity:0;
+  background:rgba(24,48,38,.94);color:#f6efd8;font-size:12px;padding:9px 15px;border-radius:14px;
+  pointer-events:none;transition:all .22s;z-index:258;box-shadow:0 10px 24px rgba(0,0,0,.24);
+  text-align:left;line-height:1.35;word-break:keep-all}
+.toast.on{opacity:1;transform:translate(0,0)}
+.toast.top{bottom:auto;top:186px}
+.toast.top.on{transform:translate(0,0)}
 @media(max-width:430px){
   .hud span{display:none}
   .hdr-in{gap:7px}
@@ -970,6 +972,11 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 :root{
   --scN:url("assets/img/scene_night.jpg");
   --scD:url("assets/img/scene_day.jpg");
+  /* 3.31 : 씬 비율 고정 프레임 (아트 785:1503) */
+  --stageW:min(100vw, calc(100dvh * 0.5222887));
+  --stageH:calc(var(--stageW) * 1.9146493);
+  /* 밴딩(HUD)은 스테이지보다 살짝 넓게 — 좁은 프레임에서도 줄바꿈 방지 */
+  --barW:min(100vw, max(var(--stageW), 360px));
 }
 /* =====================================================
    MAIN SCENE (홈) — 확정 아트워크 + 고정 UI   (v1.3)
@@ -981,10 +988,20 @@ body.home-mode{padding-bottom:0;background:#040706}
   margin:0;padding:0;display:none;background:#040706;overflow:hidden;animation:none}
 #v-home.sc.on{display:block}
 
-/* --- 배경 : 화면 높이에 항시 고정(fill) · 중앙 포커스 --- */
-.sc-mid{position:absolute;inset:0;overflow:hidden;background:#040706}
+/* --- 배경 : 3.31 아트 비율 고정 스테이지(중앙 정렬, 크롭/왜곡 없음) --- */
+.sc-bleed{position:absolute;inset:0;z-index:0;background-repeat:no-repeat;
+  background-position:50% 50%;background-size:cover;opacity:0;
+  transform:scale(1.04);filter:blur(26px) brightness(.40) saturate(.85);
+  transition:opacity .55s ease}
+.sc-bleed.n{background-image:var(--scN);opacity:1}
+.sc-bleed.d{background-image:var(--scD)}
+#v-home.sc.day .sc-bleed.d{opacity:1}
+#v-home.sc.day .sc-bleed.n{opacity:0}
+.sc-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:var(--stageW);height:var(--stageH);overflow:hidden;background:#040706;
+  box-shadow:0 0 40px rgba(0,0,0,.7)}
 .sc-art{position:absolute;inset:0;z-index:1;background-repeat:no-repeat;
-  background-position:50% 50%;background-size:cover;
+  background-position:50% 50%;background-size:100% 100%;
   transition:opacity .55s ease}
 .sc-art.n{background-image:var(--scN)}
 .sc-art.d{background-image:var(--scD);opacity:0}
@@ -993,7 +1010,9 @@ body.home-mode{padding-bottom:0;background:#040706}
   background:radial-gradient(126% 92% at 50% 50%,rgba(0,0,0,0) 46%,rgba(0,0,0,.22) 76%,rgba(0,0,0,.5) 100%)}
 
 /* --- 상단 밴딩 : 자본 + 아이콘 + 도석의 길 --- */
-.sc-top{position:absolute;left:0;right:0;top:0;z-index:6;
+/* 3.31 : HUD 밴딩은 스테이지 상/하단에 고정 */
+.sc-top{position:absolute;left:50%;transform:translateX(-50%);right:auto;
+  width:var(--barW);top:calc((100dvh - var(--stageH)) / 2);z-index:6;
   display:flex;flex-direction:column;gap:5px;
   padding:calc(26px + env(safe-area-inset-top)) 12px 13px;
   background:linear-gradient(180deg,rgba(5,8,7,.9),rgba(5,8,7,.58) 64%,rgba(5,8,7,0));
@@ -1075,13 +1094,15 @@ body.home-mode{padding-bottom:0;background:#040706}
 
 /* --- 달/해 핫스팟 --- */
 .moon{position:absolute;transform:translate(-50%,-50%);border-radius:50%;
+  opacity:0;
   width:clamp(48px,13vw,64px);height:clamp(48px,13vw,64px);
   border:0;outline:0;cursor:pointer;padding:0;background:transparent;
   box-shadow:none;-webkit-appearance:none;appearance:none}
 .moon:active{background:transparent;box-shadow:none}
 
 /* --- 최하단 검정 반투명 밴딩 --- */
-.sc-bottom{position:absolute;left:0;right:0;bottom:0;z-index:6;
+.sc-bottom{position:absolute;left:50%;transform:translateX(-50%);right:auto;
+  width:var(--barW);bottom:0;z-index:62;
   display:flex;align-items:center;justify-content:center;gap:10px;
   padding:9px 12px calc(9px + env(safe-area-inset-bottom));
   background:rgba(0,0,0,.58);border-top:1px solid rgba(255,255,255,.07);
@@ -1117,8 +1138,8 @@ body.home-mode{padding-bottom:0;background:#040706}
   border-radius:8px;padding:6px 11px;font-size:10.5px;cursor:pointer}
 
 /* 홈(메인 씬)에서 토스트는 하단 밴딩 위로 */
-body.home-mode .toast{bottom:calc(52px + env(safe-area-inset-bottom))}
-body.home-mode .toast.top{top:auto;bottom:calc(52px + env(safe-area-inset-bottom))}
+body.home-mode .toast{bottom:auto}
+body.home-mode .toast.top{top:186px}
 
 
 
@@ -1144,6 +1165,9 @@ body:not(.home-mode) .sc-bottom{background:rgba(4,3,2,.9)}
 .saw canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 .sc-top{position:fixed;z-index:62}
 .sc-bottom{position:fixed;z-index:62}
+/* 3.32 : 홈 외 화면은 밴딩을 화면 전체폭/상하단에 붙인다 */
+body:not(.home-mode) .sc-top{left:0!important;width:100%!important;transform:none!important;top:0!important}
+body:not(.home-mode) .sc-bottom{left:0!important;width:100%!important;transform:none!important;bottom:0!important}
 .hdr{display:none!important}
 .capTop{display:none!important}
 .shophead{top:calc(var(--hdr,96px) - 1px)!important}
@@ -1360,14 +1384,99 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 .gbl span{white-space:nowrap}
 .gbl b{font-size:9.5px}
 
+/* ===== v3.26 아르바이트(연마 알바) · 공방 입구 ===== */
+/* ===== 3.29 : 씬 스왑 트랜지션 + 공방 버튼 배치 ===== */
+#scSwap{position:fixed;inset:0;z-index:118;overflow:hidden;background:#040706;
+  opacity:0;pointer-events:none;transition:opacity .18s linear}
+#scSwap.on{opacity:1;pointer-events:auto}
+#scSwap img{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;
+  will-change:transform;transform:translate3d(0,0,0);-webkit-user-drag:none;pointer-events:none}
+body.sc-swapping .spot,body.sc-swapping .ws-top,body.sc-swapping .ws-shelfwrap,
+body.sc-swapping .ws-deskwrap,body.sc-swapping .ws-alb,body.sc-swapping .ws-backplate{
+  opacity:0!important;transition:opacity .16s linear;pointer-events:none!important}
+/* 3.30 : 공방 버튼 = 메인 항목버튼(.spot) 동일 클래스 사용, 위치만 지정 */
+.ws-plate{left:15.7%!important;top:89%!important;bottom:auto!important;right:auto!important;
+  z-index:14;position:absolute}
+.ws-plate.alb{left:81.8%!important}
+.ws-backplate{display:none}
+.ws-backplate2{position:absolute;left:10px;bottom:14px;z-index:14;
+  display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(220,174,100,.62);
+  border-radius:10px;padding:7px 12px;cursor:pointer;font-size:11px;letter-spacing:.05em;
+  color:#f4e6c6;background:linear-gradient(160deg,rgba(52,36,18,.94),rgba(14,10,6,.96));
+  box-shadow:0 6px 18px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,226,160,.14)}
+.ws-backplate i{display:none}
+body.sc-day #v-ws .ws-scrim,body.sc-day #v-alb .ws-scrim{
+  background:linear-gradient(180deg,rgba(5,4,2,.78) 0%,rgba(5,4,2,.40) 9%,rgba(5,4,2,.06) 22%,
+  rgba(5,4,2,0) 40%,rgba(5,4,2,0) 54%,rgba(5,4,2,.16) 66%,rgba(5,4,2,.52) 78%,rgba(5,4,2,.84) 100%)}
+body.sc-day #v-ws .ws-shelfwrap,body.sc-day #v-ws .ws-deskwrap{background-color:rgba(26,18,10,.42)}
+body.sc-day #v-ws .ws-shh,body.sc-day #v-ws .ws-dh{background:rgba(52,36,20,.62);
+  border-bottom-color:rgba(255,226,160,.22)}
+body.sc-day #v-alb .albview{background:#120c06}
+body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgba(0,0,0,.45)}
+#wsAlb.ws-plate span.sp-t{font-size:clamp(11px,3vw,13px)}
+#wsAlb.ws-plate span.sp-s{font-size:clamp(7.5px,2vw,9px)}
+.ws-alb{display:none!important;position:absolute;left:auto;right:10px;transform:none;bottom:1.6%;z-index:12;
+  display:flex;align-items:baseline;gap:7px;border:1px solid rgba(220,174,100,.62);border-radius:10px;
+  padding:6px 13px;cursor:pointer;background:linear-gradient(160deg,rgba(52,36,18,.94),rgba(14,10,6,.96));
+  box-shadow:0 6px 18px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,226,160,.14)}
+.ws-alb span{font-family:"Noto Serif KR",serif;font-size:11.5px;color:#ffe2a0;letter-spacing:.04em}
+.ws-alb em{font-style:normal;font-size:8.5px;color:#a9946e;letter-spacing:.04em}
+.albview{position:relative;background:#0a0703;overflow:hidden;padding:0 0 6px;min-height:calc(100dvh - var(--hdr) - var(--bb) - 6px)}
+.albwrap{position:relative;z-index:3;max-width:610px;margin:0 auto;padding:8px 12px 0}
+.alb-head{display:flex;align-items:center;gap:8px;padding:4px 0 10px}
+.alb-head .ws-home{flex:none}
+.alb-title{flex:1;text-align:center;font-family:"Noto Serif KR",serif;color:#ffe2a0;font-size:14px;letter-spacing:.05em}
+.alb-title span{display:block;font-size:8px;letter-spacing:.2em;color:#a9946e;margin-top:2px}
+.alb-fee{flex:none;font-size:9px;color:#d9c295;border:1px solid rgba(214,176,108,.35);border-radius:8px;
+  padding:4px 7px;background:rgba(14,10,6,.86);white-space:nowrap}
+.alb-stage{position:relative;width:100%;aspect-ratio:1/1;max-height:46vh;margin:0 auto;
+  border:1px solid #2c2216;border-radius:16px;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#1b2a21,#080c09 78%);
+  box-shadow:inset 0 0 34px rgba(0,0,0,.7)}
+.alb-stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;
+  touch-action:none;-webkit-user-select:none;user-select:none}
+.alb-hint{position:absolute;left:6px;right:6px;bottom:7px;text-align:center;font-size:9.5px;
+  color:#c8b58c;text-shadow:0 1px 3px #000;pointer-events:none;line-height:1.4}
+.alb-foot{margin-top:9px;border:1px solid rgba(214,176,108,.30);border-radius:12px;
+  background:linear-gradient(180deg,rgba(26,18,10,.93),rgba(9,6,4,.96));padding:9px 10px 10px;
+  box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.alb-info{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:9px}
+.alb-info b{font-family:"Noto Serif KR",serif;color:#ffe2a0;font-size:11.5px;letter-spacing:.02em}
+.alb-info span{color:#a9946e;font-size:9.5px}
+.alb-gauge{height:9px;border-radius:999px;background:#171208;border:1px solid #3a2d1c;overflow:hidden;margin-top:7px}
+.alb-gauge i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#6fd7a9,#ffe2a0);transition:width .08s linear}
+.alb-pct{display:flex;justify-content:space-between;margin-top:5px;font-size:9.5px;color:#a9946e;letter-spacing:.06em}
+.alb-pct b{color:#ffe2a0;font-size:11px}
+.alb-g2{display:flex;align-items:center;gap:8px;margin-top:7px}
+.alb-g2 .gl{flex:none;min-width:44px;font-size:9px;color:#a9946e;letter-spacing:.04em;white-space:nowrap}
+.alb-g2 .gl b{color:#ffe2a0;font-size:9.5px}
+.alb-g2 .alb-gauge{flex:1;margin:0}
+.alb-g2 .gv{flex:none;width:34px;text-align:right;font-family:"Noto Serif KR",serif;font-size:10px;color:#ffe2a0}
+.alb-gauge i.g2{background:linear-gradient(90deg,#b98c4c,#ffe8b6)}
+.alb-gauge i.g3{background:linear-gradient(90deg,#6fd7a9,#c9f3d9);transition:background .2s}
+.alb-note{margin-top:9px;font-size:9px;color:#8f7a55;line-height:1.65}
+.alb-acts{position:sticky;bottom:0;z-index:40;display:flex;gap:8px;padding:10px 12px 14px;
+  background:linear-gradient(180deg,rgba(8,6,3,0),rgba(8,6,3,.92) 34%)}
+.alb-acts .cbtn{font-size:11px;padding:11px 6px}
+
 /* ===== v3.6 공방 · 작업대 ===== */
-.spot.s-ws .sp-t{font-size:clamp(10.5px,2.9vw,12.5px)}
+
 #v-ws.on{height:calc(100dvh - var(--hdr) - var(--bb) - 6px);margin:0 -15px;padding:0;position:relative;overflow:hidden}
+/* 3.31 : 공방·알바 배경도 동일 스테이지(비율 고정) 안에서만 그린다 */
+.ws-stage{position:fixed;left:50%;top:calc((100dvh - var(--stageH)) / 2);
+  transform:translateX(-50%);width:var(--stageW);height:var(--stageH);
+  overflow:hidden;z-index:9;background:#0a0703}
+.ws-stage.albstage{z-index:1}
 .ws-bg{position:absolute;inset:0;overflow:hidden;background:#0a0703}
-.ws-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;
+.ws-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;object-position:50% 50%;
   -webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .ws-scrim{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(5,4,2,.94) 0%,rgba(5,4,2,.72) 9%,rgba(5,4,2,.28) 22%,rgba(5,4,2,.06) 40%,rgba(5,4,2,.08) 54%,rgba(5,4,2,.42) 66%,rgba(5,4,2,.82) 78%,rgba(5,4,2,.96) 100%)}
+/* 3.33 : UI 패널 레이어(섹션 기준) — 아트 스테이지와 분리해 헤더에 가리지 않게 */
+.ws-ui{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:var(--stageW);z-index:12;pointer-events:none}
+.ws-ui>*{pointer-events:auto}
 .ws-top{position:absolute;left:10px;right:10px;top:8px;z-index:12;display:flex;align-items:flex-start;gap:8px}
 .ws-lvbox{flex:1;min-width:0;border:1px solid rgba(214,176,108,.42);border-radius:9px;padding:5px 9px 6px;
   background:linear-gradient(160deg,rgba(38,27,15,.86),rgba(12,8,5,.9))}
@@ -1705,7 +1814,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 /* 3) 메인화면 랭킹 배너 : 다른 항목 버튼과 같은 규격 */
 .spot.s-rank{box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,226,160,.20),
   0 0 0 1px rgba(232,192,122,.10);background:linear-gradient(160deg,rgba(44,33,18,.92),rgba(12,9,6,.94))}
-.spot.s-rank .sp-t{color:#ffe2a0}
+
 
 /* 4) 랭킹 창 위치 : 상단 밴딩 바로 아래로 이동 */
 #profDlg{align-items:flex-start;justify-content:center;
@@ -1724,6 +1833,42 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 #rkBoard.on{display:flex}
 #rkBoard .rkwrap{max-height:calc(100dvh - var(--hdr,56px) - 26px)}
 
+
+/* ===== [3.19] 1) 도구 상점 : 원석 시장 카드와 동일 규격 ===== */
+#v-gear .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 9px}
+#v-gear .gcard,#v-gear .gcard.w2{grid-column:auto;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:2px;padding:6px 5px 7px;background:#171208;border:1px solid #3b2d1c;border-radius:14px}
+#v-gear .gcard:hover{border-color:#c79a4e}
+#v-gear .gcard.owned{border-color:#3b2d1c}
+#v-gear .gcard .gic,#v-gear .gcard.w2 .gic{width:100%;height:66px;border-radius:10px;border:1px solid #302517;
+  background:radial-gradient(circle at 50% 42%,#1b2a21,#0c130e 76%)}
+#v-gear .gcard .gic img,#v-gear .gcard.w2 .gic img{max-height:56px;max-width:84%}
+#v-gear .gcard .ginfo,#v-gear .gcard.w2 .ginfo{width:100%;text-align:center;flex:none}
+#v-gear .gcard .gnm,#v-gear .gcard.w2 .gnm{font-size:9.5px;color:#f2e7ce;letter-spacing:-.02em}
+#v-gear .gcard .gpz{font-family:"Noto Serif KR",serif;font-size:11.5px;font-weight:700;color:#f3cd6a;margin-top:1px}
+#v-gear .gcard .gpz.dim{color:#7d8a88}
+#v-gear .gcard .gstk{margin-top:3px;width:100%}
+#v-gear .gcard .gbl{justify-content:center}
+#v-gear .gcard .gbl b{font-size:9px;color:#c3ab85}
+#v-gear .gcard .gtag{z-index:3;top:4px;right:4px;backdrop-filter:blur(2px)}
+#v-gear .gcard .gbar{height:4px;border-radius:3px;background:#231a10;border:1px solid #33261a;overflow:hidden}
+#v-gear .gcard .gbar i{display:block;height:100%;background:linear-gradient(90deg,#c79a4e,#ffe2a0)}
+#v-gear .gcard .gbar.low i{background:linear-gradient(90deg,#8a3c24,#c26a4a)}
+
+/* ===== [3.19] 2) 형틀 버튼 잠금 ===== */
+.jtpl.lock{border-color:rgba(120,104,80,.34);opacity:.55;cursor:default}
+.jtpl.lock b{color:#a3907a;font-size:9px}
+.jtpl.lock span{color:#7d6c54}
+.jtpl.lock.sel{box-shadow:none;border-color:rgba(120,104,80,.34)}
+
+/* ===== [3.19] 3) 프로필 안 등급 펼침 ===== */
+#profDlg .rk-sec{margin-top:9px}
+#profDlg #pfgList{margin-top:5px}
+#profDlg .rk-box b{font-size:12px}
+
+/* ===== [3.20] 가공중 카운트다운 글씨 ===== */
+.wslot.busy .tag{font-size:7.5px;letter-spacing:-.01em}
+.wslot.busy .tag b{font-size:9px;letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -1779,7 +1924,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
       <div class="st-cap" id="stCap" role="button" title="프로필 · 랭킹" tabindex="0">
         <span class="st-k">자본 · CAPITAL</span>
         <div class="st-caprow"><b id="hCap">—</b><span class="st-day" id="hDay">DAY 1</span></div>
-        <div class="rankbar" id="rankBar"><span class="rg" id="rankLev">감별 1급</span><i></i><span class="rg2" id="rankTrust">신뢰 50</span><i></i><span id="rankXp">XP 0</span></div>
+        <div class="rankbar" id="rankBar"><span class="rg" id="rankLev">감별 1급</span><i></i><span class="rg2" id="rankTrust">신뢰 50</span><i></i><span id="rankWs">공방 입문자</span></div>
       </div>
       <div class="st-ico">
         <button class="sic" id="scBgm" aria-label="배경음악" title="배경음악">
@@ -1818,14 +1963,17 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 3.18</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 3.35</span>
   </div>
 
 
+<div id="scSwap" aria-hidden="true"><img id="scSwapImg" src="assets/img/trans_day.jpg" alt=""></div>
 <main class="wrap">
 
 <!-- ============ HOME · MAIN SCENE (v1.3) ============ -->
 <section id="v-home" class="view on sc">
+  <div class="sc-bleed n"></div>
+  <div class="sc-bleed d"></div>
   <div class="sc-mid">
     <div class="sc-art n" id="scArtN"></div>
     <div class="sc-art d" id="scArtD"></div>
@@ -1833,23 +1981,23 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <div class="sc-core" id="scCore">
       <div class="sc-lampglow" id="scLamp"></div>
       <button class="moon" id="scMoon" aria-label="달을 눌러 낮으로 전환" title="달 / 해"></button>
-      <button class="spot s-market" data-view="shop" data-ax="0.575" data-ay="0.531">
+      <button class="spot s-market" data-view="shop" data-ax="0.554" data-ay="0.529">
         <span class="sp-t">원석 시장</span><span class="sp-s">RAW STONE</span>
       </button>
-      <button class="spot s-gear" data-view="gear" data-ax="0.344" data-ay="0.528">
+      <button class="spot s-gear" data-view="gear" data-ax="0.178" data-ay="0.563">
         <span class="sp-t">도구 상점</span><span class="sp-s">TOOL SHOP</span>
       </button>
-      <button class="spot s-hist" data-view="hist" data-ax="0.645" data-ay="0.660">
+      <button class="spot s-hist" data-view="hist" data-ax="0.786" data-ay="0.673">
         <span class="sp-t">히스토리</span><span class="sp-s">HISTORY</span>
       </button>
-      <button class="spot s-coll" data-view="coll" data-ax="0.436" data-ay="0.746">
+      <button class="spot s-coll" data-view="coll" data-ax="0.386" data-ay="0.745">
         <span class="sp-t">소장품</span><span class="sp-s">COLLECTION</span>
       </button>
-      <button class="spot s-ws" data-view="ws" data-ax="0.183" data-ay="0.285">
-        <span class="sp-t">← 공방으로</span><span class="sp-s">WORKSHOP</span>
-      </button>
-      <button class="spot s-rank" id="btnRank" data-ax="0.690" data-ay="0.330">
+      <button class="spot s-rank" id="btnRank" data-ax="0.813" data-ay="0.316">
         <span class="sp-t">랭킹 보기</span><span class="sp-s">RANKING</span>
+      </button>
+      <button class="spot s-ws" data-view="ws" data-ax="0.843" data-ay="0.890">
+        <span class="sp-t">공방으로</span><span class="sp-s">WORKSHOP</span>
       </button>
     </div>
   </div>
@@ -1858,7 +2006,6 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 
   <!-- 기존 로직 유지를 위한 숨김 컨트롤 -->
   <div class="sc-legacy" style="display:none!important">
-    <button id="btnResetCap" type="button"></button>
     <button id="btnShortcut" class="swbtn" aria-pressed="false" type="button">
       <span class="sw"><i></i></span><span class="swlbl">바로가기 추가</span>
     </button>
@@ -1878,22 +2025,27 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <div class="sh-li"><span class="sh-n">4</span><div><b>감정</b> — 개창 20%부터 감정서 발급 (30% 초과 시 감가).</div></div>
     <div class="sh-li"><span class="sh-n">5</span><div><b>판매 / 소장</b> — 팔면 자본으로, 소장은 소장품에 보관합니다.</div></div>
     <div class="sh-li"><span class="sh-n">6</span><div><b>도구</b> — 상점에서 라이트·건전지·제단기·톱날을 사서 감정과 절단의 정밀도를 올립니다.</div></div>
-    <div class="sh-f"><button class="sh-reset" id="scReset2">자본 초기화</button></div>
   </div>
 </div>
 
 <!-- ============ SHOP ============ -->
 <section id="v-ws" class="view wsview">
-  <div class="ws-bg"><img src="assets/img/workshop.jpg" alt="공방 工房"></div>
+ <div class="ws-stage">
+  <div class="ws-bg"><img id="wsBgImg" src="assets/img/ws_day.jpg" alt="공방 工房"></div>
   <div class="ws-scrim"></div>
 
+  <button class="spot ws-plate" id="wsHome" type="button">
+    <span class="sp-t">← 돌아가기</span><span class="sp-s">BACK</span></button>
+  <button class="spot ws-plate alb" id="wsAlb" type="button">
+    <span class="sp-t">아르바이트</span><span class="sp-s">PART-TIME</span></button>
+ </div>
+ <div class="ws-ui">
   <div class="ws-top">
     <div class="ws-lvbox" id="wsLvBox">
       <div class="ws-lvt"><span>공방</span><b id="wsLvName">아마추어</b><em id="wsLvCn">素人</em></div>
       <div class="ws-lvx"><span id="wsLvBen">슬롯 1 · 가공비 100%</span><b id="wsLvXp">0 / 10 XP</b></div>
       <div class="ws-lvbar"><i id="wsLvFill"></i></div>
     </div>
-    <button class="ws-home" id="wsHome">홈<i>→</i></button>
   </div>
 
   <div class="ws-shelfwrap">
@@ -1905,7 +2057,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <div class="ws-dh"><b>작업대</b><em id="wsDeskNote">제작은 날짜가 필요합니다</em></div>
     <div class="ws-slots" id="wsSlots"></div>
   </div>
-
+ </div>
 </section>
 
 <section id="v-craft" class="view craftview">
@@ -1932,6 +2084,35 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <button class="cbtn p" id="jcCraft">절단 가공</button>
   </div>
   <div class="cf-why" id="jcWhy"></div>
+</section>
+
+<section id="v-alb" class="view albview">
+  <div class="ws-stage albstage">
+    <div class="ws-bg"><img id="albBgImg" src="assets/img/ws_day.jpg" alt=" 공방 工房"></div>
+    <div class="ws-scrim"></div>
+  </div>
+  <div class="albwrap">
+    <div class="alb-head">
+      <button class="ws-home" id="albBack" type="button">← 공방</button>
+      <div class="alb-title">아르바이트<span>POLISH JOB · 研磨</span></div>
+      <div class="alb-fee" id="albFee">—</div>
+    </div>
+    <div class="alb-stage" id="albStageBox">
+      <canvas id="albCv" width="192" height="192"></canvas>
+      <div class="alb-hint" id="albHint">연마 시작하기를 눌러 주세요</div>
+    </div>
+    <div class="alb-foot">
+      <div class="alb-info"><b id="albName">—</b><span id="albSub">—</span></div>
+      <div class="alb-g2"><span class="gl">단계 <b id="albStageNo">1/4</b></span><div class="alb-gauge"><i id="albFill"></i></div><b class="gv" id="albPct">0%</b></div>
+      <div class="alb-g2"><span class="gl">총 연마</span><div class="alb-gauge"><i id="albFill2" class="g2"></i></div><b class="gv" id="albPct2">0%</b></div>
+      <div class="alb-g2"><span class="gl">손목 피로</span><div class="alb-gauge"><i id="albFill3" class="g3"></i></div><b class="gv" id="albPct3">0%</b></div>
+      <div class="alb-note">· 연마는 4단계(레이어) · 표면을 끝까지 갈아야 다음 단계, 문지른 부위만 광이 오릅니다.<br>· 손목 피로가 100%면 오늘 마감 · 다음날 오기 후 회복(약 5회분) · 공방 XP +1.</div>
+    </div>
+    <div class="alb-acts">
+      <button class="cbtn g" id="albCancel" type="button">취소하기</button>
+      <button class="cbtn p" id="albStart" type="button">연마 시작하기</button>
+    </div>
+  </div>
 </section>
 
 <div class="wsheet" id="wsSheet"><div class="sbx" id="wsSheetBox"></div></div>
@@ -2041,7 +2222,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
       <button class="btn ghost" id="btnCutR">커팅 切割</button>
       <button class="btn ghost" id="btnKeep">소장</button>
     </div>
-    <p class="small" style="margin-top:8px;text-align:center">판매로 정산하거나, 커팅으로 단면을 도박하거나, 소장품에 보관합니다.</p>
+    <p class="small" style="margin-top:8px;text-align:center">판매로 정산하거나, 커팅으로 단면을 도박하거나, 소장품에 보관합니다.<br>감별 XP는 하루 최대 12 XP까지 오릅니다 · 자정에 다시 채워집니다.</p>
   </div>
 </section>
 
@@ -2250,10 +2431,13 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
       <input id="pfNickIn" maxlength="12" placeholder="닉네임 입력" autocomplete="off">
       <button id="pfNickSave">저장</button>
     </div>
-    <div class="pf-btnrow">
-      <button id="pfRank">자본 랭킹</button>
-      <button id="pfGrade">감별사 등급 · 신뢰도</button>
+    <div class="rk-sec" style="margin-top:13px">감별사 등급 · 신뢰도 · 공방 등급</div>
+    <div class="rk-top">
+      <div class="rk-box"><span>감별사</span><b id="pfgGrade">1급</b><i id="pfgXp">XP 0</i></div>
+      <div class="rk-box"><span>신뢰도</span><b id="pfgTrust">50</b><i id="pfgTrustLb">보통</i></div>
+      <div class="rk-box"><span>공방</span><b id="pfgWs">입문자</b><i id="pfgWsXp">0 XP</i></div>
     </div>
+    <div id="pfgList" class="rk-list"></div>
     <div class="pf-login" id="pfLogin">로그인해서 클라우드 저장 · 랭킹 사용하기 →</div>
   </div>
 </div>
@@ -2278,6 +2462,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
     <div class="rk-sec">등급 올리는 방법</div>
     <div class="rk-txt">원석 상세에서 개창 전 예측(종·색·크랙)을 고르고 감정서를 발급하면 자동으로 채점됩니다. 정답마다 종 3 · 색 2 · 크랙 3 XP, 하루 최대 12 XP.</div>
     <div class="rk-sec">등급별 혜택</div>
+    <div class="rk-txt" style="margin-bottom:5px">「다」는 크랙(균열)이 많은 상태를 말합니다. 등급이 오르면 이 보기가 예측 목록에서 미리 지워져 정답을 고르기 쉬워집니다.</div>
     <div id="rkList" class="rk-list"></div>
     <div class="rk-sec">신뢰도 올리는 방법</div>
     <div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가를 과하게 부르면 조금 내려갑니다. 가짜 감정서가 적발되면 크게 잃습니다. 신뢰도가 높으면 구매자가 더 비싸게 사갑니다.</div>
@@ -2627,12 +2812,12 @@ function gearBuy(id){
   var it=null; for(var i=0;i<GEAR_ITEMS.length;i++){ if(GEAR_ITEMS[i].id===id){ it=GEAR_ITEMS[i]; break; } }
   if(!it) return;
   if(it.kind==='lamp'){
-    if(GEAR.lamp>=it.lv){ toast('이미 보유한 단계입니다'); return; }
+    if(GEAR.lamp>=it.lv) return;
     if((GEAR.lamp||0)<it.lv-1){ toast('이전 단계 라이트를 먼저 구입하세요'); return; }
   }
-  if(it.kind==='blade' && GEAR.blade>=3){ toast('톱날은 예비 3장까지 보유합니다'); return; }
+  if(it.kind==='blade' && GEAR.blade>=3) return;
   if(it.kind==='saw'){
-    if(GEAR.saw>=it.lv){ toast('이미 보유한 단계입니다'); return; }
+    if(GEAR.saw>=it.lv) return;
     if((GEAR.saw||0)<it.lv-1){ toast('이전 단계 제단기를 먼저 구입하세요'); return; }
   }
   var price=gearPriceOf(it);
@@ -2670,27 +2855,31 @@ function gearState(it){
 }
 function gearStockTxt(it){
   if(it.kind==='batt'){
+    /* [3.19] 남은 양은 게이지가 표시 · 글씨는 보유 개수만 */
     var b=GEAR.batt||0, pct=Math.round(Math.min(1,b/BATT_PACK)*100);
-    return '<div class="gbar'+(b<10?' low':'')+'"><i style="width:'+pct+'%"></i></div>'
-      +'<div class="gbl"><span>건전지</span><b>'+b+'회</b></div>';
+    var packs=b>0?Math.ceil(b/BATT_PACK):0;
+    return '<div class="gbar'+(b<BATT_PACK*0.2?' low':'')+'"><i style="width:'+pct+'%"></i></div>'
+      +'<div class="gbl"><b>보유 '+packs+'개</b></div>';
   }
   if(it.kind==='blade'){
     var dur=GEAR.bladeDur||0, pct2=Math.round(Math.min(1,dur/BLADE_MAX)*100);
+    var cnt=(GEAR.blade||0)+((dur>0)?1:0);
     return '<div class="gbar'+(dur<=0?' low':'')+'"><i style="width:'+pct2+'%"></i></div>'
-      +'<div class="gbl"><span>톱날</span><b>'+dur+'/'+BLADE_MAX+' · 예비 '+(GEAR.blade||0)+'</b></div>';
+      +'<div class="gbl"><b>보유 '+cnt+'장</b></div>';
   }
   return '';
 }
 function gearCardHTML(it,idx){
-  var st=gearState(it), price=gearPriceOf(it), wide=(idx<2);
+  /* [3.19] 원석 시장과 같은 카드 규격 · 가격은 항상 표시 */
+  var st=gearState(it), price=gearPriceOf(it);
   var tag = st.owned ? '<span class="gtag own">보유</span>' : (st.locked?'<span class="gtag lock">잠김</span>':'');
   var dim = (!st.owned && price>state.cap)?' dim':'';
   var stkTxt = gearStockTxt(it);
   var stk = stkTxt ? '<div class="gstk">'+stkTxt+'</div>' : '';
-  return '<div class="gcard'+(wide?' w2':'')+(st.owned?' owned':'')+(st.locked?' locked':'')+'" data-gear="'+it.id+'">'+tag+
+  return '<div class="gcard'+(st.owned?' owned':'')+(st.locked?' locked':'')+'" data-gear="'+it.id+'">'+tag+
     '<div class="gic"><img src="'+it.icon+'" alt="'+it.short+'" style="height:'+(it.ih||56)+'px"></div>'+
     '<div class="ginfo"><div class="gnm">'+it.short+'</div>'+
-    '<div class="gpz'+dim+'">'+(st.owned?(it.kind==='batt'||it.kind==='blade'?'추가 구매':'(보유)'):won(price))+'</div>'+stk+'</div></div>';
+    '<div class="gpz'+dim+'">'+won(price)+'</div>'+stk+'</div></div>';
 }
 function renderGear(){
   var h3=$('hCap3'); if(h3) h3.textContent=fmt(Math.round(state.cap||0))+' 원';
@@ -2704,7 +2893,7 @@ function openGearModal(id){
   var buyLabel='구매', dis='', status='', bad=false;
   if(st.owned){
     if(it.kind==='batt'||it.kind==='blade'){
-      buyLabel = (it.kind==='blade') ? '보유 3장' : '구매';
+      buyLabel = won(price)+' 구매';
       if(it.kind==='blade'){ dis='disabled'; }
       status = (it.kind==='batt') ? ('건전지 잔여 '+(GEAR.batt||0)+'회 (구입 시 +'+BATT_PACK+'회)')
              : ('톱날 장착 '+(GEAR.bladeDur||0)+'/'+BLADE_MAX+' · 예비 '+(GEAR.blade||0)+'장');
@@ -5446,7 +5635,7 @@ function syncDockH(){
 }
 window.addEventListener('resize', function(){ setTimeout(syncDockH,80); });
 window.addEventListener('orientationchange', function(){ setTimeout(syncDockH,160); });
-var VIEWGO={home:'메인 가는중',shop:'이동중',open:'개창 가는중',report:'감정중',hist:'장부 가는중',coll:'소장품 가는중',gear:'도구 가는중',ws:'공방 가는중',craft:'가공 준비중'};
+var VIEWGO={home:'메인 가는중',shop:'이동중',open:'개창 가는중',report:'감정중',hist:'장부 가는중',coll:'소장품 가는중',gear:'도구 가는중',ws:'공방 가는중',craft:'가공 준비중',alb:'알바 가는중'};
 var pageLoadT=null;
 /* 페이지 전환 로딩 : 최초 부트와 같은 스타일(#busy) · 원석/옥 시장 진입 2초, 나머지 1초 */
 /* ===== 전체화면 토글 (우측상단) ===== */
@@ -5478,6 +5667,7 @@ var pageLoadT=null;
 })();
 
 function pageLoad(v){
+  if(window.__scSwap) return;    /* 씬 스왑 중 : 로딩 카드 생략 */
   var el=$('busy'), t=$('busyTxt');
   if(!el||!t) return;
   if(el.classList.contains('on')) return;      /* busyShow/busyHold가 이미 띄운 경우 양보 */
@@ -5491,7 +5681,7 @@ function show(v){
   var _ov=$('crOverlay'); if(_ov && v!=='cut') _ov.classList.remove('on');
   if(v!=='shop') clearAuctionTimer();
   if(v==='shop'||v==='open'||v==='report') state.lastPlayView=v;
-  ['home','shop','open','report','hist','coll','cut','gear','ws','craft'].forEach(function(k){
+  ['home','shop','open','report','hist','coll','cut','gear','ws','craft','alb'].forEach(function(k){
     var el=$('v-'+k);
     if(el) el.classList.toggle('on', k===v);
   });
@@ -5595,7 +5785,24 @@ function updateHud(){
 }
 var toastT=null;
 function toast(msg){
-  var el=$('toast'); el.textContent=msg; el.classList.toggle('top', state.view==='cut'); el.classList.add('on');
+  var el=$('toast'); if(!el) return;
+  el.textContent=msg;
+  el.classList.remove('top'); el.classList.add('on');
+  /* 좌측 상단 : 헤더·자본 밴딩과 각 화면 머리글 아래(가장 덜 가리는 지점) */
+  try{
+    /* 화면별 머리글 앵커 : 그 아래로 내려 안내가 다른 요소를 가리지 않게 */
+    var ANCH={home:'',shop:'.shophead',gear:'.shophead',coll:'.shophead',hist:'.shophead',
+              ws:'#wsLvBox',craft:'.cf-head',cut:'.cuthead',open:'.ohead',report:'.rep-top',alb:'.alb-head'};
+    var y=96, hd=document.querySelector('header.hdr'), st=document.querySelector('.sc-top');
+    if(hd){ var r1=hd.getBoundingClientRect(); if(r1.height>0) y=Math.max(y,r1.bottom); }
+    if(st){ var r2=st.getBoundingClientRect(); if(r2.height>0) y=Math.max(y,r2.bottom); }
+    var sel=ANCH[state.view]||'';
+    if(sel){
+      var vw=document.getElementById('v-'+state.view), a=vw?vw.querySelector(sel):null;
+      if(a){ var r3=a.getBoundingClientRect(); if(r3.height>0&&r3.bottom>0) y=Math.max(y,r3.bottom); }
+    }
+    el.style.top=Math.round(Math.min(Math.max(96,y+10), 480))+'px';
+  }catch(e){ el.style.top='186px'; }
   clearTimeout(toastT);
   toastT=setTimeout(function(){ el.classList.remove('on'); },1900);
 }
@@ -6520,6 +6727,10 @@ function appraise(){
   if(st.predRes){
     var pr=st.predRes;
     rPred.push(['예측 현황', pr.line, (pr.gain?'+':'')+pr.gain+'XP']);
+    var xpTodayN=Math.round(APPR.xpToday||0), xpLeft=Math.max(0,12-xpTodayN);
+    rPred.push(['금일 감별 XP', '오늘 '+xpTodayN+' / 12 XP 획득 · 남은 '+xpLeft+' XP', (pr.gain<pr.rawGain?'일일 상한 적용':'')]);
+  }else if(APPR.xpDay===new Date().toISOString().slice(0,10)){
+    rPred.push(['금일 감별 XP', '오늘 '+Math.round(APPR.xpToday||0)+' / 12 XP 획득', '']);
   }
   var rows = rBase.concat(rOrigin, rVar, rColor, rQ, rDefect);
   rows = rows.concat(rConf, rPred);
@@ -6587,15 +6798,16 @@ function resetCapPenalty(){
   return parts.length?parts.join(' · '):'페널티 없음';
 }
 function bankruptGo(){
+  /* v3.26 : 자본 초기화(리롤 악용 통로) 폐지 · 아르바이트로 자력 회복 유도 */
+  var fee=5000;
+  try{ fee=(ALB_JOBS[0]&&ALB_JOBS[0].f)||5000; }catch(e){}
   if(COLL.length){
     renderColl(); show('coll');
-    setTimeout(function(){ toast('자본 1만원 미만 · 소장 원석을 팔아 자본을 회복하세요'); },70);
+    setTimeout(function(){ toast('자본 1만원 미만 · 소장 원석을 팔거나 아르바이트로 회복하세요'); },70);
     return;
   }
-  var pen=resetCapPenalty();
-  state.cap=BASE_CAP; saveCap(); updateHud();
   show('home');
-  setTimeout(function(){ toast('파산 · 자본 '+won(BASE_CAP)+'으로 재시작 · '+pen); },70);
+  setTimeout(function(){ toast('자본 부족 · 공방 [아르바이트]에서 연마 알바로 인건비('+won(fee)+'~)를 받으세요'); },70);
 }
 function afterDeal(){
   state.stone=null; G=null; state.pendingIdx=-1;
@@ -6759,16 +6971,11 @@ function askClose(ok){
 var RCKEY='doseok_redeem_v1';
 /* 코드를 추가/수정하려면 여기 목록만 고치면 된다. (대소문자·하이픈 무관하게 입력 허용) */
 var REDEEM_CODES=[
-  {code:'DOSEK-START',   amount:50000,   label:'신규 지급'},
-  {code:'DOSEK-JADE',    amount:100000,  label:'옥 조각가'},
-  {code:'DOSEK-LUCK',    amount:150000,  label:'한 방'},
-  {code:'DOSEK-OPEN',    amount:200000,  label:'개창 지원'},
-  {code:'DOSEK-SNOW',    amount:250000,  label:'설화면'},
-  {code:'DOSEK-2026',    amount:300000,  label:'2026 기념'},
-  {code:'DOSEK-KING',    amount:500000,  label:'제왕록'},
-  {code:'DOSEK-VIP',     amount:1000000, label:'VIP'},
-  {code:'DOSEK-MASTER',  amount:2000000, label:'명인'},
-  {code:'DOSEK-FORTUNE', amount:5000000, label:'복권'}
+  {code:'DOSEK-100M-9193',  amount:1000000,   label:'100만 지급'},
+  {code:'DOSEK-500M-1835',  amount:5000000,   label:'500만 지급'},
+  {code:'DOSEK-1000M-4487', amount:10000000,  label:'1000만 지급'},
+  {code:'DOSEK-5000M-6340', amount:50000000,  label:'5000만 지급'},
+  {code:'DOSEK-1E-5317',    amount:100000000, label:'1억 지급'}
 ];
 function rcNorm(v){
   return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -6908,9 +7115,16 @@ function nextDayVisit(){
     toast('다음날로 넘어가려면 원석을 3점 이상 구입해야 합니다 ('+(state.boughtToday||0)+'/3 · '+lack+'점 더)');
     return;
   }
+  var trustNow=(typeof APPR!=='undefined'&&APPR)?(APPR.trust||0):0;
   askDialog('다음날 다시 방문',
-    '교통비 '+won(DAY_COST)+' 지출\n원석 구성과 시세 뉴스가 새로 갱신됩니다',
-    function(){ advanceDay(true); });
+    '교통비 '+won(DAY_COST)+' 지출 · 신뢰 −10 (무한 리롤 방어)\n원석 구성·시세 뉴스·아르바이트 손목 피로가 회복됩니다\n현재 신뢰 '+trustNow+' → '+Math.max(0,trustNow-10),
+    function(){
+      try{
+        if(typeof APPR!=='undefined'&&APPR){ APPR.trust=Math.max(0,(APPR.trust||0)-10); apprSave(); updateHud(); }
+      }catch(e){}
+      advanceDay(true);
+      setTimeout(function(){ toast('다음날 · 신뢰 −10 · 손목 피로 회복'); },240);
+    });
 }
 
 /* ============ 더치옥션 : 3칸 × 칸당 3회, 원래 박스 형태 ============ */
@@ -7316,13 +7530,20 @@ function wsClamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 function wsHex(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
 function wsRGB(c){ if(typeof c==='string') return wsHex(c); if(c&&c.length>=3) return [c[0],c[1],c[2]]; return [110,150,120]; }
 
+/* [3.20] 공방 등급 6단계 · 가공비 전 등급 동일 · 제작은 실제 시간 카운트다운 */
 var WLVS=[
-  {k:'ama',n:'아마추어',cn:'素人',xp:0, slots:1,fee:1.00,cut:0,bn:'슬롯 1 · 가공비 100%'},
-  {k:'pro',n:'프로',    cn:'能手',xp:12,slots:2,fee:.95, cut:0,bn:'슬롯 2 · 가공비 95%'},
-  {k:'mas',n:'명인',    cn:'名人',xp:36,slots:3,fee:.90, cut:1,bn:'슬롯 3 · 가공비 90% · 제작 −1일'},
-  {k:'art',n:'장인',    cn:'匠人',xp:84,slots:4,fee:.84, cut:1,bn:'슬롯 4 · 가공비 84% · 제작 −1일'}
+  {k:'nov',n:'입문자',cn:'入門',xp:0,  slots:1,fee:1.00,cutMin:0, bonus:0,   bn:'슬롯 1 · 케보션 형틀'},
+  {k:'stu',n:'교육생',cn:'學徒',xp:15, slots:1,fee:1.00,cutMin:5, bonus:0,   bn:'슬롯 1 · 무사패 형틀 개방 · 제작 5분 단축'},
+  {k:'ski',n:'숙련자',cn:'熟練',xp:45, slots:2,fee:1.00,cutMin:10,bonus:0,   bn:'슬롯 2 · 평안구 형틀 개방 · 제작 10분 단축'},
+  {k:'exp',n:'전문가',cn:'專家',xp:90, slots:2,fee:1.00,cutMin:15,bonus:.05, bn:'슬롯 2 · 뱅글 형틀 개방 · 제작 15분 단축 · 완성가 +5%'},
+  {k:'mas',n:'장인',  cn:'匠人',xp:140,slots:3,fee:1.00,cutMin:20,bonus:.10, bn:'슬롯 3 · 제작 20분 단축 · 완성가 +10%'},
+  {k:'grn',n:'명인',  cn:'名人',xp:200,slots:3,fee:1.00,cutMin:30,bonus:.20, bn:'슬롯 3 · 제작 30분 단축 · 완성가 +20%'}
 ];
-var WPROD_DAY={cab:1,wushi:1,pingan:1,bangle:1};
+/* 형틀 개방 등급 인덱스 : 케보션 0 / 무사패 1 / 평안구 2 / 뱅글 3 */
+var WFOPEN={cab:0,wushi:1,pingan:2,bangle:3};
+/* 제작 기본 시간(분) : 케보션 60 · 무사패 90 · 평안구 120 · 뱅글 180 */
+var WPROD_MIN={cab:60,wushi:90,pingan:120,bangle:180};
+var WPROD_DAY={cab:2,wushi:3,pingan:4,bangle:5};   /* 호환용(구 세이브 표기) */
 var WPROD_XP={cab:2,wushi:3,pingan:4,bangle:5};
 var WS={xp:0,slots:[null,null,null,null],sel:null};
 var wsSrc=null;   /* 가공 중인 원석 레퍼런스(완료 시 소모) */
@@ -7336,6 +7557,11 @@ function wsLoad(){
       if(Object.prototype.toString.call(d.slots)==='[object Array]'){
         for(var i=0;i<4;i++) WS.slots[i]=d.slots[i]||null;
       }
+      /* [3.20] 구 세이브(일 단위) → 실제 시간 슬롯으로 이관 : 이미 지난 작업은 바로 완성 처리 */
+      for(var q=0;q<4;q++){
+        var s2=WS.slots[q];
+        if(s2 && !s2.end){ s2.end=Date.now(); s2.started=s2.started||(Date.now()-60000); s2.mins=s2.mins||1; }
+      }
     }
   }catch(e){}
 }
@@ -7348,6 +7574,42 @@ function wsLvIdx(){
   return i;
 }
 function wsLv(){ return WLVS[wsLvIdx()]; }
+/* 제작 시간 : 기본(분) - 등급 단축(분) */
+function wsCraftMin(k){
+  var base=WPROD_MIN[k]||60, cut=(wsLv().cutMin||0);
+  return Math.max(5, base-cut);
+}
+function wsDurTxt(m){
+  m=Math.max(1,Math.round(m||0));
+  var h=Math.floor(m/60), r=m%60;
+  if(h&&r) return h+'시간 '+r+'분';
+  if(h) return h+'시간';
+  return r+'분';
+}
+function wsHHMM(ts){
+  if(!ts||!isFinite(ts)) return '—';
+  var d=new Date(ts), h=d.getHours(), m=d.getMinutes();
+  return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+}
+function wsClock(ms){
+  var s=Math.max(0,Math.floor((ms||0)/1000)), h=Math.floor(s/3600), m=Math.floor(s/60)%60, ss=s%60;
+  if(h) return h+':'+(m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;
+  return m+':'+(ss<10?'0':'')+ss;
+}
+function wsSlotReady(sl){ return !!sl && (sl.end? Date.now()>=sl.end : state.day>=sl.fd); }
+function wsSlotRemain(sl){ return (sl&&sl.end)? Math.max(0,sl.end-Date.now()) : 0; }
+window.WSMIN=wsCraftMin; window.WSDURTXT=wsDurTxt;
+/* 형틀 개방 여부 · 개방 등급 */
+function wsFormOpen(k){ return wsLvIdx()>=(WFOPEN[k]||0); }
+function wsFormGrade(k){ return WLVS[WFOPEN[k]||0]; }
+/* 슬롯 i 를 처음 여는 등급 */
+function wsSlotUnlockAt(i){
+  for(var k=0;k<WLVS.length;k++){ if(WLVS[k].slots>i) return WLVS[k]; }
+  return WLVS[WLVS.length-1];
+}
+window.WSFORMOPEN=wsFormOpen;
+window.WSFORMGRADE=wsFormGrade;
+window.WSBONUS=function(){ try{ return wsLv().bonus||0; }catch(e){ return 0; } };
 function wsSlotCap(){ return wsLv().slots; }
 function wsBusyN(){
   var n=0;
@@ -7386,7 +7648,7 @@ function wsRender(){
     var done=0,busy=0;
     for(var i=0;i<wsSlotCap();i++){
       var sl=WS.slots[i];
-      if(sl){ if(state.day>=sl.fd) done++; else busy++; }
+      if(sl){ if(wsSlotReady(sl)) done++; else busy++; }
     }
     var s=wsSelRec();
     $('wsDeskNote').textContent = s
@@ -7433,10 +7695,11 @@ function wsSlotsRender(){
     var sl=WS.slots[i];
     if(i>=cap){
       d.className='wslot lock';
-      d.innerHTML='<div class="in"><div class="ph"><i>🔒</i><b>'+WLVS[i].n+'</b><span>'+WLVS[i].xp+' XP</span></div></div>';
-      (function(idx){ d.addEventListener('click',function(){
-        uiClick(); toast((WLVS[idx].n)+' 등급에서 슬롯이 해금됩니다 (XP '+WLVS[idx].xp+')');
-      }); })(i);
+      var nu=wsSlotUnlockAt(i);
+      d.innerHTML='<div class="in"><div class="ph"><i>🔒</i><b>'+nu.n+'</b><span>'+nu.xp+' XP</span></div></div>';
+      (function(u){ d.addEventListener('click',function(){
+        uiClick(); toast(u.n+' 등급에서 슬롯이 해금됩니다 (XP '+u.xp+')');
+      }); })(nu);
       g.appendChild(d); continue;
     }
     if(!sl){
@@ -7450,18 +7713,19 @@ function wsSlotsRender(){
       }); })();
       g.appendChild(d); continue;
     }
-    var ready = state.day>=sl.fd;
+    var ready = wsSlotReady(sl);
     if(ready){
       d.className='wslot done';
       d.innerHTML='<div class="in"><img src="'+((sl.prod&&sl.prod.img)||'')+'" alt="">'+
         '<div class="tag"><b>완성</b></div></div>';
       (function(idx){ d.addEventListener('click',function(){ uiClick(); wsCert(idx); }); })(i);
     }else{
-      var left=Math.max(1,sl.fd-state.day), pr=Math.min(100,Math.round((sl.days-left)/Math.max(1,sl.days)*100));
+      var left=wsSlotRemain(sl), tot=Math.max(1,(sl.mins||60)*60000);
+      var pr=Math.max(0,Math.min(99,Math.round((1-left/tot)*100)));
       d.className='wslot busy';
       d.innerHTML='<div class="in"><img src="'+((sl.rec&&sl.rec.img)||'')+'" alt="">'+
         '<div class="prog"><i style="width:'+pr+'%"></i></div>'+
-        '<div class="tag">가공중 <b>D-'+left+'</b></div></div>';
+        '<div class="tag">가공중 <b>'+wsClock(left)+'</b></div></div>';
       (function(idx){ d.addEventListener('click',function(){ uiClick(); wsProgress(idx); }); })(i);
     }
     g.appendChild(d);
@@ -7488,9 +7752,11 @@ function wsOpenLv(){
        (i<li?' · 달성':(i===li?' · 현재':' · XP '+L.xp))+'</span></div>';
   });
   h+='<div class="wtip">· 작품을 완성하면 XP가 오릅니다 (케보션 +2 · 무사패 +3 · 평안구 +4 · 뱅글 +5).<br>'+
-     '· 등급이 오르면 슬롯이 늘고 가공비가 할인되며, 명인부터 제작 기간이 1일 줄어듭니다.<br>'+
-     '· 형틀은 종류별로 하나씩, 슬롯 수만큼만 배치할 수 있습니다.<br>'+
-     '· 원석은 가공 중 잠기므로 진열장에서 판매할 수 없습니다(이중 판매 차단).</div>';
+     '· 가공비는 모든 등급이 같습니다. 등급이 오르면 슬롯·형틀이 열리고 완성가 보너스가 붙습니다.<br>'+
+     '· 형틀 개방 : 입문자 케보션 → 교육생 무사패 → 숙련자 평안구 → 전문가 뱅글.<br>'+
+     '· 제작 시간(실제 시간) : 케보션 1시간 · 무사패 1시간 30분 · 평안구 2시간 · 뱅글 3시간.<br>'+
+     '· 등급 단축 : 교육생 −5분 · 숙련자 −10분 · 전문가 −15분 · 장인 −20분 · 명인 −30분.<br>'+
+     '· 형틀은 종류별로 하나씩, 슬롯 수만큼만 배치할 수 있습니다.</div>';
   if(nx) h+='<div class="wtip">다음 등급까지 <b style="color:#ffd98d">'+(nx.xp-WS.xp)+' XP</b></div>';
   wsSheetOpen(h);
 }
@@ -7693,26 +7959,27 @@ function wsCraftDone(prods){
   var i=rec?COLL.indexOf(rec):-1;
   if(i>=0){ rec.crafted=1; COLL.splice(i,1); saveCOLL(); renderColl(); }
   if(WS.sel) WS.sel=null;
-  var cut=wsLv().cut;
   prods.forEach(function(p){
     var slot=wsFirstFree();
     if(slot<0) return;
-    var d=Math.max(1,(WPROD_DAY[p.type]||p.days||2)-cut);
+    var mins=wsCraftMin(p.type), now=Date.now();
     WS.slots[slot]={rec:{n:(rec&&rec.n)||p.srcNo, vg:(rec&&rec.vg)||'', img:(rec&&rec.img)||p.srcImg,
       colorTxt:(rec&&rec.colorTxt)||p.colorTxt, value:(rec&&rec.value)||0, seed:(rec&&rec.seed)||0,
       originKey:(rec&&rec.originKey)||'', price:(rec&&rec.price)||0, revFrac:(rec&&rec.revFrac)||1,
       peeled:(rec&&rec.peeled)||0, sizeTxt:(rec&&rec.sizeTxt)||'', hazTxt:(rec&&rec.hazTxt)||''},
-      days:d, fd:state.day+d, prod:p};
+      mins:mins, started:now, end:now+mins*60*1000, prod:p};
   });
   wsSave(); wsRender(); show('ws');
-  var nm=prods.length?(WPROD_DAY[prods[0].type]||2):0;
-  setTimeout(function(){ toast(nm?('제작 시작 · '+nm+'일 후 완성'):'제작 시작'); },80);
+  var nm=prods.length?wsCraftMin(prods[0].type):0;
+  setTimeout(function(){ toast(nm?('제작 시작 · '+wsDurTxt(nm)+' 후 완성'):'제작 시작'); },80);
 }
 
 /* ---------- 슬롯 상세 ---------- */
-var WSEMI_N=4;
+var WSEMI_N=3;
 function wsSemiVal(sl){
-  var v=((sl&&sl.prod&&sl.prod.value)||0)/WSEMI_N;
+  var p=(sl&&sl.prod)||{};
+  var net=Math.max(0, (p.value||0)-(p.feeIn||0));     /* 가공비(재단·연마) 제외 순수 제품가 */
+  var v=net/WSEMI_N;
   return Math.max(1000, Math.round(v/1000)*1000);
 }
 function wsScrap(i){
@@ -7720,7 +7987,7 @@ function wsScrap(i){
   if(!sl||!sl.prod) return;
   var v=wsSemiVal(sl);
   askDialog('반제품으로 판매',
-    '가공을 중단하고 반제품으로 넘깁니다. 예상 판매가 '+won(sl.prod.value)+'의 1/'+WSEMI_N+' → '+won(v)+' 정산 (슬롯이 비워집니다).',
+    '가공을 중단하고 반제품으로 넘깁니다.\n가공비를 제외한 제품가 '+won(Math.max(0,(sl.prod.value||0)-(sl.prod.feeIn||0)))+'의 1/'+WSEMI_N+' → '+won(v)+' 정산 · 공방 XP 없음 (슬롯이 비워집니다).',
     function(){
       state.cap=(state.cap||0)+v; saveCap(); updateHud();
       WS.slots[i]=null; wsSave();
@@ -7733,14 +8000,14 @@ function wsScrap(i){
 }
 function wsProgress(i){
   var sl=WS.slots[i]; if(!sl) return;
-  var left=Math.max(1,sl.fd-state.day);
+  var left=wsSlotRemain(sl);
   var semi=wsSemiVal(sl), full=(sl.prod&&sl.prod.value)||0;
   wsSheetOpen('<h3>가공 중</h3><div class="sub">IN PROGRESS</div>'+
     '<div class="wprod"><img src="'+((sl.rec&&sl.rec.img)||'')+'" alt=""></div>'+
     '<div class="wrow"><span>원석</span><b>'+((sl.rec&&sl.rec.vg)||'—')+'</b></div>'+
     '<div class="wrow"><span>형틀</span><b>'+(sl.prod?sl.prod.name+' '+sl.prod.cn:'—')+'</b></div>'+
-    '<div class="wrow"><span>시작</span><b>DAY '+Math.round(sl.fd-sl.days)+'</b></div>'+
-    '<div class="wrow"><span>완성</span><b class="gold">DAY '+sl.fd+' · D-'+left+'</b></div>'+
+    '<div class="wrow"><span>시작</span><b>'+wsHHMM(sl.started)+'</b></div>'+
+    '<div class="wrow"><span>완성</span><b class="gold">'+wsHHMM(sl.end)+' · 남은 '+wsClock(left)+'</b></div>'+
     '<div class="wrow"><span>예상 판매가</span><b>'+won(full)+'</b></div>'+
     '<div class="wrow"><span>반제품 정산 (1/'+WSEMI_N+')</span><b class="gold">'+won(semi)+'</b></div>'+
     '<div class="wtip">완성까지 기다리면 예상가 전액을 받습니다. 도중에 그만두면 「반제품으로 판매」로 예상가의 1/'+WSEMI_N+'을 정산하고 슬롯을 비울 수 있습니다.</div>'+
@@ -7769,6 +8036,7 @@ function wsCert(i){
   h+='<div class="wrow"><span>원석 대비</span><b>면적 '+p.areaPct+'% 사용</b></div>';
   h+='<div class="wrow"><span>재료값 기준</span><b>'+won(p.material||0)+' × '+((p.marginPct||1).toFixed(2))+'</b></div>';
   h+='<div class="wrow"><span>가공비 반영</span><b>재단·연마 '+won(p.feeIn||0)+' 포함</b></div>';
+  h+='<div class="wrow"><span>공방 등급 보너스</span><b class="'+(p.wsBonus?'ok':'')+'">'+(p.wsBonus?('+'+p.wsBonus+'% · '+wsLv().n):'없음')+'</b></div>';
   h+='<div class="wrow"><span>하자 瑕疵</span><b class="'+((p.failed||p.defect)?'bad':'ok')+'">'+(p.hazTxt||'없음')+'</b></div>';
   h+='<div class="wrow"><span>가공 품질</span><b class="'+((p.failed||p.defect)?'bad':'ok')+'">'+(p.gradeTxt||'—')+' · '+p.craftScore+'</b></div>';
   h+='<div class="wbig"><span>감정가</span><b>'+won(p.value)+'</b></div>';
@@ -7802,26 +8070,43 @@ function wsCert(i){
   });
 }
 
-/* ---------- 날짜 진행 ---------- */
-function wsDayPass(){
+/* ---------- 완성 판정(실제 시간) ---------- */
+function wsCheckDone(){
   var up=null, n=0, before=wsLvIdx();
   for(var i=0;i<WS.slots.length;i++){
     var sl=WS.slots[i]; if(!sl) continue;
-    if(state.day>=sl.fd && !sl.fx){
+    if(wsSlotReady(sl) && !sl.fx){
       sl.fx=1; n++;
-      WS.xp+=(WPROD_XP[sl.prod&&sl.prod.type]||3);
+      WS.xp+=2;                       /* v3.26 : 제작 완성 XP는 종류와 무관하게 2 고정 */
     }
   }
   var after=wsLvIdx();
   if(after>before) up=WLVS[after].n;
   if(n){ wsSave(); wsRender();
-    setTimeout(function(){ toast('제작 완성 · 슬롯 '+n+'개'); },60);
-    if(up) setTimeout(function(){ toast('공방 등급 상승 · '+up+' · 슬롯이 늘었습니다'); },2200);
+    setTimeout(function(){ toast('제작 완성 · XP +'+(2*n)+' · 슬롯 '+n+'개'); },60);
+    if(up) setTimeout(function(){ toast('공방 등급 상승 · '+up+' · 새 혜택이 열렸습니다'); },2200);
   } else wsRender();
 }
+function wsDayPass(){ wsCheckDone(); }   /* 호환 : 날짜 진행 훅에서도 완성 판정 */
+
+/* 1초 틱 : 가공중 슬롯 카운트다운 + 완성 시 XP 지급 */
+setInterval(function(){
+  try{
+    if(state.view!=='ws') return;
+    var busy=false, done=false;
+    for(var i=0;i<wsSlotCap();i++){
+      var sl=WS.slots[i];
+      if(!sl||sl.fx) continue;
+      busy=true;
+      if(wsSlotReady(sl)) done=true;
+    }
+    if(done) wsCheckDone(); else if(busy) wsSlotsRender();
+  }catch(e){}
+},1000);
+setTimeout(function(){ try{ wsCheckDone(); wsRender(); }catch(e){} }, 700);
 
 /* ---------- 진입 ---------- */
-function openWs(){ wsRender(); show('ws'); }
+function openWs(){ try{ wsCheckDone(); }catch(e){} wsRender(); show('ws'); }
 window.WSCAP=WSCAP; window.WSPAY=WSPAY;
 window.WS_STORE=wsOpenStore;
 window.WS_BACK=function(){ wsSheetClose(); show('ws'); wsRender(); };
@@ -7835,15 +8120,16 @@ window.WS_PEEL=wsPeel;
 var N=192;
 /* 형틀: 실치수(mm) 범위 */
 var TEMPLATES={
-  cab:   {name:'케보션',cn:'卡博仲',kind:'oval',circle:true,
-          minD:10,maxD:30, minW:10,maxW:30, minH:10,maxH:30},
+  /* [3.20] 케보션 2:3 · 무사패 6:4 · 둘 다 회전 가능 */
+  cab:   {name:'케보션',cn:'卡博仲',kind:'oval',aspect:2/3,rotate:1,
+          minD:10,maxD:30, minW:12,maxW:26, minH:18,maxH:39},
   bangle:{name:'뱅글팔찌',cn:'手鐲',kind:'ring',inner:.60,minD:45,maxD:65},
   pingan:{name:'평안구',cn:'平安扣',kind:'ring',inner:.28,minD:15,maxD:30},
-  wushi: {name:'무사패',cn:'無事牌',kind:'rect',
-          minW:20,maxW:40, minH:25,maxH:45}
+  wushi: {name:'무사패',cn:'無事牌',kind:'rect',aspect:3/2,rotate:1,
+          minW:21,maxW:39, minH:14,maxH:26}
 };
 var TKEYS=['cab','wushi','pingan','bangle'];
-var TDAYS={cab:1,wushi:1,pingan:1,bangle:1};
+var TDAYS={cab:2,wushi:3,pingan:4,bangle:5};   /* [3.19] 제작 기간 2~5일 */
 var TYPE_RISK={cab:1.6,bangle:3.0,pingan:2.2,wushi:1.4};
 var TYPE_BASEFAIL={cab:.03,bangle:.05,pingan:.04,wushi:.03};
 var TYPE_PREM={cab:1.00,bangle:1.15,pingan:1.05,wushi:0.95};   /* 형태 부가계수(참고용) */
@@ -8181,6 +8467,43 @@ function applyPolish(cv,L){
     spc.globalCompositeOperation='destination-in';
     spc.drawImage(alphaMask(L._m),0,0);
     ctx.drawImage(spC,0,0);
+    /* [3.20] 광택 강화 : 넓은 사선 반사 + 안쪽 벽 그늘 + 크라운 2차 하이라이트 */
+    layer(function(c){
+      var g=c.createLinearGradient(L.cx-R*.92,L.cy-R*.98,L.cx+R*.62,L.cy+R*.82);
+      g.addColorStop(0,'rgba(255,255,255,0)');
+      g.addColorStop(.16,'rgba(255,255,255,.26)');
+      g.addColorStop(.28,'rgba(255,255,255,.05)');
+      g.addColorStop(.52,'rgba(255,255,255,0)');
+      g.addColorStop(.74,'rgba(255,255,255,.14)');
+      g.addColorStop(1,'rgba(255,255,255,0)');
+      c.fillStyle=g;c.fillRect(0,0,N,N);
+    },'lighter');
+    var icv=mkCv(N),ic=icv.getContext('2d');
+    ic.lineWidth=Math.max(1,bwid*.30);
+    ic.strokeStyle='rgba(2,16,11,.66)';
+    ic.beginPath();ic.arc(L.cx,L.cy,r0+bwid*.12,0,7);ic.stroke();
+    ic.globalCompositeOperation='destination-in';
+    var ig=ic.createRadialGradient(L.cx,L.cy,r0,L.cx,L.cy,r1);
+    ig.addColorStop(0,'rgba(255,255,255,1)');ig.addColorStop(1,'rgba(255,255,255,0)');
+    ic.fillStyle=ig;ic.fillRect(0,0,N,N);
+    ctx.drawImage(icv,0,0);
+    var ccv=mkCv(N),ccc=ccv.getContext('2d');
+    ccc.lineWidth=bwid*.20;ccc.strokeStyle='rgba(255,255,255,.55)';
+    ccc.beginPath();ccc.arc(L.cx,L.cy,r0+bwid*.62,Math.PI*1.20,Math.PI*1.80);ccc.stroke();
+    ccc.globalCompositeOperation='destination-in';
+    ccc.drawImage(alphaMask(L._m),0,0);
+    ctx.drawImage(ccv,0,0);
+    /* 원통(토러스) 밴드 음영 : 안쪽 그늘 → 밴드 하이라이트 → 바깥 테두리 광 */
+    layer(function(c){
+      var g=c.createRadialGradient(L.cx,L.cy,r0,L.cx,L.cy,Math.max(r1,r0+1));
+      g.addColorStop(0,'rgba(0,0,0,.40)');
+      g.addColorStop(.20,'rgba(0,0,0,.08)');
+      g.addColorStop(.45,'rgba(255,255,255,.30)');
+      g.addColorStop(.66,'rgba(255,255,255,.06)');
+      g.addColorStop(.86,'rgba(0,0,0,.20)');
+      g.addColorStop(1,'rgba(255,255,255,.42)');
+      c.fillStyle=g;c.fillRect(0,0,N,N);
+    });
   }else if(t.kind==='oval'){
     /* 케보션: 돔(볼록) 형태 음영 */
     layer(function(c){
@@ -8376,7 +8699,7 @@ function updateHandles(){
   function wpos(lx,ly){return {x:L.cx+cos*lx-sin*ly,y:L.cy+sin*lx+cos*ly};}
   placeEl(box.querySelector('.scale'),wpos(L.hw,L.hh));
   var rot=box.querySelector('.rot');
-  if(t.kind==='rect'){rot.style.display='flex';placeEl(rot,wpos(0,-L.hh-16));}
+  if(t.kind==='rect'||t.rotate){rot.style.display='flex';placeEl(rot,wpos(L.hw+18,0));}
   else rot.style.display='none';
   /* 액션 버튼: 위쪽 공간이 좁으면 아래로 */
   var hb=box.querySelector('.jhbtns'),top=wpos(0,-L.hh);
@@ -8389,8 +8712,10 @@ function handleDown(e){
   var h=e.currentTarget,L=layouts[selIdx];
   if(!L) return;
   try{h.setPointerCapture(e.pointerId);}catch(err){}
+  var pt0=stagePt(e);
   handleDrag={dir:h.getAttribute('data-dir'),
-    hw0:L.hw,hh0:L.hh,d0:Math.sqrt(L.hw*L.hw+L.hh*L.hh)};
+    hw0:L.hw,hh0:L.hh,d0:Math.sqrt(L.hw*L.hw+L.hh*L.hh),
+    a0:Math.atan2(pt0.y-L.cy,pt0.x-L.cx)-L.rot};
   window.addEventListener('pointermove',handleMove,{passive:false});
   window.addEventListener('pointerup',handleUp);
   window.addEventListener('pointercancel',handleUp);
@@ -8400,7 +8725,7 @@ function handleMove(e){
   e.preventDefault();
   var L=layouts[selIdx],t=TEMPLATES[L.type],mp=stone.mmPerPx,pt=stagePt(e);
   if(handleDrag.dir==='rot'){
-    L.rot=Math.atan2(pt.y-L.cy,pt.x-L.cx)+Math.PI/2;
+    L.rot=Math.atan2(pt.y-L.cy,pt.x-L.cx)-(handleDrag.a0||0);
   }else{
     var cos=Math.cos(L.rot),sin=Math.sin(L.rot),
       dx=pt.x-L.cx,dy=pt.y-L.cy,
@@ -8488,13 +8813,22 @@ function addLayout(type,wx,wy){
     var D=Math.max(t.minD,Math.min(t.maxD,mn*.62));
     D=Math.min(D,mn*.88);
     hw=hh=(D/2)/mp;
+  }else if(t.aspect){
+    /* [3.20] 고정 비율 형틀 : 긴 변을 원석에 맞추고 비율 유지 */
+    var H2=Math.min((stone.stoneHmm||40)*.55,(stone.stoneWmm||40)*.55/t.aspect);
+    H2=Math.max(t.minH,Math.min(t.maxH,H2));
+    var W2=H2*t.aspect;
+    if(W2>t.maxW){ W2=t.maxW; H2=W2/t.aspect; }
+    if(W2<t.minW){ W2=t.minW; H2=W2/t.aspect; }
+    hw=(W2/2)/mp; hh=(H2/2)/mp;
   }else{
     var W=Math.max(t.minW,Math.min(t.maxW,(stone.stoneWmm||40)*.55));
     var H=Math.max(t.minH,Math.min(t.maxH,(stone.stoneHmm||40)*.55));
     W=Math.min(W,(stone.stoneWmm||40)*.86); H=Math.min(H,(stone.stoneHmm||40)*.86);
     hw=(W/2)/mp; hh=(H/2)/mp;
   }
-  hw=Math.min(hw,N*.44); hh=Math.min(hh,N*.44);
+  var capK=Math.min(1,(N*.44)/Math.max(hw,hh,1));
+  hw*=capK; hh*=capK;
   var L={type:type,cx:wx,cy:wy,rot:0,hw:hw,hh:hh};
   L._m=templateMask(L);
   layouts.push(L);selIdx=layouts.length-1;
@@ -8518,21 +8852,21 @@ function drawOverlays(){
     /* 내부 채움 : 정상은 옥색, 원석 밖/겹침은 경고색 */
     for(var k=0;k<N*N;k++) if(L._m[k]>0){
       var bad=(!stone.mask[k])||ovM[k];
-      ctx.fillStyle=bad?'rgba(224,82,66,.46)':(sel?'rgba(255,226,150,.18)':'rgba(110,230,175,.18)');
+      ctx.fillStyle=bad?'rgba(224,82,66,.46)':(sel?'rgba(120,196,255,.26)':'rgba(86,170,255,.20)');
       ctx.fillRect(k%N,(k/N)|0,1,1);
     }
     /* 테두리 3px */
     var ed=edgeOf(L,2);
     for(var k2=0;k2<N*N;k2++) if(ed[k2]){
       var warn2=(!stone.mask[k2])||ovM[k2];
-      ctx.fillStyle=warn2?'rgba(255,110,96,1)':(sel?'rgba(255,226,150,1)':'rgba(52,205,142,.9)');
+      ctx.fillStyle=warn2?'rgba(255,110,96,1)':(sel?'rgba(168,220,255,1)':'rgba(96,186,255,.95)');
       ctx.fillRect(k2%N,(k2/N)|0,1,1);
     }
     /* 선택 : 코너 틱 + 중심 십자 */
     if(sel){
       var bx0=Math.max(0,L.cx-L.hw),bx1=Math.min(N-1,L.cx+L.hw),
           by0=Math.max(0,L.cy-L.hh),by1=Math.min(N-1,L.cy+L.hh),tk=6;
-      ctx.fillStyle='rgba(255,224,138,1)';
+      ctx.fillStyle='rgba(184,228,255,1)';
       for(var t1=0;t1<tk;t1++){
         ctx.fillRect(Math.round(bx0)+t1,Math.round(by0),1,2);
         ctx.fillRect(Math.round(bx1)-t1,Math.round(by1),1,2);
@@ -8732,7 +9066,6 @@ function craftStatus(){
     if(overlapOf(layouts[j],j)) return {ok:false,reason:'겹친 형틀을 서로 떨어뜨려 놓으세요',fee:s.total};
   }
   if(layouts.length>maxN) return {ok:false,reason:'빈 작업대 슬롯이 '+maxN+'개입니다 · 형틀을 줄이세요',fee:s.total};
-  if(capNow()<s.total) return {ok:false,reason:'가공비 '+won(s.total)+' 부족 (보유 '+won(capNow())+')',fee:s.total};
   return {ok:true,fee:s.total,cut:s.cut,pol:s.pol,n:s.n};
 }
 function refreshFee(){
@@ -8740,13 +9073,13 @@ function refreshFee(){
   if(cl&&cr){
     if(!layouts.length){ cl.textContent='형틀 배치 시 예상 가공비가 표시됩니다'; cr.textContent='—'; cr.classList.remove('bad'); }
     else{
-      cl.innerHTML='재단 '+won(s.cut)+' · 연마 '+won(s.pol)+
-        (feeMul<1?(' <i>공방 '+Math.round(feeMul*100)+'%</i>'):'');
-      cr.textContent='합계 '+won(s.total);
-      cr.classList.toggle('bad', capNow()<s.total);
+      cl.innerHTML='재단 '+won(s.cut)+' · 연마 '+won(s.pol)+' <i>· 제작 무료</i>';
+      cr.textContent='판매가 포함 '+won(s.total);
+      cr.classList.remove('bad');
     }
   }
-  var fl=ID('FeeLb'); if(fl) fl.innerHTML='보유 <b>'+won(capNow())+'</b>';
+  var fl=ID('FeeLb');
+  if(fl) fl.innerHTML='가공비 <b>무료</b>';
   var b=ID('Craft');
   var st=craftStatus();
   if(b) b.classList.toggle('dis',!st.ok);
@@ -8757,7 +9090,7 @@ function refreshFee(){
 function makeProduct(L,area,colAvg,crackFrac,failed,defect,defectName,craftScore){
   var t=TEMPLATES[L.type], mp=stone.mmPerPx;
   var dimW=r1(2*L.hw*mp), dimH=r1(2*L.hh*mp);
-  var shapeF=t.kind==='ring'?((Math.PI/4)*(1-Math.pow(t.inner||.28,2))):(t.circle?Math.PI/4:1);
+  var shapeF=t.kind==='ring'?((Math.PI/4)*(1-Math.pow(t.inner||.28,2))):((t.kind==='oval'||t.circle)?Math.PI/4:1);
   var prodFace=dimW*dimH*shapeF;
   var face=Math.max(1,stone.faceMm2||1000);
   var areaR=clamp(prodFace/face,.02,.95);
@@ -8787,7 +9120,8 @@ function makeProduct(L,area,colAvg,crackFrac,failed,defect,defectName,craftScore
   var margin=clamp((0.70+0.33*itemScore)*(0.62+0.38*cutF)*defF,0.15,1.85);
   var lf=layoutFee(L);
   var feeIn=Math.round((lf.cut+lf.pol)*(feeMul==null?1:feeMul));   /* 재단+연마 가공비(레벨 할인 반영) */
-  var value=Math.max(1000, Math.round((matShare*margin+feeIn)/1000)*1000);
+  var wsb=(typeof window.WSBONUS==='function')?window.WSBONUS():0;   /* [3.19] 공방 등급 완성가 보너스 */
+  var value=Math.max(1000, Math.round((matShare*margin*(1+wsb)+feeIn)/1000)*1000);
   var gradeTxt=failed?'파손':(defect?(['미세 하자','경미 하자','심한 하자'][Math.min(2,defect-1)]):'우수');
   var cv=clippedBase(L);
   L.vmul=stone.variety.mult;
@@ -8805,7 +9139,7 @@ function makeProduct(L,area,colAvg,crackFrac,failed,defect,defectName,craftScore
     crackFrac:r1(crackFrac*100), areaPct:Math.round(areaR*100),
     material:Math.round(matShare), craftMult:Math.round(cutF*100)/100,
     calcBase:Math.round(matShare), feeIn:Math.round(feeIn), vol:Math.round(vol),
-    marginPct:Math.round(margin*100)/100};
+    marginPct:Math.round(margin*100)/100, wsBonus:Math.round(wsb*100)};
 }
 
 function alphaBB(cv){
@@ -8926,7 +9260,7 @@ function runCraft(){
   var st=craftStatus();
   if(!st.ok){ toast2(st.reason); return; }
   craftBusy=true;
-  payNow(st.fee);
+  /* [3.26] 제작 무료 : 재단·연마비는 선불로 받지 않고 완성가(판매가)에 포함해 판매 시 회수 */
   pathStage=2; renderPath();
   var prods=[], rng=rngFrom(stone.seed+9001);
   layouts.forEach(function(L){
@@ -8970,6 +9304,7 @@ function openCraft(cfg,cb){
   canPeel=cfg.canPeel?1:0; peeled=0;
   stone=buildStone(cfg.stone||cfg);
   layouts=[]; selIdx=-1; selAddType=null; craftBusy=false; pathStage=1;
+  try{ buildTplBtns(); }catch(e){}   /* 공방 등급이 오르면 형틀 잠금이 풀리도록 매번 갱신 */
   if(ID('Tbtns')) ID('Tbtns').querySelectorAll('.jtpl').forEach(function(b){ b.classList.remove('sel'); });
   renderAll();
 }
@@ -8995,10 +9330,19 @@ function buildTplBtns(){
   el.innerHTML='';
   TKEYS.forEach(function(k){
     var t=TEMPLATES[k], b=document.createElement('button');
-    b.className='jtpl';
-    b.innerHTML='<b>'+t.name+'</b><span>'+t.cn+' · '+(TDAYS[k]||2)+'일</span>';
+    var open=(typeof window.WSFORMOPEN==='function')?window.WSFORMOPEN(k):true;
+    var gd=(typeof window.WSFORMGRADE==='function')?window.WSFORMGRADE(k):null;
+    b.className='jtpl'+(open?'':' lock');
+    if(open){
+      var mm=(typeof window.WSMIN==='function')?window.WSMIN(k):(WPROD_MIN[k]||60);
+      var mtx=(typeof window.WSDURTXT==='function')?window.WSDURTXT(mm):(mm+'분');
+      b.innerHTML='<b>'+t.name+'</b><span>'+t.cn+' · '+mtx+'</span>';
+    }else{
+      b.innerHTML='<b>🔒 '+t.name+'</b><span>'+(gd?gd.n:'교육생')+' 개방</span>';
+    }
     b.onclick=function(){
       if(craftBusy) return;
+      if(!open){ toast2((gd?gd.n:'교육생')+' 등급에서 '+t.name+' 형틀이 열립니다'); return; }
       selAddType=selAddType===k?null:k; selIdx=-1;
       updateTplBtns(); renderSelInfo(); updateHandles(); refreshFee(); renderAll();
     };
@@ -9021,7 +9365,9 @@ window.JC={
 
 function fitWs(){ /* v3.7 : 배경은 CSS cover로 처리 */ }
 (function bindWs(){
-  var home=$('wsHome'); if(home) home.addEventListener('click',function(){ uiClick(); show('home'); });
+  ['ws','alb'].forEach(function(v){ setTimeout(function(){ if(window.wsShiftRefresh) window.wsShiftRefresh(); },0); });
+  window.wsShiftRefresh=function(){ try{ wsShiftCalc(); }catch(e){} };
+  var home=$('wsHome'); if(home) home.addEventListener('click', function(){ if(window.wsShiftRefresh) window.wsShiftRefresh(); uiClick(); if(typeof sceneSwap==='function') sceneSwap(true,function(){ show('home'); }); else show('home'); });
   var lv=$('wsLvBox'); if(lv) lv.addEventListener('click',function(){ wsOpenLv(); });
   var sh=$('wsSheet'); if(sh) sh.addEventListener('click',function(e){ if(e.target===sh) wsSheetClose(); });
   var ctabs=$('collTabs'); if(ctabs) ctabs.addEventListener('click',function(e){
@@ -9145,14 +9491,6 @@ $('btnClearColl').addEventListener('click',function(){
   paint();
 })();
 
-$('btnResetCap').addEventListener('click',function(){
-  askDialog('자본 초기화', '자본을 '+won(BASE_CAP)+'으로 초기화합니다. 페널티: 공방 XP −40% · 감별 XP −40% · 신뢰 −6 (등급 강등)', function(){
-    delSound();
-    var pen=resetCapPenalty();
-    state.cap=BASE_CAP; saveCap(); updateHud();
-    toast('자본 초기화 · '+won(BASE_CAP)+' · '+pen);
-  });
-});
 /* 다음날 방문 리롤 */
 $('btnNextDay')&&$('btnNextDay').addEventListener('click',function(){ uiClick(); nextDayVisit(); });
 $('mktTabs')&&$('mktTabs').addEventListener('click',function(e){
@@ -9173,6 +9511,462 @@ $('btnAppraise').addEventListener('click',function(){
   appraise();
 });
 bindGrind();
+
+/* ============ v3.26 아르바이트 : 무작위 제품 손연마 ============ */
+var ALB_N=192;
+var ALB_JOBS=[
+  {k:'cab',   n:'케보션', cn:'卡博仲',  f:5000},
+  {k:'wushi', n:'무사패', cn:'無事牌',  f:5000},
+  {k:'pingan',n:'평안구', cn:'平安扣',  f:6000},
+  {k:'bangle',n:'뱅글팔찌',cn:'手鐲',   f:7000}
+];
+var ALB_COLS=[
+  {n:'양록', cn:'陽綠', c:['#cdea97','#8fc25f','#457a30']},
+  {n:'청수', cn:'晴水', c:['#cdf1e2','#7cc3b2','#31706a']},
+  {n:'백빙', cn:'白冰', c:['#f6f9ea','#cfe1c8','#8ea894']},
+  {n:'자춘', cn:'紫春', c:['#ead4f1','#b48fc9','#6f4d8a']}
+];
+var ALB={job:null,col:null,fee:0,stage:0,total:0,stagePct:0,totalPct:0,started:false,done:false,
+         shape:null,base:null,gloss:null,mask:null,last:null,down:false,spark:null,
+         layerCov:null,layerCovered:0,layers:[],glossDone:null,day:0,fat:0,kind:null,
+         gCov:null,gTot:null,closed:false};
+var ALB_STAGES=4;
+var ALB_FAT=100;          /* 손목 피로 상한 */
+var ALB_FAT_PX=0.0006;    /* 문지른 거리 → 피로 */
+var ALB_FAT_STAGE=2;      /* 단계 완료 피로 */
+var ALB_COVER_OK=0.955;   /* 다음 단계로 넘어가려면 표면 평균 연마율 */
+var ALB_CELL_OK=0.72;     /* 분할 셀 최소 연마율(빈틈 방지) */
+var ALBKEY='doseok_alb_v1';
+
+function albStateLoad(){
+  try{
+    var o=JSON.parse(localStorage.getItem(ALBKEY)||'null');
+    if(!o||o.day!==state.day){ o={day:state.day,f:0}; }
+    ALB.day=o.day; ALB.fat=(o.f||0); ALB.loaded=true;
+  }catch(e){ ALB.day=state.day; ALB.fat=0; ALB.loaded=true; }
+}
+function albStateSave(){
+  try{ localStorage.setItem(ALBKEY, JSON.stringify({day:state.day,f:Math.round(ALB.fat||0)})); }catch(e){}
+}
+function albFatSync(){
+  if(!ALB.loaded) albStateLoad();
+  if(ALB.day!==state.day){ ALB.day=state.day; ALB.fat=0; albStateSave(); }
+  return ALB.fat||0;
+}
+function albFatAdd(v){
+  ALB.fat=Math.min(ALB_FAT,(ALB.fat||0)+v); albStateSave();
+}
+function albCellMin(){
+  if(!ALB.gCov) return 0;
+  var m=1;
+  for(var k=0;k<256;k++){
+    if(ALB.gTot[k]>0){ var v=(ALB.gCov[k]||0)/ALB.gTot[k]; if(v<m) m=v; }
+  }
+  return m;
+}
+
+function albMk(n){ var c=document.createElement('canvas'); c.width=n; c.height=n; return c; }
+function albHex(v){ return [parseInt(v.substr(1,2),16),parseInt(v.substr(3,2),16),parseInt(v.substr(5,2),16)]; }
+
+function albShape(k){
+  var N=ALB_N, m=new Uint8Array(N*N), cx=N/2, cy=N/2, i, x, y, dx, dy, on, d2, dd;
+  for(y=0;y<N;y++) for(x=0;x<N;x++){
+    i=y*N+x; dx=x-cx+0.5; dy=y-cy+0.5; on=false;
+    dd=Math.sqrt(dx*dx+dy*dy);
+    if(k==='cab'){ on=((dx*dx)/(34*34)+(dy*dy)/(50*50))<=1; }
+    else if(k==='wushi'){
+      var w=52,h=35,r=10,ax=Math.abs(dx),ay=Math.abs(dy);
+      if(ax<=w&&ay<=h){ var ex=Math.max(0,ax-(w-r)), ey=Math.max(0,ay-(h-r)); on=(ex*ex+ey*ey<=r*r); }
+    }
+    else if(k==='pingan'){ on=(dd<=36&&dd>=17); }
+    else { on=(dd<=46&&dd>=27); }
+    if(on) m[i]=1;
+  }
+  return m;
+}
+
+function albHash(x,y){
+  var n=(x*374761393+y*668265263)^0x5bf03635;
+  n=(n^(n>>13))*1274126177;
+  return (((n^(n>>16))>>>0)%100000)/100000;
+}
+
+/* gloss : 'matte' 무광 / 'polish' 하이글로시 — 곡면 음영 + 외곽 안쪽 엣지형 하이라이트 + 반대편 블러 그늘 */
+var ALB_DX=[1,-1,0,0], ALB_DY=[0,0,1,-1];
+
+function albEdge(shape){
+  var N=ALB_N, n=N*N, E=new Float32Array(n), Q=[], CAP=18, i, x, y, e;
+  for(i=0;i<n;i++){
+    if(!shape[i]){ E[i]=0; continue; }
+    E[i]=CAP; x=i%N; y=(i-x)/N;
+    if(x===0||y===0||x===N-1||y===N-1||
+       (x>0&&!shape[i-1])||(x<N-1&&!shape[i+1])||(y>0&&!shape[i-N])||(y<N-1&&!shape[i+N])){
+      E[i]=1; Q.push(i);
+    }
+  }
+  var qh=0;
+  while(qh<Q.length){
+    var p=Q[qh++]; e=E[p]+1; if(e>CAP) continue;
+    x=p%N; y=(p-x)/N;
+    for(var a=0;a<4;a++){
+      var nx=x+ALB_DX[a], ny=y+ALB_DY[a];
+      if(nx<0||ny<0||nx>=N||ny>=N) continue;
+      var ni=ny*N+nx; if(!shape[ni]) continue;
+      if(E[ni]>e){ E[ni]=e; Q.push(ni); }
+    }
+  }
+  return albBlurF(E, shape, N, 2);
+}
+
+function albBlurF(F, shape, N, pass){
+  var T=new Float32Array(N*N), i, x, y, p;
+  for(p=0;p<pass;p++){
+    for(y=0;y<N;y++) for(x=0;x<N;x++){
+      i=y*N+x; if(!shape[i]){ T[i]=0; continue; }
+      var s=0, c=0, dy2, dx2;
+      for(dy2=-1;dy2<=1;dy2++) for(dx2=-1;dx2<=1;dx2++){
+        var nx=x+dx2, ny=y+dy2;
+        if(nx<0||ny<0||nx>=N||ny>=N) continue;
+        var ni=ny*N+nx; if(!shape[ni]) continue;
+        s+=F[ni]; c++;
+      }
+      T[i]=c?s/c:F[i];
+    }
+    for(i=0;i<N*N;i++) if(shape[i]) F[i]=T[i];
+  }
+  return F;
+}
+
+function albSmooth(v,a,b){ var t=Math.max(0,Math.min(1,(v-a)/((b-a)||1))); return t*t*(3-2*t); }
+
+function albPaint(shape,col,pol){
+  var N=ALB_N, cv=albMk(N), ctx=cv.getContext('2d'), im=ctx.createImageData(N,N), d=im.data;
+  var A=albHex(col.c[0]), B=albHex(col.c[1]), C=albHex(col.c[2]);
+  var E=albEdge(shape);
+  var x0=N,y0=N,x1=0,y1=0,i,x,y,maxE=0;
+  for(i=0;i<N*N;i++){ if(!shape[i]) continue; x=i%N; y=(i-x)/N;
+    if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; if(E[i]>maxE) maxE=E[i]; }
+  var kind=(typeof ALB!=='undefined'&&ALB&&ALB.kind)?ALB.kind:'cab';
+  var kR={cab:0.36,wushi:0.10,pingan:0.30,bangle:0.44}[kind]||0.30;
+  var kE={cab:0.95,wushi:0.45,pingan:0.95,bangle:0.46}[kind]||0.8;
+  var kB={cab:0.40,wushi:0.26,pingan:0.34,bangle:0.30}[kind]||0.32;
+  var kPale={cab:0.30,wushi:0.10,pingan:0.32,bangle:0.12}[kind]||0.14;
+  var W=Math.max(1,x1-x0+1), H=Math.max(1,y1-y0+1);
+  var mx=(x0+x1)/2, my=(y0+y1)/2, HN=Math.max(1,Math.max(W,H)*0.5);
+  var RIM=Math.max(1.6, Math.min(Math.min(W,H)*kR, maxE*kE));
+  for(y=0;y<N;y++) for(x=0;x<N;x++){
+    i=y*N+x; if(!shape[i]) continue;
+    var u=x/N, v=y/N;
+    var vv=(y-y0)/H, uu=(x-x0)/W;
+    var tt=Math.max(0,Math.min(1,0.86*vv+0.14*uu)), kk, r, g, b;
+    if(tt<0.55){ kk=tt/0.55; r=A[0]+(B[0]-A[0])*kk; g=A[1]+(B[1]-A[1])*kk; b=A[2]+(B[2]-A[2])*kk; }
+    else { kk=(tt-0.55)/0.45; r=B[0]+(C[0]-B[0])*kk; g=B[1]+(C[1]-B[1])*kk; b=B[2]+(C[2]-B[2])*kk; }
+    var lum=r*0.30+g*0.59+b*0.11; r=lum+(r-lum)*1.95; g=lum+(g-lum)*1.95; b=lum+(b-lum)*1.95;
+    var gr=albHash(x,y)-0.5;
+    /* 빛은 좌상단(-x,-y)에서 : lin=+1 이 좌상단 */
+    var dx=x-mx, dy=y-my;
+    var lin=-(0.54*dx+0.84*dy)/HN;
+    var rn=Math.min(1,Math.sqrt(Math.pow(dx/(W*0.5),2)+Math.pow(dy/(H*0.5),2)));
+    var e=E[i];
+    if(!pol){
+      var l2=0.96+0.10*lin-0.08*rn;
+      var lum2=r*0.30+g*0.59+b*0.11;
+      r=(lum2+(r-lum2)*0.70)*l2; g=(lum2+(g-lum2)*0.70)*l2; b=(lum2+(b-lum2)*0.70)*l2;
+      if(e<2.0){ r*=0.93; g*=0.93; b*=0.93; }
+    } else {
+      /* 몸통 : 좌상단 밝고 우하단으로 접히며 어두워짐(곡면) */
+      var light=Math.max(0.44, 1.0+kB*lin-0.22*Math.pow(rn,1.7))*(0.99+gr*0.012);
+      r*=light; g*=light; b*=light;
+      /* 두께(하단 얇은 곳) 투과 */
+      var pale=albSmooth(vv,0.80,1.04)*kPale;
+      r+=(240-r)*pale; g+=(245-g)*pale; b+=(238-b)*pale;
+      /* 반대편 블러 그늘 */
+      var sh=(1-albSmooth(e,0,RIM*1.9))*albSmooth(-lin,0.02,0.80);
+      r*=1-0.36*sh; g*=1-0.36*sh; b*=1-0.36*sh;
+      /* 엣지 하이라이트 : 외곽에서 살짝 들어온 띠 */
+      var t2=e/(RIM*1.40);
+      var bump=albSmooth(t2,0.02,0.22)*(1-albSmooth(t2,0.60,0.80));
+      var side=albSmooth(lin,0.02,0.85);
+      var inside=1;
+      var hl=Math.min(1, bump*side*inside*2.2);
+      /* 외곽 가는 반사 라인 */
+      var line=(1-albSmooth(e,0.6,2.4));
+      hl=Math.max(hl, line*(0.24+0.36*albSmooth(lin,0.05,0.9)));
+      if(lin<-0.02){ var dk=line*albSmooth(-lin,0.02,0.9)*0.30; r*=1-dk; g*=1-dk; b*=1-dk; }
+      if(hl>0){ r=r*(1-hl)+254*hl; g=g*(1-hl)+255*hl; b=b*(1-hl)+250*hl; }
+    }
+    d[i*4]=Math.min(255,Math.max(0,r))|0;
+    d[i*4+1]=Math.min(255,Math.max(0,g))|0;
+    d[i*4+2]=Math.min(255,Math.max(0,b))|0;
+    d[i*4+3]=255;
+  }
+  ctx.putImageData(im,0,0);
+  return cv;
+}
+
+function albLayerAlpha(i){ var a=0.46+0.14*i; return a>1?1:a; }
+
+function albRebuildDone(){
+  var N=ALB_N, cv=albMk(N), c=cv.getContext('2d');
+  if(!ALB.gloss) return cv;
+  var t=albMk(N), tx=t.getContext('2d');
+  for(var i=0;i<ALB.layers.length;i++){
+    tx.globalCompositeOperation='source-over';
+    tx.clearRect(0,0,N,N);
+    tx.drawImage(ALB.gloss,0,0);
+    tx.globalCompositeOperation='destination-in';
+    tx.drawImage(ALB.layers[i],0,0);
+    c.globalAlpha=albLayerAlpha(i);
+    c.drawImage(t,0,0);
+  }
+  return cv;
+}
+
+function albRender(){
+  var cv=document.getElementById('albCv'); if(!cv||!ALB.base) return;
+  var ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,ALB_N,ALB_N);
+  ctx.drawImage(ALB.base,0,0);
+  if(ALB.gloss&&ALB.glossDone){
+    ctx.globalAlpha=1; ctx.drawImage(ALB.glossDone,0,0);          /* 완료된 단계 레이어 */
+  }
+  if(ALB.gloss&&ALB.mask){
+    var tmp=albMk(ALB_N), tc=tmp.getContext('2d');
+    tc.drawImage(ALB.gloss,0,0);
+    tc.globalCompositeOperation='destination-in';
+    tc.drawImage(ALB.mask,0,0);
+    ctx.globalCompositeOperation='source-over';
+    ctx.globalAlpha=albLayerAlpha(Math.min(ALB.stage,ALB_STAGES-1)); /* 이번 단계 = 문지른 부위 */
+    ctx.drawImage(tmp,0,0);
+    ctx.globalAlpha=1;
+    /* 총 연마율이 높을수록 반짝이 입자 */
+    if(ALB.totalPct>=50){
+      tc.clearRect(0,0,ALB_N,ALB_N);
+      var spr=ALB.spark||[];
+      for(var s0=0;s0<spr.length;s0++){
+        var sp=spr[s0], tw=0.5+0.5*Math.sin(Date.now()/520+sp.ph);
+        tc.fillStyle='rgba(255,250,226,'+(0.10+tw*0.16).toFixed(3)+')';
+        tc.fillRect(sp.x,sp.y,1,1); tc.fillRect(sp.x-1,sp.y,1,1); tc.fillRect(sp.x+1,sp.y,1,1);
+        tc.fillRect(sp.x,sp.y-1,1,1); tc.fillRect(sp.x,sp.y+1,1,1);
+      }
+      tc.globalCompositeOperation='destination-in';
+      tc.drawImage(ALB.mask,0,0);
+      ctx.globalCompositeOperation='lighter';
+      ctx.drawImage(tmp,0,0);
+      ctx.globalCompositeOperation='source-over';
+    }
+  }
+}
+
+function albStagePct(){ return ALB.total?Math.round(ALB.layerCovered/ALB.total*100):0; }
+
+function albHud(){
+  if(ALB.done) return;
+  var sp=albStagePct();
+  var tp=Math.min(100, Math.round((Math.min(ALB.stage,ALB_STAGES)*100+sp)/ALB_STAGES));
+  ALB.stagePct=sp; ALB.totalPct=tp;
+  var f=document.getElementById('albFill'); if(f) f.style.width=sp+'%';
+  var t=document.getElementById('albPct'); if(t) t.textContent=sp+'%';
+  var f2=document.getElementById('albFill2'); if(f2) f2.style.width=tp+'%';
+  var t2=document.getElementById('albPct2'); if(t2) t2.textContent=tp+'%';
+  var tg=document.getElementById('albStageNo'); if(tg) tg.textContent=(Math.min(ALB.stage+1,ALB_STAGES))+'/'+ALB_STAGES;
+  var ft=albFatSync();
+  var f3=document.getElementById('albFill3'), t3=document.getElementById('albPct3');
+  if(f3){
+    f3.style.width=Math.round(ft)+'%';
+    f3.style.background= ft>=85 ? 'linear-gradient(90deg,#d9603a,#ff9d6a)'
+      : (ft>=60 ? 'linear-gradient(90deg,#c99a34,#ffe08a)' : 'linear-gradient(90deg,#6fd7a9,#c9f3d9)');
+  }
+  if(t3) t3.textContent=Math.round(ft)+'%';
+  if(ALB.started&&!ALB.done&&sp>=ALB_COVER_OK*100&&albCellMin()>=ALB_CELL_OK) albStageUp();
+}
+function albStageUp(){
+  if(ALB.done) return;
+  if(ALB.stage>=ALB_STAGES-1){ albFinish(); return; }
+  var keep=albMk(ALB_N);
+  keep.getContext('2d').drawImage(ALB.mask,0,0);
+  ALB.layers.push(keep);
+  ALB.glossDone=albRebuildDone();
+  ALB.stage++;
+  var n=ALB_N*ALB_N;
+  ALB.layerCov=new Float32Array(n); ALB.layerCovered=0;
+  ALB.gCov=new Float32Array(256);
+  ALB.mask=albMk(ALB_N);
+  albFatAdd(ALB_FAT_STAGE);
+  try{ keepSound(); }catch(e){}
+  var hi=document.getElementById('albHint');
+  if(hi) hi.textContent='연마 '+ALB.stage+'/'+ALB_STAGES+' 완료 · 새 면을 이어서 문질러 주세요';
+  toast('연마 '+ALB.stage+'/'+ALB_STAGES+' 단계 완료 · 광택 상승');
+  albHud(); albRender();
+}
+function albStamp(px,py){
+  if(!ALB.started||ALB.done||!ALB.mask) return;
+  var N=ALB_N, R=N*0.038;
+  var mctx=ALB.mask.getContext('2d');
+  var g=mctx.createRadialGradient(px,py,R*0.10,px,py,R);
+  g.addColorStop(0,'rgba(255,255,255,1)');
+  g.addColorStop(0.72,'rgba(255,255,255,.96)');
+  g.addColorStop(1,'rgba(255,255,255,0)');
+  mctx.fillStyle=g; mctx.beginPath(); mctx.arc(px,py,R,0,6.2832); mctx.fill();
+  var x0=Math.max(0,Math.floor(px-R)), x1=Math.min(N-1,Math.ceil(px+R));
+  var y0=Math.max(0,Math.floor(py-R)), y1=Math.min(N-1,Math.ceil(py+R));
+  for(var y=y0;y<=y1;y++) for(var x=x0;x<=x1;x++){
+    var i=y*N+x; if(!ALB.shape[i]) continue;
+    var dx=x-px, dy=y-py, dd=Math.sqrt(dx*dx+dy*dy), a;
+    if(dd<=R*0.10) a=1;
+    else if(dd<=R*0.60) a=1-0.20*(dd-R*0.10)/(R*0.50);
+    else a=0.80*Math.max(0,1-(dd-R*0.60)/(R*0.40));
+    var prev=ALB.layerCov[i]||0;
+    var na=a+prev*(1-a);                           /* 캔버스 합성과 동일 누적 */
+    if(na<=prev) continue;
+    var del=na-prev;
+    ALB.layerCov[i]=na; ALB.layerCovered+=del;
+    if(ALB.gCov){ var cx=(x*16/N)|0, cy=(y*16/N)|0; ALB.gCov[cy*16+cx]+=del; }
+  }
+}
+function albNewJob(){
+  albFatSync();
+  if(ALB.fat>=ALB_FAT){
+    ALB.closed=true;
+    var st0=document.getElementById('albStart'); if(st0) st0.classList.add('dis');
+    var hi0=document.getElementById('albHint');
+    if(hi0) hi0.textContent='오늘은 손목이 한계 · [다음날 다시 오기] 후 회복';
+    return;
+  }
+  var j=ALB_JOBS[Math.floor(Math.random()*ALB_JOBS.length)];
+  var c=ALB_COLS[Math.floor(Math.random()*ALB_COLS.length)];
+  ALB.job=j; ALB.col=c; ALB.fee=j.f; ALB.started=false; ALB.done=false;
+  ALB.stage=0; ALB.stagePct=0; ALB.totalPct=0; ALB.layerCovered=0;
+  ALB.down=false; ALB.last=null;
+  ALB.kind=j.k;
+  ALB.shape=albShape(j.k); ALB.total=0;
+  var i,n=ALB_N*ALB_N;
+  ALB.gCov=new Float32Array(256); ALB.gTot=new Int16Array(256);
+  for(i=0;i<n;i++){
+    if(!ALB.shape[i]) continue;
+    ALB.total++;
+    var gx=((i%ALB_N)*16/ALB_N)|0, gy=((i-(i%ALB_N))/ALB_N*16/ALB_N)|0;
+    ALB.gTot[gy*16+gx]++;
+  }
+  ALB.layerCov=new Float32Array(n);
+  ALB.base=albPaint(ALB.shape,c,false);
+  ALB.gloss=albPaint(ALB.shape,c,true);
+  ALB.mask=albMk(ALB_N);
+  ALB.layers=[]; ALB.glossDone=albMk(ALB_N);
+  ALB.closed=false;
+  ALB.spark=[];
+  for(i=0;i<26;i++){
+    var px=Math.floor(ALB_N*(0.30+Math.random()*0.55));
+    var py=Math.floor(ALB_N*(0.22+Math.random()*0.5));
+    if(ALB.shape[py*ALB_N+px]) ALB.spark.push({x:px,y:py,ph:Math.random()*6.283});
+  }
+  var nm=document.getElementById('albName'), sb=document.getElementById('albSub'),
+      fe=document.getElementById('albFee'), hi=document.getElementById('albHint'),
+      st=document.getElementById('albStart');
+  if(nm) nm.textContent=j.n+' · '+j.cn;
+  if(sb) sb.textContent=j.k==='bangle'?'뱅글 · 內徑 20 / 外徑 33':'무광 상태 · 4단계 연마 필요';
+  if(fe) fe.textContent='인건비 '+won(j.f)+' · 손목 '+Math.round(ALB.fat||0)+'%';
+  if(hi) hi.textContent='4단계 연마 · 표면을 끝까지 갈아야 다음 단계';
+  if(st) st.classList.remove('dis');
+  albHud(); albRender();
+}
+function albFinish(){
+  if(ALB.done) return;
+  ALB.done=true; ALB.started=false;
+  ALB.stage=ALB_STAGES; ALB.stagePct=100; ALB.totalPct=100;
+  var fee=ALB.fee||5000, xpTxt='';
+  state.cap=(state.cap||0)+fee; saveCap(); updateHud();
+  try{
+    if(wsLvIdx()<2){ WS.xp=(WS.xp||0)+1; wsSave(); wsRender(); xpTxt=' · 공방 XP +1'; }
+    else { xpTxt=' · XP 상한(숙련자)'; }
+  }catch(e){}
+  try{ coinSound(); }catch(e){}
+  try{
+    var mc=ALB.mask.getContext('2d'); mc.fillStyle='#fff'; mc.fillRect(0,0,ALB_N,ALB_N);
+    var keep=albMk(ALB_N); keep.getContext('2d').drawImage(ALB.mask,0,0);
+    ALB.layers.push(keep); ALB.glossDone=albRebuildDone();
+  }catch(e){}
+  var f=document.getElementById('albFill'); if(f) f.style.width='100%';
+  var f2=document.getElementById('albFill2'); if(f2) f2.style.width='100%';
+  var tg=document.getElementById('albStageNo'); if(tg) tg.textContent=ALB_STAGES+'/'+ALB_STAGES;
+  var t2=document.getElementById('albPct2'); if(t2) t2.textContent='100%';
+  var t=document.getElementById('albPct'); if(t) t.textContent='100%';
+  albRender();
+  var fat=Math.round(albFatSync());
+  toast('연마 완료 · 인건비 +'+won(fee)+xpTxt+' · 손목 '+fat+'%');
+  if(ALB.fat>=ALB_FAT){
+    ALB.closed=true;
+    var hi2=document.getElementById('albHint');
+    if(hi2) hi2.textContent='손목 피로 한계 · 원석시장에서 [다음날 다시 오기] 후 회복';
+    var st=document.getElementById('albStart'); if(st) st.classList.add('dis');
+    return;
+  }
+  var hi=document.getElementById('albHint');
+  if(hi) hi.textContent='연마 완료 · 인건비 '+won(fee)+' 정산';
+  setTimeout(function(){ if(state.view==='alb'&&!ALB.closed) albNewJob(); },1700);
+}
+function openAlb(){
+  albStateLoad();
+  if(!ALB.job||ALB.done||ALB.closed) albNewJob();
+  else { albHud(); albRender(); }
+  if(ALB.fat>=ALB_FAT){
+    ALB.closed=true;
+    var st=document.getElementById('albStart'); if(st) st.classList.add('dis');
+    var hi=document.getElementById('albHint');
+    if(hi) hi.textContent='오늘은 손목이 한계 · [다음날 다시 오기] 후 회복';
+  }
+  show('alb');
+}
+(function bindAlb(){
+  var cv=document.getElementById('albCv'); if(!cv) return;
+  function loc(ev){
+    var r=cv.getBoundingClientRect();
+    return {x:(ev.clientX-r.left)/r.width*ALB_N, y:(ev.clientY-r.top)/r.height*ALB_N};
+  }
+  cv.addEventListener('pointerdown',function(ev){
+    if(!ALB.started||ALB.done) return;
+    ev.preventDefault(); ALB.down=true;
+    try{ cv.setPointerCapture(ev.pointerId); }catch(e){}
+    var p=loc(ev); ALB.last=p; albStamp(p.x,p.y); albHud(); albRender();
+  },{passive:false});
+  cv.addEventListener('pointermove',function(ev){
+    if(!ALB.down||!ALB.started||ALB.done) return;
+    ev.preventDefault();
+    var p=loc(ev), l=ALB.last||p, dx=p.x-l.x, dy=p.y-l.y, d=Math.sqrt(dx*dx+dy*dy);
+    var steps=Math.max(1,Math.ceil(d/3.2)), i;
+    for(i=1;i<=steps;i++) albStamp(l.x+dx*i/steps, l.y+dy*i/steps);
+    ALB.last=p;
+    ALB.fat=Math.min(ALB_FAT,(ALB.fat||0)+d*ALB_FAT_PX);
+    albRender(); albHud();
+    var pr=setInterval(function(){ if(!ALB.down){ clearInterval(pr); return; } albRender(); },260);
+  },{passive:false});
+  function up(){ ALB.down=false; ALB.last=null; albHud(); }
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+  cv.addEventListener('pointerleave',up);
+  window.addEventListener('pointerup',up);
+})();
+
+document.getElementById('wsAlb')&&document.getElementById('wsAlb').addEventListener('click',function(){
+  try{ uiClick(); }catch(e){}
+  openAlb();
+});
+document.getElementById('albBack')&&document.getElementById('albBack').addEventListener('click',function(){
+  try{ uiClick(); }catch(e){}
+  show('ws');
+});
+document.getElementById('albStart')&&document.getElementById('albStart').addEventListener('click',function(){
+  if(!ALB.job||ALB.done) return;
+  if(ALB.closed||albFatSync()>=ALB_FAT){ errSound(); toast('손목 피로 한계 · 다음날 오기 후 회복'); return; }
+  try{ uiClick(); }catch(e){}
+  ALB.started=true; ALB.down=false;
+  var hi=document.getElementById('albHint'); if(hi) hi.textContent='제품 위를 손가락으로 구석구석 문지르세요';
+  this.classList.add('dis');
+});
+document.getElementById('albCancel')&&document.getElementById('albCancel').addEventListener('click',function(){
+  try{ uiClick(); }catch(e){}
+  ALB.started=false; ALB.down=false;
+  show('ws');
+});
 loadDEX();
 loadCOLL();
 try{ wsLoad(); }catch(e){}
@@ -9204,16 +9998,16 @@ function clampNum(v,a,b){ return Math.max(a,Math.min(b,v)); }
 
 var GRADE_XP=[0,10,25,45,70,100,135,175,220,270];
 var GRADE_BENEFIT=[
-  '기본 감정 · 개창 전 예측 가능',
-  '라이트 투광 +1회 (총 4회)',
-  "크랙 예측 힌트 · '다' 제외",
-  '3종 완전 정답 보너스 +2XP',
-  '시장가 오차 ±12% 로 축소',
-  '라이트 투광 +1회 (총 5회)',
-  "크랙 예측 힌트 · '다·소' 제외",
-  '3종 완전 정답 보너스 +4XP',
-  '시장가 오차 ±6% 로 축소',
-  '라이트 투광 +1회 (총 6회) · 단골 보너스 +5%'
+  '개창 전 예측(종·색·크랙)을 쓸 수 있습니다',
+  '투광 횟수 4회 · 1회 늘어납니다',
+  '크랙 예측에서 「다(균열 많음)」 보기를 지워 줍니다 → 정답 확률 상승',
+  '종·색·크랙을 모두 맞히면 보너스 +2 XP',
+  '시장가 오차 ±12% · 감정가가 더 정확해집니다',
+  '투광 횟수 5회 · 1회 늘어납니다',
+  '크랙 예측에서 「다·소」 보기를 지워 줍니다 → 정답 확률 더 상승',
+  '종·색·크랙을 모두 맞히면 보너스 +4 XP',
+  '시장가 오차 ±6% · 감정가가 거의 정확해집니다',
+  '투광 횟수 6회 · 단골 보너스 +5%'
 ];
 var TRUST_BAND=[
   [0,20,0.80,'냉대'], [21,40,0.90,'의심'], [41,60,1.00,'보통'],
@@ -9253,6 +10047,7 @@ function marketBandOf(){
 function syncRankBar(){
   var g=gradeOf();
   if($('rankLev')) $('rankLev').textContent='감별 '+g+'급';
+  if($('rankWs')){ try{ $('rankWs').textContent='공방 '+wsLv().n; }catch(e){} }
   if($('rankTrust')) $('rankTrust').textContent='신뢰 '+Math.round(APPR.trust);
   if($('rankXp')){
     var n=gradeNextInfo();
@@ -9980,9 +10775,29 @@ async function rankLoad(boxId){
     box.innerHTML='<div class="pf-empty">랭킹을 불러오지 못했습니다<br>'+msg+'</div>';
   }
 }
+function pfgRender(){
+  var g=(typeof gradeOf==='function')?gradeOf():1;
+  var n=(typeof gradeNextInfo==='function')?gradeNextInfo():null;
+  if($('pfgGrade')) $('pfgGrade').textContent=g+'급';
+  if($('pfgXp')) $('pfgXp').textContent=n?('XP '+APPR.xp+' / '+n.at):('XP '+APPR.xp+' · 최고급');
+  if($('pfgTrust')) $('pfgTrust').textContent=Math.round(APPR.trust);
+  if($('pfgTrustLb')) $('pfgTrustLb').textContent='지불 ×'+trustCoef().toFixed(2)+' · '+trustBandName();
+  try{
+    if($('pfgWs')) $('pfgWs').textContent=wsLv().n;
+    if($('pfgWsXp')) $('pfgWsXp').textContent=WS.xp+' XP'+(WLVS[wsLvIdx()+1]?(' / '+WLVS[wsLvIdx()+1].xp):'');
+  }catch(e){}
+  var box=$('pfgList'); if(!box) return;
+  var h='';
+  GRADE_BENEFIT.forEach(function(txt,i){
+    var lv=i+1, cls=(lv===g?'cur':(lv>g?'lock':''));
+    h+='<div class="rk-row '+cls+'"><b>'+lv+'급</b><span>'+txt+'</span>'+(lv===g?'<em>현재</em>':(lv<g?'<em>달성</em>':''))+'</div>';
+  });
+  box.innerHTML=h;
+}
 function profOpen(){
   var d=$('profDlg'); if(!d) return;
   pfBase();
+  try{ pfgRender(); }catch(e){}
   d.classList.add('on');
   if(!nickGet() && $('pfNickIn')){
     $('pfNickIn').value='';
@@ -10015,12 +10830,6 @@ function profBind(){
   });
   var inp=$('pfNickIn');
   if(inp) inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); var s2=$('pfNickSave'); if(s2) s2.click(); } });
-  var r=$('pfRank'); if(r) r.addEventListener('click',function(){
-    try{uiClick();}catch(e){} $('profDlg').classList.remove('on'); rankBoardOpen();
-  });
-  var g=$('pfGrade'); if(g) g.addEventListener('click',function(){
-    try{uiClick();}catch(e){} $('profDlg').classList.remove('on'); openRank();
-  });
   var av=$('pfAva'); if(av) av.addEventListener('click',function(e){ e.stopPropagation(); try{uiClick();}catch(err){} profOpen(); });
   var rb=$('btnRank'); if(rb) rb.addEventListener('click',function(e){ e.stopPropagation(); try{uiClick();}catch(err){} rankBoardOpen(); });
   /* --- 랭킹 전용 창 --- */
@@ -10147,31 +10956,32 @@ function blindUnder(shape,st,w){
   /* 실루엣 기준본 : 벗긴 뒤 원석과 같은 알파(외곽선 위치·크기 동일) */
   var base=makeCanvas(w); base.getContext('2d').drawImage(cv,0,0);
   st.blindBase=base;   /* 개봉 후 셸로 그대로 재사용 → 위치·크기 흔들림 없음 */
-  ctx.save();
-  /* 표피를 호박색 필름 톤으로 눌러 판독 불가하게 (명암·광택은 남긴다) */
-  ctx.globalCompositeOperation='color';
-  ctx.fillStyle='rgb(196,148,66)'; ctx.fillRect(0,0,w,w);
-  ctx.globalCompositeOperation='source-atop';
-  ctx.fillStyle='rgba(120,84,30,0.50)'; ctx.fillRect(0,0,w,w);
-  ctx.fillStyle='rgba(255,232,180,0.10)'; ctx.fillRect(0,0,w,w);
-  ctx.restore();
-  /* 밀봉 : 표피의 미세 균열·문양이 판독되지 않도록 살짝 번지게 */
+  /* 밀봉 : 판독만 흐리게 (형태·명암은 살린다) */
   try{
     var _tmp=makeCanvas(w); _tmp.getContext('2d').drawImage(cv,0,0);
     ctx.clearRect(0,0,w,w);
-    ctx.filter='blur('+(w>=150?2.4:1.1)+'px)';
+    ctx.filter='blur('+(w>=150?1.3:0.8)+'px)';
     ctx.drawImage(_tmp,0,0);
     ctx.filter='none';
-    /* 남은 명암 대비(스프라이트 이음선)까지 눌러 '테이프 밀봉' 느낌으로 */
-    ctx.globalAlpha=0.26; ctx.fillStyle='rgba(198,152,72,1)'; ctx.fillRect(0,0,w,w); ctx.globalAlpha=1;
   }catch(e){}
-  /* 채도 강화 : 테이프는 진한 호박색 필름 */
+  /* [3.20] 테이프 틴트 : 호박색 필름을 덮되 원석의 휘도(명암)를 그대로 곱해 대비 유지 + 광택 */
   try{
-    ctx.globalCompositeOperation='saturation';
-    ctx.fillStyle='hsl(36,88%,50%)'; ctx.fillRect(0,0,w,w);
-    ctx.globalCompositeOperation='source-atop';
-    ctx.fillStyle='rgba(226,150,44,0.30)'; ctx.fillRect(0,0,w,w);
-    ctx.globalCompositeOperation='source-over';
+    var im0=ctx.getImageData(0,0,w,w), d0=im0.data;
+    var tint=[222,166,80];
+    for(var i0=0;i0<w*w;i0++){
+      var o0=i0*4;
+      if(!d0[o0+3]) continue;
+      var lum=0.299*d0[o0]+0.587*d0[o0+1]+0.114*d0[o0+2];
+      var kk=0.24+(lum/255)*1.02;                 /* 어두운 면은 더 어둡게 → 명암 대비 복원 */
+      var rr=tint[0]*kk, gg=tint[1]*kk, bb=tint[2]*kk;
+      var hi=Math.max(0,(lum-140)/115);           /* 밝은 면 글레어 */
+      rr+= (255-rr)*hi*0.60; gg+= (250-gg)*hi*0.60; bb+= (228-bb)*hi*0.60;
+      var gl=0.5+0.5*Math.sin((i0%w)*0.052+((i0/w)|0)*0.018+1.2);
+      gl=gl*gl*gl;                                 /* 필름 광택 띠 */
+      rr+=78*gl; gg+=64*gl; bb+=34*gl;
+      d0[o0]=Math.min(255,rr); d0[o0+1]=Math.min(255,gg); d0[o0+2]=Math.min(255,bb);
+    }
+    ctx.putImageData(im0,0,0);
   }catch(e){}
   /* 실루엣 복원 : 원석과 완전히 같은 알파로 잘라낸다(위치·크기 불일치 제거) */
   try{
@@ -10221,9 +11031,11 @@ function tapeBands(shape,st,w){
         /* 접힘 crease */
         if(Math.abs(along-w*(0.16+(bi?0.34:0.02)))<0.9 && ap<b.bw*0.5){ col=[96,76,38]; a=Math.max(a,0.34); }
         /* 테두리 명암 : 위 = 광, 아래 = 그늘 */
-        if(edge<1.2){ col=[252,232,186]; a=0.40; }
-        else if(edge<2.6 && per<0){ a+=0.05; }
-        if(per>b.bw*0.5-2.2){ col=[72,56,28]; a=Math.max(a,0.52); }
+        if(edge<1.2){ col=[250,236,196]; a=0.48; }
+        else if(edge<2.6 && per<0){ a+=0.06; }
+        /* [3.20] 필름 광택선 : 밴드 안쪽 반사 */
+        if(Math.abs(per+b.bw*0.20)<Math.max(0.7,w*0.007)){ col=[255,250,226]; a=Math.max(a,0.34); }
+        if(per>b.bw*0.5-2.2){ col=[64,48,22]; a=Math.max(a,0.60); }
         var p4=i*4;
         d[p4]=col[0]; d[p4+1]=col[1]; d[p4+2]=col[2];
         d[p4+3]=Math.round(Math.min(1,a)*(0.90+0.20*vnoise(along*0.35,y*0.02,sd+57,Math.max(2,w*0.03)))*255);
@@ -11480,8 +12292,14 @@ $('crSell').addEventListener('click',function(){
   if(!sec||!core) return;
 
   /* 원본 아트 좌표(달) → 화면 좌표 (cover 크롭 반영) */
-  var MX=0.513, MY=0.285;
-  var LGX=0.679, LGY=0.531;
+  var MX=0.406, MY=0.277;
+  var LGX=0.707, LGY=0.527;
+  var ART_AR=785/1503;
+  function artPt(ax,ay,w,h){
+    var iw,ih;
+    if(w/h<ART_AR){ ih=h; iw=h*ART_AR; } else { iw=w; ih=w/ART_AR; }
+    return [ax*iw-(iw-w)/2, ay*ih-(ih-h)/2];
+  }
   function fit(){
     var w=core.clientWidth, h=core.clientHeight;
     if(!w||!h) return;
@@ -11496,7 +12314,7 @@ $('crSell').addEventListener('click',function(){
       var ax=parseFloat(el.getAttribute('data-ax'))||.5,
           ay=parseFloat(el.getAttribute('data-ay'))||.5;
       var hw=el.offsetWidth/2, hh=el.offsetHeight/2;
-      var px=ax*side-ox, py=ay*side-oy;
+      var _pt=artPt(ax,ay,w,h), px=_pt[0], py=_pt[1];
       px=Math.min(Math.max(px,hw+10),w-hw-10);
       py=Math.min(Math.max(py,hh+padT),h-hh-padB);
       el.style.left=Math.round(px)+'px';
@@ -11504,17 +12322,17 @@ $('crSell').addEventListener('click',function(){
     }
     var lamp=document.getElementById('scLamp');
     if(lamp){
-      var gs=side*0.24;
+      var gs=side*0.16;
       lamp.style.width=Math.round(gs)+'px';
       lamp.style.height=Math.round(gs)+'px';
-      lamp.style.left=Math.round(LGX*side-ox)+'px';
-      lamp.style.top =Math.round(LGY*side-oy)+'px';
+      lamp.style.left=Math.round(artPt(LGX,LGY,w,h)[0])+'px';
+      lamp.style.top =Math.round(artPt(LGX,LGY,w,h)[1])+'px';
       lamp.classList.add('on');
     }
     if(moon){
       var mw=moon.offsetWidth/2||22;
-      var mx=Math.min(Math.max(MX*side-ox,mw+10),w-mw-10);
-      var my=Math.min(Math.max(MY*side-oy,mw+padT),h-mw-padB);
+      var mx=Math.min(Math.max(artPt(MX,MY,w,h)[0],mw+10),w-mw-10);
+      var my=Math.min(Math.max(artPt(MX,MY,w,h)[1],mw+padT),h-mw-padB);
       moon.style.left=Math.round(mx)+'px';
       moon.style.top =Math.round(my)+'px';
     }
@@ -11523,11 +12341,65 @@ $('crSell').addEventListener('click',function(){
   window.addEventListener('resize',fit);
   window.addEventListener('orientationchange',function(){ setTimeout(fit,200); });
   setTimeout(fit,150); setTimeout(fit,700);
+  function wsShiftCalc(){
+    try{
+      var vh=window.innerHeight, AR=785/1503, h=Math.min(vh, window.innerWidth/AR);
+      var top=(vh-h)/2, el=document.getElementById('v-ws');
+      var st=el?el.getBoundingClientRect().top:0;
+      var d=Math.max(0,Math.round(st-top));
+      document.documentElement.style.setProperty('--ws-shift',(d+2)+'px');
+    }catch(e){}
+  }
+  wsShiftCalc(); window.addEventListener('resize',wsShiftCalc);
+  window.addEventListener('orientationchange',function(){ setTimeout(wsShiftCalc,200); });
+  setTimeout(function(){ try{ sceneArt(sec.classList.contains('day')); }catch(e){} },120);
+
+  /* --- 씬 스왑 : 로비 ↔ 공방 (합친 모션 아트를 최상단 레이어로) --- */
+  var SW_AR=1569/1503;
+  ['assets/img/trans_day.jpg','assets/img/trans_night.jpg','assets/img/ws_day.jpg','assets/img/ws_night.jpg'].forEach(function(u){
+    var p=new Image(); p.src=u;
+  });
+  function sceneArt(on){
+    var d=on?'day':'night';
+    var a=document.getElementById('wsBgImg'), b=document.getElementById('albBgImg');
+    if(a) a.src='assets/img/ws_'+d+'.jpg';
+    if(b) b.src='assets/img/ws_'+d+'.jpg';
+    document.body.classList.toggle('sc-day',!!on);
+  }
+  window.sceneSwap=function(toHome,done){
+    var ov=document.getElementById('scSwap'), im=document.getElementById('scSwapImg');
+    if(!ov||!im){ if(done) done(); return; }
+    var on=sec.classList.contains('day');
+    var src='assets/img/trans_'+(on?'day':'night')+'.jpg';
+    if(im.getAttribute('src')!==src) im.src=src;
+    var vw=window.innerWidth, vh=window.innerHeight, AR=785/1503;
+    var sw=vw, sh=sw/AR;
+    if(sh>vh){ sh=vh; sw=sh*AR; }
+    var sx=(vw-sw)/2, sy=(vh-sh)/2;
+    im.style.height=sh+'px';
+    im.style.top=sy+'px';
+    var iw=sh*SW_AR;
+    var xL=sx+sw/2-iw*0.25, xW=sx+sw/2-iw*0.75;
+    im.style.transition='none';
+    im.style.transform='translate3d('+Math.round(toHome?xW:xL)+'px,0,0)';
+    window.__scSwap=true;
+    ov.classList.add('on'); document.body.classList.add('sc-swapping');
+    if(done) done();
+    im.getBoundingClientRect();
+    requestAnimationFrame(function(){
+      im.style.transition='transform .70s linear';
+      im.style.transform='translate3d('+Math.round(toHome?xL:xW)+'px,0,0)';
+    });
+    setTimeout(function(){ document.body.classList.remove('sc-swapping'); },300);
+    setTimeout(function(){ ov.classList.remove('on'); im.style.transition='none'; window.__scSwap=false; },740);
+  };
 
   /* --- 낮 / 밤 --- */
   var KEY='doseok_scene_v1';
   function setDay(on,silent){
     sec.classList.toggle('day',!!on);
+    try{ sceneArt(!!on); }catch(e){}
+    try{ window.dispatchEvent(new CustomEvent('doseok-scene',{detail:{day:!!on}})); }catch(e){}
     var n=document.getElementById('scNote');
     if(n) n.textContent = on ? '해를 눌러 밤 · 시세를 확인한다'
                              : '달을 눌러 낮 · 표피를 읽는다';
@@ -11538,7 +12410,7 @@ $('crSell').addEventListener('click',function(){
   if(moon) moon.addEventListener('click',function(e){
     e.stopPropagation(); setDay(!sec.classList.contains('day'));
   });
-  if(lsGet(KEY)==='1') setDay(true,true);
+  setDay(true,true);
 
   /* --- 항목 버튼 → 각 화면 --- */
   core.addEventListener('click',function(e){
@@ -11552,7 +12424,7 @@ $('crSell').addEventListener('click',function(){
       else if(v==='gear') openGear();
       else if(v==='hist') openHist();
       else if(v==='coll') openColl();
-      else if(v==='ws') openWs();
+      else if(v==='ws') sceneSwap(false,openWs);
     }catch(err){}
   });
 
@@ -11576,14 +12448,12 @@ $('crSell').addEventListener('click',function(){
 
   /* --- 게임 설명서 --- */
   var hp=document.getElementById('scHelpModal'),
-      hc=document.getElementById('scHelpClose'),
-      hr=document.getElementById('scReset2');
+      hc=document.getElementById('scHelpClose');
   function openHelp(){ if(hp) hp.classList.add('on'); }
   function closeHelp(){ if(hp) hp.classList.remove('on'); }
   if(iTitle) iTitle.addEventListener('click',function(e){ e.stopPropagation(); try{uiClick();}catch(err){} openHelp(); });
   if(hc) hc.addEventListener('click',closeHelp);
   if(hp) hp.addEventListener('click',function(e){ if(e.target===hp) closeHelp(); });
-  if(hr) hr.addEventListener('click',function(e){ e.stopPropagation(); hit('btnResetCap'); });
 
   /* 자본 영역 클릭 핸들러는 감별사 안내창(bindStall)에서만 연결 */
 })();
