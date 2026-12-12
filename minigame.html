@@ -991,7 +991,13 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 /* 3.39 : 세로 폰은 아트 폭을 화면 폭과 정확히 일치시킨다(좌우 크롭 0)
    세로로 남는 여백은 화면 위쪽으로 보내고, 스테이지는 하단에 고정한다 */
 @media (max-aspect-ratio: 523/1000){
-  :root{--stageW:100vw}
+  :root{--stageW:100vw;--stageH:100dvh}
+  /* [3.43] 아트는 '세로 기준'으로 꽉 채우고 좌우만 잘라낸다(중앙 포커스) — 늘어남 0, 복제 밴드 0 */
+  .sc-mid{left:0;right:0;bottom:0;transform:none;width:100vw;height:100dvh;aspect-ratio:auto}
+  .sc-art{background-size:cover;background-position:50% 50%}
+  .sc-fill{display:none!important}
+  .ws-stage{left:0;right:0;transform:none;width:100vw;height:100dvh;top:0;aspect-ratio:auto}
+  .ws-bg img{object-fit:cover;object-position:50% 50%}
 }
 /* =====================================================
    MAIN SCENE (홈) — 확정 아트워크 + 고정 UI   (v1.3)
@@ -1929,6 +1935,18 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
 /* ===== [3.20] 가공중 카운트다운 글씨 ===== */
 .wslot.busy .tag{font-size:7.5px;letter-spacing:-.01em}
 .wslot.busy .tag b{font-size:9px;letter-spacing:-.02em}
+
+/* ===== [3.43] 세로 화면 전용 : 아트를 세로 기준으로 꽉 채우고(중앙 포커스) 좌우만 잘라낸다
+   → 늘어남(왜곡) 0 · 상단 복제 밴드 0. (같은 규칙이 위쪽에 먼저 있어 뒤 규칙으로 확정) ===== */
+@media (max-aspect-ratio: 523/1000){
+  #v-home .sc-mid{left:0!important;right:0!important;bottom:0!important;transform:none!important;
+    width:100vw!important;height:100dvh!important;aspect-ratio:auto!important}
+  #v-home .sc-art{background-size:cover!important;background-position:50% 50%!important}
+  .sc-fill{display:none!important}
+  #v-ws .ws-stage{left:0!important;right:0!important;top:0!important;bottom:0!important;
+    transform:none!important;width:100vw!important;height:100dvh!important;aspect-ratio:auto!important}
+  .ws-bg img{object-fit:cover!important;object-position:50% 50%!important}
+}
 </style>
 </head>
 <body>
@@ -2023,7 +2041,7 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 3.42</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 3.43</span>
   </div>
 
 
@@ -3008,6 +3026,12 @@ var COLOR_EXPO = 0.45;   /* 색 노출률(색 면적) 계수 : 1.0=기존, 낮�
 var SURF_AS_COLOR = {piaohua:'sky', feijin:'yellow', jinsi:'yanglu', shuimo:'wuji'};  /* 표면색 계열 */
 /* 표면 색 요소의 자체 노출 기준(이 비율이면 최대 가산) — 가는 획/작은 결정이라 기준이 낮다 */
 var SURF_VISK = {piaohua:0.07, feijin:0.05, jinsi:0.09, shuimo:0.12};
+/* [3.43] 표면 색 요소 배율 : 고정 가산 → '노출량 비례 배율'로 교체
+   · PW  : 35% 노출(개창면적 대비)에서 도달하는 최대 가산
+   · CURVE 0.62 : 드러나기 시작할 때부터 완만히 오르고, 35%에서 포화
+   · QUAL : sf.mult(1.16~1.42) 결정/실금의 선명도를 배율에 반영 */
+var SURF_PW = {piaohua:0.42, feijin:0.58, jinsi:0.72, shuimo:0.40};
+var SURF_CURVE = 0.62, SURF_FULL_AT = 0.35;
 var COLBYKEY = {}; COLORS.forEach(function(c){ COLBYKEY[c.key]=c; });
 var COLOR_SCALE = 3.2;      /* (구)색 합배율 */
 var COLOR_GAIN = 3.0;       /* 색 상승 합산 계수 */         /* 색 합배율 강도(×10 강화) */
@@ -5567,11 +5591,12 @@ function evalStone(st, s, revLock){
     var ck = SURF_AS_COLOR[sf.key];
     if(ck){
       var co=COLBYKEY[ck];
-      var vk=SURF_VISK[sf.key]||0.10;
-      var visK=Math.min(1, frac/Math.max(0.01,vk));      /* 그 요소가 실제로 보인 만큼만 가산 */
-      var add=(co? co.mult/100*visK : 0);                /* 색 배율과 분리된 소폭 가산(최대 25~45%) */
+      var pw=SURF_PW[sf.key]||0.34;
+      var expoK=Math.min(1, frac/Math.max(0.01,SURF_FULL_AT));  /* 0~1 : 노출 진행도 */
+      var qK=Math.min(1.62, Math.max(0.62, ((sf.mult||1.28)-1)/0.26)); /* 선명도(품질) 계수 */
+      var add = expoK<=0 ? 0 : pw*qK*Math.pow(expoK,SURF_CURVE);      /* 노출될수록 계속 커진다 */
       surfAdj += add;
-      surfList.push({sf:sf, frac:frac, applied:1+add, part:'surf',
+      surfList.push({sf:sf, frac:frac, applied:1+add, part:'surf', expo:expoK, qK:qK,
                      cname:co?co.name:'', ccn:co?co.cn:''});
       return;
     }
@@ -5602,7 +5627,10 @@ function evalStone(st, s, revLock){
   var upN=0;
   if(colorPrem>0.02) upN++;                                  /* 색 발견 */
   if(st.cotton && st.cotton.good) upN++;                      /* 雪花棉 */
-  if((st.surf||[]).some(function(sf){ return !!SURF_AS_COLOR[sf.key]; })) upN++;  /* 飄花·飛金 등 색성 표면 */
+  /* [3.43] 중첩 보너스는 '실제로 드러난' 표면 색 요소만 센다(안 보이는 요소로 +12% 받는 구멍 차단) */
+  if((st.surf||[]).some(function(sf){
+      return !!SURF_AS_COLOR[sf.key] && (((s.surfFrac&&s.surfFrac[sf.key])||0)>0.008);
+    })) upN++;  /* 飄花·飛金 등 색성 표면 */
   if(st.color2) upN++;                                        /* 2차 색 */
   var synBonus = upN>=3 ? 0.28 : (upN===2 ? 0.12 : 0);         /* 2종 +12% · 3종 이상 +28% */
 
@@ -6492,7 +6520,7 @@ function refreshStats(force){
     var htm='';
     v.surfList.forEach(function(it){
       if(it.part==='color' || it.part==='surf'){
-        if(it.frac<0.02) return;      /* 표화·쇄금은 가는 획/작은 결정이라 비율이 낮다 */
+        if(it.frac<0.008) return;     /* [3.43] 노출 비례 배율이라 소량 노출도 표기 */
       }else if(it.frac<0.10) return;
       if(it.part==='color'){
         htm+='<span class="chip g">'+it.sf.name+'</span>';
@@ -6500,7 +6528,8 @@ function refreshStats(force){
       }
       var cls=(it.applied>=1)?'g':'w';
       htm+='<span class="chip '+cls+'">'+it.sf.name+' <b>'+it.sf.cn+'</b> '
-        +((it.applied>=1?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%')+'</span>';
+        +((it.applied>=1?'+':'-')+Math.round(Math.abs(it.applied-1)*100)+'%')
+        +'<i style="opacity:.62;font-style:normal;font-size:9px"> 노출'+Math.round(it.frac*100)+'%</i></span>';
     });
     if(htm){ host.innerHTML=htm; host.style.display='contents'; }
     else { host.innerHTML=''; host.style.display='none'; }
@@ -6802,7 +6831,7 @@ function appraise(){
   v.surfList.forEach(function(it){
     if(it.part!=='surf' && it.part!=='color') return;
     if(it.frac<0.02) return;
-    colItems.push(it.sf.name+(it.sf.cn?(' '+it.sf.cn):'')+' '+(it.applied>=1?'+':'−')+Math.round(Math.abs(it.applied-1)*100)+'%');
+    colItems.push(it.sf.name+(it.sf.cn?(' '+it.sf.cn):'')+' '+(it.applied>=1?'+':'−')+Math.round(Math.abs(it.applied-1)*100)+'% (노출 '+Math.round(it.frac*100)+'%)');
     colMul*=it.applied;
   });
   if(v.synBonus>0){
@@ -12413,7 +12442,11 @@ function statsApprox(st,revFrac){
     crack:Math.round(st.stats.crackPx*Math.min(1,revFrac*1.55)),
     cotton:0, sand:0, surfFrac:{}, total:total,
     colorPxTotal:st.stats.colorPx, crackPxTotal:st.stats.crackPx, cottonPxTotal:st.stats.cottonPx};
-  (st.surf||[]).forEach(function(sf){ s.surfFrac[sf.key]=Math.min(1,revFrac*1.6); });
+  /* [3.43] 표면 색 요소는 '실제 면적 비중 × 드러난 비율'로만 근사 — 개창 전 과대 계산 제거 */
+  var spx0=(st.stats&&st.stats.surfPx)||{};
+  (st.surf||[]).forEach(function(sf){
+    s.surfFrac[sf.key]=Math.min(1,((spx0[sf.key]||0)/Math.max(1,total))*Math.min(1,revFrac*1.35));
+  });
   return s;
 }
 function performCut(p1,p2){
