@@ -642,6 +642,14 @@ body{background-image:radial-gradient(1200px 600px at 50% -10%,rgba(168,120,58,.
 .askbtns button{flex:1;height:37px;border-radius:10px;font-family:inherit;font-size:12.5px;cursor:pointer;border:1px solid}
 .askno{background:#1a150f;border-color:#3b2d1c;color:#c3ab85}
 .askyes{background:#2f2415;border-color:#c79a4e;color:#ffe2a0}
+/* [v3.41] 날짜 진행 3택 모달 */
+#dayDlg{position:fixed;inset:0;z-index:260;background:rgba(4,3,2,.86);display:none;align-items:center;justify-content:center;padding:18px}
+#dayDlg.on{display:flex}
+.dayopts{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.dayopt{text-align:left;padding:11px 12px;border-radius:10px;border:1px solid #3b2d1c;background:#1a150f;cursor:pointer}
+.dayopt b{display:block;font-family:"Noto Serif KR",serif;font-size:13.5px;color:#ffe2a0;margin-bottom:3px}
+.dayopt span{display:block;font-size:11.5px;color:#b39a78;line-height:1.45}
+.dayopt.gold{border-color:#c79a4e;background:#2f2415}
 #rcDlg{position:fixed;inset:0;z-index:262;background:rgba(4,3,2,.86);display:none;align-items:center;justify-content:center;padding:18px}
 #rcDlg.on{display:flex}
 .rcin{width:100%;height:40px;border-radius:10px;border:1px solid #4a3a24;background:#14100a;color:#f6e6c2;
@@ -980,8 +988,10 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 }
 /* 3.36 : 화면이 아트보다 세로로 길면(폰) 아트를 '가득 채움(cover)'으로 전환
    → 상·하단 빈 밴드 없이, 비율은 aspect-ratio로 강제해 왜곡 0 */
+/* 3.39 : 세로 폰은 아트 폭을 화면 폭과 정확히 일치시킨다(좌우 크롭 0)
+   세로로 남는 여백은 화면 위쪽으로 보내고, 스테이지는 하단에 고정한다 */
 @media (max-aspect-ratio: 523/1000){
-  :root{--stageW:max(100vw, calc(100dvh * 0.5222887))}
+  :root{--stageW:100vw}
 }
 /* =====================================================
    MAIN SCENE (홈) — 확정 아트워크 + 고정 UI   (v1.3)
@@ -1002,7 +1012,16 @@ body.home-mode{padding-bottom:0;background:#040706}
 .sc-bleed.d{background-image:var(--scD)}
 #v-home.sc.day .sc-bleed.d{opacity:1}
 #v-home.sc.day .sc-bleed.n{opacity:0}
-.sc-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+/* 3.39 : 세로 여백(화면 위쪽)은 아트 상단 결을 늘려 이어붙인다 → 검은 밴드 없이 꽉 찬 느낌 */
+.sc-fill{position:absolute;left:50%;transform:translateX(-50%);width:var(--stageW);
+  bottom:var(--stageH);height:max(0px, calc(100dvh - var(--stageH)));z-index:0;
+  background-repeat:no-repeat;background-position:50% 0;background-size:100% 1100%;
+  opacity:0;transition:opacity .55s ease;pointer-events:none}
+.sc-fill.n{background-image:var(--scN);opacity:1}
+.sc-fill.d{background-image:var(--scD)}
+#v-home.sc.day .sc-fill.d{opacity:1}
+#v-home.sc.day .sc-fill.n{opacity:0}
+.sc-mid{position:absolute;left:50%;top:auto;bottom:0;transform:translateX(-50%);
   width:var(--stageW);height:auto;aspect-ratio:785/1503;overflow:hidden;background:#040706;
   box-shadow:0 0 40px rgba(0,0,0,.7)}
 .sc-art{position:absolute;inset:0;z-index:1;background-repeat:no-repeat;
@@ -1400,9 +1419,14 @@ body.sc-swapping .spot,body.sc-swapping .ws-top,body.sc-swapping .ws-shelfwrap,
 body.sc-swapping .ws-deskwrap,body.sc-swapping .ws-alb,body.sc-swapping .ws-backplate{
   opacity:0!important;transition:opacity .16s linear;pointer-events:none!important}
 /* 3.30 : 공방 버튼 = 메인 항목버튼(.spot) 동일 클래스 사용, 위치만 지정 */
-.ws-plate{left:15.7%!important;top:89%!important;bottom:auto!important;right:auto!important;
-  z-index:14;position:absolute}
-.ws-plate.alb{left:81.8%!important}
+/* [3.42] 공방 하단 3버튼(돌아가기 · 의뢰 게시판 · 아르바이트) 동일 크기/간격 */
+.ws-plate{left:17%!important;top:88.6%!important;bottom:auto!important;right:auto!important;
+  width:31%!important;min-height:44px!important;padding:6px 4px!important;box-sizing:border-box;
+  justify-content:center;z-index:14;position:absolute}
+.ws-plate#wsBoard{left:50%!important}
+.ws-plate#wsAlb{left:83%!important}
+.ws-plate span.sp-t{font-size:clamp(11px,3vw,13px)!important;line-height:1.22}
+.ws-plate span.sp-s{font-size:clamp(7.5px,2vw,9px)!important;line-height:1.22}
 .ws-backplate{display:none}
 .ws-backplate2{position:absolute;left:10px;bottom:14px;z-index:14;
   display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(220,174,100,.62);
@@ -1469,7 +1493,7 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
 
 #v-ws.on{height:calc(100dvh - var(--hdr) - var(--bb) - 6px);margin:0 -15px;padding:0;position:relative;overflow:hidden}
 /* 3.31 : 공방·알바 배경도 동일 스테이지(비율 고정) 안에서만 그린다 */
-.ws-stage{position:fixed;left:50%;top:max(0px, calc((100dvh - var(--stageH)) / 2));
+.ws-stage{position:fixed;left:50%;top:auto;bottom:0;
   transform:translateX(-50%);width:var(--stageW);height:auto;aspect-ratio:785/1503;
   overflow:hidden;z-index:9;background:#0a0703}
 .ws-stage.albstage{z-index:1}
@@ -1579,6 +1603,8 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
 @keyframes wsUp{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
 .wsheet h3{margin:0;font-family:"Noto Serif KR",serif;font-size:14px;color:#ffe2a0;letter-spacing:.02em}
 .wsheet .sub{font-size:9px;color:#9a8760;letter-spacing:.1em;margin-top:2px;text-transform:uppercase}
+.cnarr{font-family:"Noto Serif KR",serif;font-size:11px;line-height:1.6;color:#d8c39a;
+  margin:9px 2px 2px;padding:8px 10px;border-left:2px solid rgba(214,176,108,.55);background:rgba(255,226,160,.05)}
 .wsheet .close{position:absolute;right:12px;top:10px}
 .stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
 .stcell{border:1px solid rgba(196,160,96,.34);border-radius:8px;padding:4px;cursor:pointer;
@@ -1601,6 +1627,25 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
   font-family:"Noto Serif KR",serif;font-size:12px;font-weight:700;letter-spacing:.03em}
 .wb2.gold{border-color:rgba(240,200,124,.85);background:linear-gradient(160deg,rgba(94,66,26,.94),rgba(30,20,10,.95));color:#fff0c8}
 .wb2.dis{opacity:.42;pointer-events:none}
+.wb2:disabled{opacity:.4;cursor:default}
+/* [v3.41] 주문 게시판 */
+.bcard{border:1px solid rgba(196,160,96,.28);border-radius:10px;padding:9px 10px;margin-top:9px;
+  background:linear-gradient(180deg,rgba(30,23,14,.85),rgba(14,10,7,.9))}
+.bcard.ok{border-color:rgba(240,200,124,.6)}
+.bc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.bc-top b{font-family:"Noto Serif KR",serif;font-size:13px;color:#ffe2a0}
+.bc-top em{font-style:normal;font-size:12px;color:#ffd98d;white-space:nowrap}
+.bc-sub{font-size:10px;color:#a9946e;margin:4px 0 8px}
+.bcard .wb2{width:100%}
+.bsec{font-size:10px;letter-spacing:.08em;color:#9a8760;margin:14px 0 4px;text-transform:uppercase}
+.rumor{display:flex;gap:8px;font-size:10.5px;line-height:1.5;color:#cdb892;padding:6px 0;border-bottom:1px solid rgba(196,160,96,.13)}
+.rumor em{font-style:normal;color:#8b7852;flex:none}
+.pick{display:flex;align-items:center;gap:9px;border:1px solid rgba(196,160,96,.28);border-radius:10px;padding:8px;margin-top:9px}
+.pick img{width:46px;height:46px;object-fit:contain;border-radius:8px;background:rgba(20,28,22,.6)}
+.pick-t{flex:1;min-width:0}
+.pick-t b{display:block;font-family:"Noto Serif KR",serif;font-size:12px;color:#ffe2a0}
+.pick-t span{display:block;font-size:9.5px;color:#a9946e;margin-top:2px}
+.pick .wb2{flex:none;width:auto;padding:9px 12px}
 .wprod{margin:8px 0 0;border-radius:9px;overflow:hidden;border:1px solid rgba(214,176,108,.3);
   background:radial-gradient(circle at 50% 40%,#171f2b,#080b10)}
 .wprod img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
@@ -1766,7 +1811,8 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
   border-radius:10px;color:#dcd0b8;font-size:11px;line-height:1.5;padding:9px 10px;outline:none;resize:none;font-family:ui-monospace,monospace}
 #loginView .lg-cfg button{margin-top:8px;width:100%}
 
-#cloudChip{position:fixed;right:9px;top:calc(var(--hdr,44px) + 5px);z-index:58;display:none;align-items:center;
+#cloudChip{position:fixed;right:9px;top:calc(var(--hdr,44px) + 5px);z-index:70;display:none;align-items:center;
+  pointer-events:auto;
   max-width:46vw;font-size:10px;color:#cdb990;background:rgba(10,18,15,.84);border:1px solid rgba(206,172,112,.34);
   border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cloudChip.on{display:flex}
@@ -1793,6 +1839,10 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
 .pf-row.me .nm{color:#ffd88a}
 .pf-row .rv{color:#ffe2a0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pf-row .rv small{color:#8f7f63;font-size:8.5px;margin-left:3px}
+/* [3.40] 랭킹 행 : 신뢰 · 감별 · 공방 레벨 */
+.pf-row .nmw{display:flex;flex-direction:column;min-width:0}
+.pf-row .mta{font-size:8.5px;color:#b2a184;letter-spacing:.01em;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .pf-empty{padding:15px 10px;text-align:center;font-size:11px;line-height:1.65;color:#9a8760}
 .pf-btnrow{display:flex;gap:8px;margin-top:11px}
 .pf-btnrow button{flex:1;border:1px solid #3b2d1c;background:#1a150f;color:#c3ab85;border-radius:9px;
@@ -1840,11 +1890,16 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
 
 
 /* ===== [3.19] 1) 도구 상점 : 원석 시장 카드와 동일 규격 ===== */
-#v-gear .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 9px}
-#v-gear .gcard,#v-gear .gcard.w2{grid-column:auto;flex-direction:column;align-items:center;justify-content:flex-start;
+/* [3.42] 첫 줄 2개(건전지·톱날), 이후 3개씩 */
+#v-gear .ggrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:6px 0 9px}
+#v-gear .gcard,#v-gear .gcard.w2{grid-column:span 2;flex-direction:column;align-items:center;justify-content:flex-start;
   gap:2px;padding:6px 5px 7px;background:#171208;border:1px solid #3b2d1c;border-radius:14px}
 #v-gear .gcard:hover{border-color:#c79a4e}
 #v-gear .gcard.owned{border-color:#3b2d1c}
+/* 첫 줄 2개는 폭이 2배 → 아이콘도 조금 크게 */
+#v-gear .gcard[data-gear="batt"],#v-gear .gcard[data-gear="blade"]{grid-column:span 3}
+#v-gear .gcard[data-gear="batt"] .gic,#v-gear .gcard[data-gear="blade"] .gic{height:74px}
+#v-gear .gcard[data-gear="batt"] .gic img,#v-gear .gcard[data-gear="blade"] .gic img{max-height:64px}
 #v-gear .gcard .gic,#v-gear .gcard.w2 .gic{width:100%;height:66px;border-radius:10px;border:1px solid #302517;
   background:radial-gradient(circle at 50% 42%,#1b2a21,#0c130e 76%)}
 #v-gear .gcard .gic img,#v-gear .gcard.w2 .gic img{max-height:56px;max-width:84%}
@@ -1968,7 +2023,7 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 3.38</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 3.42</span>
   </div>
 
 
@@ -1979,6 +2034,8 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
 <section id="v-home" class="view on sc">
   <div class="sc-bleed n"></div>
   <div class="sc-bleed d"></div>
+  <div class="sc-fill n"></div>
+  <div class="sc-fill d"></div>
   <div class="sc-mid">
     <div class="sc-art n" id="scArtN"></div>
     <div class="sc-art d" id="scArtD"></div>
@@ -2043,6 +2100,8 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
     <span class="sp-t">← 돌아가기</span><span class="sp-s">BACK</span></button>
   <button class="spot ws-plate alb" id="wsAlb" type="button">
     <span class="sp-t">아르바이트</span><span class="sp-s">PART-TIME</span></button>
+  <button class="spot ws-plate" id="wsBoard" type="button">
+    <span class="sp-t">의뢰 게시판</span><span class="sp-s">REQUESTS</span></button>
  </div>
  <div class="ws-ui">
   <div class="ws-top">
@@ -2220,6 +2279,7 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
     <div class="money">
       <div><span>매입가</span><b id="rPrice">—</b></div>
       <div><span>감정가</span><b id="rValue">—</b></div>
+      <div><span>감정료 수입</span><b id="rApprFee" style="color:#1f6b4a">—</b></div>
       <div class="pnl"><span>손익</span><b id="rPnl">—</b></div>
     </div>
     <div class="acts three">
@@ -2454,6 +2514,19 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
       <button class="askno" id="askNo">취소하기</button>
       <button class="askyes" id="askYes">수락하기</button>
     </div>
+  </div>
+</div>
+<!-- [v3.41] 날짜 진행 3택 -->
+<div id="dayDlg">
+  <div class="askcard">
+    <div class="askt">다음날 일정</div>
+    <div class="askb">어떻게 하루를 넘길까요?</div>
+    <div class="dayopts">
+      <button class="dayopt" id="dayWalk"><b>걸어서 이동 · 무료</b><span>교통비 0원 · 신뢰 −10 · 새 원석 입고</span></button>
+      <button class="dayopt gold" id="dayPay"><b>교통편 이용 · 5만원</b><span>교통비 50,000원 · 신뢰 유지 · 새 원석 입고</span></button>
+      <button class="dayopt" id="dayWait"><b>현장에서 대기 · 쉼</b><span>비용 0원 · 신뢰 +2 · 입고는 그대로(뉴스·손목 피로만 회복)</span></button>
+    </div>
+    <div class="askbtns" style="margin-top:11px"><button class="askno" id="dayCancel" style="width:100%">취소</button></div>
   </div>
 </div>
 <!-- 감별사 등급 · 신뢰도 안내 -->
@@ -2739,12 +2812,14 @@ var TIER_W = [
   [61.45,11.00,12.50, 8.00, 4.000, 2.000, 0.750, 0.300],
   [56.10,10.00,15.00,10.00, 5.000, 2.500, 1.000, 0.400]
 ];
-var TIER_NAME = ['시세 1배','시세 2배','시세 3배','시세 4배','시세 5배'];
+var TIER_NAME = ['시세 1.0배','시세 1.2배','시세 1.5배','시세 1.9배','시세 2.4배'];
 /* index.html과 동일한 種 원배율(種: 1/5/10/25/50/125/500/1000)의 구간 기대값 */
 var TIER_E = [5.10, 12.10, 36.50, 69.80, 24.00];
 var VU = 0.52;        /* 원/mm³ 단가 (자본 10만 기준) */
 var BASE_PER_G = 200;   /* 기본가 = 중량(g) × 고정 재료단가 (원래 세팅) */
-var TIER_P = [0.38, 0.53, 0.82, 1.44, 2.30];
+/* [v3.41] 가격 사다리 재정렬 : 기존 선형(1/2/3/4/5)은 비싼 돌의 회수율을 0.3배까지 무너뜨렸다.
+   실제 종 기대값(1.00/1.23/1.45/1.66/1.87)에 맞춰 1.0/1.2/1.5/1.9/2.4로 완만하게 재설정. */
+var TIER_P = [1.0, 1.2, 1.5, 1.9, 2.4];
 /* 표피 두께(0.18 얇음 ~ 0.98 두꺼움) : 라이트 투광 관통력에 사용 */
 var SHELL_T = {damakan:0.50, hpakan:0.58, moxisha:0.30, muna:0.38,
                huika:0.20, hujang:0.62, mowanji:0.78, nanqi:0.34};
@@ -2953,8 +3028,13 @@ function pickTier(ck, rng, forceCheap){
   for(var i=0;i<5;i++){ acc+=w[i]; if(r<=acc) return i; }
   return 1;
 }
-function pickVarByTier(tier, rng){
-  var w=TIER_W[tier], sum=0;
+function pickVarByTier(tier, rng, origin){
+  var w=TIER_W[tier].slice(), sum=0;
+  /* [v3.41] 場口 typeBias 연결 : 산지의 종 성향을 종 생성 확률에 곱한 뒤 재정규화한다.
+     이전엔 typeBias가 어디에도 닿지 않아 8대 광장 지식(예: 모시사=高氷)이 코드상 거짓이었다. */
+  if(origin && origin.typeBias){
+    for(var b=0;b<w.length;b++) w[b]=w[b]*(origin.typeBias[b]||1);
+  }
   for(var i=0;i<w.length;i++) sum+=w[i];
   var r=rng()*sum, acc=0;
   for(var j=0;j<w.length;j++){ acc+=w[j]; if(r<=acc) return VARS[j]; }
@@ -3034,6 +3114,18 @@ var SIGNINFO = {
   songhua:{label:'송화', cn:'松花', kind:'g',  prem:0.15, note:'표면에 송화 반점 — 색뿌리가 있을 가능성'},
   mangdai:{label:'망대', cn:'蟒帶', kind:'g',  prem:0.12, note:'띠 모양 망대 — 색의 흐름'},
   tuosha: {label:'탈사', cn:'脫砂', kind:'g',  prem:0.20, note:'표피가 벗겨져 옥육이 비친다 — 늙은 종 신호'},
+};
+/* [v3.41] 단서-확률 커플링 모델
+   · cond : 그 단서가 약속하는 실제 상태 (color=색 보유, ice=나빙종 이상·VARS 인덱스 4+)
+   · sens : 실제로 조건이 참일 때 단서가 나타날 확률(민감도)
+   · fpBase : 조건이 거짓인데 단서가 나타날 기본 위양성률
+   · fp : 산지별 위양성률 override — 모시사 탈사(0.82)·후이카 송화(0.51)은 거짓 신호가 많아
+     이 산지 지식을 가진 사람만 단서를 제대로 할인해 쓸 수 있다.
+   송화 기본값(sens .44 / fp .18) 기준 P(색|송화) ≈ 38% 로 베이스 20% 대비 약 +18%p. */
+var SIGN_MODEL = {
+  songhua:{ cond:'color', sens:0.44, fpBase:0.18, fp:{huika:0.51} },
+  mangdai:{ cond:'color', sens:0.36, fpBase:0.12, fp:{} },
+  tuosha: { cond:'ice',   sens:0.55, fpBase:0.16, fp:{moxisha:0.82} }
 };
 
 /* stops 미리 변환 */
@@ -5095,7 +5187,7 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
   var tier = (forceTier===undefined||forceTier===null) ? pickTier(ck, rng, forceCheap) : forceTier;
   var variety = forceCheap
       ? (rng()<0.60?VARS[0]:VARS[1])
-      : pickVarByTier(tier, rng);
+      : pickVarByTier(tier, rng, ck);
   var origin = wpick(ORIGINS,rng,function(o){return o.w;});
 
   /* 크기 : 場口 기본 범위 × 넓은 변주(작은데 비싼/큰데 싼 여지) */
@@ -5114,18 +5206,24 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
   var wt = Math.round(L*Wd*T*3.3/10)/100;   /* g */
 
   /* --- 겉단서 --- */
+  /* [v3.41] 단서는 실제 색·종이 정해진 뒤, 그 상태에 대한 산지별 민감도/위양성률로 생성한다(아래 색 처리 이후). */
   var signs=[];
-  if(rng()<ck.sign.songhua) signs.push('songhua');
-  if(rng()<ck.sign.mangdai) signs.push('mangdai');
-  if(rng()<ck.sign.tuosha)  signs.push('tuosha');
-
 
   /* --- 색 --- */
-  /* [구조 수정] 표피의 송화·망대는 '힌트'일 뿐 색 확률·가격에 관여하지 않는다 */
   var colChance = (forceCheap?0.10:0.20);
   var hasColor = rng()<colChance;
   var colW=function(c){ return c.w*((ck.colorBias&&ck.colorBias[c.key])||1)*(ck.colorVar||1); };
   var color = hasColor ? wpick(COLORS,rng,colW) : NOCOLOR;
+  /* [v3.41] 단서-확률 커플링 : 참/거짓 상태를 알고 있는 단서를 확률적으로 노출 */
+  (function rollSigns(){
+    var signCond={ color:(color.key!=='none'), ice:(VARS.indexOf(variety)>=4) };
+    ['songhua','mangdai','tuosha'].forEach(function(sk){
+      var md=SIGN_MODEL[sk], cond=signCond[md.cond];
+      var fp=(md.fp && md.fp[ck.key]!=null)?md.fp[ck.key]:md.fpBase;
+      var pp=cond?md.sens:fp;
+      if(rng()<pp) signs.push(sk);
+    });
+  })();
   /* 2차 색 : 5% 확률로 두 색이 동시 출현 */
   var color2 = null;
   if(hasColor && rng()<0.05){
@@ -5259,7 +5357,8 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
   /* 기본가 = 중량 × 고정 단가 × 산지 시세 배율 */
   var baseV = Math.round(wt*BASE_PER_G*pMul);
   var k = 0.95 + rng()*0.10;
-  var price = baseV*(pTier+1)*k*cal*pK;   /* 매입가 = 기본가 × 시세(1~5배) × 場口 프리미엄 */
+  /* [v3.41] 선형 (pTier+1) 사다리를 재정렬된 TIER_P로 교체 */
+  var price = baseV*(TIER_P[pTier])*k*cal*pK;   /* 매입가 = 기본가 × 재정렬 시세 × 場口 프리미엄 */
   price = Math.max(10000, Math.round(price/500)*500);
   if(blind){
     /* 盲包料 : 정보가 없으므로 시세와 무관하게 크게 흔든다(싸면 대박, 비싸면 함정) */
@@ -5484,18 +5583,19 @@ function evalStone(st, s, revLock){
   /* 표피 皮殼 하자 : 갈아내면 감가가 상쇄된다 */
   var skinPen = 0;   /* 표피 하자는 가격 계산에서 제외(내부 확률 변수로만 사용) */
 
-  /* 송화·망대 : 색 미출 시 프리미엄만큼 감가 */
-  var signAdj = 0, signList = [];   /* 표피 단서는 생성 확률에만 관여, 가격 계산 제외 */
-  if(false && st.signs.indexOf('songhua')>=0){
-    var gSeen = (st.color.key==='green') ? Math.min(1,(s.color/s.total)/0.10) : 0;
-    if(gSeen < 0.25){
-      var miss=(1-gSeen)*Math.min(1,revFrac*1.8); signAdj -= 0.14*miss;
-      signList.push({label:'표피 송화 松花', note:'녹색 미출', v:-(0.14*miss)});
-    } else signList.push({label:'표피 송화 松花', note:'녹색 출현', v:0});
-  }
-  if(false && st.signs.indexOf('mangdai')>=0 && st.color.key!=='green' && st.color.key!=='youqing'){
-    var mMiss=Math.min(1,revFrac*1.8); signAdj -= 0.10*mMiss;
-    signList.push({label:'표피 망대 蟒帶', note:'색 미출', v:-(0.10*mMiss)});
+  /* [v3.41] 단서 약속 이행 여부 : 약속한 색·종이 실제로 있으면 작은 프리미엄,
+     빈 약속(위양성)이면 그보다 큰 감가. 산지별 위양성률을 읽는 사람이 이득을 본다. */
+  var signAdj = 0, signList = [];
+  if(st.signs && st.signs.length){
+    var hasColorNow=(st.color.key!=='none'), isIceNow=(VARS.indexOf(st.variety)>=4);
+    var spKeep={songhua:0.03,mangdai:0.02,tuosha:0.04};
+    var spBreak={songhua:0.05,mangdai:0.03,tuosha:0.06};
+    var spCond={songhua:hasColorNow,mangdai:hasColorNow,tuosha:isIceNow};
+    st.signs.forEach(function(k){
+      var keep=spCond[k], v=keep?(spKeep[k]||0):-((spBreak[k])||0);
+      signAdj+=v;
+      signList.push({label:SIGNINFO[k].label+(keep?' 적중':' 불구현'), v:v});
+    });
   }
 
   /* 상승요인 중첩 보너스 : 2종 +12%, 3종 이상 +28% */
@@ -6651,6 +6751,11 @@ function appraise(){
   var ratio=pnl/st.price;
   scorePrediction(st);   /* 개창 전 예측 채점 (선택 사항) */
 
+  /* [v3.41] 감정 수입 : 감정서 발급 수수료를 즉시 자본에 더한다(판매/소장과 무관한 확정 수입). */
+  var apprFee=APPRAISE_FEE[Math.min(9,gradeOf()-1)]||3000;
+  state.cap=(state.cap||0)+apprFee;
+  try{ saveCap(); updateHud(); }catch(e){}
+
   /* [전개 기준 재감정] 표피를 완전히 벗긴 상태의 값. 색이 드러나면 오르고, 숨은 균열·棉이 드러나면 내린다. */
   var vFull=null;
   try{
@@ -6749,6 +6854,7 @@ function appraise(){
 
   $('rPrice').textContent=won(st.price);
   $('rValue').textContent=won(v.paid);
+  if($('rApprFee')) $('rApprFee').textContent='+'+won(apprFee);
   var pnlEl=$('rPnl');
   pnlEl.textContent=(pnl>=0?'+':'')+won(pnl);
   pnlEl.className=pnl>=0?'tw':'tl';
@@ -7085,20 +7191,32 @@ function sellValueOf(rec){
 }
 
 /* 다음날 : 원석 재입고 + 시세 뉴스 갱신 + 경매 갱신 */
-function advanceDay(payCost, label){
-  var cost=0;
-  if(payCost && state.cap>=DAY_COST) cost=DAY_COST;
-  state.cap-=cost; saveCap();
+/* [v3.41] 날짜 진행을 모드(cfg)로 일반화
+   · cost : 교통비(0 또는 50,000)
+   · trustDelta : 신뢰 변화(걸어서 −10 / 교통편 0 / 대기 +2)
+   · restock : false면 원석 입고·경매를 갱신하지 않고 시세 뉴스만 갱신(대기 모드) */
+function advanceDay(cfg){
+  cfg=cfg||{};
+  var cost=cfg.cost||0;
+  if(cost>0 && (state.cap||0)<cost){ errSound(); toast('교통비가 부족합니다'); return false; }
+  state.cap=(state.cap||0)-cost; saveCap();
   state.day=(state.day||1)+1;
   state.news=rollNews();
-  state.pool=[]; state.blindPool=[]; state.aucList=null; state.soldPoolIdx=-1; state.soldArr=null; state.boughtToday=0;
-  makeAuction();
-  try{ rollShop(); }catch(e){}
+  if(cfg.restock!==false){
+    state.pool=[]; state.blindPool=[]; state.aucList=null;
+    state.soldPoolIdx=-1; state.soldArr=null; state.boughtToday=0;
+    makeAuction();
+    try{ rollShop(); }catch(e){}
+  }
+  if(typeof cfg.trustDelta==='number' && typeof APPR!=='undefined'&&APPR){
+    APPR.trust=clampNum((APPR.trust||0)+cfg.trustDelta,0,100); apprSave();
+  }
   updateHud(); renderShop();
   try{ wsDayPass(); }catch(e){}
+  try{ boardRefresh(); }catch(e){}
   try{ saveWorld(); }catch(e){}
-  if(cost) coinSound();
-  toast((label||('DAY '+state.day))+(cost?(' · 교통비 -'+won(cost)):' · 무료 입고'));
+  if(cost) coinSound(); else keepSound();
+  toast('DAY '+state.day+(cfg.msg||''));
   return true;
 }
 function nextDayNeed(){
@@ -7113,6 +7231,8 @@ function nextDayNeed(){
   if(state.cap<cheapest) return 0;
   return needB-gotB;
 }
+/* [v3.41] 3택 모달을 열고 각 버튼을 진행 모드에 연결 */
+function dayDlgClose(){ var d=$('dayDlg'); if(d) d.classList.remove('on'); }
 function nextDayVisit(){
   var lack=nextDayNeed();
   if(lack>0){
@@ -7120,17 +7240,23 @@ function nextDayVisit(){
     toast('다음날로 넘어가려면 원석을 3점 이상 구입해야 합니다 ('+(state.boughtToday||0)+'/3 · '+lack+'점 더)');
     return;
   }
-  var trustNow=(typeof APPR!=='undefined'&&APPR)?(APPR.trust||0):0;
-  askDialog('다음날 다시 방문',
-    '교통비 '+won(DAY_COST)+' 지출 · 신뢰 −10 (무한 리롤 방어)\n원석 구성·시세 뉴스·아르바이트 손목 피로가 회복됩니다\n현재 신뢰 '+trustNow+' → '+Math.max(0,trustNow-10),
-    function(){
-      try{
-        if(typeof APPR!=='undefined'&&APPR){ APPR.trust=Math.max(0,(APPR.trust||0)-10); apprSave(); updateHud(); }
-      }catch(e){}
-      advanceDay(true);
-      setTimeout(function(){ toast('다음날 · 신뢰 −10 · 손목 피로 회복'); },240);
-    });
+  $('dayDlg').classList.add('on');
 }
+(function bindDayDlg(){
+  function bind(id,cfg){
+    var b=$(''+id); if(!b) return;
+    b.addEventListener('click',function(){
+      try{ uiClick(); }catch(e){}
+      var ok=advanceDay(cfg);
+      if(ok) dayDlgClose();
+    });
+  }
+  bind('dayWalk',{cost:0,trustDelta:-10,restock:true,msg:' · 걸어서 이동 · 신뢰 −10'});
+  bind('dayPay',{cost:DAY_COST,trustDelta:0,restock:true,msg:' · 교통편 · 신뢰 유지'});
+  bind('dayWait',{cost:0,trustDelta:2,restock:false,msg:' · 대기 · 신뢰 +2 · 손목 피로 회복'});
+  var c=$('dayCancel'); if(c) c.addEventListener('click',function(){ try{uiClick();}catch(e){} dayDlgClose(); });
+  var d=$('dayDlg'); if(d) d.addEventListener('click',function(e){ if(e.target===d) dayDlgClose(); });
+})();
 
 /* ============ 더치옥션 : 3칸 × 칸당 3회, 원래 박스 형태 ============ */
 var aucTimer=null;
@@ -7364,6 +7490,7 @@ function openDetail(kind, i){
     '</div>'+
     '<div class="hm-btns">'+
       (kind==='coll'?'<button class="btn" id="btnSellOne">감정가로 판매</button>':'')+
+      (kind==='coll' && rec.kind==='prod'?'<button class="btn" id="btnNegotiate">협상 판매</button>':'')+
       (kind==='coll' && rec.kind!=='prod' && rec.seed && !rec.cutDone ? '<button class="btn" id="btnCutOne">커팅 切割</button>' : '')+
       '<button class="btn danger" id="btnDelOne">삭제</button>'+
       '<button class="btn ghost" id="btnCloseOne">닫기</button></div>';
@@ -7382,6 +7509,10 @@ function openDetail(kind, i){
         toast('소장 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
       });
     });
+  }
+  /* [v3.41] 완성품 협상 판매 */
+  if(kind==='coll' && $('btnNegotiate')){
+    $('btnNegotiate').addEventListener('click',function(){ openProductStall(i); });
   }
   if(kind==='coll' && $('btnCutOne')){
     $('btnCutOne').addEventListener('click',function(){
@@ -7550,15 +7681,16 @@ var WFOPEN={cab:0,wushi:1,pingan:2,bangle:3};
 var WPROD_MIN={cab:60,wushi:90,pingan:120,bangle:180};
 var WPROD_DAY={cab:2,wushi:3,pingan:4,bangle:5};   /* 호환용(구 세이브 표기) */
 var WPROD_XP={cab:2,wushi:3,pingan:4,bangle:5};
-var WS={xp:0,slots:[null,null,null,null],sel:null};
+var WS={xp:0,slots:[null,null,null,null],sel:null,craftN:0};
 var wsSrc=null;   /* 가공 중인 원석 레퍼런스(완료 시 소모) */
 
 function wsLoad(){
-  WS={xp:0,slots:[null,null,null,null],sel:null};
+  WS={xp:0,slots:[null,null,null,null],sel:null,craftN:0};
   try{
     var d=JSON.parse(localStorage.getItem(WSKEY)||'null');
     if(d&&typeof d==='object'){
       if(typeof d.xp==='number') WS.xp=d.xp;
+      if(typeof d.craftN==='number') WS.craftN=d.craftN;
       if(Object.prototype.toString.call(d.slots)==='[object Array]'){
         for(var i=0;i<4;i++) WS.slots[i]=d.slots[i]||null;
       }
@@ -7571,7 +7703,7 @@ function wsLoad(){
   }catch(e){}
 }
 function wsSave(){
-  try{ localStorage.setItem(WSKEY, JSON.stringify({xp:WS.xp,slots:WS.slots})); }catch(e){}
+  try{ localStorage.setItem(WSKEY, JSON.stringify({xp:WS.xp,slots:WS.slots,craftN:WS.craftN||0})); }catch(e){}
 }
 function wsLvIdx(){
   var i=0;
@@ -7983,7 +8115,8 @@ function wsCraftDone(prods){
 var WSEMI_N=3;
 function wsSemiVal(sl){
   var p=(sl&&sl.prod)||{};
-  var net=Math.max(0, (p.value||0)-(p.feeIn||0));     /* 가공비(재단·연마) 제외 순수 제품가 */
+  /* [v3.41] 가공비는 선불이라 제품가에 포함되지 않으므로 더 빼지 않는다(이중 차감 방지) */
+  var net=Math.max(0, p.value||0);
   var v=net/WSEMI_N;
   return Math.max(1000, Math.round(v/1000)*1000);
 }
@@ -8033,6 +8166,8 @@ function wsCert(i){
   var p=sl.prod, src=sl.rec||{};
   var h='<h3>'+(p.name||'작품')+' '+(p.cn||'')+'</h3><div class="sub">PRODUCT CERTIFICATE · 신규 발행</div>';
   h+='<div class="wprod"><img src="'+(p.img||'')+'" alt=""></div>';
+  /* [v3.41] 가공 서사 : 결과에 따라 한 문장 */
+  h+='<div class="cnarr">'+(window.JC?JC.narr(p.failed||p.defect?'fail':'success'):'')+'</div>';
   h+='<div class="wrow"><span>감정번호</span><b>'+(p.certNo||'—')+'</b></div>';
   h+='<div class="wrow"><span>산지 產地</span><b>'+wsOriginTxt(src.originKey||p.originKey)+'</b></div>';
   h+='<div class="wrow"><span>치수 · 중량</span><b>'+(p.dimW+'×'+p.dimH+'mm · '+p.weight+'g')+'</b></div>';
@@ -8040,7 +8175,7 @@ function wsCert(i){
   h+='<div class="wrow"><span>색 승계</span><b>'+(p.colorTxt||'—')+' · 사용면 '+p.colAvg+'%</b></div>';
   h+='<div class="wrow"><span>원석 대비</span><b>면적 '+p.areaPct+'% 사용</b></div>';
   h+='<div class="wrow"><span>재료값 기준</span><b>'+won(p.material||0)+' × '+((p.marginPct||1).toFixed(2))+'</b></div>';
-  h+='<div class="wrow"><span>가공비 반영</span><b>재단·연마 '+won(p.feeIn||0)+' 포함</b></div>';
+  h+='<div class="wrow"><span>가공비 정산</span><b>재단·연마 '+won(p.feeIn||0)+' '+(p.feeIn?'선불 완료(환불 없음)':'면제')+'</b></div>';
   h+='<div class="wrow"><span>공방 등급 보너스</span><b class="'+(p.wsBonus?'ok':'')+'">'+(p.wsBonus?('+'+p.wsBonus+'% · '+wsLv().n):'없음')+'</b></div>';
   h+='<div class="wrow"><span>하자 瑕疵</span><b class="'+((p.failed||p.defect)?'bad':'ok')+'">'+(p.hazTxt||'없음')+'</b></div>';
   h+='<div class="wrow"><span>가공 품질</span><b class="'+((p.failed||p.defect)?'bad':'ok')+'">'+(p.gradeTxt||'—')+' · '+p.craftScore+'</b></div>';
@@ -8055,6 +8190,7 @@ function wsCert(i){
       pnl:p.value-(src.price||0), verdict:'작품', img:p.img, vg:p.vg, t:'작품 '+(p.gradeTxt||''),
       colorTxt:p.colorTxt, hazTxt:p.hazTxt, sizeTxt:p.dimW+'×'+p.dimH+'mm · '+p.weight+'g',
       savedAt:Date.now(), seed:0, tier:0, blind:0, revFrac:1, act:'소장', kind:'prod', pname:p.name,
+      type:p.type,
       cutDone:1, crackIdx:-1, colorKey:p.colorKey||'', originKey:src.originKey||'', cov:0,
       certNo:p.certNo, areaPct:p.areaPct});
     saveCOLL(); renderColl();
@@ -8145,7 +8281,10 @@ var CLC_C={none:.20,baibing:.20,wuji:.40,laoqing:.45,shuimo:.55,sky:.50,
   green:1.00,yanglu:1.00,lalu:1.00,bocai:1.00,pingguo:1.00,doulu:1.00,jinsi:1.00,
   molu:.60,doulv:.70,diwangzi:.76,qiezi:.76,fenzi:.76,lavender:.76,
   red:.70,chenghong:.60,yellow:.60,juhuang:.60};
-var CLC_I={cab:10,bangle:4,pingan:6.5,wushi:2.2};   /* 품목 배율(일반조각 1.5 기준) */
+/* [v3.41] 품목 배율 재설정 : 크기·난이도에 따라 뱅글 3.2 / 평안구 2.2 / 무사패 1.4 / 케보션 1.0.
+   옛 계산기값(10/4/6.5/2.2)과 제곱근 압축은 분할 이득과 겹쳐 가공을 무위험 배수 기계로 만들었으므로 폐기. */
+var CLC_I={cab:1.0,bangle:3.2,pingan:2.2,wushi:1.4};
+var ITEM_MULT=CLC_I;
 
 /* ---- 가공비 모델 ----
    재단비 = 난이도계수 × √(제품 면적) × 균열 할증 , 하한/상한 클램프
@@ -8942,6 +9081,45 @@ var rec=null, stone=null, layouts=[], selIdx=-1, selAddType=null, craftBusy=fals
 var feeMul=1, maxN=1, onDone=null, bound=false, canPeel=0, onPeel=null, peeled=0;
 var PATH_STEPS=['원석','형틀','절단','연마'];
 
+/* [v3.41] 가공 서사 : 한 점의 돌이 작품이 되는 과정에 짧은 이야기를 붙인다.
+   기능이 아니라 감정의 리듬 — 기다리고, 벗기고, 자르고, 갈아내는 매 단계에 문장을 둔다. */
+var CRAFT_NARR={
+  enter:[
+    '돌을 작업대에 올려놓는다. 아직 이 안에 무엇이 들었는지, 아무도 모른다.',
+    '차가운 표피가 손바닥에 닿는다. 광부의 손때가 거기 묻어 있다.',
+    '형틀을 대보기 전에, 먼저 돌의 숨소리를 듣는다.'
+  ],
+  peel:[
+    '표피가 한 꺼풀 벗겨지자, 안에서 옥빛이 희미하게 새어 나온다.',
+    '수천 년을 감싸 안은 껍질이 떨어져 나간다. 이제 속이 말을 시작한다.',
+    '벗겨낸 자리에 물기가 돈다. 좋은 돌은 깎을수록 더 맑다.'
+  ],
+  cut:[
+    '톱날이 돌을 가른다. 한 번 내린 칼은 돌이킬 수 없다.',
+    '절단면이 갈라지는 소리가 공방에 가득 찬다. 결과는 이 순간 정해진다.',
+    '돌이 둘로 나뉘는 순간, 숨을 참았다.'
+  ],
+  success:[
+    '연마가 끝나자 윤기가 흐른다. 돌이 마침내 제 모습을 찾았다.',
+    '거친 옥석이 작품이 되었다. 이것이 한 사람의 손을 거친 빛이다.',
+    '광이 오른 면이 등을 비춘다. 돌값보다 손끝의 정성이 남는다.'
+  ],
+  fail:[
+    '안에서 균열이 갈라졌다. 이번 돌은 여기까지인가 보다.',
+    '파손된 조각을 내려다본다. 명장도 돌 앞에서는 겸손해야 한다.',
+    '돌이 끝내 뜻을 열어 주지 않았다. 다음 광장을 기약한다.'
+  ]
+};
+function narrPick(beat){
+  var arr=CRAFT_NARR[beat]||[];
+  return arr.length?arr[Math.floor(Math.random()*arr.length)]:'';
+}
+function craftNarr(beat){
+  var line=narrPick(beat), el=ID('Why');
+  if(el&&line) el.textContent=line;
+  return line;
+}
+
 /* ---------- 원석 구성(감정서 기록 → 가공용 원석) ---------- */
 function buildStone(cfg){
   if(cfg.imgCv) return buildStoneFromImg(cfg);
@@ -9117,16 +9295,17 @@ function craftStatus(){
 }
 function refreshFee(){
   var s=feeNow(), cl=ID('CostL'), cr=ID('CostR');
+  var freeLeft=Math.max(0,3-(WS.craftN||0));
   if(cl&&cr){
     if(!layouts.length){ cl.textContent='형틀 배치 시 예상 가공비가 표시됩니다'; cr.textContent='—'; cr.classList.remove('bad'); }
     else{
-      cl.innerHTML='재단 '+won(s.cut)+' · 연마 '+won(s.pol)+' <i>· 제작 무료</i>';
-      cr.textContent='판매가 포함 '+won(s.total);
+      cl.innerHTML='재단 '+won(s.cut)+' · 연마 '+won(s.pol)+(freeLeft>0?' <i>· 면제 '+freeLeft+'회</i>':' <i>· 시작 시 선불</i>');
+      cr.textContent=(freeLeft>0?'면제 ':'선불 ')+won(s.total);
       cr.classList.remove('bad');
     }
   }
   var fl=ID('FeeLb');
-  if(fl) fl.innerHTML='가공비 <b>무료</b>';
+  if(fl) fl.innerHTML='가공비 <b>'+(freeLeft>0?(freeLeft+'회 면제'):'선불')+'</b>';
   var b=ID('Craft');
   var st=craftStatus();
   if(b) b.classList.toggle('dis',!st.ok);
@@ -9158,17 +9337,17 @@ function makeProduct(L,area,colAvg,crackFrac,failed,defect,defectName,craftScore
   }
   var vol=prodFace*th;                                   /* 제품 부피 mm³ */
   var stoneVolMM=Math.max(1, swG/3.3*1000);              /* 원석 전체 부피 mm³ */
-  /* 사용한 재료 몫 : 부피비의 제곱근 → 원석에서 좋은 부분만 골라 쓰는 이점(단위부피당 가치 상승) 반영 */
-  var matShare=(stone.value||0)*clamp(Math.pow(clamp(vol/stoneVolMM,0,1),0.5),0,1);
-  var itemRaw=CLC_I[L.type]||1.5;                        /* 계산기 품목 배율 */
-  var itemScore=Math.pow(itemRaw/1.5,0.5);               /* 상한 압축 */
-  var cutF=clamp(1+(clamp(craftScore,.8,1.35)-.8)*0.55,1,1.2);      /* 조각 품질 */
+  /* [v3.41] 재료 몫 선형화 : 부피비에 비례(제곱근 압축 제거).
+     n개 형틀로 쪼개도 재료 몫 합이 부피비 합을 넘지 않아 √n 분할 이득이 사라진다. */
+  var matShare=(stone.value||0)*clamp(vol/stoneVolMM,0,1);
+  var itemM=ITEM_MULT[L.type]||1.0;                      /* 크기별 품목 배율 1.0~3.2 */
+  var cutF=clamp(1+(clamp(craftScore,.8,1.35)-.8)*0.40,1,1.18);      /* 조각 품질 1.00~1.18 */
   var defF=failed?.25:(defect?[1,.82,.66,.50][Math.min(3,defect)]:1);  /* 하자 */
-  var margin=clamp((0.70+0.33*itemScore)*(0.62+0.38*cutF)*defF,0.15,1.85);
   var lf=layoutFee(L);
+  /* 가공비는 이제 선불(runCraft 진입 시 자본에서 차감). 완성가에 더해 판매로 회수하던 무위험 구조 폐지. */
   var feeIn=Math.round((lf.cut+lf.pol)*(feeMul==null?1:feeMul));   /* 재단+연마 가공비(레벨 할인 반영) */
   var wsb=(typeof window.WSBONUS==='function')?window.WSBONUS():0;   /* [3.19] 공방 등급 완성가 보너스 */
-  var value=Math.max(1000, Math.round((matShare*margin*(1+wsb)+feeIn)/1000)*1000);
+  var value=Math.max(1000, Math.round(matShare*itemM*cutF*defF*(1+wsb)/1000)*1000);
   var gradeTxt=failed?'파손':(defect?(['미세 하자','경미 하자','심한 하자'][Math.min(2,defect-1)]):'우수');
   var cv=clippedBase(L);
   L.vmul=stone.variety.mult;
@@ -9186,7 +9365,7 @@ function makeProduct(L,area,colAvg,crackFrac,failed,defect,defectName,craftScore
     crackFrac:r1(crackFrac*100), areaPct:Math.round(areaR*100),
     material:Math.round(matShare), craftMult:Math.round(cutF*100)/100,
     calcBase:Math.round(matShare), feeIn:Math.round(feeIn), vol:Math.round(vol),
-    marginPct:Math.round(margin*100)/100, wsBonus:Math.round(wsb*100)};
+    itemM:itemM, marginPct:Math.round(itemM*cutF*defF*100)/100, wsBonus:Math.round(wsb*100)};
 }
 
 function alphaBB(cv){
@@ -9360,7 +9539,7 @@ function peelStone(){
     if(rec) rec.value=r.value;
   }
   craftBusy=true;                       /* 모션 동안 입력 잠금 */
-  var done=function(){ craftBusy=false; renderAll(); renderBadge(); toast2('표피 제거 완료 · 전개가 반영'); };
+  var done=function(){ craftBusy=false; renderAll(); renderBadge(); craftNarr('peel'); toast2('표피 제거 완료 · 전개가 반영'); };
   if(r&&r.img){
     var im=new Image(), fired=false;
     var go=function(ok){
@@ -9399,10 +9578,28 @@ function runCraft(){
   if(craftBusy) return;
   var st=craftStatus();
   if(!st.ok){ toast2(st.reason); return; }
+  /* [v3.41] 가공비 선불화 : 첫 3회(WS.craftN<3)는 면제, 이후엔 시작 전 자본에서 확정 차감.
+     파손돼도 환불되지 않아 가공에 실제 리스크가 생긴다. 옛엔 완성가에 가산돼 판매로 회수(무위험)되었다. */
+  var feeTotal=Math.round(st.total||0);
+  var freeLeft=Math.max(0,3-(WS.craftN||0));
+  var dueNow=freeLeft>0?0:feeTotal;
+  if(dueNow>0){
+    if((state.cap||0)<dueNow){
+      errSound();
+      toast2('가공비 '+won(dueNow)+'이 자본보다 많습니다 · 아르바이트 후 또는 형틀 축소');
+      return;
+    }
+    state.cap=(state.cap||0)-dueNow;
+    try{ saveCap(); updateHud(); }catch(e){}
+  }
+  WS.craftN=(WS.craftN||0)+1;
+  try{ wsSave(); }catch(e){}
   craftBusy=true;
   /* [3.37] 절단 모션 동안 선택 핸들을 감춘다 */
   selIdx=-1; updateHandles();
-  /* [3.26] 제작 무료 : 재단·연마비는 선불로 받지 않고 완성가(판매가)에 포함해 판매 시 회수 */
+  if(dueNow>0) toast2('가공비 선불 -'+won(dueNow));
+  else toast2('가공비 면제 · '+Math.max(0,freeLeft-1)+'회 남음');
+  craftNarr('cut');
   pathStage=2; renderPath();
   var prods=[], rng=rngFrom(stone.seed+9001);
   layouts.forEach(function(L){
@@ -9449,6 +9646,7 @@ function openCraft(cfg,cb){
   try{ buildTplBtns(); }catch(e){}   /* 공방 등급이 오르면 형틀 잠금이 풀리도록 매번 갱신 */
   if(ID('Tbtns')) ID('Tbtns').querySelectorAll('.jtpl').forEach(function(b){ b.classList.remove('sel'); });
   renderAll();
+  craftNarr('enter');
 }
 
 /* ---------- UI 바인딩 ---------- */
@@ -9500,11 +9698,162 @@ function updateTplBtns(){
 window.JC={
   open:openCraft,
   refresh:refreshFee,
-  isBusy:function(){ return craftBusy; }
+  isBusy:function(){ return craftBusy; },
+  narr:function(beat){ return craftNarr(beat); }
 };
 })();
 
-
+/* =========================================================
+   v3.41 — 주문(오더) · 아르바이트 루머 게시판
+   가공에 확정된 수요를 연결하고, 알바 중 흘려듣는 정보(루머)를 적재한다.
+   ========================================================= */
+var BOARDKEY='doseok_board_v1';
+var BOARD={orders:[],rumors:[]};
+var TKEY_LIST=['cab','wushi','pingan','bangle'];
+var TNAME={cab:'케보션',wushi:'무사패',pingan:'평안구',bangle:'뱅글'};
+var TCNAME={cab:'卡博仲',wushi:'無事牌',pingan:'平安扣',bangle:'手鐲'};
+/* 소장 작품의 pname → 품목 키 (TEMPLATES가 JC IIFE 안에 있어 이름으로 매핑) */
+var PNAME_TYPE={'케보션':'cab','뱅글팔찌':'bangle','평안구':'pingan','무사패':'wushi'};
+/* 품목별 기본 주문 보수(종 등급 보너스 별도) */
+var ORDER_BASE={cab:120000,wushi:200000,pingan:350000,bangle:700000};
+/* 종 등급 요구 : 0 하종(두·나) / 1 중종(세나·나화·나빙) / 2 상종(정빙 이상) */
+var ORDER_CLASS_BONUS=[0,180000,450000];
+var ORDER_CLASS_NAME=['하종 이상','중종 이상','상종 이상'];
+var ORDER_DEADLINE=[5,6,8];
+/* 루머 발화 : 실제 메커닉과 일치하는 정직한 정보 */
+var RUMOR_POOL=[
+ '모시사 탈사는 열에 여덟(82%)이 빈 약속 — 탈사만 보고 덤비지 마라',
+ '후이카 송화는 반절(51%)이 속임수 — 송화 프리미엄을 할인해 봐야 한다',
+ '송화가 진짜면 색이 있을 확률이 38%까지 오른다 — 베이스 20%보다 18%p 높은 셈',
+ '모시사는 고빙·유리가 잘 나오지만 색은 드물다 — 색보다 종으로 접근해라',
+ '후이카는 표피색과 속색이 어긋나기 일쑤 — 색 투자는 리스크를 크게 잡아야 한다',
+ '무나 설화면은 균열이 적고 물빛이 깊다 — 눈꽃 면이 보이면 눈여겨봐라',
+ '파간은 균열이 가장 적어 품질이 안정 — 잔량이 적어 소장 가치가 있다',
+ '모완지 흑납피는 속을 전혀 못 보니 도박성이 가장 높다 — 임페리얼 그린은 여기서',
+ '뱅글은 원석이 커야만 나온다 — 작은 돌로는 꿈도 꾸지 마라',
+ '대기로 하루 쉬면 신뢰가 조금 오르지만 새 입고는 없다 — 필요할 때만 써라'
+];
+function boardLoad(){
+  BOARD={orders:[],rumors:[]};
+  try{
+    var d=JSON.parse(localStorage.getItem(BOARDKEY)||'null');
+    if(d&&typeof d==='object'){
+      if(Array.isArray(d.orders)) BOARD.orders=d.orders;
+      if(Array.isArray(d.rumors)) BOARD.rumors=d.rumors;
+    }
+  }catch(e){}
+}
+function boardSave(){
+  try{ localStorage.setItem(BOARDKEY,JSON.stringify(BOARD)); }catch(e){}
+}
+function makeOrder(day){
+  var type=TKEY_LIST[Math.floor(Math.random()*TKEY_LIST.length)];
+  var cls=Math.floor(Math.random()*3);
+  var dl=ORDER_DEADLINE[Math.floor(Math.random()*ORDER_DEADLINE.length)];
+  var reward=ORDER_BASE[type]+ORDER_CLASS_BONUS[cls];
+  return {id:'O'+Date.now()+Math.floor(Math.random()*999),type:type,cls:cls,
+    reward:reward,issue:day,deadline:day+dl,done:0};
+}
+function boardRefresh(){
+  var day=state.day||1;
+  BOARD.orders=BOARD.orders.filter(function(o){ return !o.done && o.deadline>=day; });
+  while(BOARD.orders.length<3){ BOARD.orders.push(makeOrder(day)); }
+  if(BOARD.rumors.length>12) BOARD.rumors=BOARD.rumors.slice(BOARD.rumors.length-12);
+  boardSave();
+}
+function boardAddRumor(){
+  var txt=RUMOR_POOL[Math.floor(Math.random()*RUMOR_POOL.length)];
+  BOARD.rumors.push({day:state.day||1,text:txt});
+  boardSave();
+  return txt;
+}
+/* 제품 종 등급(0/1/2) : vg 문자열의 종 이름을 VARS에서 찾아 매핑 */
+function prodClassOf(rec){
+  var vg=String((rec&&rec.vg)||'').split(' ')[0];
+  for(var i=0;i<VARS.length;i++){ if(VARS[i].name===vg){
+    if(i<=1)return 0; if(i<=4)return 1; return 2;
+  }}
+  return 0;
+}
+function prodTypeOf(rec){
+  if(rec.type && PNAME_TYPE_LOOKUP(rec.type)) return rec.type;
+  return PNAME_TYPE[rec.pname]||null;
+}
+function PNAME_TYPE_LOOKUP(t){ return TKEY_LIST.indexOf(t)>=0?t:null; }
+/* 주문에 납품 가능한 소장 작품 목록 */
+function orderMatches(order){
+  var out=[];
+  for(var i=0;i<COLL.length;i++){
+    var r=COLL[i];
+    if(!r||r.kind!=='prod') continue;
+    if(prodTypeOf(r)!==order.type) continue;
+    if(prodClassOf(r)<order.cls) continue;
+    out.push(i);
+  }
+  return out;
+}
+function boardOpen(){
+  boardRefresh();
+  var day=state.day||1, h='<h3>의뢰 게시판</h3><div class="sub">REQUESTS · RUMORS</div>';
+  BOARD.orders.forEach(function(o){
+    var cand=orderMatches(o), left=o.deadline-day;
+    h+='<div class="bcard'+(cand.length?' ok':'')+'">'+
+      '<div class="bc-top"><b>'+TNAME[o.type]+' '+TNAME_TXT(o.type)+'</b><em>'+won(o.reward)+'</em></div>'+
+      '<div class="bc-sub">'+ORDER_CLASS_NAME[o.cls]+' · 마감 '+left+'일 남음 (D'+o.deadline+')</div>'+
+      '<button class="wb2 '+(cand.length?'gold':'')+'" data-deliver="'+o.id+'"'+(cand.length?'':' disabled')+'>'+
+      (cand.length?('납품하기 · 작품 '+cand.length+'점'):'납품 가능한 작품 없음')+'</button></div>';
+  });
+  h+='<div class="bsec">아르바이트 루머 '+(BOARD.rumors.length)+'건</div>';
+  if(BOARD.rumors.length){
+    for(var r=BOARD.rumors.length-1;r>=0;r--){
+      h+='<div class="rumor"><em>D'+BOARD.rumors[r].day+'</em><span>'+BOARD.rumors[r].text+'</span></div>';
+    }
+  } else h+='<div class="rumor"><span>아직 흘려들은 이야기가 없습니다 · 아르바이트를 하면 가끔 들립니다</span></div>';
+  wsSheetOpen(h);
+  wsSheetBoxBind();
+}
+function TNAME_TXT(t){ return TCNAME[t]; }
+function wsSheetBoxBind(){
+  var box=$('wsSheetBox'); if(!box) return;
+  box.querySelectorAll('[data-deliver]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      try{ uiClick(); }catch(e){}
+      var id=btn.getAttribute('data-deliver');
+      var order=null;
+      for(var i=0;i<BOARD.orders.length;i++){ if(BOARD.orders[i].id===id){ order=BOARD.orders[i]; } }
+      if(order) deliverPicker(order);
+    });
+  });
+}
+function deliverPicker(order){
+  var cand=orderMatches(order), h='<h3>납품할 작품 선택</h3><div class="sub">'+TNAME[order.type]+' · '+ORDER_CLASS_NAME[order.cls]+'</div>';
+  cand.forEach(function(ci){
+    var r=COLL[ci];
+    h+='<div class="pick"><img src="'+(r.img||'')+'" alt=""><div class="pick-t"><b>'+(r.pname||'')+'</b><span>'+
+      (r.vg||'')+' · 감정가 '+won(r.value||0)+'</span></div><button class="wb2 gold" data-pick="'+ci+'">납품 '+won(order.reward)+'</button></div>';
+  });
+  wsSheetOpen(h);
+  var box=$('wsSheetBox');
+  box.querySelectorAll('[data-pick]').forEach(function(b){
+    b.addEventListener('click',function(){
+      try{ uiClick(); }catch(e){}
+      var ci=Number(b.getAttribute('data-pick'));
+      doDeliver(order,ci);
+    });
+  });
+}
+function doDeliver(order,ci){
+  var r=COLL[ci]; if(!r) return;
+  COLL.splice(ci,1); saveCOLL();
+  order.done=1;
+  state.cap=(state.cap||0)+order.reward; saveCap(); updateHud();
+  if(typeof APPR!=='undefined'&&APPR){ APPR.trust=clampNum((APPR.trust||0)+3,0,100); apprSave(); }
+  boardSave();
+  coinSound();
+  toast('주문 납품 · +'+won(order.reward)+' · 신뢰 +3');
+  wsSheetClose();
+  try{ renderColl(); }catch(e){}
+}
 function fitWs(){ /* v3.7 : 배경은 CSS cover로 처리 */ }
 (function bindWs(){
   ['ws','alb'].forEach(function(v){ setTimeout(function(){ if(window.wsShiftRefresh) window.wsShiftRefresh(); },0); });
@@ -10022,6 +10371,9 @@ function albFinish(){
     if(wsLvIdx()<2){ WS.xp=(WS.xp||0)+1; wsSave(); wsRender(); xpTxt=' · 공방 XP +1'; }
     else { xpTxt=' · XP 상한(숙련자)'; }
   }catch(e){}
+  /* [v3.41] 아르바이트 루머 : 30% 확률로 정직한 정보 한 조각을 흘려듣는다 */
+  var rumorTxt='';
+  try{ if(Math.random()<0.30){ rumorTxt=boardAddRumor(); } }catch(e){}
   try{ coinSound(); }catch(e){}
   try{
     var mc=ALB.mask.getContext('2d'); mc.fillStyle='#fff'; mc.fillRect(0,0,ALB_N,ALB_N);
@@ -10036,6 +10388,7 @@ function albFinish(){
   albRender();
   var fat=Math.round(albFatSync());
   toast('연마 완료 · 인건비 +'+won(fee)+xpTxt+' · 손목 '+fat+'%');
+  if(rumorTxt) setTimeout(function(){ toast('루머 입수 · 주문 게시판에 기록'); },2100);
   if(ALB.fat>=ALB_FAT){
     ALB.closed=true;
     var hi2=document.getElementById('albHint');
@@ -10092,6 +10445,11 @@ document.getElementById('wsAlb')&&document.getElementById('wsAlb').addEventListe
   try{ uiClick(); }catch(e){}
   openAlb();
 });
+/* [v3.41] 주문 게시판 진입 */
+document.getElementById('wsBoard')&&document.getElementById('wsBoard').addEventListener('click',function(){
+  try{ uiClick(); }catch(e){}
+  boardOpen();
+});
 document.getElementById('albBack')&&document.getElementById('albBack').addEventListener('click',function(){
   try{ uiClick(); }catch(e){}
   show('ws');
@@ -10112,6 +10470,7 @@ document.getElementById('albCancel')&&document.getElementById('albCancel').addEv
 loadDEX();
 loadCOLL();
 try{ wsLoad(); }catch(e){}
+try{ boardLoad(); boardRefresh(); }catch(e){}
 try{ if(!loadWorld()){ rollShop(); } }catch(e){}
 gearLoad();
 (function(){
@@ -10155,6 +10514,9 @@ var TRUST_BAND=[
   [0,20,0.80,'냉대'], [21,40,0.90,'의심'], [41,60,1.00,'보통'],
   [61,75,1.08,'호감'], [76,90,1.15,'신뢰'], [91,100,1.25,'명가']
 ];
+/* [v3.41] 감정 수입 : 감정서를 한 건 발급할 때마다 감별사 등급에 따라 감정료를 받는다.
+   돌이 손해여도 확정으로 들어오는 작은 현금흐름이라 파산 회복·꾸준한 플레이의 기반이 된다. */
+var APPRAISE_FEE=[3000,4000,5000,6000,8000,10000,12000,14000,16000,20000];
 function gradeOf(){
   var g=1;
   for(var i=0;i<GRADE_XP.length;i++){ if(APPR.xp>=GRADE_XP[i]) g=i+1; }
@@ -10332,12 +10694,10 @@ function updateGauge(pRev){
 }
 
 /* ---------- 매대 판매 ---------- */
-var STALL={rec:null,mkt:0,band:0,askPct:100,forge:false};
-function openStall(){
-  var i=state.pendingIdx, rec=i>=0?DEX[i]:null;
-  if(!rec||rec.act!=='미정') return;
-  try{ uiClick(); }catch(e){}
-  STALL.rec=rec;
+/* [v3.41] kind : 'raw'(감정 미정 원석) 또는 'prod'(소장 완성품) — 완성품도 매대 협상 가능 */
+var STALL={rec:null,kind:'raw',collIndex:-1,mkt:0,band:0,askPct:100,forge:false};
+function stallSetup(rec,kind,collIndex){
+  STALL.rec=rec; STALL.kind=kind||'raw'; STALL.collIndex=(collIndex==null?-1:collIndex);
   STALL.band=marketBandOf();
   STALL.mkt=Math.round(rec.value*(1+newsBonus(rec))*(1+(Math.random()*2-1)*STALL.band)/1000)*1000;
   STALL.askPct=100; STALL.forge=false;
@@ -10347,6 +10707,20 @@ function openStall(){
   $('stBand').textContent='시장가 오차 ±'+Math.round(STALL.band*100)+'% · 감별사 등급이 높을수록 좁아집니다';
   refreshStall();
   $('stallModal').classList.add('on');
+}
+function openStall(){
+  var i=state.pendingIdx, rec=i>=0?DEX[i]:null;
+  if(!rec||rec.act!=='미정') return;
+  try{ uiClick(); }catch(e){}
+  stallSetup(rec,'raw',-1);
+}
+/* [v3.41] 완성품 매대 협상 */
+function openProductStall(ci){
+  var rec=COLL[ci];
+  if(!rec||rec.kind!=='prod') return;
+  try{ uiClick(); }catch(e){}
+  if($('hModal')) $('hModal').classList.remove('on');
+  stallSetup(rec,'prod',ci);
 }
 function closeStall(){ var m=$('stallModal'); if(m) m.classList.remove('on'); }
 function claimedValueOf(){ return STALL.rec.value*(STALL.forge?1.18:1); }
@@ -10396,13 +10770,25 @@ function doStallSell(){
   APPR.trust=Math.min(100,APPR.trust+dT);
   APPR.sellN++;
   apprSave(); syncRankBar();
-  rec.act='판매'; rec.saleMoney=money; rec.trustAt=Math.round(APPR.trust);
+  if(STALL.kind!=='prod') rec.act='판매';
+  rec.saleMoney=money; rec.trustAt=Math.round(APPR.trust);
+  var isProd=(STALL.kind==='prod'), prodCi=STALL.collIndex;
   closeStall();
   busyShow('[판매중]',1500,function(){
-    state.cap+=money; saveCap(); saveDEX(); updateHud();
+    state.cap+=money; saveCap(); updateHud();
     coinSound();
-    toast('판매 +'+won(money)+' · 신뢰 '+(dT>=0?'+':'')+dT);
-    afterDeal();
+    if(isProd){
+      /* [v3.41] 완성품 협상 판매 : 소장품에서 제거 */
+      var at=COLL.indexOf(rec);
+      if(at<0 && prodCi>=0 && COLL[prodCi]===rec) at=prodCi;
+      if(at>=0){ COLL.splice(at,1); saveCOLL(); }
+      renderColl();
+      toast('작품 협상 판매 +'+won(money)+' · 신뢰 '+(dT>=0?'+':'')+dT);
+    }else{
+      saveDEX();
+      toast('판매 +'+won(money)+' · 신뢰 '+(dT>=0?'+':'')+dT);
+      afterDeal();
+    }
   });
 }
 function bindStall(){
@@ -10477,6 +10863,15 @@ var DEFAULT_CFG = {
 };
 var FBKEY='doseok_fb_cfg_v1';
 var CLOUD={app:null,auth:null,db:null,user:null,busy:false,sig:'',booted:false,offline:false,pulled:false,holdPush:false,lastAt:0,timer:null};
+/* [3.40] 이 기기에서 한 번 이상 로그인했는지 · 마지막 저장 시각 */
+var LOGFLAG='doseok_login_v1';
+var SAVAT='doseok_save_at_v1';
+function loginSeen(){ try{ return localStorage.getItem(LOGFLAG)==='1'; }catch(e){ return false; } }
+function loginSeenSet(){ try{ localStorage.setItem(LOGFLAG,'1'); }catch(e){} }
+function loginSeenClear(){ try{ localStorage.removeItem(LOGFLAG); }catch(e){} }
+function saveAtGet(){ try{ return Number(localStorage.getItem(SAVAT)||0)||0; }catch(e){ return 0; } }
+function saveAtSet(t){ try{ localStorage.setItem(SAVAT,String(t||Date.now())); }catch(e){} }
+function localHasData(){ try{ return (state.cap||0)>0 && (typeof COLL!=='undefined') && COLL.length>0; }catch(e){ return false; } }
 
 function fbCfgLoad(){
   try{ var d=JSON.parse(localStorage.getItem(FBKEY)||'null'); return (d&&d.apiKey&&d.projectId)?d:null; }catch(e){ return null; }
@@ -10546,25 +10941,29 @@ function cloudBoot(){
   if(CLOUD.booted) return; CLOUD.booted=true;
   var cfg=fbCfgLoad()||DEFAULT_CFG;
   if(!cfg){ loginShow('Firebase 설정을 먼저 붙여넣어 주세요'); loginCfgOpen(true); return; }
-  loginShow('연결 중...');
+  var seen=loginSeen();                       /* [3.40] 로그인 이력이 있으면 조용히 부팅 */
+  if(!seen) loginShow('연결 중...');
+  if(!saveAtGet()) saveAtSet(Date.now());
   fbLoadSdk(function(err){
-    if(err){ loginShow(err); return; }
+    if(err){ if(!seen) loginShow(err); chipGuest(); chipPlace(); return; }
     try{
       if(!CLOUD.app){
         CLOUD.app=firebase.initializeApp(cfg);
         CLOUD.auth=firebase.auth();
         CLOUD.db=firebase.firestore();
       }
-    }catch(e){ loginShow('초기화 실패: '+((e&&e.message)||e)); return; }
+    }catch(e){ if(!seen) loginShow('초기화 실패: '+((e&&e.message)||e)); chipGuest(); chipPlace(); return; }
     CLOUD.auth.onAuthStateChanged(function(u){
-      if(u){ CLOUD.user=u; loginHide(); chipOn(u); chipPlace(); cloudPull(); setTimeout(function(){ try{ if(!nickGet()) toast('자본을 눌러 닉네임을 설정하세요'); }catch(e){} },1800); }
-      else { CLOUD.user=null; if(!CLOUD.offline) loginShow(''); }
-    });
-    setTimeout(function(){
-      if(!CLOUD.user && $('loginView') && $('loginView').classList.contains('on')){
-        loginStatus('인증 서버 응답이 지연됩니다 · 잠시 후 다시 시도해 주세요');
+      if(u){
+        CLOUD.user=u; loginSeenSet(); loginHide(); chipOn(u); chipPlace(); cloudPull();
+        setTimeout(function(){ try{ if(!nickGet()) toast('자본을 눌러 닉네임을 설정하세요'); }catch(e){} },1800);
+      }else{
+        CLOUD.user=null; chipGuest(); chipPlace();
+        if(!CLOUD.offline && !loginSeen()) loginShow('');   /* 첫 실행·로그아웃 직후에만 로그인 화면 */
       }
-    },9000);
+    });
+    /* SDK/인증이 응답하지 않아도 로그인 버튼은 항상 살아있게 */
+    setTimeout(function(){ if(!CLOUD.user){ chipGuest(); chipPlace(); } },6000);
     if(!CLOUD.timer) CLOUD.timer=setInterval(cloudTick,4000);
   });
 }
@@ -10584,10 +10983,17 @@ function chipPlace(){
 }
 function chipOn(u){
   var c=$('cloudChip'); if(!c) return;
-  c.classList.add('on');
+  c.classList.add('on'); c.classList.remove('guest');
   var t=$('cloudTxt'); if(t) t.textContent='☁ '+String((u&&u.email)||'').split('@')[0];
 }
-function chipOff(){ var c=$('cloudChip'); if(c) c.classList.remove('on'); }
+/* [3.40] 로그아웃 상태에서도 홈에 '로그인' 칩을 항상 띄운다(눌러서 로그인) */
+function chipGuest(){
+  var c=$('cloudChip'); if(!c) return;
+  if(CLOUD.offline){ c.classList.remove('on'); return; }
+  c.classList.add('on'); c.classList.add('guest');
+  var t=$('cloudTxt'); if(t) t.textContent='☁ 로그인';
+}
+function chipOff(){ var c=$('cloudChip'); if(c) c.classList.remove('on'); c.classList.remove('guest'); }
 
 /* --- 썸네일(전송량 절감) --- */
 function thumbOf(src,sz,q){
@@ -10664,10 +11070,10 @@ async function cloudPush(force){
     await CLOUD.db.collection('saves').doc(CLOUD.user.uid).set(p);
     try{ rankPush(); }catch(e){}
     CLOUD.sig=cloudSig(); CLOUD.lastAt=p.at;
-    chipSync('동기화 '+hhmm(p.at));
+    saveAtSet(p.at);
+    chipSync('');
   }catch(e){
-    chipSync('저장 실패');
-    loginStatus('저장 실패: '+fbErrMsg(e));
+    chipSync('');
   }
   CLOUD.busy=false;
 }
@@ -10685,10 +11091,11 @@ function hhmm(ts){
     return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
   }catch(e){ return ''; }
 }
+/* [3.40] 동기화 관련 문구는 표시하지 않는다(계정 이름만) */
 function chipSync(txt){
   var t=$('cloudTxt'); if(!t) return;
-  var em=CLOUD.user&&CLOUD.user.email ? String(CLOUD.user.email).split('@')[0] : '☁';
-  t.textContent='☁ '+em+(txt?(' · '+txt):'');
+  var em=CLOUD.user&&CLOUD.user.email ? String(CLOUD.user.email).split('@')[0] : '로그인';
+  t.textContent='☁ '+em;
 }
 
 /* --- 다운로드 --- */
@@ -10697,6 +11104,7 @@ function cloudReload(){
   try{ loadDEX(); }catch(e){}
   try{ loadCOLL(); }catch(e){}
   try{ wsLoad(); }catch(e){}
+  try{ boardLoad(); boardRefresh(); }catch(e){}
   try{ if(!loadWorld()){ rollShop(); } }catch(e){}
   try{ gearLoad(); }catch(e){}
   try{ apprLoad(); }catch(e){}
@@ -10728,31 +11136,26 @@ function cloudApply(p){
   CLOUD.holdPush=false;
   CLOUD.sig=cloudSig();
   CLOUD.lastAt=p.at||0;
-  chipSync('불러옴 '+hhmm(p.at||Date.now()));
-  toast('클라우드 세이브를 불러왔습니다');
+  if(p.at) saveAtSet(p.at);
+  chipSync('');
 }
+/* [3.40] 동기화는 화면/토스트 없이 조용히 처리한다
+   · 이 기기에 진행이 없으면 클라우드 복원
+   · 클라우드가 1분 이상 최신이면 클라우드 복원
+   · 그 외에는 이 기기 데이터를 올린다(자동 저장 유지) */
 function cloudPull(){
   if(!CLOUD.user || CLOUD.pulled) return;
-  CLOUD.pulled=true;
-  CLOUD.busy=true;
-  chipSync('확인 중');
+  CLOUD.pulled=true; CLOUD.busy=true;
   CLOUD.db.collection('saves').doc(CLOUD.user.uid).get().then(function(snap){
     CLOUD.busy=false;
-    if(snap.exists){
-      var d=snap.data()||{};
-      askDialog('클라우드 세이브',
-        '클라우드 기록('+hhmm((d.at||0))+' · '+((d.at?new Date(d.at).toLocaleDateString():'')||'')+')이 있습니다. 불러올까요?\n취소하면 이 기기 데이터로 시작하고 자동 저장이 꺼집니다.',
-        function(){ cloudApply(d); },
-        function(){ CLOUD.holdPush=true; chipSync('수동 동기화 대기'); toast('클라우드 데이터는 그대로 두었습니다 · 칩을 눌러 수동 동기화'); });
-    }else{
-      toast('새 계정입니다 · 이 기기 데이터를 올립니다');
-      cloudPush(true);
-    }
+    if(!snap.exists || !snap.data()){ cloudPush(true); return; }
+    var d=snap.data()||{};
+    if(!localHasData()){ cloudApply(d); return; }
+    if((d.at||0) > saveAtGet()+60000){ cloudApply(d); return; }
+    CLOUD.holdPush=false; CLOUD.lastAt=d.at||0; cloudPush(true);
   }).catch(function(e){
-    CLOUD.busy=false; CLOUD.holdPush=true;
-    chipSync('연결 실패');
-    loginStatus('불러오기 실패: '+fbErrMsg(e));
-    toast('클라우드 연결 실패 · '+fbErrMsg(e));
+    CLOUD.busy=false;
+    try{ console.warn('cloud pull', fbErrMsg(e)); }catch(x){}
   });
 }
 
@@ -10779,7 +11182,8 @@ function cloudSheet(){
     uiClick(); wsSheetClose();
     askDialog('로그아웃','이 기기의 로컬 데이터는 그대로 둡니다. 로그아웃할까요?',function(){
       try{ CLOUD.auth.signOut(); }catch(e){}
-      CLOUD.user=null; CLOUD.pulled=false; CLOUD.sig=''; chipOff(); loginShow('');
+      CLOUD.user=null; CLOUD.pulled=false; CLOUD.sig=''; loginSeenClear();
+      chipOff(); chipGuest(); loginShow('');
     });
   });
   var c=$('cdClose'); if(c) c.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
@@ -10818,9 +11222,13 @@ function cloudBind(){
     cloudBoot();
   });
   var b5=$('lgOff'); if(b5) b5.addEventListener('click',function(){
-    uiClick(); CLOUD.offline=true; loginHide(); chipOff(); toast('오프라인 모드 · 로컬에만 저장합니다');
+    uiClick(); CLOUD.offline=true; loginHide(); chipGuest(); chipPlace();
   });
-  var chip=$('cloudChip'); if(chip) chip.addEventListener('click',function(){ uiClick(); cloudSheet(); });
+  var chip=$('cloudChip'); if(chip) chip.addEventListener('click',function(){
+    uiClick();
+    if(CLOUD.user){ CLOUD.holdPush=false; cloudPush(true); cloudSheet(); }   /* [3.40] 눌러 들어가면 수동 저장 */
+    else { loginShow(''); }
+  });
   var pass=$('lgPass');
   if(pass) pass.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go('in'); } });
 }
@@ -10864,6 +11272,8 @@ async function rankPush(){
       cap: Math.round(state.cap||0),
       day: state.day||1,
       g: (typeof gradeOf==='function'?gradeOf():1),
+      trust: (typeof APPR!=='undefined'?Math.round(APPR.trust||0):0),
+      wl: (function(){ try{ return wsLv().n||1; }catch(e){ return 1; } })(),
       at: Date.now()
     }, {merge:true});
   }catch(e){}
@@ -10872,8 +11282,12 @@ function pfRowHtml(i,r,me){
   var cls='pf-row'+(me?' me':'');
   var rv=(typeof won==='function')?won(r.cap||0):String(r.cap||0);
   var nm=nickClean(r.nick)||'무명';
+  var meta='신뢰 '+(r.trust==null?'–':Math.round(r.trust))
+    +' · 감별 '+(r.g==null?'–':r.g)+'급'
+    +' · 공방 Lv'+(r.wl==null?'–':r.wl);
   return '<div class="'+cls+'"><span class="pfl"><span class="rno">'+i+'</span>'
-    +'<span class="nm">'+nm+(me?' (나)':'')+'</span></span>'
+    +'<span class="nmw"><span class="nm">'+nm+(me?' (나)':'')+'</span>'
+    +'<span class="mta">'+meta+'</span></span></span>'
     +'<span class="rv">'+rv+(r.day?('<small>D'+r.day+'</small>'):'')+'</span></div>';
 }
 async function rankLoad(boxId){
@@ -10899,13 +11313,15 @@ async function rankLoad(boxId){
       var v=d.data()||{};
       var me=(d.id===CLOUD.user.uid);
       if(me) mine=true;
-      rows.push({id:d.id,nick:v.nick,cap:v.cap||0,day:v.day||1,me:me});
+      rows.push({id:d.id,nick:v.nick,cap:v.cap||0,day:v.day||1,me:me,
+        trust:(v.trust!=null?Math.round(v.trust):null),g:(v.g!=null?v.g:null),wl:(v.wl!=null?v.wl:null)});
     });
     if(!mine){
       var meD=await CLOUD.db.collection('ranks').doc(CLOUD.user.uid).get();
       if(meD.exists){
         var mv=meD.data()||{};
-        rows.push({id:CLOUD.user.uid,nick:mv.nick,cap:mv.cap||0,day:mv.day||1,me:true});
+        rows.push({id:CLOUD.user.uid,nick:mv.nick,cap:mv.cap||0,day:mv.day||1,me:true,
+          trust:(mv.trust!=null?Math.round(mv.trust):null),g:(mv.g!=null?mv.g:null),wl:(mv.wl!=null?mv.wl:null)});
       }
     }
     if(!rows.length){ box.innerHTML='<div class="pf-empty">아직 기록이 없습니다 · 첫 기록을 남겨보세요</div>'; return; }
