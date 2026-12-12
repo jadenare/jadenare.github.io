@@ -978,6 +978,11 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
   /* 밴딩(HUD)은 스테이지보다 살짝 넓게 — 좁은 프레임에서도 줄바꿈 방지 */
   --barW:min(100vw, max(var(--stageW), 360px));
 }
+/* 3.36 : 화면이 아트보다 세로로 길면(폰) 아트를 '가득 채움(cover)'으로 전환
+   → 상·하단 빈 밴드 없이, 비율은 aspect-ratio로 강제해 왜곡 0 */
+@media (max-aspect-ratio: 523/1000){
+  :root{--stageW:max(100vw, calc(100dvh * 0.5222887))}
+}
 /* =====================================================
    MAIN SCENE (홈) — 확정 아트워크 + 고정 UI   (v1.3)
    ===================================================== */
@@ -998,7 +1003,7 @@ body.home-mode{padding-bottom:0;background:#040706}
 #v-home.sc.day .sc-bleed.d{opacity:1}
 #v-home.sc.day .sc-bleed.n{opacity:0}
 .sc-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:var(--stageW);height:var(--stageH);overflow:hidden;background:#040706;
+  width:var(--stageW);height:auto;aspect-ratio:785/1503;overflow:hidden;background:#040706;
   box-shadow:0 0 40px rgba(0,0,0,.7)}
 .sc-art{position:absolute;inset:0;z-index:1;background-repeat:no-repeat;
   background-position:50% 50%;background-size:100% 100%;
@@ -1012,7 +1017,7 @@ body.home-mode{padding-bottom:0;background:#040706}
 /* --- 상단 밴딩 : 자본 + 아이콘 + 도석의 길 --- */
 /* 3.31 : HUD 밴딩은 스테이지 상/하단에 고정 */
 .sc-top{position:absolute;left:50%;transform:translateX(-50%);right:auto;
-  width:var(--barW);top:calc((100dvh - var(--stageH)) / 2);z-index:6;
+  width:var(--barW);top:max(0px, calc((100dvh - var(--stageH)) / 2));z-index:6;
   display:flex;flex-direction:column;gap:5px;
   padding:calc(26px + env(safe-area-inset-top)) 12px 13px;
   background:linear-gradient(180deg,rgba(5,8,7,.9),rgba(5,8,7,.58) 64%,rgba(5,8,7,0));
@@ -1464,8 +1469,8 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
 
 #v-ws.on{height:calc(100dvh - var(--hdr) - var(--bb) - 6px);margin:0 -15px;padding:0;position:relative;overflow:hidden}
 /* 3.31 : 공방·알바 배경도 동일 스테이지(비율 고정) 안에서만 그린다 */
-.ws-stage{position:fixed;left:50%;top:calc((100dvh - var(--stageH)) / 2);
-  transform:translateX(-50%);width:var(--stageW);height:var(--stageH);
+.ws-stage{position:fixed;left:50%;top:max(0px, calc((100dvh - var(--stageH)) / 2));
+  transform:translateX(-50%);width:var(--stageW);height:auto;aspect-ratio:785/1503;
   overflow:hidden;z-index:9;background:#0a0703}
 .ws-stage.albstage{z-index:1}
 .ws-bg{position:absolute;inset:0;overflow:hidden;background:#0a0703}
@@ -1475,7 +1480,7 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
   background:linear-gradient(180deg,rgba(5,4,2,.94) 0%,rgba(5,4,2,.72) 9%,rgba(5,4,2,.28) 22%,rgba(5,4,2,.06) 40%,rgba(5,4,2,.08) 54%,rgba(5,4,2,.42) 66%,rgba(5,4,2,.82) 78%,rgba(5,4,2,.96) 100%)}
 /* 3.33 : UI 패널 레이어(섹션 기준) — 아트 스테이지와 분리해 헤더에 가리지 않게 */
 .ws-ui{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
-  width:var(--stageW);z-index:12;pointer-events:none}
+  width:min(100vw, var(--stageW));z-index:12;pointer-events:none}
 .ws-ui>*{pointer-events:auto}
 .ws-top{position:absolute;left:10px;right:10px;top:8px;z-index:12;display:flex;align-items:flex-start;gap:8px}
 .ws-lvbox{flex:1;min-width:0;border:1px solid rgba(214,176,108,.42);border-radius:9px;padding:5px 9px 6px;
@@ -1963,7 +1968,7 @@ body.sc-day #v-alb .alb-stage{border-color:#4a3720;box-shadow:inset 0 0 34px rgb
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 3.35</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 3.38</span>
   </div>
 
 
@@ -8607,12 +8612,15 @@ function displayCv(srcCv,L){
   return out;
 }
 function drawCutFx(L,cb){
-  /* 형틀 형상대로 잘라지는 모션 : 테두리를 따라 절단선이 돌고, 돌 파편이 튄다 (1.1초) */
-  var ctx=ID('Fx').getContext('2d'), t0=performance.now(), DUR=1080;
-  var cx=L.cx, cy=L.cy, edges=[], i, x, y;
+  /* [3.37] 형틀 형상대로 '실제로' 잘려나가는 모션 : 톱날이 형틀 테두리를 돌며 밖의 돌을 깎아내고 파편이 튄다 */
+  var ctx=ID('Fx').getContext('2d'), base=ID('Base'), bc=base?base.getContext('2d'):null;
+  var t0=performance.now(), DUR=3000;   /* [3.38] 절단 3초 */
+  var cx=L.cx, cy=L.cy, edges=[], outPix=[], i, x, y;
+  var stoneOk=!!(stone && stone.jade && stone.mask);
   for(i=0;i<N*N;i++){
+    x=i%N; y=(i/N)|0;
+    var an0=(Math.atan2(y-cy,x-cx)+Math.PI)/(Math.PI*2);
     if(L._m[i]>0){
-      x=i%N; y=(i/N)|0;
       var edge=false;
       for(var oy=-1;oy<=1&&!edge;oy++){
         for(var ox=-1;ox<=1;ox++){
@@ -8620,47 +8628,86 @@ function drawCutFx(L,cb){
           if(nid<0||nid>=N*N||!L._m[nid]){ edge=true; break; }
         }
       }
-      if(edge) edges.push([x,y,Math.atan2(y-cy,x-cx)]);
+      if(edge) edges.push([x,y,Math.atan2(y-cy,x-cx),an0]);
+    }else if(stoneOk && stone.mask[i]){
+      outPix.push([x,y,an0]);           /* 형틀 밖 = 잘려 나갈 부분 */
     }
   }
-  var rng=rngFrom((((L.cx*7919)|0)+((L.cy*104729)|0)+((L.hw*31)|0))+33), chips=[];
-  for(var b=0;b<44;b++){
-    var e=edges.length?edges[Math.floor(rng()*edges.length)]:[cx,cy,0];
-    chips.push({x:e[0],y:e[1],a:e[2],v:0.5+rng()*1.9,s:1+rng()*1.5,t:0.26+rng()*0.36});
+  outPix.sort(function(a,b){return a[2]-b[2];});
+  var work=null, wc=null;
+  if(stoneOk){ work=mkCv(N); wc=work.getContext('2d'); wc.drawImage(stone.jade,0,0); }
+  var q=0;
+  var rng=rngFrom((((L.cx*7919)|0)+((L.cy*104729)|0)+((L.hw*31)|0))+33);
+  var chips=[], dust=[];
+  for(var b=0;b<80;b++){
+    var e=edges.length?edges[Math.floor(rng()*edges.length)]:[cx,cy,0,0];
+    chips.push({x:e[0],y:e[1],a:e[2],v:0.5+rng()*2.2,s:1+(rng()<0.45?1:0)+(rng()<0.2?1:0),t:0.24+rng()*0.42,d:0.06+rng()*0.40});
+  }
+  for(var b2=0;b2<18;b2++){
+    var dp=outPix.length?outPix[Math.floor(rng()*outPix.length)]:[cx,cy,0];
+    dust.push({x:dp[0],y:dp[1],a:dp[2]*Math.PI*2-Math.PI,v:0.4+rng()*1.3,s:1+(rng()<0.35?1:0),t:0.24+rng()*0.34,d:0.10+rng()*0.45});
   }
   function frame(now){
-    var p=clamp((now-t0)/DUR,0,1), cutP=clamp(p/0.60,0,1);
+    var p=clamp((now-t0)/DUR,0,1), cutP=clamp(p/0.86,0,1);
+    /* 1) 형틀 밖의 돌을 각도 순으로 깎아낸다 → 형틀 형상 실루엣 */
+    var qPrev=q;
+    if(wc&&bc){
+      wc.save(); wc.globalCompositeOperation='destination-out'; wc.fillStyle='#000';
+      while(q<outPix.length && outPix[q][2]<=cutP){ wc.fillRect(outPix[q][0],outPix[q][1],1,1); q++; }
+      wc.restore();
+      bc.clearRect(0,0,N,N); bc.drawImage(work,0,0);
+    }
     ctx.clearRect(0,0,N,N);
-    /* 절단선 : 각도 순으로 훑는다 */
+    /* 2a) 방금 잘려나간 경계의 톱날 궤적 하이라이트 */
+    for(var fg=Math.max(qPrev,q-30);fg<q;fg++){
+      var fa=(1-(q-fg)/30);
+      ctx.fillStyle='rgba(255,248,214,'+(0.8*fa).toFixed(3)+')';
+      ctx.fillRect(outPix[fg][0],outPix[fg][1],1,1);
+      if(fa>0.6){ ctx.fillStyle='rgba(255,206,120,'+(0.55*fa).toFixed(3)+')'; ctx.fillRect(outPix[fg][0],outPix[fg][1]-1,1,1); }
+    }
+    /* 2) 톱날 진행 + 새로 깎인 단면(옅은 옥빛) */
     for(var e2=0;e2<edges.length;e2++){
-      var ed=edges[e2], an=(ed[2]+Math.PI)/(Math.PI*2);
+      var ed=edges[e2], an=ed[3];
       if(an<=cutP){
-        ctx.fillStyle='rgba(255,238,176,'+(0.6+0.4*Math.sin(p*11))+')';
+        ctx.fillStyle='rgba(232,255,222,'+(0.52+0.30*Math.sin(p*13+an*9)).toFixed(3)+')';
         ctx.fillRect(ed[0],ed[1],1,1);
-      }else if(an<cutP+0.035){
-        ctx.fillStyle='rgba(255,255,235,.95)';   /* 커터 날 끝 하이라이트 */
-        ctx.fillRect(ed[0],ed[1],1.4,1.4);
+        if((e2%7)===0){ ctx.fillStyle='rgba(255,241,190,.5)'; ctx.fillRect(ed[0],ed[1]-1,1,1); }
+      }else if(an<cutP+0.030){
+        ctx.fillStyle='rgba(255,255,240,.95)'; ctx.fillRect(ed[0],ed[1],1.4,1.4);
+        ctx.fillStyle='rgba(255,206,110,.8)';  ctx.fillRect(ed[0]-1,ed[1]+1,1,1);
       }
     }
-    /* 잘려 나간 면 하이라이트 */
-    if(p>0.48){
-      var g=clamp((p-0.48)/0.28,0,1);
-      ctx.globalAlpha=0.09*g; ctx.fillStyle='#ffeab4';
+    /* 3) 잘려 나간 면 하이라이트 */
+    if(p>0.46){
+      var g2=clamp((p-0.46)/0.28,0,1);
+      ctx.globalAlpha=0.10*g2; ctx.fillStyle='#ffeab4';
       for(var k=0;k<N*N;k++) if(L._m[k]>0) ctx.fillRect(k%N,(k/N)|0,1,1);
       ctx.globalAlpha=1;
     }
-    /* 돌 파편 */
-    if(p>0.16){
-      var tt=p-0.16;
-      for(var c=0;c<chips.length;c++){
-        var ch=chips[c], q=clamp(tt/ch.t,0,1);
-        var bx=ch.x+Math.cos(ch.a)*ch.v*q*15;
-        var by=ch.y+Math.sin(ch.a)*ch.v*q*15+q*q*10;
-        ctx.fillStyle='rgba(212,232,206,'+(0.9*(1-q))+')';
-        ctx.fillRect(bx,by,ch.s,ch.s);
-        ctx.fillStyle='rgba(250,214,140,'+(0.45*(1-q))+')';
-        ctx.fillRect(bx+1,by-1,1,1);
-      }
+    /* 4) 돌 파편 · 가루 (커팅과 동일 스타일) */
+    var tt=p;
+    for(var c0=0;c0<chips.length;c0++){
+      var ch=chips[c0]; var st2=tt-ch.d*0.6;
+      if(st2<=0) continue;
+      var q2=clamp(st2/ch.t,0,1);
+      if(q2>=1) continue;
+      var bx=ch.x+Math.cos(ch.a)*ch.v*q2*16;
+      var by=ch.y+Math.sin(ch.a)*ch.v*q2*16+q2*q2*11;
+      ctx.fillStyle='rgba(24,28,20,'+(0.5*(1-q2)).toFixed(3)+')';
+      ctx.fillRect(bx,by,ch.s,ch.s);
+      ctx.fillStyle='rgba(224,240,210,'+(0.98*(1-q2)).toFixed(3)+')';
+      ctx.fillRect(bx,by,Math.max(1,ch.s-1),Math.max(1,ch.s-1));
+      if(ch.s>=2){ ctx.fillStyle='rgba(252,248,226,'+(0.7*(1-q2)).toFixed(3)+')'; ctx.fillRect(bx,by,1,1); }
+    }
+    for(var c2=0;c2<dust.length;c2++){
+      var du=dust[c2]; var st3=tt-du.d*0.6;
+      if(st3<=0) continue;
+      var q3=clamp(st3/du.t,0,1);
+      if(q3>=1) continue;
+      var dx2=du.x+Math.cos(du.a)*du.v*q3*13;
+      var dy2=du.y+Math.sin(du.a)*du.v*q3*13+q3*q3*9;
+      ctx.fillStyle='rgba(206,202,184,'+(0.45*(1-q3)).toFixed(3)+')';
+      ctx.fillRect(dx2,dy2,du.s,du.s);
     }
     if(p<1) requestAnimationFrame(frame);
     else { ctx.clearRect(0,0,N,N); cb(); }
@@ -9173,44 +9220,122 @@ function drawFit(ctx,im){
   ctx.drawImage(im,(N-dw)/2,(N-dh)/2,dw,dh);
 }
 /* 표피 전개 모션 : 중앙에서 원형으로 퍼지는 광륜 + 표피 파편 (0.8초) */
-function peelFx(cb){
-  var ctx=ID('Fx').getContext('2d'), t0=performance.now(), DUR=820;
-  var cx=N/2, cy=N/2, R=N*0.47, rng=rngFrom(((stone&&stone.seed)||7)+6161);
-  var bits=[];
-  for(var i=0;i<52;i++){
-    var a=rng()*Math.PI*2, r=0.40+rng()*0.60;
-    bits.push({a:a,r:r,vx:(rng()-.5)*3.2,vy:(rng()-.5)*3.2,s:1+rng()*1.6,t:0.10+rng()*0.40});
+/* [3.37] 표피 전개 모션 : 개창 화면과 같은 방식 — 중앙에서부터 표피가 픽셀 단위로 벗겨지고 표피 파편·가루가 튄다 (1.08초) */
+function peelFx(tgtCv, cb){
+  var fxc=ID('Fx').getContext('2d'), base=ID('Base'), bc=base?base.getContext('2d'):null;
+  var t0=performance.now(), DUR=3000;   /* [3.38] 전개 3초 */
+  var src=(stone&&stone.jade)?stone.jade:null, mask=(stone&&stone.mask)?stone.mask:null;
+  var cx=N/2, cy=N/2;
+  if(mask){
+    var sx=0, sy=0, cn=0;
+    for(var m0=0;m0<N*N;m0++) if(mask[m0]){ sx+=m0%N; sy+=(m0/N)|0; cn++; }
+    if(cn){ cx=sx/cn; cy=sy/cn; }
+  }
+  /* 반경·지터 테이블 : 중앙에서 바깥으로 퍼지는 순서(픽셀 단위 얼룩) */
+  var radT=new Float32Array(N*N), maxD=1, y2, x2;
+  /* 반경 정규화는 '원석 안쪽' 최대 거리 기준 : 퍼짐이 실루엣 밖으로 새지 않게 */
+  for(y2=0;y2<N;y2++)for(x2=0;x2<N;x2++){
+    if(mask && mask[y2*N+x2]) continue;
+    var dd=Math.sqrt((x2-cx)*(x2-cx)+(y2-cy)*(y2-cy));
+    if(dd>maxD) maxD=dd;
+  }
+  for(y2=0;y2<N;y2++)for(x2=0;x2<N;x2++){
+    if(!(mask && mask[y2*N+x2])) continue;
+    var dd2=Math.sqrt((x2-cx)*(x2-cx)+(y2-cy)*(y2-cy));
+    if(dd2>maxD) maxD=dd2;
+  }
+  for(y2=0;y2<N;y2++)for(x2=0;x2<N;x2++){
+    var d1=Math.sqrt((x2-cx)*(x2-cx)+(y2-cy)*(y2-cy));
+    var jit=(hash2(x2,y2,((stone&&stone.seed)||7)+449)*2-1)*3.4;
+    radT[y2*N+x2]=clamp((d1+jit)/maxD,0,1);
+  }
+  var work=mkCv(N), wc=work.getContext('2d');
+  var baseD=null, tgtD=null, buf=null, idata=null;
+  try{
+    if(src){ wc.clearRect(0,0,N,N); wc.drawImage(src,0,0); baseD=wc.getImageData(0,0,N,N).data; }
+    if(tgtCv){ wc.clearRect(0,0,N,N); wc.drawImage(tgtCv,0,0); tgtD=wc.getImageData(0,0,N,N).data; }
+  }catch(e){ baseD=null; tgtD=null; }
+  var CHIP=['rgb(52,46,36)','rgb(78,66,50)','rgb(108,92,68)','rgb(140,120,90)','rgb(174,152,116)'];
+  var bits=[], last=t0;
+  function spawn(rad, n){
+    for(var i=0;i<n;i++){
+      var a=Math.random()*Math.PI*2, sp=26+Math.random()*64;
+      bits.push({x:cx+Math.cos(a)*rad, y:cy+Math.sin(a)*rad*0.96,
+        vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-30,
+        life:0.55+Math.random()*0.45, t:0,
+        s:(Math.random()<0.12?3:1+(Math.random()<0.5?1:0)),
+        c:CHIP[(Math.random()*CHIP.length)|0],
+        sh:'rgba(18,20,16,0.55)', hi:'rgba(240,238,224,0.75)', g:150});
+    }
+    for(var j=0;j<Math.round(n*1.1);j++){
+      var aa=Math.random()*Math.PI*2, ss=4+Math.random()*12;
+      bits.push({x:cx+(Math.random()-0.5)*rad*0.6, y:cy+(Math.random()-0.5)*rad*0.6,
+        vx:Math.cos(aa)*ss, vy:Math.sin(aa)*ss-6,
+        life:1.3+Math.random()*0.7, t:0, g:26,
+        s:(Math.random()<0.3?2:1), a:0.30,
+        c:'rgb(224,216,194)', sh:'rgba(24,26,20,0.18)', hi:'rgba(255,255,246,0.5)'});
+    }
+    if(bits.length>260) bits.splice(0,bits.length-260);
   }
   function frame(now){
-    var p=clamp((now-t0)/DUR,0,1), rad=R*Math.pow(p,.62);
-    ctx.clearRect(0,0,N,N);
-    /* 퍼져 나가는 링 */
-    var cnt=Math.max(10,Math.round(Math.PI*2*rad*1.45));
-    for(var k=0;k<cnt;k++){
-      var ang=k/cnt*Math.PI*2;
-      var x=cx+Math.cos(ang)*rad, y=cy+Math.sin(ang)*rad*0.93;
-      ctx.fillStyle='rgba(255,241,196,'+(0.9*(1-p*0.65))+')';
-      ctx.fillRect(x,y,1.2,1.2);
-      if(k%4===0){ ctx.fillStyle='rgba(226,196,132,'+(0.55*(1-p))+')'; ctx.fillRect(x-1,y-1,1,1); }
+    var p=clamp((now-t0)/DUR,0,1);
+    var dt=Math.min(0.05,(now-(last||now))/1000); last=now;
+    var thr=Math.pow(p,1.7);   /* [3.38] 전개 3초 동안 확산 */
+    /* 1) 중앙 → 바깥으로 표피가 벗겨진다(개창과 동일한 픽셀 리빌) */
+    if(baseD&&tgtD&&bc){
+      if(!buf){ buf=new Uint8ClampedArray(baseD.length); idata=wc.createImageData(N,N); }
+      var b=buf, k4;
+      for(var i2=0;i2<N*N;i2++){
+        k4=i2*4;
+        if(radT[i2]<=thr){ b[k4]=tgtD[k4]; b[k4+1]=tgtD[k4+1]; b[k4+2]=tgtD[k4+2]; b[k4+3]=tgtD[k4+3]; }
+        else { b[k4]=baseD[k4]; b[k4+1]=baseD[k4+1]; b[k4+2]=baseD[k4+2]; b[k4+3]=baseD[k4+3]; }
+      }
+      idata.data.set(b);
+      wc.putImageData(idata,0,0);
+      bc.clearRect(0,0,N,N); bc.drawImage(work,0,0);
+    }else{
+      /* 전개 스프라이트가 없을 때 : 중앙에서 퍼지는 광륜만 */
+      var rad2=maxD*Math.pow(p,0.62), cnt=Math.max(10,Math.round(6.283*rad2*1.4));
+      for(var k6=0;k6<cnt;k6++){
+        var ag=k6/cnt*6.283;
+        fxc.fillStyle='rgba(255,241,196,'+(0.9*(1-p*0.65)).toFixed(3)+')';
+        fxc.fillRect(cx+Math.cos(ag)*rad2,cy+Math.sin(ag)*rad2*0.93,1.3,1.3);
+      }
     }
-    /* 안쪽 잔광(표피가 걷혀 옥면이 드러나는 느낌) */
-    ctx.globalAlpha=0.12*(1-p);
-    ctx.fillStyle='#ffeec2';
-    ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.fill();
-    ctx.globalAlpha=1;
-    /* 표피 파편 */
-    for(var b=0;b<bits.length;b++){
-      var o=bits[b]; if(p<o.t) continue;
-      var q=(p-o.t)/(1-o.t);
-      var rr=R*o.r*(1+q*0.55);
-      var bx=cx+Math.cos(o.a)*rr+o.vx*q*9;
-      var by=cy+Math.sin(o.a)*rr*0.93+o.vy*q*9+q*q*7;
-      ctx.fillStyle='rgba(150,122,84,'+(0.85*(1-q))+')';
-      ctx.fillRect(bx,by,o.s+1,o.s*0.75);
-      if(b%3===0){ ctx.fillStyle='rgba(214,190,150,'+(0.5*(1-q))+')'; ctx.fillRect(bx,by-1,1,1); }
+    /* 2) 벗겨지는 경계 하이라이트 */
+    fxc.clearRect(0,0,N,N);
+    var band=0.014;
+    for(var y3=0;y3<N;y3++)for(var x3=0;x3<N;x3++){
+      var r3=radT[y3*N+x3];
+      if(r3>thr && r3<thr+band){
+        fxc.fillStyle='rgba(255,246,214,'+(0.62*(1-p*0.8)).toFixed(3)+')';
+        fxc.fillRect(x3,y3,1,1);
+      }
     }
+    /* 3) 표피 파편·가루 (개창과 동일 스타일 : 그림자 → 색 → 하이라이트) */
+    if(p>0.03&&p<0.99) spawn(thr*maxD,6);
+    var arr=bits, n2=0;
+    for(var i5=0;i5<arr.length;i5++){
+      var pt=arr[i5]; pt.t+=dt;
+      if(pt.t>=pt.life) continue;
+      pt.vy+=(pt.g||150)*dt; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.vx*=0.975;
+      var kk=1-pt.t/pt.life;
+      var px=Math.round(pt.x), py=Math.round(pt.y), sz=pt.s;
+      var al=Math.min(1,kk*1.6)*(pt.a||1);
+      fxc.globalAlpha=al;
+      fxc.fillStyle=pt.sh; fxc.fillRect(px,py,sz,sz);
+      fxc.fillStyle=pt.c;  fxc.fillRect(px,py,Math.max(1,sz-1),Math.max(1,sz-1));
+      if(sz>=3){ fxc.globalAlpha=al*0.85; fxc.fillStyle=pt.hi; fxc.fillRect(px,py,1,1); }
+      arr[n2++]=pt;
+    }
+    arr.length=n2; fxc.globalAlpha=1;
     if(p<1) requestAnimationFrame(frame);
-    else { ctx.clearRect(0,0,N,N); if(cb) cb(); }
+    else {
+      fxc.clearRect(0,0,N,N);
+      if(stone&&tgtCv) stone.jade=tgtCv;
+      if(bc&&stone&&stone.jade){ bc.clearRect(0,0,N,N); bc.drawImage(stone.jade,0,0); }
+      if(cb) cb();
+    }
   }
   requestAnimationFrame(frame);
 }
@@ -9236,23 +9361,38 @@ function peelStone(){
   }
   craftBusy=true;                       /* 모션 동안 입력 잠금 */
   var done=function(){ craftBusy=false; renderAll(); renderBadge(); toast2('표피 제거 완료 · 전개가 반영'); };
-  peelFx(function(){
-    if(r&&r.img){
-      var im=new Image();
-      im.onload=function(){
+  if(r&&r.img){
+    var im=new Image(), fired=false;
+    var go=function(ok){
+      if(fired) return; fired=true;
+      var cv=null;
+      if(ok){
         try{
-          var cv=mkCv(N); drawFit(cv.getContext('2d'), im);
-          /* [안전장치] 전개 이미지의 실루엣이 현재 원석과 다르면 교체하지 않는다(형상 변형 원천 차단) */
-          if(stone && beforePeelImg(cv)) stone.jade=cv; else brighten();
-        }catch(e){}
-        done();
-      };
-      im.onerror=function(){ brighten(); done(); };
-      im.src=r.img;
-    }else{
-      brighten(); done();
-    }
-  });
+          cv=mkCv(N);
+          var c2=cv.getContext('2d');
+          /* 원석 스프라이트와 같은 좌표계(5% 여백)로 배치 → 실루엣 유지 */
+          drawFit(c2,im);
+          /* [안전장치] 실루엣이 다르면 모션 없이 밝기만 올린다 */
+          if(!beforePeelImg(cv)) cv=null;
+        }catch(e){ cv=null; }
+      }
+      peelFx(cv, function(){ if(!cv) brighten(); done(); });
+    };
+    im.onload=function(){ go(true); };
+    im.onerror=function(){ go(false); };
+    im.src=r.img;
+    try{ if(im.decode) im.decode().then(function(){ go(true); },function(){}); }catch(e){}
+    /* 로드 이벤트가 늦거나 막히는 환경 대비 : 폴링 폴백 */
+    var t0=performance.now();
+    (function tick(){
+      if(fired) return;
+      if(im.complete && im.naturalWidth>0){ go(true); return; }
+      if(performance.now()-t0>1600){ go(false); return; }
+      requestAnimationFrame(tick);
+    })();
+  }else{
+    peelFx(null, function(){ brighten(); done(); });
+  }
 }
 /* ---------- 실행 ---------- */
 function runCraft(){
@@ -9260,6 +9400,8 @@ function runCraft(){
   var st=craftStatus();
   if(!st.ok){ toast2(st.reason); return; }
   craftBusy=true;
+  /* [3.37] 절단 모션 동안 선택 핸들을 감춘다 */
+  selIdx=-1; updateHandles();
   /* [3.26] 제작 무료 : 재단·연마비는 선불로 받지 않고 완성가(판매가)에 포함해 판매 시 회수 */
   pathStage=2; renderPath();
   var prods=[], rng=rngFrom(stone.seed+9001);
@@ -9282,7 +9424,7 @@ function runCraft(){
   var i=0;
   (function next(){
     if(i>=layouts.length){
-      craftBusy=false; pathStage=4; renderPath();
+      craftBusy=false; pathStage=4; renderStage(); renderPath();
       var f=onDone; onDone=null;
       if(f) f(prods);
       return;
