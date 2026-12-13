@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="도석의 길">
 <meta name="application-name" content="도석의 길">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap">
-<link rel="preload" as="image" href="assets/img/splash.jpg">
+<link rel="preload" as="image" href="assets/img/scene_day.jpg">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#0a0705}html,body{margin:0;padding:0;min-height:100%}
@@ -466,6 +466,35 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
     radial-gradient(130% 85% at 50% 42%,rgba(0,0,0,0) 34%,rgba(3,11,8,.72) 100%),
     radial-gradient(58% 35% at 50% 46%,rgba(2,8,6,.86) 0%,rgba(2,8,6,.52) 46%,rgba(2,8,6,.16) 72%,rgba(2,8,6,0) 100%)}
 #splash.off{opacity:0;pointer-events:none}
+
+/* ===== [v6.5] 첫 화면 HUD 선노출 차단은 head 의 #splPreHide 스타일로 처리 ===== */
+/* ===== [v6.2] 첫 화면 = 메인 아트 위 오버레이 · 터치 시 타이틀이 제 위치로 이동 ===== */
+#splash{background:transparent!important;display:block!important}
+#splash::before,#splash::after{content:none!important}
+#splash .sp-scrim{position:absolute;inset:0;pointer-events:none;opacity:1;transition:opacity .52s ease;
+  background:
+    linear-gradient(180deg,rgba(5,10,8,.80) 0%,rgba(5,10,8,.50) 20%,rgba(5,10,8,.32) 46%,
+      rgba(5,10,8,.52) 74%,rgba(4,8,6,.88) 100%),
+    radial-gradient(58% 28% at 50% 50%,rgba(2,7,5,.34) 0%,rgba(2,7,5,.10) 62%,rgba(2,7,5,0) 100%)}
+#splash .sp-center{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);
+  display:flex;flex-direction:column;align-items:center;padding:0 20px;text-align:center;pointer-events:none}
+#splash .sp-title-new{display:inline-flex;flex-direction:column;align-items:stretch;
+  transform-origin:center center;will-change:transform}
+#splash .spt-k{font-family:"Noto Serif KR",serif;font-weight:700;color:#ffe2a0;
+  font-size:clamp(32px,10.5vw,52px);letter-spacing:.1em;line-height:1.05;white-space:nowrap;
+  -webkit-text-stroke:.8px rgba(4,12,9,.6);paint-order:stroke fill;
+  text-shadow:0 3px 14px rgba(0,0,0,.86),0 0 30px rgba(226,197,131,.18)}
+#splash .spt-line{display:block;height:1.5px;margin:9px 0 4px;
+  background:linear-gradient(90deg,rgba(255,226,160,0),#ffe2a0 16%,#c79a4e 84%,rgba(255,226,160,0))}
+#splash .spt-e{display:block;align-self:center;text-align:center;font-family:"Noto Serif KR",serif;
+  font-size:clamp(10px,3vw,14px);letter-spacing:.26em;color:#d7b27a;font-weight:600}
+#splash .sp-msg{margin:26px 0 0;font-size:11.5px;line-height:1.95;color:rgba(240,235,214,.78);
+  letter-spacing:.02em;transition:opacity .22s ease;
+  -webkit-text-stroke:.4px rgba(3,10,7,.6);paint-order:stroke fill;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+#splash .sp-tap2{margin-top:26px;font-size:12.5px;color:#ffedbf;letter-spacing:.12em;
+  animation:spBlink 1.9s ease-in-out infinite;transition:opacity .22s ease;
+  text-shadow:0 1px 5px rgba(0,0,0,1),0 0 18px rgba(0,0,0,.8)}
+#splash .sp-tap2 span{display:block;margin-top:5px;font-size:9.5px;color:#d5dccd;letter-spacing:.24em}
 .sp-in{position:relative;z-index:2;text-align:center;padding:0 22px;margin-top:-4vh;
   animation:spIn .75s ease both}
 @keyframes spIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -1136,6 +1165,15 @@ body.home-mode{padding-bottom:0;background:#040706}
 #v-home .objlayer rect.hitpad{fill:#000;fill-opacity:0;pointer-events:none}
 #v-home .objlayer.sel rect.hitpad{pointer-events:all}
 
+/* ===== [v6.8] 개체 터치 힌트 : 반투명 역삼각형(상하 바운스) ===== */
+#v-home .objlayer .objtaps{pointer-events:none;transition:opacity .22s ease}
+#v-home .objlayer.sel .objtaps{opacity:0}
+#v-home .objlayer .objtap{animation:objTapBob 2.0s ease-in-out infinite}
+@keyframes objTapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+#v-home .objlayer .objtap polygon{fill:rgba(255,228,166,.52);
+  stroke:rgba(4,10,8,.52);stroke-width:1.2;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+
 /* 중앙 안내 문구(박스 없음·반투명·호흡 애니메이션) */
 #v-home .objhint{position:absolute;left:50%;top:80%;
   transform:translate(-50%,-50%);
@@ -1194,7 +1232,7 @@ body.home-mode{padding-bottom:0;background:#040706}
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .sb-note{min-width:0;font-size:clamp(8.5px,2.3vw,10.5px);color:rgba(214,198,166,.74);
   letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sb-ver{flex:none;text-align:center;font-size:clamp(9px,2.55vw,11.5px);letter-spacing:.16em;
+.sb-ver{flex:none;text-align:center;font-size:clamp(8px,2.1vw,9.5px);letter-spacing:.05em;
   color:rgba(226,208,170,.92);font-weight:600;white-space:nowrap}
 .sb-ver b{color:#ffe2a0;font-weight:800}
 
@@ -2089,19 +2127,24 @@ table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
 .rr-box h3{color:#f0c14b;margin-bottom:10px}
 .rr-box .wrow{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;color:#cbb98d}
 </style>
+<style id="splPreHide">
+/* [v6.5] 첫 화면 이전 메인 HUD 선노출 차단 — 터치(또는 안전 타이머) 시 이 스타일을 제거 */
+html .sc-top,html .sc-bottom,html #v-home .objhint{visibility:hidden!important}
+</style>
 </head>
 <body>
 <div id="asset_manifest" hidden aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"><img src="atlas/damakan/damakan_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/damakan/damakan_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/pagan/pagan_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/moxisha/moxisha_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/muna/muna_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/huika/huika_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/houjiang/houjiang_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/mowanji/mowanji_20.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_01.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_02.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_03.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_04.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_05.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_06.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_07.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_08.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_09.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_10.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_11.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_12.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_13.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_14.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_15.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_16.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_17.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_18.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_19.png" width="1" height="1" alt="" loading="lazy"><img src="atlas/nanqi/nanqi_20.png" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade01.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade02.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade03.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade04.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade05.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade06.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade07.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade08.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade09.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade10.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade11.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade12.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade13.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade14.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade15.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade16.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade17.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade18.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade19.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade20.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/jade21.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin01.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin02.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin03.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin04.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin05.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin06.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin07.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin08.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin09.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin10.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin11.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin12.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin13.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin14.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin15.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin16.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin17.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin18.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin19.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin20.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/skin21.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/slab01.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/slab02.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/slab03.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/slab04.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/tex/slab05.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/img/splash.jpg" width="1" height="1" alt="" loading="lazy"><img src="assets/img/logo.webp" width="1" height="1" alt="" loading="lazy"><img src="assets/img/scene_night.jpg" width="1" height="1" alt="" loading="lazy"><img src="assets/img/scene_day.jpg" width="1" height="1" alt="" loading="lazy"><audio src="assets/bgm.mp3" preload="metadata"></audio></div>
 
 <div id="splash">
-  <div class="sp-in">
-    <div class="sp-demo">데모버전 DEMO</div>
-    <img class="sp-logo" src="assets/img/logo.webp" alt="옥조각 창작소">
-    <div class="sp-title">도석의 길</div>
-    <div class="sp-sub">賭石 · 비취 원석 개창</div>
-    <div class="sp-rule"></div>
-    <p class="sp-note">본 시뮬레이션은 교육용으로 개발되었으며<br>실제와는 차이가 다소 있습니다.</p>
-    <div class="sp-tap">화면을 터치하여 시작 <span>點擊開始</span></div>
+  <div class="sp-scrim" id="spScrim"></div>
+  <div class="sp-center">
+    <div class="sp-title-new" id="spTitle">
+      <span class="spt-k">도석의 길</span>
+      <span class="spt-line"></span>
+      <span class="spt-e">JADE ROAD</span>
+    </div>
+    <p class="sp-msg" id="spMsg">본 시뮬레이션은 교육용으로 개발되었으며<br>실제와는 차이가 다소 있습니다.</p>
+    <div class="sp-tap2" id="spTap">화면을 터치하여 시작 <span>點擊開始</span></div>
   </div>
 </div>
 
@@ -2182,7 +2225,7 @@ table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · minigame beta ver 6.1</span>
+    <span class="sb-ver">JADENARE · minigame beta ver 6.8</span>
   </div>
 
 
@@ -2212,13 +2255,13 @@ table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
         <circle id="objHole" cx="0" cy="0" r="0" fill="#000" filter="url(#objSoft)"/>
       </mask>
       <rect class="objdim" x="0" y="0" width="785" height="1503" mask="url(#objMask)"/>
-      <circle class="hot" data-view="shop" data-key="shop" data-en="RAW STONE MARKET" data-ko="원석 시장" data-d="창밖 노점 · 원석과 블라인드 원석을 매입합니다" aria-label="원석 시장" cx="431.2" cy="688.3" r="87.1" />
-      <circle class="hot" data-view="gear" data-key="gear" data-en="TOOL SHOP" data-ko="도구 상점" data-d="사포·라이트·연마 도구를 구입합니다" aria-label="도구 상점" cx="110.9" cy="699.6" r="114.7" />
-      <circle class="hot" data-view="hist" data-key="hist" data-en="HISTORY" data-ko="히스토리" data-d="감정·거래·판매 기록을 열람합니다" aria-label="히스토리" cx="462" cy="898.5" r="133.4" />
-      <circle class="hot" data-view="coll" data-key="coll" data-en="COLLECTION" data-ko="소장품" data-d="진열장에 보관한 원석과 작품을 관리합니다" aria-label="소장품" cx="224.5" cy="996.5" r="180.4" />
-      <circle class="hot" data-act="rank" data-key="rank" data-en="RANKING" data-ko="랭킹" data-d="감별사 등급과 순위를 확인합니다" aria-label="랭킹" cx="638" cy="437" r="149.1" />
-      <circle class="hot" data-view="nb" data-key="nb" data-en="FIELD NOTEBOOK" data-ko="감별 수첩" data-d="표피·산지·단서 도감을 펼쳐 봅니다" aria-label="감별 수첩" cx="633" cy="649.5" r="52" />
-      <circle class="hot" data-view="ws" data-key="ws" data-en="WORKSHOP" data-ko="공방" data-d="가공·의뢰·알바 작업을 진행합니다" aria-label="공방" cx="567.2" cy="1252.5" r="257.4" />
+      <circle class="hot" data-view="shop" data-key="shop" data-en="RAW STONE MARKET" data-ko="원석 시장" data-d="창밖 노점 · 원석과 블라인드 원석을 매입합니다" aria-label="원석 시장" cx="431.2" cy="688.3" r="87.1" data-tapk="1.235" />
+      <circle class="hot" data-view="gear" data-key="gear" data-en="TOOL SHOP" data-ko="도구 상점" data-d="사포·라이트·연마 도구를 구입합니다" aria-label="도구 상점" cx="110.9" cy="699.6" r="114.7" data-tapk="1.36" />
+      <circle class="hot" data-view="hist" data-key="hist" data-en="HISTORY" data-ko="히스토리" data-d="감정·거래·판매 기록을 열람합니다" aria-label="히스토리" cx="462" cy="898.5" r="133.4" data-tapk="0.68" />
+      <circle class="hot" data-view="coll" data-key="coll" data-en="COLLECTION" data-ko="소장품" data-d="진열장에 보관한 원석과 작품을 관리합니다" aria-label="소장품" cx="224.5" cy="996.5" r="180.4" data-tapk="0.73" />
+      <circle class="hot" data-act="rank" data-key="rank" data-en="RANKING" data-ko="랭킹" data-d="감별사 등급과 순위를 확인합니다" aria-label="랭킹" cx="638" cy="437" r="149.1" data-tapk="1.06" />
+      <circle class="hot" data-view="nb" data-key="nb" data-en="FIELD NOTEBOOK" data-ko="감별 수첩" data-d="표피·산지·단서 도감을 펼쳐 봅니다" aria-label="감별 수첩" cx="633" cy="649.5" r="52" data-tapk="1.49" />
+      <circle class="hot" data-view="ws" data-key="ws" data-en="WORKSHOP" data-ko="공방" data-d="가공·의뢰·알바 작업을 진행합니다" aria-label="공방" cx="567.2" cy="1252.5" r="257.4" data-tapk="0.78" data-tapx="68" />
       <rect class="hitpad" id="objHit" x="0" y="0" width="785" height="1503"/>
     </svg>
     <div class="objhint" id="objHint">화면의 요소를 터치하세요</div>
@@ -8110,7 +8153,7 @@ $('btnBgm').addEventListener('click',function(e){
   toast(bgmOn?'배경음악 켜짐':'배경음악 꺼짐');
 });
 $('btnStart').addEventListener('click',function(){
-  uiClick(); goFullscreen();
+  uiClick();
   startBgm();
   setTimeout(function(){ syncHdr(); fitStage(); },280);
   busyShow('[이동중]', 2000, function(){ openMarket(true); });
@@ -12281,41 +12324,61 @@ apprLoad();
 syncRankBar();
 
 
-/* 로딩 화면 : 2.1초 뒤 자동 사라짐, 탭하면 즉시 */
+/* [v6.2] 첫 화면 : 중앙 타이틀 → 메인 위치로 이동, 자산·아이콘은 페이드 인 */
+function splPreShow(){ var st=document.getElementById('splPreHide'); if(st&&st.parentNode) st.parentNode.removeChild(st); }
 (function(){
-  var sp=$('splash');
-  if(!sp) return;
+  var sp=$('splash'); if(!sp){ splPreShow(); return; }
+  var title=$('spTitle'), scrim=$('spScrim');
+  var hudSel=['.sc-top .sc-title','.sc-top .st-row','#v-home .objhint','.sc-bottom'];
+  var hud=hudSel.map(function(s){ return document.querySelector(s); }).filter(Boolean);
+  var shown=function(){ hud.forEach(function(e,i){ e.style.opacity='1';
+    if(i<2) e.style.transform='none';
+    if(e.id==='objHint') e.style.animation=''; }); };
+  /* 첫 화면 뒤쪽 메인 HUD 는 숨긴 상태로 시작 */
+  hud.forEach(function(e,i){
+    e.style.transition='opacity .44s ease, transform .44s ease';
+    e.style.opacity='0';
+    if(i<2) e.style.transform='translateY(9px)';
+    if(e.id==='objHint'){ e.style.animation='none'; }
+  });
   function bye(){
-    if(sp && sp.getAttribute('data-bye')) return;
-    if(sp){ sp.setAttribute('data-bye','1'); sp.style.pointerEvents='none'; }
+    if(sp.getAttribute('data-bye')) return;
+    sp.setAttribute('data-bye','1'); sp.style.pointerEvents='none';
+    splPreShow();
     splashGuard=true; setTimeout(function(){ splashGuard=false; },700);
-    bgmUnmute(); impactSound(); goFullscreen(); if(!sp||!sp.parentNode) return; sp.classList.add('off'); setTimeout(function(){ if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); },460); try{ cloudBoot(); }catch(e){} }
+    bgmUnmute(); impactSound(); /* [v6.3] 자동 전체화면 없음 — 상단 아이콘으로만 전환 */
+    [ $('spMsg'), $('spTap') ].forEach(function(n){ if(n) n.style.opacity='0'; });
+    try{
+      var cell=document.querySelector('.sc-top .sc-title .sct-box');
+      if(cell && title){
+        var a=title.getBoundingClientRect(), b=cell.getBoundingClientRect();
+        var kx=b.width/a.width, ky=b.height/a.height;
+        var dx=(b.left+b.width/2)-(a.left+a.width/2);
+        var dy=(b.top+b.height/2)-(a.top+a.height/2);
+        title.style.transition='transform .66s cubic-bezier(.42,0,.2,1)';
+        title.style.transform='translate('+Math.round(dx)+'px,'+Math.round(dy)+'px)'
+          +' scale('+kx.toFixed(3)+','+ky.toFixed(3)+')';
+      }
+    }catch(e){}
+    if(scrim) scrim.style.opacity='0';
+    setTimeout(shown, 440);
+    setTimeout(function(){
+      sp.style.opacity='0';
+      setTimeout(function(){ if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); },460);
+    }, 650);
+    setTimeout(function(){ try{ cloudBoot(); }catch(e){} }, 320);
+  }
   sp.addEventListener('click', bye);
   sp.addEventListener('touchstart', bye, {passive:true});
   ['pointerdown','touchstart','click'].forEach(function(ev){
     sp.addEventListener(ev, function(){ bgmUnmute(); }, {passive:true});
   });
 })();
-/* 진입 직후 첫 터치/클릭에서 전체화면 재시도 (일부 웹뷰는 touchstart 요청을 막는다) */
-(function(){
-  var t0=Date.now();
-  function off(){
-    ['click','pointerdown','touchend'].forEach(function(ev){ document.removeEventListener(ev,kick,true); });
-  }
-  function kick(){
-    if(document.fullscreenElement||document.webkitFullscreenElement){ off(); return; }
-    if(Date.now()-t0>8000){ off(); return; }
-    goFullscreen();
-  }
-  ['click','pointerdown','touchend'].forEach(function(ev){ document.addEventListener(ev,kick,true); });
-})();
+/* [v6.3] 진입 자동 전체화면 삭제 : 기본 배율로 시작, 상단 아이콘으로만 전환 */
 (function(){
   try{
-    var bi=getComputedStyle(document.getElementById('splash')).backgroundImage;
-    if(bi && bi!=='none'){
-      document.documentElement.style.setProperty('--homebg', bi);
-      document.body.classList.add('home-mode');
-    }
+    document.documentElement.style.setProperty('--homebg','url("assets/img/scene_day.jpg")');
+    document.body.classList.add('home-mode');
   }catch(e){}
 })();
 var splashGuard=false;
@@ -13945,6 +14008,31 @@ $('crSell').addEventListener('click',function(){
       clear();
     });
     window.objClear=clear;
+  })();
+
+  /* [v6.8] 개체 힌트 : 반투명 역삼각형 마커 (상하 바운스) */
+  (function objTaps(){
+    var svg=document.getElementById('objLayer'); if(!svg) return;
+    var NS='http://www.w3.org/2000/svg';
+    var hots=Array.prototype.slice.call(svg.querySelectorAll('circle.hot'));
+    var layer=document.createElementNS(NS,'g');
+    layer.setAttribute('class','objtaps');
+    hots.forEach(function(c,i){
+      var cx=parseFloat(c.getAttribute('cx'))||0, cy=parseFloat(c.getAttribute('cy'))||0,
+          r=parseFloat(c.getAttribute('r'))||0;
+      var k=parseFloat(c.getAttribute('data-tapk')); if(!k) k=.90;
+      var dx=parseFloat(c.getAttribute('data-tapx'))||0;
+      var y=Math.round(cy - r*k);
+      var outer=document.createElementNS(NS,'g');
+      outer.setAttribute('transform','translate('+Math.round(cx+dx)+','+y+')');
+      var bob=document.createElementNS(NS,'g');
+      bob.setAttribute('class','objtap');
+      bob.style.animationDelay=(i*.22).toFixed(2)+'s';
+      var tri=document.createElementNS(NS,'polygon');
+      tri.setAttribute('points','-15,0 15,0 0,17');
+      bob.appendChild(tri); outer.appendChild(bob); layer.appendChild(outer);
+    });
+    svg.appendChild(layer);
   })();
 
   /* --- 상단 아이콘 --- */
