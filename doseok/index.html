@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261218-1621-c1e6810
+  BUILD: 20261218-1803-1aadb0c
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -2540,7 +2540,7 @@ html .sc-top,html .sc-bottom,html #v-home .objhint{visibility:hidden!important}
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE. All rights reserved.</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">BUILD 20261218-1621-c1e6810</span>
+      <span class="sh-bid">BUILD 20261218-1803-1aadb0c</span>
     </div>
   </div>
 </div>
@@ -4225,14 +4225,19 @@ var GEAR_ITEMS=[
 function gearLoad(){
   try{
     var d=JSON.parse(localStorage.getItem(GEARKEY)||'{}')||{};
-    if(typeof d.lamp==='number' && d.v!==2) d.lamp=Math.max(0,d.lamp-1);  /* 구 세이브: 1=기본 지급분 */
-    if(d.v!==3){ if(typeof d.batt==='number') d.batt=Math.round(d.batt*10); d.v=3; } /* 구 '회' 단위 → 초(1회=10초) */
+    var _v=(typeof d.v==='number')?d.v:0;
+    /* 구 세이브(v1)에서만 lamp 보정 : v1은 1=기본 지급분.
+       v2 이상 세이브는 0-based 이므로 절대 감산하지 않는다(재접속마다 레벨이 깎이던 원인). */
+    if(typeof d.lamp==='number' && _v<2) d.lamp=Math.max(0,d.lamp-1);
+    if(_v<3){ if(typeof d.batt==='number') d.batt=Math.round(d.batt*10); d.v=3; } /* 구 '회' 단위 → 초(1회=10초) */
     ['lamp','batt','saw','blade','bladeDur'].forEach(function(k){
       if(typeof d[k]==='number' && isFinite(d[k])) GEAR[k]=Math.max(0,Math.round(d[k]));
     });
+    /* 마이그레이션 결과를 즉시 확정 저장 — 다음 접속에서 재변환되지 않도록 */
+    if(_v<3) gearSave();
   }catch(e){}
 }
-function gearSave(){ try{ localStorage.setItem(GEARKEY, JSON.stringify(GEAR)); }catch(e){} }
+function gearSave(){ try{ localStorage.setItem(GEARKEY, JSON.stringify(GEAR)); }catch(e){} touchSave(); }
 function gearPriceOf(it){ return Math.max(0, Math.round(it.price||0)); }
 function gearLampRangeLv(lv){ lv=Math.max(0,Math.min(3,lv||0)); return lv>0?LAMP_RANGE[lv]:LAMP_BASE; }
 function gearLampNameLv(lv){ lv=Math.max(0,Math.min(3,lv||0)); return lv>0?('전문가용 라이트 Lv'+lv):'기본 라이트'; }
@@ -4267,6 +4272,8 @@ function gearBuy(id){
   else if(it.kind==='saw') GEAR.saw=it.lv;
   else if(it.kind==='blade'){ if((GEAR.bladeDur||0)<=0) GEAR.bladeDur=BLADE_MAX; else GEAR.blade+=1; }
   gearSave(); coinSound(); renderGear(); syncCutGear(); toast(it.name+' 구입 · -'+won(price));
+  /* 구매 직후 클라우드에 즉시 반영 — 자동 저장 주기 전에 재접속해도 레벨이 되돌아가지 않도록 */
+  try{ if(window.cloudPush) cloudPush(true); }catch(eCP){}
   if(SM.st && $('stoneModal').classList.contains('on')) smRefresh();
 }
 function gearInvRows(){
@@ -4556,6 +4563,7 @@ function loadCap(){
 }
 function saveCap(){
   try{ localStorage.setItem(CAPKEY, String(Math.round(state.cap))); }catch(e){}
+  touchSave();
 }
 /* ===== 월드(날짜·시장) 영속화 ===== */
 var WORLDKEY='doseok_world_v1';
@@ -4574,6 +4582,7 @@ function saveWorld(){
       blind:(state.blindPool||[]).map(pk)
     }));
   }catch(e){}
+  touchSave();
 }
 function loadWorld(){
   try{
@@ -10435,6 +10444,7 @@ function saveDEX(){
     });
     localStorage.setItem(DEXKEY, JSON.stringify(arr));
   }catch(e){}
+  touchSave();
 }
 function loadDEX(){
   DEX=[];
@@ -10456,6 +10466,7 @@ function saveCOLL(){
     });
     localStorage.setItem(COLLKEY, JSON.stringify(arr));
   }catch(e){}
+  touchSave();
 }
 function loadCOLL(){
   COLL=[];
@@ -10805,6 +10816,7 @@ function wsLoad(){
 }
 function wsSave(){
   try{ localStorage.setItem(WSKEY, JSON.stringify({xp:WS.xp,slots:WS.slots,craftN:WS.craftN||0})); }catch(e){}
+  touchSave();
 }
 function wsLvIdx(){
   var i=0;
@@ -17061,6 +17073,7 @@ function boardLoad(){
 }
 function boardSave(){
   try{ localStorage.setItem(BOARDKEY,JSON.stringify(BOARD)); }catch(e){}
+  touchSave();
 }
 function makeOrder(day){
   var type=TKEY_LIST[Math.floor(Math.random()*TKEY_LIST.length)];
@@ -18154,7 +18167,7 @@ function apprLoad(){
   if(typeof APPR.trust!=='number') APPR.trust=50;
   if(typeof APPR.xp!=='number') APPR.xp=0;
 }
-function apprSave(){ try{ localStorage.setItem(APPRKEY,JSON.stringify(APPR)); }catch(e){} }
+function apprSave(){ try{ localStorage.setItem(APPRKEY,JSON.stringify(APPR)); }catch(e){} touchSave(); }
 function clampNum(v,a,b){ return Math.max(a,Math.min(b,v)); }
 
 var GRADE_XP=[0,10,25,45,70,100,135,175,220,270];
@@ -18522,7 +18535,7 @@ var DEFAULT_CFG = {
   measurementId: "G-H7M31KGTCX"
 };
 var FBKEY='doseok_fb_cfg_v1';
-var CLOUD={app:null,auth:null,db:null,user:null,busy:false,sig:'',booted:false,offline:false,pulled:false,holdPush:false,lastAt:0,timer:null};
+var CLOUD={app:null,auth:null,db:null,user:null,busy:false,sig:'',booted:false,offline:false,pulled:false,holdPush:false,lastAt:0,timer:null,applying:false};
 /* [3.40] 이 기기에서 한 번 이상 로그인했는지 · 마지막 저장 시각 */
 var LOGFLAG='doseok_login_v1';
 var SAVAT='doseok_save_at_v1';
@@ -18530,8 +18543,19 @@ function loginSeen(){ try{ return localStorage.getItem(LOGFLAG)==='1'; }catch(e)
 function loginSeenSet(){ try{ localStorage.setItem(LOGFLAG,'1'); }catch(e){} }
 function loginSeenClear(){ try{ localStorage.removeItem(LOGFLAG); }catch(e){} }
 function saveAtGet(){ try{ return Number(localStorage.getItem(SAVAT)||0)||0; }catch(e){ return 0; } }
+/* 로컬 세이브가 갱신된 시각 → 동기화에서 '마지막 상황' 판정 기준 */
+function touchSave(){ try{ if(CLOUD.applying) return; saveAtSet(Date.now()); }catch(e){} }
 function saveAtSet(t){ try{ localStorage.setItem(SAVAT,String(t||Date.now())); }catch(e){} }
-function localHasData(){ try{ return (state.cap||0)>0 && (typeof COLL!=='undefined') && COLL.length>0; }catch(e){ return false; } }
+function localHasData(){
+  try{
+    if((state.cap||0)>0) return true;
+    if(typeof COLL!=='undefined' && COLL && COLL.length) return true;
+    if(typeof DEX!=='undefined' && DEX && DEX.length) return true;
+    if(typeof WS!=='undefined' && WS && (WS.xp||0)>0) return true;
+    if(typeof GEAR!=='undefined' && GEAR && ((GEAR.lamp||0)>0 || (GEAR.saw||0)>0)) return true;
+    return false;
+  }catch(e){ return false; }
+}
 
 function fbCfgLoad(){
   try{ var d=JSON.parse(localStorage.getItem(FBKEY)||'null'); return (d&&d.apiKey&&d.projectId)?d:null; }catch(e){ return null; }
@@ -18603,7 +18627,7 @@ function cloudBoot(){
   if(!cfg){ loginShow('Firebase 설정을 먼저 붙여넣어 주세요'); loginCfgOpen(true); return; }
   var seen=loginSeen();                       /* [3.40] 로그인 이력이 있으면 조용히 부팅 */
   if(!seen) loginShow('연결 중...');
-  if(!saveAtGet()) saveAtSet(Date.now());
+  /* saveAt 은 실제 로컬 저장이 일어날 때만 기록한다(신규 기기는 0 → 클라우드 복원) */
   fbLoadSdk(function(err){
     if(err){ if(!seen) loginShow(err); chipGuest(); chipPlace(); return; }
     try{
@@ -18783,6 +18807,7 @@ function cloudReload(){
 }
 function cloudApply(p){
   var k=(p&&p.keys)||{};
+  CLOUD.applying=true;
   try{
     if(typeof k.cap==='string') localStorage.setItem(CAPKEY,k.cap);
     if(typeof k.world==='string') localStorage.setItem(WORLDKEY,k.world);
@@ -18798,6 +18823,7 @@ function cloudApply(p){
   CLOUD.sig=cloudSig();
   CLOUD.lastAt=p.at||0;
   if(p.at) saveAtSet(p.at);
+  CLOUD.applying=false;
   chipSync('');
 }
 /* [3.40] 동기화는 화면/토스트 없이 조용히 처리한다
@@ -18811,9 +18837,12 @@ function cloudPull(){
     CLOUD.busy=false;
     if(!snap.exists || !snap.data()){ cloudPush(true); return; }
     var d=snap.data()||{};
-    if(!localHasData()){ cloudApply(d); return; }
-    if((d.at||0) > saveAtGet()+60000){ cloudApply(d); return; }
-    CLOUD.holdPush=false; CLOUD.lastAt=d.at||0; cloudPush(true);
+    var la=saveAtGet()||0, ra=(d.at||0);
+    /* 이 기기에 진행이 없으면 클라우드 복원 */
+    if(!localHasData() && ra>0){ cloudApply(d); return; }
+    /* 클라우드가 더 최신일 때만 복원, 그 외에는 이 기기(마지막 상황)를 유지·업로드 */
+    if(!la || ra>la+2000){ cloudApply(d); return; }
+    CLOUD.holdPush=false; CLOUD.lastAt=ra; cloudPush(true);
   }).catch(function(e){
     CLOUD.busy=false;
     try{ console.warn('cloud pull', fbErrMsg(e)); }catch(x){}
@@ -19099,7 +19128,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261218-1621-c1e6810';
+var DOSE_BUILD='20261218-1803-1aadb0c';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
