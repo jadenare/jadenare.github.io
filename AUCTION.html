@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>더치옥션</title>
+<style>
+  :root{
+    --bg:#0e1117; --bg2:#171c26; --card:#1e2430; --line:#2c3444;
+    --gold:#c9a45c; --gold2:#e8c98a; --txt:#eceff5; --muted:#98a1b3;
+    --green:#35b779; --red:#e05c5c; --amber:#e8a33d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:'Pretendard','Noto Sans KR',-apple-system,system-ui,sans-serif;min-height:100vh}
+  #app{max-width:720px;margin:0 auto;padding:10px 12px 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+  h1{font-size:20px;font-weight:800;letter-spacing:.5px}
+  h2{font-size:15px;font-weight:700;margin-bottom:8px}
+  .muted{color:var(--muted);font-size:13px}
+  .tiny{font-size:11px;color:var(--muted)}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:12px;font-weight:700;transition:.15s}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .btn{background:var(--gold);color:#1a1408;padding:12px 16px;font-size:15px}
+  .btn-ghost{background:var(--bg2);color:var(--txt);border:1px solid var(--line);padding:10px 14px;font-size:14px}
+  .btn-green{background:var(--green);color:#06281a}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  input{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:14px;width:100%}
+  input:focus{outline:none;border-color:var(--gold)}
+  label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 10px}
+  .badge{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+  .badge.master{color:var(--gold2);border-color:var(--gold)}
+  .err{color:#ff9090;font-size:12.5px;line-height:1.5}
+  .mode-tabs{display:flex;gap:8px;margin:14px 0 4px}
+  .mode-tabs button{flex:1;padding:10px;font-size:13px;background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
+  .mode-tabs button.on{background:#241f12;color:var(--gold2);border-color:var(--gold)}
+  .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .role-card{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;cursor:pointer;transition:.15s}
+  .role-card.sel{border-color:var(--gold);background:#241f12}
+  .role-card .ico{font-size:28px;margin-bottom:6px}
+  .role-card .t{font-weight:800;font-size:15px}
+  .role-card .d{color:var(--muted);font-size:11.5px;margin-top:5px}
+  .menu-card{display:flex;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.15s;margin-bottom:12px}
+  .menu-card.active{cursor:pointer}
+  .menu-card.active:hover{border-color:var(--gold)}
+  .menu-card.disabled{opacity:.55;cursor:not-allowed}
+  .menu-card .ico{width:54px;height:54px;border-radius:14px;background:#2a2313;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+  .menu-card .t{font-weight:800;font-size:16px}
+  .menu-card .d{color:var(--muted);font-size:13px;margin-top:4px}
+  .under-construction{display:inline-block;margin-left:8px;font-size:11px;padding:3px 10px;border-radius:999px;background:#2a1d1d;color:var(--red);border:1px dashed var(--red)}
+  .game{display:flex;flex-direction:column;gap:10px}
+  .top-row{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+  .photo-box{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;cursor:pointer;position:relative}
+  .photo-box img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-box .zoom-hint{position:absolute;right:8px;bottom:8px;font-size:11px;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:8px;color:#ddd}
+  .photo-box .edit-hint{position:absolute;left:8px;bottom:8px;font-size:11px;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:8px;color:var(--gold2)}
+  .price-stack{display:flex;flex-direction:column;gap:6px}
+  .price-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+  .price-box .lb{font-size:11px;color:var(--muted);margin-bottom:4px}
+  .price-box .pv{font-size:15px;font-weight:800;cursor:pointer}
+  .price-box.now{border-color:var(--gold)}
+  .price-box.now .pv{color:var(--gold2)}
+  .price-box input{padding:6px;font-size:14px;font-weight:800;text-align:center}
+  .price-side{display:flex;gap:8px;align-items:center}
+  .price-side .price-box{flex:1}
+  .apply-sm{padding:10px 12px;font-size:13px;white-space:nowrap}
+  .master-chat{display:flex;align-items:center;gap:8px;max-width:58%;min-width:0}
+  .master-chat .crown{font-size:18px;flex:none}
+  .m-bubble{background:#2a2313;border:1px solid var(--gold);padding:5px 10px;border-radius:10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px;color:var(--txt)}
+  .playbox{position:relative;width:100%;height:250px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none}
+  .marble{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;user-select:none;-webkit-user-select:none}
+  .marble.own{cursor:grab;z-index:5}
+  .marble.own:active{cursor:grabbing}
+  .marble.dragging{z-index:20}
+  .avatar{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.14)}
+  .marker{position:absolute;top:-15px;color:var(--gold2);font-size:15px;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .speech{position:absolute;bottom:100%;margin-bottom:6px;background:#fff;color:#15181f;padding:5px 10px;border-radius:10px;font-size:12px;white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis;z-index:15}
+  .speech:after{content:'';position:absolute;top:100%;left:50%;border:5px solid transparent;border-top-color:#fff;transform:translateX(-50%)}
+  .composer{display:flex;gap:8px;flex:1;min-width:0}
+  .composer input{flex:1;min-width:0;padding:10px 12px}
+  .composer .btn-ghost{white-space:nowrap;padding:10px 14px}
+  .marble .nm{font-size:12px;color:var(--muted);max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bottom-row{display:grid;grid-template-columns:76px 1fr;gap:12px}
+  .bid-btn{padding:18px;font-size:18px;background:var(--green);color:#06281a;border-radius:16px}
+  .ex-btn{padding:18px;font-size:22px;font-weight:900;background:var(--amber);color:#241503;border-radius:16px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal img{max-width:94%;max-height:88%;border-radius:16px;object-fit:contain}
+  .picker{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;width:100%;max-width:340px}
+  .picker h3{font-size:15px;margin-bottom:14px;text-align:center}
+  .result-box{background:#102a1c;border:1px solid var(--green);border-radius:14px;padding:14px}
+  .result-box .rb-row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;gap:10px}
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#222;border:1px solid var(--gold);padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;max-width:86vw;text-align:center}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 10px;text-align:center;gap:8px}
+  @media(max-width:480px){
+    .top-row{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script src="https://fastly.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ============================================================
+   더치옥션 — Firebase Auth + Firestore 실시간 연동
+   - 사진은 Storage 없이 Firestore에 압축 base64로 저장
+   ============================================================ */
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAaa1vmW1y3RW9lnwEszGOmLx_4oZ0wBzk",
+  authDomain: "auction-19ddf.firebaseapp.com",
+  projectId: "auction-19ddf",
+  storageBucket: "auction-19ddf.firebasestorage.app",
+  messagingSenderId: "756873366791",
+  appId: "1:756873366791:web:485e24e7ab4d4b6a3149a2"
+};
+
+const AUCTION_ID = 'dutch-main';
+const ROOT = 'auctions/' + AUCTION_ID;
+const $app = document.getElementById('app');
+const BOT_NAMES = ['민수','지호','하은','준혁','수연'];
+
+const FACES = { smile:'😊', laugh:'😄', love:'🥰', shock:'😮', sad:'😢', angry:'😠', think:'🤔', cool:'😎' };
+const DOT_COLORS = ['#ff6b6b','#feca57','#48dbfb','#1dd1a1','#5f27cd','#ff9ff3','#54a0ff','#ff9f43'];
+
+/* ---------- Firebase 초기화 ---------- */
+let db = null, auth = null;
+let initError = '';
+try{
+  firebase.initializeApp(FIREBASE_CONFIG);
+  auth = firebase.auth();
+  db = firebase.firestore();
+  try{ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); }catch(e){}
+}catch(e){
+  initError = (e && e.message) ? e.message : String(e);
+}
+
+/* ---------- 상태 ---------- */
+let session = null;
+let auction = null;
+let auctionExists = false;
+let participants = [];
+let route = 'login';
+let authReady = false;
+
+let loginMode = 'login';
+let loginRole = 'bidder';
+let loginBusy = false;
+let loginError = '';
+let pendingNickname = '';
+let pendingRole = 'bidder';
+
+let photoOpen = false;
+let composerOpen = false;
+let editingField = null;
+let resultModalOpen = false;
+
+let unsubAuction = null, unsubParts = null;
+
+let posMap = {};
+let hiddenBubble = {};
+let dragging = null;
+
+/* ---------- 유틸 ---------- */
+const won = n => '₩' + Number(n||0).toLocaleString('ko-KR');
+const fmtTime = ts => new Date(ts).toLocaleString('ko-KR',{hour12:false});
+const now = ()=>Date.now();
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){
+  const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2200);
+}
+function defaultPhoto(label){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2313"/><stop offset="1" stop-color="#151a24"/></linearGradient></defs>
+    <rect width="400" height="300" fill="url(#g)"/>
+    <g transform="translate(200,150)" fill="none" stroke="#c9a45c" stroke-width="4">
+      <path d="M-55 -25 L-25 -55 L25 -55 L55 -25 L0 55 Z"/>
+      <path d="M-55 -25 H55 M-25 -55 L0 0 L25 -55 M0 0 V55"/>
+    </g>
+    <text x="200" y="250" text-anchor="middle" fill="#98a1b3" font-size="18" font-family="sans-serif">${esc(label||'작품')}</text>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+}
+function photoOf(p){ return (p && p.photo) ? p.photo : defaultPhoto(p && p.name); }
+function partRef(name){ return db.doc(`${ROOT}/participants/${name}`); }
+
+/* ---------- 사진 압축 (Storage 대체) ---------- */
+function compressImage(file, maxSize = 800, quality = 0.65){
+  return new Promise((resolve, reject)=>{
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = ()=>{
+      const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = (e)=>{ URL.revokeObjectURL(url); reject(e); };
+    img.src = url;
+  });
+}
+
+/* ---------- 오류 메시지 ---------- */
+function mapAuthError(code){
+  const m = {
+    'auth/invalid-email':'이메일 형식이 올바르지 않습니다.',
+    'auth/user-not-found':'등록되지 않은 이메일입니다. 회원가입을 먼저 해주세요.',
+    'auth/wrong-password':'비밀번호가 올바르지 않습니다.',
+    'auth/invalid-credential':'이메일 또는 비밀번호가 올바르지 않습니다.',
+    'auth/invalid-login-credentials':'이메일 또는 비밀번호가 올바르지 않습니다.',
+    'auth/email-already-in-use':'이미 가입된 이메일입니다. 로그인해 주세요.',
+    'auth/weak-password':'비밀번호는 6자 이상이어야 합니다.',
+    'auth/operation-not-allowed':'Firebase 콘솔에서 이메일/비밀번호 로그인을 활성화해 주세요.',
+    'auth/network-request-failed':'네트워크 연결을 확인해 주세요.',
+    'auth/too-many-requests':'시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.',
+    'permission-denied':'Firestore 권한이 없습니다. 규칙 게시 여부를 확인해 주세요.'
+  };
+  return m[code] || null;
+}
+
+/* ============================================================
+   인증 상태
+   ============================================================ */
+function unsubscribeAll(){
+  if(unsubAuction){ try{ unsubAuction(); }catch(e){} unsubAuction=null; }
+  if(unsubParts){ try{ unsubParts(); }catch(e){} unsubParts=null; }
+}
+
+if(auth){
+  auth.onAuthStateChanged(async (user)=>{
+    if(!user){
+      unsubscribeAll();
+      session=null; participants=[]; auction=null; auctionExists=false;
+      route='login'; authReady=true; render();
+      return;
+    }
+    try{
+      const uref = db.doc(`users/${user.uid}`);
+      let snap = null;
+      try{ snap = await uref.get(); }catch(e){}
+      if(snap && snap.exists){
+        const d = snap.data() || {};
+        session = {
+          uid: user.uid,
+          email: user.email || d.email || '',
+          nickname: d.nickname || (user.email||'user').split('@')[0],
+          role: d.role === 'master' ? 'master' : 'bidder'
+        };
+      }else{
+        const nick = (pendingNickname || '').trim() || (user.email||'user').split('@')[0];
+        const role = pendingRole === 'master' ? 'master' : 'bidder';
+        session = { uid:user.uid, email:user.email||'', nickname:nick, role };
+        try{ await uref.set({ nickname:nick, email:user.email||'', role, createdAt:now() }); }catch(e){}
+      }
+      pendingNickname=''; pendingRole='bidder';
+      route='menu'; authReady=true;
+      subscribe(); render();
+    }catch(e){
+      authReady = true;
+      loginError = mapAuthError(e.code) || (e.message || '로그인 처리 중 오류가 발생했습니다.');
+      render();
+    }
+  });
+}else{
+  authReady = true;
+}
+
+function subscribe(){
+  unsubscribeAll();
+  unsubAuction = db.doc(ROOT).onSnapshot(snap=>{
+    const prev = auction ? auction.status : null;
+    auctionExists = snap.exists;
+    auction = snap.exists ? snap.data() : null;
+    if(auction && auction.status === 'sold' && prev !== 'sold') resultModalOpen = true;
+    render();
+  }, err=>{
+    toast(mapAuthError(err.code) || ('경매 데이터 오류: ' + err.message));
+  });
+  unsubParts = db.collection(`${ROOT}/participants`).onSnapshot(snap=>{
+    participants = snap.docs.map(d=>Object.assign({id:d.id}, d.data()))
+      .sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0));
+    ensurePos();
+    render();
+  }, err=>{
+    toast(mapAuthError(err.code) || ('참여자 오류: ' + err.message));
+  });
+}
+
+/* ============================================================
+   로그인 / 회원가입
+   ============================================================ */
+async function doLogin(){
+  if(loginBusy || !auth) return;
+  const emailEl = document.getElementById('loginEmail');
+  const passEl = document.getElementById('loginPass');
+  const nameEl = document.getElementById('loginName');
+  const email = (emailEl?emailEl.value:'').trim();
+  const pass = passEl ? passEl.value : '';
+  const nick = (nameEl?nameEl.value:'').trim();
+
+  loginError='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ loginError='이메일 형식을 확인해 주세요.'; render(); return; }
+  if(!pass || pass.length < 6){ loginError='비밀번호는 6자 이상 입력해 주세요.'; render(); return; }
+  if(!nick){ loginError='닉네임을 입력해 주세요.'; render(); return; }
+  if(nick.includes('/') || nick.length > 20){ loginError='닉네임은 20자 이하, 슬래시(/) 없이 입력해 주세요.'; render(); return; }
+
+  pendingNickname = nick;
+  pendingRole = loginRole === 'master' ? 'master' : 'bidder';
+  loginBusy = true; render();
+
+  try{
+    if(loginMode === 'signup'){
+      await auth.createUserWithEmailAndPassword(email, pass);
+    }else{
+      await auth.signInWithEmailAndPassword(email, pass);
+    }
+  }catch(e){
+    loginError = mapAuthError(e.code) || (e.message || '로그인에 실패했습니다.');
+    loginBusy = false; render();
+  }
+}
+
+async function logout(){
+  try{ await auth.signOut(); }catch(e){}
+  session=null; unsubscribeAll(); route='login'; render();
+}
+
+function goto(r){
+  route = r; render();
+  if(r === 'dutch') enterDutch();
+}
+
+/* ============================================================
+   경매 준비
+   ============================================================ */
+async function ensureAuction(){
+  if(!session || session.role !== 'master') return;
+  const ref = db.doc(ROOT);
+  const snap = await ref.get();
+  if(!snap.exists){
+    await ref.set({
+      type:'dutch', status:'idle', masterUid: session.uid,
+      product:{ name:'시연 작품', photo:'', startPrice:100000, floorPrice:20000, step:5000, intervalSec:10 },
+      currentPrice:100000, nextPrice:95000,
+      chat:[], result:null, createdAt: now(), updatedAt: now()
+    });
+  }
+  const parts = await db.collection(`${ROOT}/participants`).get();
+  if(!parts.docs.some(d=>d.data().bot)){
+    const batch = db.batch();
+    BOT_NAMES.forEach((n,i)=>{
+      batch.set(partRef(n), { name:n, bot:true, face:Object.keys(FACES)[i%8], bid:false, joinedAt: now()+i });
+    });
+    await batch.commit();
+  }
+}
+
+async function ensureParticipant(){
+  if(!session || session.role === 'master') return;
+  if(!auctionExists) return;
+  if(auction && auction.status === 'sold') return;
+  const ref = partRef(session.nickname);
+  const snap = await ref.get();
+  if(!snap.exists){
+    await ref.set({
+      name: session.nickname, bot:false, face:'smile', bid:false,
+      joinedAt: now(), uid: session.uid
+    });
+  }
+}
+
+async function enterDutch(){
+  route='dutch'; render();
+  try{
+    if(session.role === 'master') await ensureAuction();
+    else await ensureParticipant();
+  }catch(e){
+    toast(mapAuthError(e.code) || ('참여 오류: ' + e.message));
+  }
+  render();
+}
+
+/* ============================================================
+   렌더
+   ============================================================ */
+function render(){
+  const active = document.activeElement;
+  const keepId = (active && active.tagName === 'INPUT' && active.id) ? active.id : null;
+  const keepVal = keepId ? active.value : null;
+  let keepCaret = null;
+  if(keepId){ try{ keepCaret = active.selectionStart; }catch(e){} }
+
+  let html = '';
+  if(initError) html = viewFatal();
+  else if(!authReady) html = `<div class="center"><div class="muted">연결 중…</div></div>`;
+  else if(!session) html = viewLogin();
+  else if(route === 'menu') html = viewMenu();
+  else html = viewDutch();
+
+  $app.innerHTML = html;
+  bindPlaybox();
+
+  if(keepId){
+    const el = document.getElementById(keepId);
+    if(el){
+      el.value = keepVal;
+      try{ el.focus(); if(keepCaret != null) el.setSelectionRange(keepCaret, keepCaret); }catch(e){}
+    }
+  }
+}
+
+function viewFatal(){
+  return `<div class="card" style="margin-top:40px">
+    <h1>더치옥션</h1>
+    <p class="err" style="margin-top:10px">Firebase 초기화에 실패했습니다.<br>${esc(initError)}</p>
+  </div>`;
+}
+
+function viewLogin(){
+  const isSignup = loginMode === 'signup';
+  return `<div style="padding:26px 0">
+    <div class="card">
+      <h1>더치옥션</h1>
+      <p class="muted" style="margin-top:6px">하락 경매 · 실시간 연동</p>
+
+      <div class="mode-tabs">
+        <button class="${isSignup?'':'on'}" onclick="switchMode('login')">로그인</button>
+        <button class="${isSignup?'on':''}" onclick="switchMode('signup')">회원가입</button>
+      </div>
+
+      ${isSignup ? `
+      <div class="role-grid">
+        <div class="role-card ${loginRole==='bidder'?'sel':''}" onclick="pickRole('bidder')">
+          <div class="ico">🔨</div><div class="t">게스트</div><div class="d">경매 참여 · 입찰</div>
+        </div>
+        <div class="role-card ${loginRole==='master'?'sel':''}" onclick="pickRole('master')">
+          <div class="ico">👑</div><div class="t">마스터</div><div class="d">상품 · 가격 · 진행</div>
+        </div>
+      </div>` : `<p class="tiny" style="margin-top:12px">역할은 계정에 저장된 값으로 자동 적용됩니다.</p>`}
+
+      <label>이메일</label>
+      <input id="loginEmail" type="email" autocomplete="email" placeholder="이메일 주소">
+      <label>비밀번호</label>
+      <input id="loginPass" type="password" autocomplete="${isSignup?'new-password':'current-password'}" placeholder="6자 이상">
+      <label>닉네임</label>
+      <input id="loginName" autocomplete="nickname" placeholder="카페와 동일한 닉네임을 사용해 주세요">
+      ${loginError ? `<p class="err" style="margin-top:10px">${esc(loginError)}</p>` : ''}
+      <div class="row" style="margin-top:14px">
+        <button class="btn" style="flex:1" onclick="doLogin()" ${loginBusy?'disabled':''}>
+          ${loginBusy ? '처리 중…' : (isSignup ? '가입하고 입장' : '입장하기')}
+        </button>
+      </div>
+      <p class="tiny" style="margin-top:10px">한 번 로그인하면 이 기기에서 자동으로 유지됩니다.</p>
+      <p class="tiny" style="margin-top:4px">프로젝트: ${esc(FIREBASE_CONFIG.projectId)}</p>
+    </div>
+  </div>`;
+}
+
+function switchMode(m){ loginMode = m; loginError=''; render(); }
+function pickRole(r){ loginRole = r; render(); }
+
+function topbar(title){
+  return `<div class="topbar"><div class="between" style="width:100%">
+    <h1>${esc(title)}</h1>
+    <div class="row">
+      <span class="badge ${session.role==='master'?'master':''}">${session.role==='master'?'마스터':'게스트'} · ${esc(session.nickname)}</span>
+      <button class="btn-ghost" onclick="goto('menu')">메뉴</button>
+      <button class="btn-ghost" onclick="logout()">로그아웃</button>
+    </div>
+  </div></div>`;
+}
+
+function viewMenu(){
+  return topbar('경매 선택') + `
+  <div class="menu-card active" onclick="goto('dutch')">
+    <div class="ico">📉</div>
+    <div><div class="t">더치옥션 (하락 경매)</div><div class="d">시작가에서 가격이 내려가고, 먼저 입찰하면 즉시 낙찰됩니다.</div></div>
+  </div>
+  <div class="menu-card disabled" onclick="underConstruction()">
+    <div class="ico">🔨</div>
+    <div><div class="t">실시간옥션 (상승 경매)<span class="under-construction">공사중</span></div><div class="d">증액 경쟁 및 카운트다운 종료 — 현재 비활성화</div></div>
+  </div>
+  <div class="menu-card disabled" onclick="underConstruction()">
+    <div class="ico">⏳</div>
+    <div><div class="t">기간옥션 (기한 경매)<span class="under-construction">공사중</span></div><div class="d">기한 내 입찰 및 마감 연장 — 현재 비활성화</div></div>
+  </div>`;
+}
+function underConstruction(){ toast('공사중입니다. 더치옥션만 이용 가능합니다'); }
+
+function viewDutch(){
+  if(!auctionExists || !auction){
+    return topbar('더치옥션') + `<div class="card center">
+      <div style="font-size:30px">⏳</div>
+      <div style="font-weight:800">경매 준비 중</div>
+      <div class="muted">마스터가 방을 열면 자동으로 표시됩니다.</div>
+      ${session.role==='master' ? `<button class="btn" style="margin-top:10px" onclick="ensureAuction().then(render)">방 만들기</button>` : ''}
+    </div>`;
+  }
+
+  const d = auction, p = d.product || {};
+  const isMaster = session.role === 'master';
+  const sold = d.status === 'sold';
+
+  let body = '<div class="game">';
+
+  body += `<div class="top-row">
+    <div>
+      <div class="photo-box" onclick="${isMaster?"document.getElementById('masterPhoto').click()":"openPhoto()"}">
+        <img src="${photoOf(p)}" alt="product">
+        ${isMaster
+          ? `<div class="edit-hint">터치해서 사진 변경</div>`
+          : `<div class="zoom-hint">확대해서 보기</div>`}
+      </div>
+      ${isMaster
+        ? `<input type="file" id="masterPhoto" accept="image/*" style="display:none" onchange="uploadPhoto(this)">
+           <div style="margin-top:6px">
+             <label style="margin:0 0 3px">제목 쓰기</label>
+             <input id="titleInput" value="${esc(p.name||'')}" onchange="saveTitle()" placeholder="상품 제목을 입력하세요" style="padding:8px 10px">
+           </div>`
+        : `<div class="muted" style="margin-top:6px">${esc(p.name||'')}</div>`}
+    </div>
+
+    <div class="price-stack">
+      ${priceField('시작가', p.startPrice||0, 'start')}
+      <div class="price-box now"><div class="lb">현재가</div><div class="pv">${won(d.currentPrice)}</div></div>
+      <div class="price-side">
+        ${priceField('예정가', d.nextPrice||0, 'next')}
+        ${isMaster?`<button class="btn-green apply-sm" onclick="applyNext()">적용</button>`:''}
+      </div>
+    </div>
+  </div>`;
+
+  const chat = d.chat || [];
+  const lastChat = chat.length ? chat[chat.length-1] : null;
+  body += `<div class="card">
+    <div class="between">
+      <h2 style="margin:0">참여자 (${participants.length})</h2>
+      <div class="master-chat">
+        <span class="crown">👑</span>
+        ${lastChat ? `<span class="m-bubble">${esc(lastChat.text)}</span>` : `<span class="muted">마스터 메시지</span>`}
+      </div>
+    </div>
+    ${marbleBox()}
+  </div>`;
+
+  if(!sold){
+    if(composerOpen){
+      body += `<div class="bottom-row">
+        <button class="ex-btn" title="채팅" onclick="toggleComposer()">💬</button>
+        <div class="composer">
+          <input id="bubbleInput" placeholder="메시지 입력" onkeydown="if(event.key==='Enter')sendMessage()">
+          <button class="btn-ghost" onclick="sendMessage()">보내기</button>
+        </div>
+      </div>`;
+    }else{
+      const right = isMaster
+        ? `<button class="bid-btn" onclick="dutchReset()">리셋</button>`
+        : `<button class="bid-btn" onclick="dutchBid()">입찰하기</button>`;
+      body += `<div class="bottom-row">
+        <button class="ex-btn" title="채팅" onclick="toggleComposer()">💬</button>
+        ${right}
+      </div>`;
+    }
+  }
+  body += '</div>';
+
+  let extra = '';
+  if(photoOpen){
+    extra += `<div class="modal" onclick="closePhoto()">
+      <button class="btn-ghost" style="position:absolute;top:16px;right:18px" onclick="closePhoto()">×</button>
+      <img src="${photoOf(p)}" alt="product-large">
+    </div>`;
+  }
+  if(sold && resultModalOpen && d.result){
+    const r = d.result;
+    extra += `<div class="modal">
+      <div class="picker" onclick="event.stopPropagation()">
+        <h3 style="color:var(--green)">🎉 낙찰 완료</h3>
+        <div class="result-box" style="margin-bottom:12px">
+          <div class="rb-row"><span>낙찰자</span><b>${esc(r.winner)}</b></div>
+          <div class="rb-row"><span>낙찰 가격</span><b>${won(r.price)}</b></div>
+          <div class="rb-row"><span>낙찰 시간</span><span>${fmtTime(r.time)}</span></div>
+          <div class="rb-row"><span>상품</span><span>${esc(r.product||'')}</span></div>
+        </div>
+        <div class="row">
+          <button class="btn" style="flex:1" onclick="exportResultImage()">사진 내보내기</button>
+          <button class="btn-ghost" onclick="closeResultModal()">닫기</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  return topbar('더치옥션') + body + extra;
+}
+
+function priceField(lb, value, field){
+  const isMaster = session.role === 'master';
+  if(!isMaster){
+    return `<div class="price-box"><div class="lb">${lb}</div><div class="pv">${won(value)}</div></div>`;
+  }
+  if(editingField === field){
+    return `<div class="price-box ${field==='next'?'now':''}">
+      <div class="lb">${lb}</div>
+      <input id="editPrice" type="number" value="${value}"
+        onkeydown="if(event.key==='Enter')commitEdit('${field}')" onblur="commitEdit('${field}')">
+    </div>`;
+  }
+  return `<div class="price-box ${field==='next'?'now':''}">
+    <div class="lb">${lb}</div>
+    <div class="pv" onclick="startEdit('${field}')">${won(value)}</div>
+  </div>`;
+}
+function startEdit(field){ editingField = field; render(); const i=document.getElementById('editPrice'); if(i) i.focus(); }
+
+async function commitEdit(field){
+  const i = document.getElementById('editPrice');
+  const v = Number(i ? i.value : 0);
+  editingField = null;
+  if(!v || v <= 0){ render(); return; }
+  try{
+    if(field === 'start'){
+      const patch = { 'product.startPrice': v, updatedAt: now() };
+      if(!auction.currentPrice) patch.currentPrice = v;
+      await db.doc(ROOT).update(patch);
+    }else{
+      await db.doc(ROOT).update({ nextPrice: v, updatedAt: now() });
+    }
+  }catch(e){ toast(mapAuthError(e.code) || '저장 실패'); }
+  render();
+}
+
+async function saveTitle(){
+  const inp = document.getElementById('titleInput');
+  if(!inp) return;
+  const v = inp.value.trim();
+  if(!v) return;
+  try{ await db.doc(ROOT).update({ 'product.name': v, updatedAt: now() }); }
+  catch(e){ toast('제목 저장 실패'); }
+}
+
+async function applyNext(){
+  const d = auction, p = d.product || {};
+  if(d.nextPrice == null){ toast('예정가를 먼저 설정하세요'); return; }
+  const next = d.nextPrice;
+  const nextNext = Math.max(p.floorPrice || 0, next - (p.step || 0));
+  try{
+    await db.doc(ROOT).update({ currentPrice: next, nextPrice: nextNext, updatedAt: now() });
+    toast('예정가를 현재가로 적용했습니다');
+  }catch(e){ toast('적용 실패'); }
+}
+
+/* ---------- 사진 ---------- */
+function openPhoto(){ photoOpen = true; render(); }
+function closePhoto(){ photoOpen = false; render(); }
+
+async function uploadPhoto(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  try{
+    toast('사진 처리 중…');
+    const dataUrl = await compressImage(f);
+    if(dataUrl.length > 700000){ toast('사진이 너무 큽니다. 다른 사진을 선택해 주세요'); render(); return; }
+    await db.doc(ROOT).update({ 'product.photo': dataUrl, updatedAt: now() });
+    toast('사진을 변경했습니다');
+  }catch(e){
+    toast(mapAuthError(e.code) || '사진 저장 실패');
+  }
+  render();
+}
+
+/* ---------- 입찰 / 리셋 ---------- */
+async function dutchBid(){
+  if(!auction || auction.status === 'sold'){ toast('이미 낙찰되었습니다'); return; }
+  try{
+    await db.runTransaction(async tx=>{
+      const ref = db.doc(ROOT);
+      const snap = await tx.get(ref);
+      const d = snap.data();
+      if(!d || d.status === 'sold') throw new Error('이미 낙찰되었습니다');
+      const price = d.currentPrice;
+      const result = {
+        winner: session.nickname, price,
+        time: now(), product: (d.product && d.product.name) || '', type: '더치옥션'
+      };
+      tx.update(ref, { status:'sold', result, updatedAt: now() });
+      tx.set(db.collection(`${ROOT}/bids`).doc(), { name: session.nickname, price, time: result.time });
+      tx.set(partRef(session.nickname), { bid:true, uid: session.uid }, { merge:true });
+    });
+    resultModalOpen = true;
+    toast('낙찰되었습니다!');
+  }catch(e){
+    toast(e.message === '이미 낙찰되었습니다' ? e.message : (mapAuthError(e.code) || '입찰 실패'));
+  }
+}
+
+async function dutchReset(){
+  try{
+    const p = auction.product || {};
+    await db.doc(ROOT).update({
+      status:'idle', chat:[], result:null,
+      currentPrice: p.startPrice || 0,
+      nextPrice: Math.max(p.floorPrice || 0, (p.startPrice || 0) - (p.step || 0)),
+      updatedAt: now()
+    });
+    const bids = await db.collection(`${ROOT}/bids`).get();
+    if(!bids.empty){
+      const b = db.batch(); bids.docs.forEach(d=>b.delete(d.ref)); await b.commit();
+    }
+    const parts = await db.collection(`${ROOT}/participants`).get();
+    const flagged = parts.docs.filter(d=>d.data().bid);
+    if(flagged.length){
+      const b2 = db.batch(); flagged.forEach(d=>b2.update(d.ref, { bid:false })); await b2.commit();
+    }
+    resultModalOpen = false;
+    toast('경매를 리셋했습니다');
+  }catch(e){ toast(mapAuthError(e.code) || ('리셋 실패: ' + e.message)); }
+}
+
+function closeResultModal(){ resultModalOpen = false; render(); }
+
+/* ---------- 채팅 ---------- */
+function toggleComposer(){ composerOpen = !composerOpen; render(); }
+
+async function sendMessage(){
+  const inp = document.getElementById('bubbleInput');
+  const text = inp ? inp.value.trim() : '';
+  if(!text) return;
+  try{
+    if(session.role === 'master'){
+      const chat = (auction.chat || []).slice(-19);
+      chat.push({ name: session.nickname, text, time: now(), role:'master' });
+      await db.doc(ROOT).update({ chat, updatedAt: now() });
+    }else{
+      await partRef(session.nickname).set({ bubble:text, bubbleAt: now() }, { merge:true });
+    }
+    composerOpen = false;
+  }catch(e){ toast(mapAuthError(e.code) || '전송 실패'); }
+  render();
+}
+
+/* ============================================================
+   구슬 (로컬 물리 · 겹침 방지)
+   ============================================================ */
+function layoutPos(i){ return { x: 12 + (i%5)*19, y: 30 + Math.floor(i/5)*44 }; }
+
+function ensurePos(){
+  participants.forEach((p,i)=>{
+    if(!posMap[p.name]){
+      const base = layoutPos(i);
+      posMap[p.name] = {
+        x: (p.x != null ? p.x : base.x),
+        y: (p.y != null ? p.y : base.y),
+        tx: null, ty: null
+      };
+    }
+  });
+  Object.keys(posMap).forEach(n=>{
+    if(!participants.find(p=>p.name===n)) delete posMap[n];
+  });
+}
+
+function marbleBox(){
+  let html = '<div class="playbox" id="playbox">';
+  participants.forEach((p,i)=>{
+    const s = posMap[p.name] || layoutPos(i);
+    const isOwn = session && p.name === session.nickname;
+    const color = DOT_COLORS[i % DOT_COLORS.length];
+    const fresh = p.bubble && (now() - (p.bubbleAt||0) < 10000) && hiddenBubble[p.name] !== p.bubbleAt;
+    html += `<div class="marble ${isOwn?'own':''}" data-name="${esc(p.name)}" style="left:${s.x}%;top:${s.y}%">
+      ${isOwn?'<div class="marker">▼</div>':''}
+      ${fresh?`<div class="speech">${esc(p.bubble)}</div>`:''}
+      <div class="avatar" style="background:${color}">${FACES[p.face]||FACES.smile}</div>
+      <div class="nm">${esc(p.name)}${p.bot?' 🤖':''}</div>
+    </div>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+function bindPlaybox(){
+  const box = document.getElementById('playbox');
+  if(!box) return;
+  box.addEventListener('pointerdown', e=>{
+    const m = e.target.closest('.marble');
+    if(!m) return;
+    marbleDown(e, m.dataset.name);
+  });
+}
+
+function marbleDown(e, name){
+  if(!session || name !== session.nickname) return;
+  const box = document.getElementById('playbox');
+  if(!box) return;
+  const rect = box.getBoundingClientRect();
+  const startX = e.clientX, startY = e.clientY, startT = now();
+  let moved = false;
+  dragging = name;
+  const el = box.querySelector(`[data-name="${CSS.escape(name)}"]`);
+  if(el) el.classList.add('dragging');
+
+  const move = ev=>{
+    ev.preventDefault();
+    if(Math.hypot(ev.clientX-startX, ev.clientY-startY) > 5) moved = true;
+    const s = posMap[name]; if(!s) return;
+    s.x = clamp((ev.clientX-rect.left)/rect.width*100, 8, 92);
+    s.y = clamp((ev.clientY-rect.top)/rect.height*100, 16, 84);
+    s.tx = s.x; s.ty = s.y;
+    if(el){ el.style.left = s.x+'%'; el.style.top = s.y+'%'; }
+  };
+  const up = async ()=>{
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+    dragging = null;
+    if(el) el.classList.remove('dragging');
+    if(!moved && now()-startT < 320){ await cycleFace(); return; }
+    const s = posMap[name];
+    if(s){ try{ await partRef(name).set({ x:s.x, y:s.y }, { merge:true }); }catch(e){} }
+  };
+  window.addEventListener('pointermove', move, { passive:false });
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+}
+
+async function cycleFace(){
+  if(!session) return;
+  const me = participants.find(p=>p.name === session.nickname);
+  if(!me) return;
+  const keys = Object.keys(FACES);
+  const idx = keys.indexOf(me.face);
+  const next = keys[(idx+1) % keys.length];
+  try{ await partRef(session.nickname).set({ face: next }, { merge:true }); }catch(e){}
+}
+
+/* 물리 루프: 로컬 좌표만 사용 (Firestore 쓰기 없음) */
+function physicsLoop(){
+  const box = document.getElementById('playbox');
+  if(box && participants.length && session){
+    const W = box.clientWidth || 1, H = box.clientHeight || 1;
+    const R = 27;
+
+    participants.forEach(p=>{
+      const s = posMap[p.name];
+      if(!s || p.name === dragging) return;
+      if(p.name !== session.nickname){
+        if(s.tx == null || Math.hypot(s.tx-s.x, s.ty-s.y) < 2){
+          s.tx = 10 + Math.random()*80;
+          s.ty = 18 + Math.random()*62;
+        }
+        const dx = s.tx - s.x, dy = s.ty - s.y;
+        const d = Math.hypot(dx,dy) || 1;
+        s.x += dx/d * 0.3;
+        s.y += dy/d * 0.3;
+      }
+      s.x = clamp(s.x, 8, 92); s.y = clamp(s.y, 16, 84);
+    });
+
+    for(let i=0;i<participants.length;i++){
+      for(let j=i+1;j<participants.length;j++){
+        const a = posMap[participants[i].name], b = posMap[participants[j].name];
+        if(!a || !b) continue;
+        const dx = (b.x-a.x)/100*W, dy = (b.y-a.y)/100*H;
+        const dist = Math.hypot(dx,dy) || 0.01;
+        const min = R*2;
+        if(dist < min){
+          const push = (min-dist)/2;
+          const ux = dx/dist, uy = dy/dist;
+          const aOwn = participants[i].name === session.nickname;
+          const bOwn = participants[j].name === session.nickname;
+          if(!aOwn){
+            a.x = clamp(a.x - ux*push/W*100, 8, 92);
+            a.y = clamp(a.y - uy*push/H*100, 16, 84);
+          }
+          if(!bOwn){
+            b.x = clamp(b.x + ux*push/W*100, 8, 92);
+            b.y = clamp(b.y + uy*push/H*100, 16, 84);
+          }
+        }
+      }
+    }
+
+    Array.from(box.children).forEach(el=>{
+      const s = posMap[el.dataset.name];
+      if(s && el.dataset.name !== dragging){
+        el.style.left = s.x + '%';
+        el.style.top = s.y + '%';
+      }
+    });
+  }
+  requestAnimationFrame(physicsLoop);
+}
+requestAnimationFrame(physicsLoop);
+
+/* ---------- 말풍선 만료 ---------- */
+setInterval(()=>{
+  if(!session) return;
+  let changed = false;
+  participants.forEach(p=>{
+    if(p.bubble && now() - (p.bubbleAt||0) >= 10000 && hiddenBubble[p.name] !== p.bubbleAt){
+      hiddenBubble[p.name] = p.bubbleAt;
+      changed = true;
+    }
+  });
+  if(changed) render();
+}, 1000);
+
+/* ---------- 낙찰 결과 이미지 내보내기 ---------- */
+function exportResultImage(){
+  const d = auction;
+  if(!d || !d.result){ toast('낙찰 기록이 없습니다'); return; }
+  const r = d.result;
+  const W = 720, H = 980;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const g = canvas.getContext('2d');
+
+  const download = ()=>{
+    try{
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'auction-result-' + (r.winner||'winner') + '.png';
+      a.click();
+      toast('낙찰 기록 이미지를 저장했습니다');
+    }catch(e){ toast('이미지 저장에 실패했습니다'); }
+  };
+
+  const drawTexts = ()=>{
+    g.fillStyle = '#0e1117'; g.fillRect(0, H-360, W, 360);
+    g.fillStyle = '#e8c98a'; g.font = 'bold 22px sans-serif';
+    g.fillText('낙찰 완료', 48, H-300);
+    g.fillStyle = '#ffffff'; g.font = 'bold 34px sans-serif';
+    g.fillText(String(r.product || ''), 48, H-250);
+
+    const rows = [
+      ['낙찰자', String(r.winner || '')],
+      ['낙찰 가격', '₩' + Number(r.price||0).toLocaleString('ko-KR')],
+      ['낙찰 시간', new Date(r.time).toLocaleString('ko-KR',{hour12:false})]
+    ];
+    let y = H-190;
+    rows.forEach(([k,v])=>{
+      g.fillStyle = '#98a1b3'; g.font = '18px sans-serif';
+      g.fillText(k, 48, y);
+      g.fillStyle = '#ffffff'; g.font = 'bold 24px sans-serif';
+      g.textAlign = 'right';
+      g.fillText(v, W-48, y);
+      g.textAlign = 'left';
+      y += 48;
+    });
+    g.fillStyle = '#5f6878'; g.font = '15px sans-serif';
+    g.fillText('더치옥션 · ' + new Date().toLocaleString('ko-KR',{hour12:false}), 48, H-30);
+    download();
+  };
+
+  const img = new Image();
+  img.onload = ()=>{
+    g.fillStyle = '#0e1117'; g.fillRect(0,0,W,H);
+    const tw = W, th = H-360;
+    const s = Math.max(tw/img.width, th/img.height);
+    const dw = img.width*s, dh = img.height*s;
+    g.save(); g.beginPath(); g.rect(0,0,tw,th); g.clip();
+    g.drawImage(img, (tw-dw)/2, (th-dh)/2, dw, dh);
+    g.restore();
+    drawTexts();
+  };
+  img.onerror = ()=>{ g.fillStyle='#0e1117'; g.fillRect(0,0,W,H); drawTexts(); };
+  img.src = photoOf(d.product || {});
+}
+
+render();
+</script>
+</body>
+</html>
