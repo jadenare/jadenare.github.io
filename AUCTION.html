@@ -55,6 +55,11 @@
   .room-card .mine{position:absolute;top:10px;right:10px;font-size:10px;padding:2px 7px;border-radius:999px;background:#241f12;color:var(--gold2);border:1px solid var(--gold)}
   .empty-box{text-align:center;padding:34px 10px;color:var(--muted)}
 
+  .step-band{display:flex;gap:6px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 8px;overflow-x:auto;scrollbar-width:none}
+  .step-band::-webkit-scrollbar{height:0}
+  .step-chip{flex:none;padding:9px 11px;font-size:12.5px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;font-weight:700}
+  .step-chip.sel{border-color:var(--gold);background:#241f12;color:var(--gold2)}
+  .step-chip.edit{color:var(--muted);font-weight:600}
   .face-band{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 8px}
   .face-scroll{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;flex:1;min-width:0;padding:2px 0;scrollbar-width:thin}
   .face-scroll.nosb{scrollbar-width:none}
@@ -188,6 +193,8 @@ let participants = [];
 let photoOpen = false;
 let composerOpen = false;
 let faceBandOpen = false;
+let stepPickOpen = false;
+let stepUnit = null;
 let editingField = null;
 let resultModalOpen = false;
 
@@ -470,7 +477,7 @@ async function enterRoom(aid, mode){
   await leaveRoom(true);
   room = { aid, mode: (mode === 'master' && aid === session.uid) ? 'master' : 'guest' };
   auction = null; auctionExists = false; roomLoaded = false; participants = [];
-  posMap = {}; hiddenBubble = {}; resultModalOpen = false; composerOpen = false; faceBandOpen = false; editingField = null;
+  posMap = {}; hiddenBubble = {}; resultModalOpen = false; composerOpen = false; faceBandOpen = false; stepPickOpen = false; stepUnit = null; editingField = null;
   route = 'room';
   writeLastRoom(room);
   render();
@@ -523,7 +530,7 @@ async function leaveRoom(silent){
   unsubscribeRoom();
   if(!silent) writeLastRoom(null);
   room = null; auction = null; auctionExists = false; roomLoaded = false; participants=[];
-  posMap = {}; hiddenBubble = {}; resultModalOpen=false; composerOpen=false; faceBandOpen=false;
+  posMap = {}; hiddenBubble = {}; resultModalOpen=false; composerOpen=false; faceBandOpen=false; stepPickOpen=false;
   if(!silent){ route = 'rooms'; render(); }
 }
 
@@ -736,6 +743,8 @@ function viewRoom(){
     </div>
   </div>`;
 
+  if(isMaster && stepPickOpen) body += stepBand();
+
   body += `<div class="card">
     <div class="between">
       <h2 style="margin:0">참여자 (${participants.length})</h2>
@@ -809,11 +818,38 @@ function priceField(lb, value, field){
         onkeydown="if(event.key==='Enter')commitEdit('${field}')" onblur="commitEdit('${field}')">
     </div>`;
   }
+  const click = field === 'next' ? 'toggleStepPick()' : "startEdit('start')";
   return `<div class="price-box ${field==='next'?'now':''}">
     <div class="lb">${lb}</div>
-    <div class="pv" onclick="startEdit('${field}')">${won(value)}</div>
+    <div class="pv" onclick="${click}">${won(value)}</div>
   </div>`;
 }
+const STEP_UNITS = [500, 1000, 2000, 5000, 10000];
+
+function stepBand(){
+  const cur = stepUnit || (auction && auction.product && auction.product.step) || 0;
+  const chips = STEP_UNITS.map(u=>
+    `<button class="step-chip ${cur===u?'sel':''}" onclick="pickStep(${u})">${u.toLocaleString('ko-KR')}원</button>`
+  ).join('');
+  return `<div class="step-band">
+    <span class="tiny" style="flex:none;margin-right:2px">감가</span>
+    ${chips}
+    <button class="step-chip edit" onclick="startEdit('next')">직접입력</button>
+  </div>`;
+}
+
+function toggleStepPick(){
+  stepPickOpen = !stepPickOpen;
+  if(stepPickOpen){ faceBandOpen = false; composerOpen = false; }
+  render();
+}
+
+function pickStep(u){
+  if(!STEP_UNITS.includes(u)) return;
+  stepUnit = u;
+  render();
+}
+
 function startEdit(field){ editingField = field; render(); const i=document.getElementById('editPrice'); if(i) i.focus(); }
 
 async function commitEdit(field){
@@ -847,10 +883,16 @@ async function applyNext(){
   const d = auction, p = d.product || {};
   if(d.nextPrice == null){ toast('예정가를 먼저 설정하세요'); return; }
   const next = d.nextPrice;
-  const nextNext = Math.max(p.floorPrice || 0, next - (p.step || 0));
+  const unit = Number(stepUnit || p.step || 0);
+  if(!unit || unit <= 0){ toast('감가 단위를 선택하세요'); return; }
+  const nextNext = Math.max(p.floorPrice || 0, next - unit);
   try{
-    await db.doc(roomPath(room.aid)).update({ currentPrice: next, nextPrice: nextNext, updatedAt: now() });
-    toast('예정가를 현재가로 적용했습니다');
+    await db.doc(roomPath(room.aid)).update({
+      currentPrice: next, nextPrice: nextNext,
+      'product.step': unit,
+      updatedAt: now()
+    });
+    toast(unit.toLocaleString('ko-KR') + '원 감가로 다음 예정가를 잡았습니다');
   }catch(e){ toast('적용 실패'); }
 }
 
@@ -928,7 +970,7 @@ async function dutchReset(){
 function closeResultModal(){ resultModalOpen = false; render(); }
 
 /* ---------- 채팅 ---------- */
-function toggleComposer(){ composerOpen = !composerOpen; if(composerOpen) faceBandOpen = false; render(); }
+function toggleComposer(){ composerOpen = !composerOpen; if(composerOpen){ faceBandOpen = false; stepPickOpen = false; } render(); }
 
 async function sendMessage(){
   const inp = document.getElementById('bubbleInput');
@@ -1104,7 +1146,7 @@ function faceBand(){
 
 function toggleFaceBand(){
   faceBandOpen = !faceBandOpen;
-  if(faceBandOpen) composerOpen = false;
+  if(faceBandOpen){ composerOpen = false; stepPickOpen = false; }
   render();
 }
 
