@@ -55,6 +55,15 @@
   .room-card .mine{position:absolute;top:10px;right:10px;font-size:10px;padding:2px 7px;border-radius:999px;background:#241f12;color:var(--gold2);border:1px solid var(--gold)}
   .empty-box{text-align:center;padding:34px 10px;color:var(--muted)}
 
+  .face-band{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 8px}
+  .face-scroll{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;flex:1;min-width:0;padding:2px 0;scrollbar-width:thin}
+  .face-scroll.nosb{scrollbar-width:none}
+  .face-scroll::-webkit-scrollbar{height:4px}
+  .face-scroll::-webkit-scrollbar-thumb{background:#39415280;border-radius:2px}
+  .face-btn{flex:none;width:40px;height:40px;font-size:21px;line-height:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:0}
+  .face-btn.sel{border-color:var(--gold);background:#241f12}
+  .face-close{flex:none;height:40px;padding:0 11px;background:var(--bg2);border:1px solid var(--line);color:var(--muted);border-radius:12px;font-size:13px}
+  .playbox.compact{height:222px}
   .game{display:flex;flex-direction:column;gap:10px}
   .top-row{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
   .photo-box{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;cursor:pointer;position:relative}
@@ -178,6 +187,7 @@ let participants = [];
 
 let photoOpen = false;
 let composerOpen = false;
+let faceBandOpen = false;
 let editingField = null;
 let resultModalOpen = false;
 
@@ -460,7 +470,7 @@ async function enterRoom(aid, mode){
   await leaveRoom(true);
   room = { aid, mode: (mode === 'master' && aid === session.uid) ? 'master' : 'guest' };
   auction = null; auctionExists = false; roomLoaded = false; participants = [];
-  posMap = {}; hiddenBubble = {}; resultModalOpen = false; composerOpen = false; editingField = null;
+  posMap = {}; hiddenBubble = {}; resultModalOpen = false; composerOpen = false; faceBandOpen = false; editingField = null;
   route = 'room';
   writeLastRoom(room);
   render();
@@ -513,7 +523,7 @@ async function leaveRoom(silent){
   unsubscribeRoom();
   if(!silent) writeLastRoom(null);
   room = null; auction = null; auctionExists = false; roomLoaded = false; participants=[];
-  posMap = {}; hiddenBubble = {}; resultModalOpen=false; composerOpen=false;
+  posMap = {}; hiddenBubble = {}; resultModalOpen=false; composerOpen=false; faceBandOpen=false;
   if(!silent){ route = 'rooms'; render(); }
 }
 
@@ -548,6 +558,7 @@ function render(){
 
   $app.innerHTML = html;
   bindPlaybox();
+  scrollFaceIntoView();
 
   if(keepId){
     const el = document.getElementById(keepId);
@@ -733,6 +744,8 @@ function viewRoom(){
     ${marbleBox()}
   </div>`;
 
+  if(faceBandOpen) body += faceBand();
+
   if(composerOpen){
     body += `<div class="bottom-row">
       <button class="ex-btn" title="채팅" onclick="toggleComposer()">💬</button>
@@ -915,7 +928,7 @@ async function dutchReset(){
 function closeResultModal(){ resultModalOpen = false; render(); }
 
 /* ---------- 채팅 ---------- */
-function toggleComposer(){ composerOpen = !composerOpen; render(); }
+function toggleComposer(){ composerOpen = !composerOpen; if(composerOpen) faceBandOpen = false; render(); }
 
 async function sendMessage(){
   const inp = document.getElementById('bubbleInput');
@@ -986,7 +999,7 @@ function ensurePos(){
 
 function marbleBox(){
   const list = displayList();
-  let html = '<div class="playbox" id="playbox">';
+  let html = `<div class="playbox ${faceBandOpen?'compact':''}" id="playbox">`;
   list.forEach((p,i)=>{
     const s = posMap[p.key] || layoutPos(i);
     const isOwn = p.key === sessionKey();
@@ -1011,6 +1024,15 @@ function marbleBox(){
   });
   html += '</div>';
   return html;
+}
+
+function scrollFaceIntoView(){
+  const sc = document.getElementById('faceScroll');
+  if(!sc) return;
+  const sel = sc.querySelector('.face-btn.sel');
+  if(!sel) return;
+  const target = sel.offsetLeft - sc.clientWidth/2 + sel.clientWidth/2;
+  sc.scrollLeft = Math.max(0, target);
 }
 
 function bindPlaybox(){
@@ -1049,7 +1071,7 @@ function marbleDown(e, key){
     window.removeEventListener('pointercancel', up);
     dragging = null;
     if(el) el.classList.remove('dragging');
-    if(!moved && now()-startT < 320){ await cycleFace(); return; }
+    if(!moved && now()-startT < 320){ faceBandOpen = !faceBandOpen; composerOpen = false; render(); return; }
     const s = posMap[key];
     if(s){
       try{
@@ -1063,21 +1085,37 @@ function marbleDown(e, key){
   window.addEventListener('pointercancel', up);
 }
 
-async function cycleFace(){
-  if(!session || !room) return;
-  const keys = Object.keys(FACES);
-  if(isMasterMode()){
-    const cur = (auction && auction.masterFace) || 'cool';
-    const idx = keys.indexOf(cur);
-    const next = keys[(idx+1) % keys.length];
-    try{ await db.doc(roomPath(room.aid)).update({ masterFace: next }); }catch(e){}
-    return;
-  }
-  const me = participants.find(p=>p.name === session.nickname);
-  if(!me) return;
-  const idx = keys.indexOf(me.face);
-  const next = keys[(idx+1) % keys.length];
-  try{ await partRef(session.nickname).set({ face: next }, { merge:true }); }catch(e){}
+function myFace(){
+  if(isMasterMode()) return (auction && auction.masterFace) || 'cool';
+  const me = participants.find(p=>p.name === (session && session.nickname));
+  return (me && me.face) || 'smile';
+}
+
+function faceBand(){
+  const cur = myFace();
+  const btns = Object.keys(FACES).map(k=>
+    `<button class="face-btn ${k===cur?'sel':''}" data-face="${k}" onclick="setFace('${k}')">${FACES[k]}</button>`
+  ).join('');
+  return `<div class="face-band">
+    <div class="face-scroll" id="faceScroll">${btns}</div>
+    <button class="face-close" onclick="toggleFaceBand()">닫기</button>
+  </div>`;
+}
+
+function toggleFaceBand(){
+  faceBandOpen = !faceBandOpen;
+  if(faceBandOpen) composerOpen = false;
+  render();
+}
+
+async function setFace(k){
+  faceBandOpen = false;
+  if(!session || !room || !FACES[k]){ render(); return; }
+  try{
+    if(isMasterMode()) await db.doc(roomPath(room.aid)).update({ masterFace: k });
+    else await partRef(session.nickname).set({ face: k }, { merge:true });
+  }catch(e){ toast(mapAuthError(e.code) || '표정 저장 실패'); }
+  render();
 }
 
 /* 물리 루프: 로컬 좌표만 사용 (Firestore 쓰기 없음) */
