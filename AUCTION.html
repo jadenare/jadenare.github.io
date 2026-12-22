@@ -28,27 +28,33 @@
   input{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:14px;width:100%}
   input:focus{outline:none;border-color:var(--gold)}
   label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}
-  .topbar{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 10px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 2px 10px;flex-wrap:wrap}
   .badge{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
   .badge.master{color:var(--gold2);border-color:var(--gold)}
   .err{color:#ff9090;font-size:12.5px;line-height:1.5}
   .mode-tabs{display:flex;gap:8px;margin:14px 0 4px}
   .mode-tabs button{flex:1;padding:10px;font-size:13px;background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
   .mode-tabs button.on{background:#241f12;color:var(--gold2);border-color:var(--gold)}
-  .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-  .role-card{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;cursor:pointer;transition:.15s}
-  .role-card.sel{border-color:var(--gold);background:#241f12}
-  .role-card .ico{font-size:28px;margin-bottom:6px}
+  .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .role-card{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer;transition:.15s}
+  .role-card:hover{border-color:var(--gold)}
+  .role-card .ico{font-size:30px;margin-bottom:8px}
   .role-card .t{font-weight:800;font-size:15px}
-  .role-card .d{color:var(--muted);font-size:11.5px;margin-top:5px}
-  .menu-card{display:flex;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.15s;margin-bottom:12px}
-  .menu-card.active{cursor:pointer}
-  .menu-card.active:hover{border-color:var(--gold)}
-  .menu-card.disabled{opacity:.55;cursor:not-allowed}
-  .menu-card .ico{width:54px;height:54px;border-radius:14px;background:#2a2313;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
-  .menu-card .t{font-weight:800;font-size:16px}
-  .menu-card .d{color:var(--muted);font-size:13px;margin-top:4px}
-  .under-construction{display:inline-block;margin-left:8px;font-size:11px;padding:3px 10px;border-radius:999px;background:#2a1d1d;color:var(--red);border:1px dashed var(--red)}
+  .role-card .d{color:var(--muted);font-size:11.5px;margin-top:6px;line-height:1.45}
+
+  /* 방 목록 (2열) */
+  .room-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .room-card{position:relative;background:linear-gradient(158deg,#1c2230,#151a24);border:1px solid var(--line);border-radius:16px;padding:14px 13px 12px;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:120px;justify-content:space-between;transition:.15s}
+  .room-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+  .room-card .rt{font-size:11.5px;color:var(--muted);letter-spacing:1.2px}
+  .room-card .rn{font-size:17px;font-weight:800;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .room-card .rs{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);align-self:flex-start}
+  .room-card .rs .dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+  .room-card .rs.on{color:#7ee2b8;border-color:#2f6f52;background:#12241b}
+  .room-card .rs.off{color:#8c93a3;background:#1a1e27}
+  .room-card .mine{position:absolute;top:10px;right:10px;font-size:10px;padding:2px 7px;border-radius:999px;background:#241f12;color:var(--gold2);border:1px solid var(--gold)}
+  .empty-box{text-align:center;padding:34px 10px;color:var(--muted)}
+
   .game{display:flex;flex-direction:column;gap:10px}
   .top-row{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
   .photo-box{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;cursor:pointer;position:relative}
@@ -61,22 +67,25 @@
   .price-box .pv{font-size:15px;font-weight:800;cursor:pointer}
   .price-box.now{border-color:var(--gold)}
   .price-box.now .pv{color:var(--gold2)}
+  .price-box.now.flash{border-color:var(--green)}
+  .price-box.now.flash .pv{color:var(--green)}
   .price-box input{padding:6px;font-size:14px;font-weight:800;text-align:center}
   .price-side{display:flex;gap:8px;align-items:center}
   .price-side .price-box{flex:1}
   .apply-sm{padding:10px 12px;font-size:13px;white-space:nowrap}
-  .master-chat{display:flex;align-items:center;gap:8px;max-width:58%;min-width:0}
-  .master-chat .crown{font-size:18px;flex:none}
-  .m-bubble{background:#2a2313;border:1px solid var(--gold);padding:5px 10px;border-radius:10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px;color:var(--txt)}
-  .playbox{position:relative;width:100%;height:250px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none}
+  .playbox{position:relative;width:100%;height:268px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none}
   .marble{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;user-select:none;-webkit-user-select:none}
   .marble.own{cursor:grab;z-index:5}
   .marble.own:active{cursor:grabbing}
   .marble.dragging{z-index:20}
+  .marble.is-master{z-index:6}
   .avatar{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.14)}
   .marker{position:absolute;top:-15px;color:var(--gold2);font-size:15px;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
   .speech{position:absolute;bottom:100%;margin-bottom:6px;background:#fff;color:#15181f;padding:5px 10px;border-radius:10px;font-size:12px;white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis;z-index:15}
   .speech:after{content:'';position:absolute;top:100%;left:50%;border:5px solid transparent;border-top-color:#fff;transform:translateX(-50%)}
+  .speech.master{background:var(--green);color:#06281a;font-weight:700;max-width:150px}
+  .speech.master:after{border-top-color:var(--green)}
+  .avatar.master{background:#241f12;border:2px solid var(--gold);box-shadow:0 0 0 2px rgba(201,164,92,.25), 0 4px 10px rgba(0,0,0,.45)}
   .composer{display:flex;gap:8px;flex:1;min-width:0}
   .composer input{flex:1;min-width:0;padding:10px 12px}
   .composer .btn-ghost{white-space:nowrap;padding:10px 14px}
@@ -94,6 +103,9 @@
   .center{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 10px;text-align:center;gap:8px}
   @media(max-width:480px){
     .top-row{grid-template-columns:1fr 1fr}
+    .role-card{padding:16px 10px}
+    .room-card{min-height:112px;padding:12px 11px 11px}
+    .room-card .rn{font-size:16px}
   }
 </style>
 </head>
@@ -105,7 +117,8 @@
 <script src="https://fastly.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* ============================================================
-   더치옥션 — Firebase Auth + Firestore 실시간 연동
+   더치옥션 — Firebase Auth + Firestore 실시간 연동 (다중 방)
+   - 방 하나 = 마스터 한 명 (문서 ID = 마스터 uid)
    - 사진은 Storage 없이 Firestore에 압축 base64로 저장
    ============================================================ */
 
@@ -118,13 +131,12 @@ const FIREBASE_CONFIG = {
   appId: "1:756873366791:web:485e24e7ab4d4b6a3149a2"
 };
 
-const AUCTION_ID = 'dutch-main';
-const ROOT = 'auctions/' + AUCTION_ID;
 const $app = document.getElementById('app');
-const BOT_NAMES = ['민수','지호','하은','준혁','수연'];
-
 const FACES = { smile:'😊', laugh:'😄', love:'🥰', shock:'😮', sad:'😢', angry:'😠', think:'🤔', cool:'😎' };
 const DOT_COLORS = ['#ff6b6b','#feca57','#48dbfb','#1dd1a1','#5f27cd','#ff9ff3','#54a0ff','#ff9f43'];
+
+const ONLINE_WINDOW = 75000;   /* 이 시간 안에 신호가 있으면 '진행중' */
+const HEARTBEAT_MS  = 20000;
 
 /* ---------- Firebase 초기화 ---------- */
 let db = null, auth = null;
@@ -140,29 +152,34 @@ try{
 
 /* ---------- 상태 ---------- */
 let session = null;
-let auction = null;
-let auctionExists = false;
-let participants = [];
-let route = 'login';
+let route = 'login';          /* login | choose | rooms | room */
 let authReady = false;
 
 let loginMode = 'login';
-let loginRole = 'bidder';
 let loginBusy = false;
 let loginError = '';
 let pendingNickname = '';
-let pendingRole = 'bidder';
+
+let rooms = [];               /* 방 목록 */
+let room = null;              /* { aid, mode:'master'|'guest' } */
+let auction = null;
+let auctionExists = false;
+let roomLoaded = false;
+let participants = [];
 
 let photoOpen = false;
 let composerOpen = false;
 let editingField = null;
 let resultModalOpen = false;
 
-let unsubAuction = null, unsubParts = null;
+let unsubRooms = null, unsubRoomDoc = null, unsubParts = null;
+let heartbeatTimer = null;
 
 let posMap = {};
 let hiddenBubble = {};
 let dragging = null;
+let flashUntil = 0;
+let lastBeat = 0;
 
 /* ---------- 유틸 ---------- */
 const won = n => '₩' + Number(n||0).toLocaleString('ko-KR');
@@ -188,7 +205,10 @@ function defaultPhoto(label){
   return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
 }
 function photoOf(p){ return (p && p.photo) ? p.photo : defaultPhoto(p && p.name); }
-function partRef(name){ return db.doc(`${ROOT}/participants/${name}`); }
+
+function roomPath(aid){ return 'auctions/' + aid; }
+function partRef(name){ return db.doc(`${roomPath(room.aid)}/participants/${name}`); }
+function isMasterMode(){ return !!room && room.mode === 'master'; }
 
 /* ---------- 사진 압축 (Storage 대체) ---------- */
 function compressImage(file, maxSize = 800, quality = 0.65){
@@ -229,18 +249,23 @@ function mapAuthError(code){
 }
 
 /* ============================================================
-   인증 상태
+   인증
    ============================================================ */
 function unsubscribeAll(){
-  if(unsubAuction){ try{ unsubAuction(); }catch(e){} unsubAuction=null; }
+  if(unsubRooms){ try{ unsubRooms(); }catch(e){} unsubRooms=null; }
+  unsubscribeRoom();
+}
+function unsubscribeRoom(){
+  if(unsubRoomDoc){ try{ unsubRoomDoc(); }catch(e){} unsubRoomDoc=null; }
   if(unsubParts){ try{ unsubParts(); }catch(e){} unsubParts=null; }
+  if(heartbeatTimer){ clearInterval(heartbeatTimer); heartbeatTimer=null; }
 }
 
 if(auth){
   auth.onAuthStateChanged(async (user)=>{
     if(!user){
       unsubscribeAll();
-      session=null; participants=[]; auction=null; auctionExists=false;
+      session=null; rooms=[]; room=null; auction=null; auctionExists=false; participants=[];
       route='login'; authReady=true; render();
       return;
     }
@@ -253,18 +278,19 @@ if(auth){
         session = {
           uid: user.uid,
           email: user.email || d.email || '',
-          nickname: d.nickname || (user.email||'user').split('@')[0],
-          role: d.role === 'master' ? 'master' : 'bidder'
+          nickname: d.nickname || (user.email||'user').split('@')[0]
         };
       }else{
         const nick = (pendingNickname || '').trim() || (user.email||'user').split('@')[0];
-        const role = pendingRole === 'master' ? 'master' : 'bidder';
-        session = { uid:user.uid, email:user.email||'', nickname:nick, role };
-        try{ await uref.set({ nickname:nick, email:user.email||'', role, createdAt:now() }); }catch(e){}
+        session = { uid:user.uid, email:user.email||'', nickname:nick };
+        try{ await uref.set({ nickname:nick, email:user.email||'', createdAt:now() }); }catch(e){}
       }
-      pendingNickname=''; pendingRole='bidder';
-      route='menu'; authReady=true;
-      subscribe(); render();
+      pendingNickname='';
+      authReady = true;
+
+      const resume = readLastRoom();
+      if(resume){ enterRoom(resume.aid, resume.mode); }
+      else { route='choose'; render(); }
     }catch(e){
       authReady = true;
       loginError = mapAuthError(e.code) || (e.message || '로그인 처리 중 오류가 발생했습니다.');
@@ -275,47 +301,37 @@ if(auth){
   authReady = true;
 }
 
-function subscribe(){
-  unsubscribeAll();
-  unsubAuction = db.doc(ROOT).onSnapshot(snap=>{
-    const prev = auction ? auction.status : null;
-    auctionExists = snap.exists;
-    auction = snap.exists ? snap.data() : null;
-    if(auction && auction.status === 'sold' && prev !== 'sold') resultModalOpen = true;
-    render();
-  }, err=>{
-    toast(mapAuthError(err.code) || ('경매 데이터 오류: ' + err.message));
-  });
-  unsubParts = db.collection(`${ROOT}/participants`).onSnapshot(snap=>{
-    participants = snap.docs.map(d=>Object.assign({id:d.id}, d.data()))
-      .sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0));
-    ensurePos();
-    render();
-  }, err=>{
-    toast(mapAuthError(err.code) || ('참여자 오류: ' + err.message));
-  });
+function readLastRoom(){
+  try{
+    const raw = localStorage.getItem('auctionLast');
+    if(!raw) return null;
+    const o = JSON.parse(raw);
+    if(!o || !o.aid || (o.mode!=='master' && o.mode!=='guest')) return null;
+    return o;
+  }catch(e){ return null; }
+}
+function writeLastRoom(v){
+  try{
+    if(v) localStorage.setItem('auctionLast', JSON.stringify(v));
+    else localStorage.removeItem('auctionLast');
+  }catch(e){}
 }
 
-/* ============================================================
-   로그인 / 회원가입
-   ============================================================ */
 async function doLogin(){
   if(loginBusy || !auth) return;
-  const emailEl = document.getElementById('loginEmail');
-  const passEl = document.getElementById('loginPass');
-  const nameEl = document.getElementById('loginName');
-  const email = (emailEl?emailEl.value:'').trim();
-  const pass = passEl ? passEl.value : '';
-  const nick = (nameEl?nameEl.value:'').trim();
+  const email = (document.getElementById('loginEmail')?.value || '').trim();
+  const pass = document.getElementById('loginPass')?.value || '';
+  const nick = (document.getElementById('loginName')?.value || '').trim();
 
   loginError='';
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ loginError='이메일 형식을 확인해 주세요.'; render(); return; }
   if(!pass || pass.length < 6){ loginError='비밀번호는 6자 이상 입력해 주세요.'; render(); return; }
-  if(!nick){ loginError='닉네임을 입력해 주세요.'; render(); return; }
-  if(nick.includes('/') || nick.length > 20){ loginError='닉네임은 20자 이하, 슬래시(/) 없이 입력해 주세요.'; render(); return; }
+  if(loginMode === 'signup'){
+    if(!nick){ loginError='닉네임을 입력해 주세요.'; render(); return; }
+    if(nick.includes('/') || nick.length > 20){ loginError='닉네임은 20자 이하, 슬래시(/) 없이 입력해 주세요.'; render(); return; }
+  }
 
   pendingNickname = nick;
-  pendingRole = loginRole === 'master' ? 'master' : 'bidder';
   loginBusy = true; render();
 
   try{
@@ -331,63 +347,174 @@ async function doLogin(){
 }
 
 async function logout(){
+  await leaveRoom(true);
   try{ await auth.signOut(); }catch(e){}
+  writeLastRoom(null);
   session=null; unsubscribeAll(); route='login'; render();
 }
 
-function goto(r){
-  route = r; render();
-  if(r === 'dutch') enterDutch();
+function goto(r){ route = r; render(); }
+
+/* ============================================================
+   방 목록 구독
+   ============================================================ */
+function subscribeRooms(){
+  if(unsubRooms){ try{ unsubRooms(); }catch(e){} }
+  unsubRooms = db.collection('auctions').where('type','==','dutch').onSnapshot(snap=>{
+    rooms = snap.docs.map(d=>Object.assign({ id:d.id }, d.data()))
+      .sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+    if(route === 'rooms') render();
+  }, err=>{
+    toast(mapAuthError(err.code) || ('방 목록 오류: ' + err.message));
+  });
 }
 
 /* ============================================================
-   경매 준비
+   방 만들기 / 입장 / 퇴장
    ============================================================ */
-async function ensureAuction(){
-  if(!session || session.role !== 'master') return;
-  const ref = db.doc(ROOT);
-  const snap = await ref.get();
+function defaultProduct(){
+  return { name:'시연 작품', photo:'', startPrice:100000, floorPrice:20000, step:5000, intervalSec:10 };
+}
+
+async function ensureRoom(){
+  if(!session) return;
+  const ref = db.doc(roomPath(session.uid));
+  let snap = await ref.get();
+
   if(!snap.exists){
+    /* 예전 단일 방(dutch-main)이 내 것이면 상품 정보를 이어받아 정리 */
+    let seed = null;
+    try{
+      const old = await db.doc('auctions/dutch-main').get();
+      if(old.exists && old.data().masterUid === session.uid && session.uid !== 'dutch-main') seed = old.data();
+    }catch(e){}
+    const product = (seed && seed.product) ? seed.product : defaultProduct();
+    const start = Number(product.startPrice) || 100000;
+    const step = Number(product.step) || 5000;
+    const floor = Number(product.floorPrice) || 20000;
     await ref.set({
-      type:'dutch', status:'idle', masterUid: session.uid,
-      product:{ name:'시연 작품', photo:'', startPrice:100000, floorPrice:20000, step:5000, intervalSec:10 },
-      currentPrice:100000, nextPrice:95000,
-      chat:[], result:null, createdAt: now(), updatedAt: now()
+      type:'dutch', title:'더치옥션',
+      status:'idle', masterUid: session.uid, masterName: session.nickname,
+      product,
+      currentPrice: start,
+      nextPrice: Math.max(floor, start - step),
+      chat: [], result: null,
+      online: true, onlineAt: now(),
+      createdAt: now(), updatedAt: now()
     });
+    if(seed){
+      try{ await db.doc('auctions/dutch-main').delete(); }catch(e){}
+    }
+  }else{
+    const d = snap.data() || {};
+    if(d.masterName !== session.nickname){
+      try{ await ref.update({ masterName: session.nickname }); }catch(e){}
+    }
   }
-  const parts = await db.collection(`${ROOT}/participants`).get();
-  if(!parts.docs.some(d=>d.data().bot)){
-    const batch = db.batch();
-    BOT_NAMES.forEach((n,i)=>{
-      batch.set(partRef(n), { name:n, bot:true, face:Object.keys(FACES)[i%8], bid:false, joinedAt: now()+i });
-    });
-    await batch.commit();
-  }
+}
+
+async function setOnline(v){
+  if(!session || !room || room.mode !== 'master') return;
+  try{
+    await db.doc(roomPath(room.aid)).update({ online: !!v, onlineAt: now() });
+    lastBeat = now();
+  }catch(e){}
+}
+
+function startHeartbeat(){
+  if(heartbeatTimer){ clearInterval(heartbeatTimer); }
+  heartbeatTimer = setInterval(()=>{
+    if(!session || !room || room.mode !== 'master') return;
+    if(document.hidden) return;
+    setOnline(true);
+  }, HEARTBEAT_MS);
 }
 
 async function ensureParticipant(){
-  if(!session || session.role === 'master') return;
+  if(!session || !room || room.mode === 'master') return;
   if(!auctionExists) return;
-  if(auction && auction.status === 'sold') return;
-  const ref = partRef(session.nickname);
+  const ref = db.doc(`${roomPath(room.aid)}/participants/${session.nickname}`);
   const snap = await ref.get();
   if(!snap.exists){
     await ref.set({
-      name: session.nickname, bot:false, face:'smile', bid:false,
+      name: session.nickname, face:'smile', bid:false,
       joinedAt: now(), uid: session.uid
     });
+  }else if(snap.data().uid && snap.data().uid !== session.uid){
+    toast('같은 닉네임 사용자가 이 방에 있습니다');
   }
 }
 
-async function enterDutch(){
-  route='dutch'; render();
+async function enterRoom(aid, mode){
+  if(!session) return;
+  await leaveRoom(true);
+  room = { aid, mode: (mode === 'master' && aid === session.uid) ? 'master' : 'guest' };
+  auction = null; auctionExists = false; roomLoaded = false; participants = [];
+  posMap = {}; hiddenBubble = {}; resultModalOpen = false; composerOpen = false; editingField = null;
+  route = 'room';
+  writeLastRoom(room);
+  render();
+
+  unsubscribeRoom();
+  unsubRoomDoc = db.doc(roomPath(aid)).onSnapshot(snap=>{
+    const prevStatus = auction ? auction.status : null;
+    const prevPrice = auction ? auction.currentPrice : null;
+    auctionExists = snap.exists;
+    roomLoaded = true;
+    auction = snap.exists ? snap.data() : null;
+    if(auction && auction.status === 'sold' && prevStatus !== 'sold') resultModalOpen = true;
+    if(auction && prevPrice != null && auction.currentPrice !== prevPrice){
+      flashUntil = now() + 1000;
+      setTimeout(()=>render(), 1040);
+    }
+    ensurePos();
+    render();
+  }, err=>{
+    toast(mapAuthError(err.code) || ('방 정보 오류: ' + err.message));
+  });
+  unsubParts = db.collection(`${roomPath(aid)}/participants`).onSnapshot(snap=>{
+    participants = snap.docs.map(d=>Object.assign({id:d.id}, d.data()))
+      .sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0));
+    ensurePos();
+    render();
+  }, err=>{
+    toast(mapAuthError(err.code) || ('참여자 오류: ' + err.message));
+  });
+
   try{
-    if(session.role === 'master') await ensureAuction();
-    else await ensureParticipant();
+    if(room.mode === 'master'){
+      await ensureRoom();
+      await setOnline(true);
+      startHeartbeat();
+    }else{
+      await ensureParticipant();
+    }
   }catch(e){
-    toast(mapAuthError(e.code) || ('참여 오류: ' + e.message));
+    toast(mapAuthError(e.code) || ('입장 오류: ' + e.message));
   }
   render();
+}
+
+async function leaveRoom(silent){
+  if(room && room.mode === 'master'){ await setOnline(false); }
+  if(room && room.mode !== 'master' && session && auctionExists){
+    try{ await db.doc(`${roomPath(room.aid)}/participants/${session.nickname}`).delete(); }catch(e){}
+  }
+  unsubscribeRoom();
+  if(!silent) writeLastRoom(null);
+  room = null; auction = null; auctionExists = false; roomLoaded = false; participants=[];
+  posMap = {}; hiddenBubble = {}; resultModalOpen=false; composerOpen=false;
+  if(!silent){ route = 'rooms'; render(); }
+}
+
+function pickEntry(mode){
+  if(mode === 'master'){
+    enterRoom(session.uid, 'master');
+  }else{
+    route = 'rooms';
+    subscribeRooms();
+    render();
+  }
 }
 
 /* ============================================================
@@ -404,8 +531,10 @@ function render(){
   if(initError) html = viewFatal();
   else if(!authReady) html = `<div class="center"><div class="muted">연결 중…</div></div>`;
   else if(!session) html = viewLogin();
-  else if(route === 'menu') html = viewMenu();
-  else html = viewDutch();
+  else if(route === 'choose') html = viewChoose();
+  else if(route === 'rooms') html = viewRooms();
+  else if(route === 'room') html = viewRoom();
+  else html = viewChoose();
 
   $app.innerHTML = html;
   bindPlaybox();
@@ -438,15 +567,7 @@ function viewLogin(){
         <button class="${isSignup?'on':''}" onclick="switchMode('signup')">회원가입</button>
       </div>
 
-      ${isSignup ? `
-      <div class="role-grid">
-        <div class="role-card ${loginRole==='bidder'?'sel':''}" onclick="pickRole('bidder')">
-          <div class="ico">🔨</div><div class="t">게스트</div><div class="d">경매 참여 · 입찰</div>
-        </div>
-        <div class="role-card ${loginRole==='master'?'sel':''}" onclick="pickRole('master')">
-          <div class="ico">👑</div><div class="t">마스터</div><div class="d">상품 · 가격 · 진행</div>
-        </div>
-      </div>` : `<p class="tiny" style="margin-top:12px">역할은 계정에 저장된 값으로 자동 적용됩니다.</p>`}
+      <p class="tiny" style="margin-top:12px">게스트·마스터 구분 없이 같은 계정으로 가입하고, 로그인 후에 입장 방식을 고릅니다.</p>
 
       <label>이메일</label>
       <input id="loginEmail" type="email" autocomplete="email" placeholder="이메일 주소">
@@ -457,58 +578,112 @@ function viewLogin(){
       ${loginError ? `<p class="err" style="margin-top:10px">${esc(loginError)}</p>` : ''}
       <div class="row" style="margin-top:14px">
         <button class="btn" style="flex:1" onclick="doLogin()" ${loginBusy?'disabled':''}>
-          ${loginBusy ? '처리 중…' : (isSignup ? '가입하고 입장' : '입장하기')}
+          ${loginBusy ? '처리 중…' : (isSignup ? '가입하기' : '로그인')}
         </button>
       </div>
       <p class="tiny" style="margin-top:10px">한 번 로그인하면 이 기기에서 자동으로 유지됩니다.</p>
-      <p class="tiny" style="margin-top:4px">프로젝트: ${esc(FIREBASE_CONFIG.projectId)}</p>
     </div>
   </div>`;
 }
 
 function switchMode(m){ loginMode = m; loginError=''; render(); }
-function pickRole(r){ loginRole = r; render(); }
 
-function topbar(title){
-  return `<div class="topbar"><div class="between" style="width:100%">
-    <h1>${esc(title)}</h1>
+function viewChoose(){
+  return `<div class="topbar"><h1>더치옥션</h1>
     <div class="row">
-      <span class="badge ${session.role==='master'?'master':''}">${session.role==='master'?'마스터':'게스트'} · ${esc(session.nickname)}</span>
-      <button class="btn-ghost" onclick="goto('menu')">메뉴</button>
+      <span class="badge">${esc(session.nickname)}</span>
       <button class="btn-ghost" onclick="logout()">로그아웃</button>
     </div>
-  </div></div>`;
-}
-
-function viewMenu(){
-  return topbar('경매 선택') + `
-  <div class="menu-card active" onclick="goto('dutch')">
-    <div class="ico">📉</div>
-    <div><div class="t">더치옥션 (하락 경매)</div><div class="d">시작가에서 가격이 내려가고, 먼저 입찰하면 즉시 낙찰됩니다.</div></div>
   </div>
-  <div class="menu-card disabled" onclick="underConstruction()">
-    <div class="ico">🔨</div>
-    <div><div class="t">실시간옥션 (상승 경매)<span class="under-construction">공사중</span></div><div class="d">증액 경쟁 및 카운트다운 종료 — 현재 비활성화</div></div>
-  </div>
-  <div class="menu-card disabled" onclick="underConstruction()">
-    <div class="ico">⏳</div>
-    <div><div class="t">기간옥션 (기한 경매)<span class="under-construction">공사중</span></div><div class="d">기한 내 입찰 및 마감 연장 — 현재 비활성화</div></div>
+  <div class="card">
+    <h2>어떤 방식으로 입장할까요?</h2>
+    <div class="role-grid">
+      <div class="role-card" onclick="pickEntry('guest')">
+        <div class="ico">🔨</div><div class="t">게스트로 입장</div>
+        <div class="d">방 목록에서 골라<br>참여 · 입찰</div>
+      </div>
+      <div class="role-card" onclick="pickEntry('master')">
+        <div class="ico">👑</div><div class="t">마스터로 입장</div>
+        <div class="d">내 방을 열고<br>상품 · 가격 진행</div>
+      </div>
+    </div>
+    <p class="tiny">마스터는 내 방 하나를 운영하고, 다른 방에는 게스트로 들어갈 수 있습니다.</p>
   </div>`;
 }
-function underConstruction(){ toast('공사중입니다. 더치옥션만 이용 가능합니다'); }
 
-function viewDutch(){
+function isOnline(d){
+  return !!(d && d.online === true && now() - (Number(d.onlineAt)||0) < ONLINE_WINDOW);
+}
+
+function viewRooms(){
+  const list = rooms.slice();
+  let grid = '';
+  if(!list.length){
+    grid = `<div class="empty-box">
+      <div style="font-size:28px">📭</div>
+      <div style="margin-top:8px">아직 열린 방이 없습니다</div>
+      <div class="tiny" style="margin-top:4px">마스터가 입장하면 방이 열립니다</div>
+    </div>`;
+  }else{
+    grid = '<div class="room-grid">' + list.map(d=>{
+      const on = isOnline(d);
+      const mine = d.masterUid === session.uid;
+      return `<div class="room-card" onclick="enterRoom('${esc(d.id)}','${mine?'master':'guest'}')">
+        ${mine ? '<div class="mine">내 방</div>' : ''}
+        <div>
+          <div class="rt">더치옥션</div>
+          <div class="rn">${esc(d.masterName || '마스터')}</div>
+        </div>
+        <div class="rs ${on?'on':'off'}"><span class="dot"></span>${on?'진행중':'휴식중'}</div>
+      </div>`;
+    }).join('') + '</div>';
+  }
+
+  return `<div class="topbar"><h1>더치옥션</h1>
+    <div class="row">
+      <span class="badge">${esc(session.nickname)}</span>
+      <button class="btn-ghost" onclick="goto('choose')">입장 방식</button>
+      <button class="btn-ghost" onclick="logout()">로그아웃</button>
+    </div>
+  </div>
+  ${grid}
+  <div class="row" style="margin-top:12px">
+    <button class="btn-ghost" style="flex:1" onclick="pickEntry('master')">👑 마스터로 내 방 열기</button>
+  </div>`;
+}
+
+function viewRoom(){
+  const aid = room ? room.aid : '';
+  const title = (auction && auction.masterName) ? auction.masterName : '더치옥션';
+
+  const bar = `<div class="topbar">
+    <div class="row" style="gap:8px">
+      <button class="btn-ghost" style="padding:8px 12px" onclick="leaveRoom()">◀ 목록</button>
+      <h1 style="font-size:16px">${esc(title)}</h1>
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="badge ${isMasterMode()?'master':''}">${isMasterMode()?'마스터':'게스트'} · ${esc(session.nickname)}</span>
+      <button class="btn-ghost" style="padding:8px 12px" onclick="logout()">로그아웃</button>
+    </div>
+  </div>`;
+
   if(!auctionExists || !auction){
-    return topbar('더치옥션') + `<div class="card center">
+    if(!roomLoaded){
+      return bar + `<div class="card center">
+        <div style="font-size:30px">⏳</div>
+        <div class="muted">방을 불러오는 중…</div>
+      </div>`;
+    }
+    return bar + `<div class="card center">
       <div style="font-size:30px">⏳</div>
-      <div style="font-weight:800">경매 준비 중</div>
-      <div class="muted">마스터가 방을 열면 자동으로 표시됩니다.</div>
-      ${session.role==='master' ? `<button class="btn" style="margin-top:10px" onclick="ensureAuction().then(render)">방 만들기</button>` : ''}
+      <div style="font-weight:800">방을 찾을 수 없습니다</div>
+      <div class="muted">마스터가 나갔거나 방이 닫혔습니다.</div>
+      <button class="btn" style="margin-top:10px" onclick="leaveRoom()">목록으로</button>
     </div>`;
   }
 
   const d = auction, p = d.product || {};
-  const isMaster = session.role === 'master';
+  const isMaster = isMasterMode();
   const sold = d.status === 'sold';
 
   let body = '<div class="game">';
@@ -532,7 +707,7 @@ function viewDutch(){
 
     <div class="price-stack">
       ${priceField('시작가', p.startPrice||0, 'start')}
-      <div class="price-box now"><div class="lb">현재가</div><div class="pv">${won(d.currentPrice)}</div></div>
+      <div class="price-box now ${now() < flashUntil ? 'flash' : ''}"><div class="lb">현재가</div><div class="pv">${won(d.currentPrice)}</div></div>
       <div class="price-side">
         ${priceField('예정가', d.nextPrice||0, 'next')}
         ${isMaster?`<button class="btn-green apply-sm" onclick="applyNext()">적용</button>`:''}
@@ -540,37 +715,32 @@ function viewDutch(){
     </div>
   </div>`;
 
-  const chat = d.chat || [];
-  const lastChat = chat.length ? chat[chat.length-1] : null;
   body += `<div class="card">
     <div class="between">
       <h2 style="margin:0">참여자 (${participants.length})</h2>
-      <div class="master-chat">
-        <span class="crown">👑</span>
-        ${lastChat ? `<span class="m-bubble">${esc(lastChat.text)}</span>` : `<span class="muted">마스터 메시지</span>`}
-      </div>
+      ${sold ? `<span class="muted" style="font-size:12px">낙찰 완료</span>` : ''}
     </div>
     ${marbleBox()}
   </div>`;
 
-  if(!sold){
-    if(composerOpen){
-      body += `<div class="bottom-row">
-        <button class="ex-btn" title="채팅" onclick="toggleComposer()">💬</button>
-        <div class="composer">
-          <input id="bubbleInput" placeholder="메시지 입력" onkeydown="if(event.key==='Enter')sendMessage()">
-          <button class="btn-ghost" onclick="sendMessage()">보내기</button>
-        </div>
-      </div>`;
-    }else{
-      const right = isMaster
-        ? `<button class="bid-btn" onclick="dutchReset()">리셋</button>`
-        : `<button class="bid-btn" onclick="dutchBid()">입찰하기</button>`;
-      body += `<div class="bottom-row">
-        <button class="ex-btn" title="채팅" onclick="toggleComposer()">💬</button>
-        ${right}
-      </div>`;
-    }
+  if(composerOpen){
+    body += `<div class="bottom-row">
+      <button class="ex-btn" title="채팅" onclick="toggleComposer()">💬</button>
+      <div class="composer">
+        <input id="bubbleInput" placeholder="메시지 입력" onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="btn-ghost" onclick="sendMessage()">보내기</button>
+      </div>
+    </div>`;
+  }else{
+    const right = isMaster
+      ? `<button class="bid-btn" onclick="dutchReset()">리셋</button>`
+      : (sold
+          ? `<button class="bid-btn" disabled>낙찰 완료</button>`
+          : `<button class="bid-btn" onclick="dutchBid()">입찰하기</button>`);
+    body += `<div class="bottom-row">
+      <button class="ex-btn" title="채팅" onclick="toggleComposer()">💬</button>
+      ${right}
+    </div>`;
   }
   body += '</div>';
 
@@ -591,6 +761,7 @@ function viewDutch(){
           <div class="rb-row"><span>낙찰 가격</span><b>${won(r.price)}</b></div>
           <div class="rb-row"><span>낙찰 시간</span><span>${fmtTime(r.time)}</span></div>
           <div class="rb-row"><span>상품</span><span>${esc(r.product||'')}</span></div>
+          <div class="rb-row"><span>마스터</span><span>${esc(d.masterName||'')}</span></div>
         </div>
         <div class="row">
           <button class="btn" style="flex:1" onclick="exportResultImage()">사진 내보내기</button>
@@ -600,11 +771,11 @@ function viewDutch(){
     </div>`;
   }
 
-  return topbar('더치옥션') + body + extra;
+  return bar + body + extra;
 }
 
 function priceField(lb, value, field){
-  const isMaster = session.role === 'master';
+  const isMaster = isMasterMode();
   if(!isMaster){
     return `<div class="price-box"><div class="lb">${lb}</div><div class="pv">${won(value)}</div></div>`;
   }
@@ -626,14 +797,14 @@ async function commitEdit(field){
   const i = document.getElementById('editPrice');
   const v = Number(i ? i.value : 0);
   editingField = null;
-  if(!v || v <= 0){ render(); return; }
+  if(!v || v <= 0 || !room){ render(); return; }
   try{
     if(field === 'start'){
       const patch = { 'product.startPrice': v, updatedAt: now() };
       if(!auction.currentPrice) patch.currentPrice = v;
-      await db.doc(ROOT).update(patch);
+      await db.doc(roomPath(room.aid)).update(patch);
     }else{
-      await db.doc(ROOT).update({ nextPrice: v, updatedAt: now() });
+      await db.doc(roomPath(room.aid)).update({ nextPrice: v, updatedAt: now() });
     }
   }catch(e){ toast(mapAuthError(e.code) || '저장 실패'); }
   render();
@@ -643,18 +814,19 @@ async function saveTitle(){
   const inp = document.getElementById('titleInput');
   if(!inp) return;
   const v = inp.value.trim();
-  if(!v) return;
-  try{ await db.doc(ROOT).update({ 'product.name': v, updatedAt: now() }); }
+  if(!v || !room) return;
+  try{ await db.doc(roomPath(room.aid)).update({ 'product.name': v, updatedAt: now() }); }
   catch(e){ toast('제목 저장 실패'); }
 }
 
 async function applyNext(){
+  if(!auction || !room) return;
   const d = auction, p = d.product || {};
   if(d.nextPrice == null){ toast('예정가를 먼저 설정하세요'); return; }
   const next = d.nextPrice;
   const nextNext = Math.max(p.floorPrice || 0, next - (p.step || 0));
   try{
-    await db.doc(ROOT).update({ currentPrice: next, nextPrice: nextNext, updatedAt: now() });
+    await db.doc(roomPath(room.aid)).update({ currentPrice: next, nextPrice: nextNext, updatedAt: now() });
     toast('예정가를 현재가로 적용했습니다');
   }catch(e){ toast('적용 실패'); }
 }
@@ -665,12 +837,12 @@ function closePhoto(){ photoOpen = false; render(); }
 
 async function uploadPhoto(input){
   const f = input.files && input.files[0];
-  if(!f) return;
+  if(!f || !room) return;
   try{
     toast('사진 처리 중…');
     const dataUrl = await compressImage(f);
     if(dataUrl.length > 700000){ toast('사진이 너무 큽니다. 다른 사진을 선택해 주세요'); render(); return; }
-    await db.doc(ROOT).update({ 'product.photo': dataUrl, updatedAt: now() });
+    await db.doc(roomPath(room.aid)).update({ 'product.photo': dataUrl, updatedAt: now() });
     toast('사진을 변경했습니다');
   }catch(e){
     toast(mapAuthError(e.code) || '사진 저장 실패');
@@ -680,10 +852,12 @@ async function uploadPhoto(input){
 
 /* ---------- 입찰 / 리셋 ---------- */
 async function dutchBid(){
-  if(!auction || auction.status === 'sold'){ toast('이미 낙찰되었습니다'); return; }
+  if(!auction || !room) return;
+  if(auction.status === 'sold'){ toast('이미 낙찰되었습니다'); return; }
+  const aid = room.aid;
   try{
     await db.runTransaction(async tx=>{
-      const ref = db.doc(ROOT);
+      const ref = db.doc(roomPath(aid));
       const snap = await tx.get(ref);
       const d = snap.data();
       if(!d || d.status === 'sold') throw new Error('이미 낙찰되었습니다');
@@ -693,8 +867,8 @@ async function dutchBid(){
         time: now(), product: (d.product && d.product.name) || '', type: '더치옥션'
       };
       tx.update(ref, { status:'sold', result, updatedAt: now() });
-      tx.set(db.collection(`${ROOT}/bids`).doc(), { name: session.nickname, price, time: result.time });
-      tx.set(partRef(session.nickname), { bid:true, uid: session.uid }, { merge:true });
+      tx.set(db.collection(`${roomPath(aid)}/bids`).doc(), { name: session.nickname, price, time: result.time });
+      tx.set(db.doc(`${roomPath(aid)}/participants/${session.nickname}`), { bid:true, uid: session.uid }, { merge:true });
     });
     resultModalOpen = true;
     toast('낙찰되었습니다!');
@@ -704,19 +878,21 @@ async function dutchBid(){
 }
 
 async function dutchReset(){
+  if(!room) return;
+  const aid = room.aid;
   try{
     const p = auction.product || {};
-    await db.doc(ROOT).update({
+    await db.doc(roomPath(aid)).update({
       status:'idle', chat:[], result:null,
       currentPrice: p.startPrice || 0,
       nextPrice: Math.max(p.floorPrice || 0, (p.startPrice || 0) - (p.step || 0)),
       updatedAt: now()
     });
-    const bids = await db.collection(`${ROOT}/bids`).get();
+    const bids = await db.collection(`${roomPath(aid)}/bids`).get();
     if(!bids.empty){
       const b = db.batch(); bids.docs.forEach(d=>b.delete(d.ref)); await b.commit();
     }
-    const parts = await db.collection(`${ROOT}/participants`).get();
+    const parts = await db.collection(`${roomPath(aid)}/participants`).get();
     const flagged = parts.docs.filter(d=>d.data().bid);
     if(flagged.length){
       const b2 = db.batch(); flagged.forEach(d=>b2.update(d.ref, { bid:false })); await b2.commit();
@@ -734,12 +910,12 @@ function toggleComposer(){ composerOpen = !composerOpen; render(); }
 async function sendMessage(){
   const inp = document.getElementById('bubbleInput');
   const text = inp ? inp.value.trim() : '';
-  if(!text) return;
+  if(!text || !auction || !room) return;
   try{
-    if(session.role === 'master'){
+    if(isMasterMode()){
       const chat = (auction.chat || []).slice(-19);
       chat.push({ name: session.nickname, text, time: now(), role:'master' });
-      await db.doc(ROOT).update({ chat, updatedAt: now() });
+      await db.doc(roomPath(room.aid)).update({ chat, updatedAt: now() });
     }else{
       await partRef(session.nickname).set({ bubble:text, bubbleAt: now() }, { merge:true });
     }
@@ -751,36 +927,69 @@ async function sendMessage(){
 /* ============================================================
    구슬 (로컬 물리 · 겹침 방지)
    ============================================================ */
+const MASTER_KEY = '__master__';
+
+function masterLabel(){
+  if(auction && auction.masterName) return auction.masterName;
+  if(isMasterMode() && session) return session.nickname;
+  return '';
+}
+
+function displayList(){
+  const list = [];
+  const mn = masterLabel();
+  if(mn) list.push({ key: MASTER_KEY, name: mn, isMaster:true, joinedAt:-1 });
+  participants.forEach(p=>{
+    list.push({
+      key: p.name, name: p.name, isMaster:false,
+      face: p.face, bubble: p.bubble, bubbleAt: p.bubbleAt, joinedAt: p.joinedAt||0
+    });
+  });
+  return list;
+}
+
+function sessionKey(){
+  if(!session) return null;
+  return isMasterMode() ? MASTER_KEY : session.nickname;
+}
+
 function layoutPos(i){ return { x: 12 + (i%5)*19, y: 30 + Math.floor(i/5)*44 }; }
 
 function ensurePos(){
-  participants.forEach((p,i)=>{
-    if(!posMap[p.name]){
-      const base = layoutPos(i);
-      posMap[p.name] = {
-        x: (p.x != null ? p.x : base.x),
-        y: (p.y != null ? p.y : base.y),
-        tx: null, ty: null
-      };
+  const list = displayList();
+  list.forEach((p,i)=>{
+    if(!posMap[p.key]){
+      const base = p.isMaster ? { x: 50, y: 78 } : layoutPos(i);
+      posMap[p.key] = { x: base.x, y: base.y, tx: null, ty: null, fixed: !!p.isMaster };
     }
   });
-  Object.keys(posMap).forEach(n=>{
-    if(!participants.find(p=>p.name===n)) delete posMap[n];
+  Object.keys(posMap).forEach(k=>{
+    if(!list.find(p=>p.key === k)) delete posMap[k];
   });
 }
 
 function marbleBox(){
+  const list = displayList();
   let html = '<div class="playbox" id="playbox">';
-  participants.forEach((p,i)=>{
-    const s = posMap[p.name] || layoutPos(i);
-    const isOwn = session && p.name === session.nickname;
-    const color = DOT_COLORS[i % DOT_COLORS.length];
-    const fresh = p.bubble && (now() - (p.bubbleAt||0) < 10000) && hiddenBubble[p.name] !== p.bubbleAt;
-    html += `<div class="marble ${isOwn?'own':''}" data-name="${esc(p.name)}" style="left:${s.x}%;top:${s.y}%">
+  list.forEach((p,i)=>{
+    const s = posMap[p.key] || layoutPos(i);
+    const isOwn = !p.isMaster && p.key === sessionKey();
+    let color;
+    if(p.isMaster){
+      color = '#241f12';
+    }else{
+      const idx = participants.findIndex(x=>x.name === p.key);
+      color = DOT_COLORS[(idx < 0 ? i : idx) % DOT_COLORS.length];
+    }
+    const fresh = !p.isMaster && p.bubble && (now() - (p.bubbleAt||0) < 10000) && hiddenBubble[p.key] !== p.bubbleAt;
+    const lastChat = (auction && auction.chat && auction.chat.length) ? auction.chat[auction.chat.length-1] : null;
+    const masterBubble = p.isMaster && lastChat ? lastChat.text : '';
+    html += `<div class="marble ${isOwn?'own':''} ${p.isMaster?'is-master':''}" data-name="${esc(p.key)}" style="left:${s.x}%;top:${s.y}%">
       ${isOwn?'<div class="marker">▼</div>':''}
-      ${fresh?`<div class="speech">${esc(p.bubble)}</div>`:''}
-      <div class="avatar" style="background:${color}">${FACES[p.face]||FACES.smile}</div>
-      <div class="nm">${esc(p.name)}${p.bot?' 🤖':''}</div>
+      ${masterBubble ? `<div class="speech master">${esc(masterBubble)}</div>` : ''}
+      ${fresh ? `<div class="speech">${esc(p.bubble)}</div>` : ''}
+      <div class="avatar ${p.isMaster?'master':''}" style="background:${color}">${p.isMaster ? '👑' : (FACES[p.face]||FACES.smile)}</div>
+      <div class="nm">${esc(p.name)}</div>
     </div>`;
   });
   html += '</div>';
@@ -797,21 +1006,21 @@ function bindPlaybox(){
   });
 }
 
-function marbleDown(e, name){
-  if(!session || name !== session.nickname) return;
+function marbleDown(e, key){
+  if(!session || !room || isMasterMode() || key === MASTER_KEY || key !== session.nickname) return;
   const box = document.getElementById('playbox');
   if(!box) return;
   const rect = box.getBoundingClientRect();
   const startX = e.clientX, startY = e.clientY, startT = now();
   let moved = false;
-  dragging = name;
-  const el = box.querySelector(`[data-name="${CSS.escape(name)}"]`);
+  dragging = key;
+  const el = box.querySelector(`[data-name="${CSS.escape(key)}"]`);
   if(el) el.classList.add('dragging');
 
   const move = ev=>{
     ev.preventDefault();
     if(Math.hypot(ev.clientX-startX, ev.clientY-startY) > 5) moved = true;
-    const s = posMap[name]; if(!s) return;
+    const s = posMap[key]; if(!s) return;
     s.x = clamp((ev.clientX-rect.left)/rect.width*100, 8, 92);
     s.y = clamp((ev.clientY-rect.top)/rect.height*100, 16, 84);
     s.tx = s.x; s.ty = s.y;
@@ -824,8 +1033,8 @@ function marbleDown(e, name){
     dragging = null;
     if(el) el.classList.remove('dragging');
     if(!moved && now()-startT < 320){ await cycleFace(); return; }
-    const s = posMap[name];
-    if(s){ try{ await partRef(name).set({ x:s.x, y:s.y }, { merge:true }); }catch(e){} }
+    const s = posMap[key];
+    if(s){ try{ await partRef(key).set({ x:s.x, y:s.y }, { merge:true }); }catch(e){} }
   };
   window.addEventListener('pointermove', move, { passive:false });
   window.addEventListener('pointerup', up);
@@ -833,7 +1042,7 @@ function marbleDown(e, name){
 }
 
 async function cycleFace(){
-  if(!session) return;
+  if(!session || !room) return;
   const me = participants.find(p=>p.name === session.nickname);
   if(!me) return;
   const keys = Object.keys(FACES);
@@ -845,14 +1054,20 @@ async function cycleFace(){
 /* 물리 루프: 로컬 좌표만 사용 (Firestore 쓰기 없음) */
 function physicsLoop(){
   const box = document.getElementById('playbox');
-  if(box && participants.length && session){
-    const W = box.clientWidth || 1, H = box.clientHeight || 1;
-    const R = 27;
+  if(box && session){
+    const list = displayList();
+    if(list.length){
+      const W = box.clientWidth || 1, H = box.clientHeight || 1;
+      const R = 27;
+      const ownKey = sessionKey();
 
-    participants.forEach(p=>{
-      const s = posMap[p.name];
-      if(!s || p.name === dragging) return;
-      if(p.name !== session.nickname){
+      list.forEach(p=>{
+        const s = posMap[p.key];
+        if(!s) return;
+        if(p.key === dragging || s.fixed || p.key === ownKey){
+          s.x = clamp(s.x, 8, 92); s.y = clamp(s.y, 16, 84);
+          return;
+        }
         if(s.tx == null || Math.hypot(s.tx-s.x, s.ty-s.y) < 2){
           s.tx = 10 + Math.random()*80;
           s.ty = 18 + Math.random()*62;
@@ -861,41 +1076,42 @@ function physicsLoop(){
         const d = Math.hypot(dx,dy) || 1;
         s.x += dx/d * 0.3;
         s.y += dy/d * 0.3;
-      }
-      s.x = clamp(s.x, 8, 92); s.y = clamp(s.y, 16, 84);
-    });
+        s.x = clamp(s.x, 8, 92); s.y = clamp(s.y, 16, 84);
+      });
 
-    for(let i=0;i<participants.length;i++){
-      for(let j=i+1;j<participants.length;j++){
-        const a = posMap[participants[i].name], b = posMap[participants[j].name];
-        if(!a || !b) continue;
-        const dx = (b.x-a.x)/100*W, dy = (b.y-a.y)/100*H;
-        const dist = Math.hypot(dx,dy) || 0.01;
-        const min = R*2;
-        if(dist < min){
-          const push = (min-dist)/2;
-          const ux = dx/dist, uy = dy/dist;
-          const aOwn = participants[i].name === session.nickname;
-          const bOwn = participants[j].name === session.nickname;
-          if(!aOwn){
-            a.x = clamp(a.x - ux*push/W*100, 8, 92);
-            a.y = clamp(a.y - uy*push/H*100, 16, 84);
-          }
-          if(!bOwn){
-            b.x = clamp(b.x + ux*push/W*100, 8, 92);
-            b.y = clamp(b.y + uy*push/H*100, 16, 84);
+      for(let i=0;i<list.length;i++){
+        for(let j=i+1;j<list.length;j++){
+          const a = posMap[list[i].key], b = posMap[list[j].key];
+          if(!a || !b) continue;
+          const aFixed = a.fixed || list[i].key === ownKey;
+          const bFixed = b.fixed || list[j].key === ownKey;
+          if(aFixed && bFixed) continue;
+          const dx = (b.x-a.x)/100*W, dy = (b.y-a.y)/100*H;
+          const dist = Math.hypot(dx,dy) || 0.01;
+          const min = R*2;
+          if(dist < min){
+            const push = (min-dist)/2;
+            const ux = dx/dist, uy = dy/dist;
+            if(!aFixed){
+              a.x = clamp(a.x - ux*push/W*100, 8, 92);
+              a.y = clamp(a.y - uy*push/H*100, 16, 84);
+            }
+            if(!bFixed){
+              b.x = clamp(b.x + ux*push/W*100, 8, 92);
+              b.y = clamp(b.y + uy*push/H*100, 16, 84);
+            }
           }
         }
       }
-    }
 
-    Array.from(box.children).forEach(el=>{
-      const s = posMap[el.dataset.name];
-      if(s && el.dataset.name !== dragging){
-        el.style.left = s.x + '%';
-        el.style.top = s.y + '%';
-      }
-    });
+      Array.from(box.children).forEach(el=>{
+        const s = posMap[el.dataset.name];
+        if(s && el.dataset.name !== dragging){
+          el.style.left = s.x + '%';
+          el.style.top = s.y + '%';
+        }
+      });
+    }
   }
   requestAnimationFrame(physicsLoop);
 }
@@ -913,6 +1129,23 @@ setInterval(()=>{
   });
   if(changed) render();
 }, 1000);
+
+/* ---------- 방 목록 상태 갱신 ---------- */
+setInterval(()=>{
+  if(route === 'rooms' && session) render();
+}, 15000);
+
+/* ---------- 창 닫기/가림 시 마스터 오프라인 표시 ---------- */
+window.addEventListener('pagehide', ()=>{
+  if(room && room.mode === 'master' && session){
+    try{ db.doc(roomPath(room.aid)).update({ online:false, onlineAt: now() }); }catch(e){}
+  }
+});
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden && room && room.mode === 'master' && session){
+    try{ db.doc(roomPath(room.aid)).update({ onlineAt: now() }); }catch(e){}
+  }
+});
 
 /* ---------- 낙찰 결과 이미지 내보내기 ---------- */
 function exportResultImage(){
@@ -935,18 +1168,19 @@ function exportResultImage(){
   };
 
   const drawTexts = ()=>{
-    g.fillStyle = '#0e1117'; g.fillRect(0, H-360, W, 360);
+    g.fillStyle = '#0e1117'; g.fillRect(0, H-390, W, 390);
     g.fillStyle = '#e8c98a'; g.font = 'bold 22px sans-serif';
-    g.fillText('낙찰 완료', 48, H-300);
+    g.fillText('낙찰 완료', 48, H-330);
     g.fillStyle = '#ffffff'; g.font = 'bold 34px sans-serif';
-    g.fillText(String(r.product || ''), 48, H-250);
+    g.fillText(String(r.product || ''), 48, H-280);
 
     const rows = [
       ['낙찰자', String(r.winner || '')],
       ['낙찰 가격', '₩' + Number(r.price||0).toLocaleString('ko-KR')],
-      ['낙찰 시간', new Date(r.time).toLocaleString('ko-KR',{hour12:false})]
+      ['낙찰 시간', new Date(r.time).toLocaleString('ko-KR',{hour12:false})],
+      ['마스터', String(d.masterName || '')]
     ];
-    let y = H-190;
+    let y = H-220;
     rows.forEach(([k,v])=>{
       g.fillStyle = '#98a1b3'; g.font = '18px sans-serif';
       g.fillText(k, 48, y);
@@ -954,7 +1188,7 @@ function exportResultImage(){
       g.textAlign = 'right';
       g.fillText(v, W-48, y);
       g.textAlign = 'left';
-      y += 48;
+      y += 46;
     });
     g.fillStyle = '#5f6878'; g.font = '15px sans-serif';
     g.fillText('더치옥션 · ' + new Date().toLocaleString('ko-KR',{hour12:false}), 48, H-30);
@@ -964,7 +1198,7 @@ function exportResultImage(){
   const img = new Image();
   img.onload = ()=>{
     g.fillStyle = '#0e1117'; g.fillRect(0,0,W,H);
-    const tw = W, th = H-360;
+    const tw = W, th = H-390;
     const s = Math.max(tw/img.width, th/img.height);
     const dw = img.width*s, dh = img.height*s;
     g.save(); g.beginPath(); g.rect(0,0,tw,th); g.clip();
