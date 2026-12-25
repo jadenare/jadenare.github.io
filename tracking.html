@@ -3,154 +3,251 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>통관·택배 조회 툴</title>
+<title>옥조각창작소 · 통관·택배 조회</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system, BlinkMacSystemFont, "맑은 고딕", sans-serif;}
-body{background:#f5f7fa;padding:16px;color:#222;max-width:680px;margin:0 auto;}
-h1{font-size:22px;text-align:center;margin:20px 0;color:#111;}
-.card{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 6px rgba(0,0,0,0.07);}
-.row{margin-bottom:16px;}
-label{display:block;margin-bottom:7px;font-weight:500;font-size:15px;color:#333;}
-textarea{width:100%;padding:13px 14px;border:1px solid #dde0e4;border-radius:10px;font-size:16px;background:#fff;min-height:110px;resize:none;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕",sans-serif;}
+body{background:#f4f6f8;padding:16px 14px 32px;color:#1f2937;max-width:640px;margin:0 auto;}
+header{text-align:center;margin:14px 0 18px;}
+header .brand{font-size:12px;font-weight:600;color:#6b7280;letter-spacing:.08em;margin-bottom:4px;}
+h1{font-size:21px;font-weight:700;color:#111827;}
 
-.btn-wrap{margin-top:8px;display:grid;grid-template-columns:1fr;gap:10px;}
-.btn{width:100%;padding:14px;border:none;border-radius:10px;color:#fff;font-size:16px;font-weight:500;cursor:pointer;}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,0.05);border:1px solid #eef0f3;}
+.auto-banner{display:none;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:500;margin-bottom:14px;line-height:1.4;}
+.auto-banner.show{display:block;}
+
+.row{margin-bottom:12px;}
+label{display:block;margin-bottom:6px;font-weight:600;font-size:14px;color:#374151;}
+textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;background:#fff;min-height:92px;resize:vertical;line-height:1.45;}
+textarea:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,0.12);}
+
+.preview-area{background:#f9fafb;border:1px solid #e5e7eb;padding:12px 14px;border-radius:10px;margin-bottom:14px;font-size:14px;display:flex;flex-direction:column;gap:6px;}
+.preview-row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.preview-row .k{color:#6b7280;font-weight:500;}
+.preview-row .v{font-weight:700;color:#111827;word-break:break-all;}
+.preview-row .v.empty{color:#9ca3af;font-weight:400;}
+
+.btn-wrap{display:grid;grid-template-columns:1fr;gap:9px;}
+.btn{width:100%;padding:13px 14px;border:none;border-radius:11px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:opacity .15s,transform .05s;}
+.btn:active{transform:scale(0.99);opacity:.92;}
 .btn-customs{background:#1d4ed8;}
 .btn-cj{background:#0891b2;}
-.btn-hanjin{background:#9333ea;}
-.btn-reset{background:#6b7280;}
-.note{font-size:13px;color:#888;margin-top:12px;line-height:1.5;}
+.btn-hanjin{background:#7e22ce;}
+.btn-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px;}
+.btn-link{background:#f3f4f6;color:#374151;border:1px solid #e5e7eb;font-size:13.5px;padding:11px;}
+.btn-reset{background:#f3f4f6;color:#6b7280;border:1px solid #e5e7eb;font-size:13.5px;padding:11px;}
+.note{font-size:12.5px;color:#6b7280;margin-top:12px;line-height:1.5;}
 
-.preview-area{background:#f3f4f6;padding:12px;border-radius:10px;margin-bottom:14px;font-size:14px;}
-.iframe-area{margin-top:20px;}
-.iframe-title{font-size:16px;font-weight:600;margin-bottom:8px;}
-iframe{width:100%;height:620px;border:1px solid #ddd;border-radius:10px;background:#ffffff;}
+.iframe-area{margin-top:16px;}
+.iframe-title{font-size:15px;font-weight:700;margin-bottom:8px;color:#111827;}
+iframe{width:100%;height:620px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;}
 .hidden{display:none;}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(17,24,39,.92);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;}
+.toast.show{opacity:1;}
 </style>
 </head>
 <body>
-<h1>통관·택배 바로가기 조회</h1>
+<header>
+  <div class="brand">옥조각창작소 전용</div>
+  <h1>통관·택배 바로가기 조회</h1>
+</header>
 
 <div class="card">
+  <div id="autoBanner" class="auto-banner">
+    ✅ 배송 번호가 자동으로 입력되었습니다. 아래 버튼으로 바로 조회하실 수 있어요.
+  </div>
+
   <div class="row">
-    <label>Code + 운송장 번호 붙여넣기</label>
-    <textarea id="pasteArea"></textarea>
+    <label for="pasteArea">Code + 운송장 번호 붙여넣기</label>
+    <textarea id="pasteArea" placeholder="안내 메시지 전체를 그대로 붙여넣어 주세요."></textarea>
   </div>
 
   <div class="preview-area">
-    <div>✅ Code : <span id="showCode">-</span></div>
-    <div>✅ Invoice : <span id="showInvoice">-</span></div>
+    <div class="preview-row">
+      <span class="k">Code (그룹번호)</span>
+      <span class="v empty" id="showCode">입력되지 않음</span>
+    </div>
+    <div class="preview-row">
+      <span class="k">Invoice (운송장)</span>
+      <span class="v empty" id="showInvoice">입력되지 않음</span>
+    </div>
   </div>
 
   <div class="btn-wrap">
     <button class="btn btn-customs" id="goCustomsBtn">① 통관확인 (현재창 하단에 표시)</button>
-    <button class="btn btn-cj" id="goCjBtn">② 선박‑CJ대한통운(새창)</button>
-    <button class="btn btn-hanjin" id="goHanjinBtn">③ 항공‑한진택배(새창)</button>
-    <!-- 초기화 버튼 추가 -->
-    <button class="btn btn-reset" id="resetBtn">🗑 전체 지우기 / 초기화</button>
+    <button class="btn btn-cj" id="goCjBtn">② 선박 · CJ대한통운 (새창)</button>
+    <button class="btn btn-hanjin" id="goHanjinBtn">③ 항공 · 한진택배 (새창)</button>
+    <div class="btn-sub">
+      <button class="btn btn-link" id="copyLinkBtn">🔗 조회 링크 복사</button>
+      <button class="btn btn-reset" id="resetBtn">🗑 초기화</button>
+    </div>
   </div>
   <p class="note">
-    • CJ, 한진은 사이트 보안정책으로 새창으로만 열립니다.
+    • CJ대한통운·한진택배는 사이트 보안정책상 새창으로 열립니다.<br>
+    • 링크에 <code>?code=...&amp;inv=...</code> 파라미터가 붙어 있으면 자동으로 입력·조회됩니다.
   </p>
 </div>
 
 <div id="iframeWrap" class="iframe-area hidden">
-  <div class="iframe-title">📋 통관 조회 결과 (with‑seller)</div>
+  <div class="iframe-title">📋 통관 조회 결과 (with-seller)</div>
   <iframe id="customsIframe"></iframe>
 </div>
+
+<div id="toast" class="toast">복사되었습니다</div>
 
 <script>
 const pasteArea = document.getElementById('pasteArea');
 const showCode = document.getElementById('showCode');
 const showInvoice = document.getElementById('showInvoice');
+const autoBanner = document.getElementById('autoBanner');
 const goCustomsBtn = document.getElementById('goCustomsBtn');
 const goCjBtn = document.getElementById('goCjBtn');
 const goHanjinBtn = document.getElementById('goHanjinBtn');
+const copyLinkBtn = document.getElementById('copyLinkBtn');
 const resetBtn = document.getElementById('resetBtn');
 const iframeWrap = document.getElementById('iframeWrap');
 const customsIframe = document.getElementById('customsIframe');
+const toastEl = document.getElementById('toast');
 
 let codeVal = "";
 let invoiceVal = "";
+let toastTimer = null;
 const STORAGE_KEY = "trace_last_input";
 
-// 저장된 데이터 불러오기
-window.addEventListener('DOMContentLoaded',()=>{
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
+
+function saveInput(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ code: codeVal, invoice: invoiceVal }));
+  }catch(e){}
+}
+
+function renderPreview(){
+  showCode.textContent = codeVal || "입력되지 않음";
+  showCode.classList.toggle('empty', !codeVal);
+  showInvoice.textContent = invoiceVal || "입력되지 않음";
+  showInvoice.classList.toggle('empty', !invoiceVal);
+}
+
+function openCustoms(){
+  if(!codeVal || !invoiceVal) return false;
+  const url = `https://with-seller.com/guide/unipass_delivery.php?code=${encodeURIComponent(codeVal)}&invoice=${encodeURIComponent(invoiceVal)}`;
+  customsIframe.src = url;
+  iframeWrap.classList.remove('hidden');
+  return true;
+}
+
+function extractValues(text){
+  const codeMatch = text.match(/\bGR\d{8,}\b/i);
+  const invMatch = text.match(/\b\d{10,14}\b/);
+  if(codeMatch || invMatch){
+    return {
+      code: codeMatch ? codeMatch[0].toUpperCase() : "",
+      invoice: invMatch ? invMatch[0] : ""
+    };
+  }
+  const lines = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  return {
+    code: lines[0] || "",
+    invoice: lines[1] || ""
+  };
+}
+
+function parseText(){
+  const res = extractValues(pasteArea.value);
+  codeVal = res.code;
+  invoiceVal = res.invoice;
+  autoBanner.classList.remove('show');
+  renderPreview();
+  saveInput();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const qCode = (params.get('code') || '').trim();
+  const qInv = (params.get('inv') || params.get('invoice') || '').trim();
+
+  if(qCode || qInv){
+    codeVal = qCode;
+    invoiceVal = qInv;
+    pasteArea.value = [codeVal, invoiceVal].filter(Boolean).join('\n');
+    autoBanner.classList.add('show');
+    renderPreview();
+    saveInput();
+    if(codeVal && invoiceVal){
+      openCustoms();
+    }
+    return;
+  }
+
   const saved = localStorage.getItem(STORAGE_KEY);
   if(saved){
     try{
       const obj = JSON.parse(saved);
       codeVal = obj.code || "";
       invoiceVal = obj.invoice || "";
-      pasteArea.value = codeVal + "\n" + invoiceVal;
+      pasteArea.value = [codeVal, invoiceVal].filter(Boolean).join('\n');
       renderPreview();
     }catch(e){}
   }
 });
 
-function saveInput(){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({code:codeVal,invoice:invoiceVal}));
-}
-
-// 텍스트 변경 시 자동 파싱
-function parseText(){
-  const text = pasteArea.value;
-  const lineList = text.split(/\r?\n/).map(item=>item.trim()).filter(item=>item);
-  codeVal = lineList[0] ?? "";
-  invoiceVal = lineList[1] ?? "";
-  renderPreview();
-  saveInput();
-}
-
-// 미리보기 갱신
-function renderPreview(){
-  showCode.innerText = codeVal || "입력되지 않음";
-  showInvoice.innerText = invoiceVal || "입력되지 않음";
-}
-
 pasteArea.addEventListener('input', parseText);
 
-// ✅ 전체 초기화 로직
-resetBtn.addEventListener('click', ()=>{
+resetBtn.addEventListener('click', () => {
   pasteArea.value = "";
   codeVal = "";
   invoiceVal = "";
+  autoBanner.classList.remove('show');
   localStorage.removeItem(STORAGE_KEY);
   renderPreview();
   customsIframe.src = "";
   iframeWrap.classList.add('hidden');
-})
-
-// ① 통관 조회
-goCustomsBtn.addEventListener('click',()=>{
-  if(!codeVal || !invoiceVal){
-    alert("Code 와 Invoice 두 값을 전부 입력해 주세요.");
-    return;
+  if(window.location.search){
+    history.replaceState(null, "", window.location.pathname);
   }
-  const url = `https://with-seller.com/guide/unipass_delivery.php?code=${encodeURIComponent(codeVal)}&invoice=${encodeURIComponent(invoiceVal)}`;
-  customsIframe.src = url;
-  iframeWrap.classList.remove('hidden');
 });
 
-// ② CJ 대한통운
-goCjBtn.addEventListener('click',()=>{
-  if(!invoiceVal){
-    alert("운송장(Invoice) 번호를 입력해 주세요.");
+copyLinkBtn.addEventListener('click', async () => {
+  if(!codeVal && !invoiceVal){
+    alert("먼저 Code와 운송장 번호를 입력해 주세요.");
     return;
   }
-  const url = `https://trace.cjlogistics.com/next/tracking.html?wblNo=${encodeURIComponent(invoiceVal)}`;
-  window.open(url,"_blank");
-})
+  const base = window.location.origin + window.location.pathname;
+  const shareUrl = `${base}?code=${encodeURIComponent(codeVal)}&inv=${encodeURIComponent(invoiceVal)}`;
+  try{
+    await navigator.clipboard.writeText(shareUrl);
+    showToast("자동입력 링크를 복사했어요");
+  }catch(e){
+    prompt("아래 링크를 복사하세요:", shareUrl);
+  }
+});
 
-// ③ 한진택배
-goHanjinBtn.addEventListener('click',()=>{
+goCustomsBtn.addEventListener('click', () => {
+  if(!openCustoms()){
+    alert("Code 와 Invoice 두 값을 전부 입력해 주세요.");
+  }
+});
+
+goCjBtn.addEventListener('click', () => {
   if(!invoiceVal){
     alert("운송장(Invoice) 번호를 입력해 주세요.");
     return;
   }
-  const url = `https://www.hanjin.com/kor/CMS/DeliveryMgr/WaybillResult.do?mCode=MN038&schLang=KR&wblnumText2=${encodeURIComponent(invoiceVal)}`;
-  window.open(url,"_blank");
-})
+  window.open(`https://trace.cjlogistics.com/next/tracking.html?wblNo=${encodeURIComponent(invoiceVal)}`, "_blank");
+});
+
+goHanjinBtn.addEventListener('click', () => {
+  if(!invoiceVal){
+    alert("운송장(Invoice) 번호를 입력해 주세요.");
+    return;
+  }
+  window.open(`https://www.hanjin.com/kor/CMS/DeliveryMgr/WaybillResult.do?mCode=MN038&schLang=KR&wblnumText2=${encodeURIComponent(invoiceVal)}`, "_blank");
+});
 </script>
 </body>
 </html>
