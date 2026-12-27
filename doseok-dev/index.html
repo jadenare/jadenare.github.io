@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261227-dev-fix2
+  BUILD: 20261227-dev-fix3
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -2226,9 +2226,9 @@ body.ws-mode:has(#v-ws.shelf-open) .sc-title{display:none!important}
   0 0 0 1px rgba(232,192,122,.10);background:linear-gradient(160deg,rgba(44,33,18,.92),rgba(12,9,6,.94))}
 
 
-/* 4) 랭킹 창 위치 : 상단 밴딩 바로 아래로 이동 */
+/* 4) 프로필 창 위치 : 상단 HUD 바로 아래 깔끔하게 정렬 */
 #profDlg{align-items:flex-start;justify-content:center;
-  padding:calc(var(--hdr,56px) + 8px) 14px 14px}
+  padding:max(12px,calc(var(--hdr,56px) - 8px)) 14px 14px}
 #profDlg .rkwrap{max-height:calc(100dvh - var(--hdr,56px) - 26px)}
 
 /* 5) 프로필 패널 : 오프라인일 때 로그인 진입 */
@@ -3215,8 +3215,8 @@ body.ws-mode .sct-logo{filter:drop-shadow(0 2px 2px rgba(0,0,0,.95)) drop-shadow
 #bootS .bt2 img,#busy .bt2 img,.lg-t img{display:block;width:182px;height:auto;margin:0 auto}
 #bootS .bt2,#busy .bt2{font-size:0!important;letter-spacing:0!important;line-height:0!important}
 .lg-t{font-size:0!important;letter-spacing:0!important;line-height:0!important}
-/* --- 2) 공방 레벨 명찰 : 위아래 폭 50% 축소 + 30px 하강 --- */
-body.ws-mode .ws-top{top:114px!important}
+/* --- 2) 공방 레벨 명찰 : 위아래 폭 50% 축소 + 상단 HUD와 겹치지 않도록 하강 --- */
+body.ws-mode .ws-top{top:144px!important}
 #wsLvName{height:34px!important;padding:6px 8px 0!important;font-size:12.5px!important;
   background-size:100% 100%!important;line-height:1!important}
 /* --- 3) 감정서 : 칸 잘림 제거(줄바꿈 허용) --- */
@@ -4382,9 +4382,9 @@ body:not(.home-mode) #navWs{display:none!important}
 #v-cut .cutbg::after{background:radial-gradient(120% 100% at 50% 42%,rgba(24,16,9,0) 58%,rgba(24,16,9,.10) 82%,rgba(24,16,9,.22) 100%)!important}
 #v-cut.on{background-color:#f2ead8!important}
 #v-cut .cutstage{background:rgba(252,248,238,.78)!important;box-shadow:0 10px 26px rgba(40,28,14,.30)!important}
-/* ---- [v11.10] ② 하루 쉬기 : 밴드 위(최상단) ---- */
-#btnNextDayHome{z-index:92!important}
-#btnNextDayHome.off{z-index:92!important}
+/* ---- [v11.10] ② 하루 쉬기 : 상단 밴딩 그림자 위(최상단) · 원래 밝기 보존 ---- */
+#btnNextDayHome{z-index:106!important;opacity:1!important;filter:none!important}
+#btnNextDayHome.off{z-index:106!important;opacity:1!important}
 /* ---- [v11.10] ③ 원석상점(투광) 산지·표피 : 앞 문구 삭제 후 중앙 정렬 ---- */
 #stoneModal .sm-chips{justify-content:center!important;align-items:center!important;
   padding:13px 46px 9px 44px!important;overflow:hidden!important}
@@ -4806,7 +4806,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE. All rights reserved.</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">BUILD 20261227-dev-fix2</span>
+      <span class="sh-bid">BUILD 20261227-dev-fix3</span>
     </div>
   </div>
 </div>
@@ -5496,7 +5496,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
         <div class="pfs-txt"><b id="pfSyncMail">—</b><i id="pfSyncTime">동기화 대기</i></div>
       </div>
       <div class="pfs-btns">
-        <button type="button" id="pfSyncNow">지금 동기화</button>
+        <button type="button" id="pfSyncNow" title="이 기기의 진행도를 클라우드에 저장(덮어쓰기)">서버에 저장 ↑</button>
         <button type="button" id="pfSyncOut">로그아웃</button>
       </div>
     </div>
@@ -15451,7 +15451,7 @@ function wsCutStageEnsure(){
   ov.innerHTML=
     '<div class="wcs-top"><span id="wcsTitle">절단 준비 중…</span>'+
     '<span class="wcs-r"><span class="wcs-speed" id="wcsSpeed"></span>'+
-    '<button class="wcs-skip" id="wcsSkip" type="button">건너뛰기</button></span></div>'+
+    '</span></div>'+
     '<div class="wcs-wrap" id="wcsWrap"></div>'+
     '<div class="wcs-bottom" id="wcsBottom"></div>';
   document.body.appendChild(ov);
@@ -15463,7 +15463,7 @@ function wsCutStageEnsure(){
       sp.appendChild(b);
     })(n);
   }
-  $('wcsSkip').addEventListener('click',function(){ if(wsCutMot) wsCutMot.skip(); });
+  if($('wcsSkip')) $('wcsSkip').addEventListener('click',function(){ if(wsCutMot) wsCutMot.skip(); });
 }
 function wsCutSpeedUI(n){
   var sp=$('wcsSpeed'); if(!sp) return;
@@ -20425,7 +20425,7 @@ function buildTplBtns(){
     if(open){
       /* [v10.56] 형틀 아이콘 — 연마 산출물 형태를 그대로 축소 표시 */
       var _ic=({cab:'jt_cab',wushi:'jt_wushi',pingan:'jt_pingan',bangle:'jt_bangle',
-                 bead:'jt_bead',buddha:'rs_buddha',ruyi:'rs_ruyi',pea:'rs_pea',leaf:'rs_leaf'})[k]||'jt_cab';
+                 bead:'jt_bead',buddha:'rs_buddha_shade',ruyi:'rs_ruyi_shade',pea:'rs_pea_shade',leaf:'rs_leaf_shade'})[k]||'jt_cab';
       b.innerHTML='<i class="jt-ic"><img src="../doseok/assets/img/ui2/'+_ic+'.png" alt=""></i>'+
                   '<b>'+t.name+'</b><span>'+t.cn+'</span>';
     }else{
@@ -23711,7 +23711,7 @@ function cloudSheet(){
     '<div class="wrow"><span>마지막 동기화</span><b class="gold">'+(CLOUD.lastAt?hhmm(CLOUD.lastAt):'—')+(CLOUD.holdPush?' (자동 꺼짐)':'')+'</b></div>'+
     '<div class="wrow"><span>저장 위치</span><b>Firestore · saves/'+CLOUD.user.uid.slice(0,6)+'…</b></div>'+
     '<div class="wtip">· 자동 저장은 4초마다 변경을 감지해 올립니다.<nobr>· 원석 이미지는 96px 썸네일로 압축 전송합니다.</div>'+
-    '<div class="wbtns2"><button class="wb2" id="cdSync">지금 동기화</button><button class="wb2" id="cdOut">로그아웃</button></div>'+
+    '<div class="wbtns2"><button class="wb2" id="cdSync" title="이 기기의 진행도를 클라우드에 저장(덮어쓰기)">서버에 저장 ↑</button><button class="wb2" id="cdOut">로그아웃</button></div>'+
     '<div class="wbtns2" style="margin-top:8px"><button class="wb2" id="cdClose">닫기</button></div>';
   wsSheetOpen(h);
   var a=$('cdSync'); if(a) a.addEventListener('click',function(){ uiClick(); CLOUD.holdPush=false; cloudPush(true); wsSheetClose(); });
@@ -23975,7 +23975,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261227-dev-fix2';
+var DOSE_BUILD='20261227-dev-fix3';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
