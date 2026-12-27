@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261227-dev-inkfix
+  BUILD: 20261227-dev-fix2
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -1342,8 +1342,8 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
   background:rgba(60,44,22,.55);border:1px solid rgba(190,160,104,.5);border-radius:3px;
   padding:3px 6px;font-family:"Noto Serif KR",serif}
 .sm-trans b{color:#f5e2b6}
-.mkt-note{margin:4px 2px 0;font-size:10px;color:#9a8558;letter-spacing:.2px;font-family:"Noto Serif KR",serif}
-.mkt-note b{color:#d9bd82}
+.mkt-note{display:inline-block;margin:4px 2px 0;padding:3px 9px;border-radius:6px;background:rgba(18,14,10,.76);font-size:10px;color:#eadcbf;letter-spacing:.2px;font-family:"Noto Serif KR",serif}
+.mkt-note b{color:#f0cf84}
 .rankbar{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:9.5px;
   letter-spacing:.02em;color:#c3ab85;line-height:1.2;white-space:nowrap}
 .rankbar .rg{font-family:"Noto Serif KR",serif;font-size:10px;font-weight:700;color:var(--gold-bright)}
@@ -2587,16 +2587,10 @@ body:not(.ws-mode) #navHome{display:none}
 /* ===== [v8.8] 시장 헤더 버튼 묵화 아이콘 ===== */
 #v-shop .topRow .t{flex:none;white-space:nowrap}
 #v-shop .topRow .optrow{gap:3px}
-#v-shop .topRow .optbtn{padding:0 5px!important;font-size:9.5px!important;letter-spacing:0;border-width:8px!important}
-#btnKind,#btnGear2,#btnRate,#btnShopHome{display:inline-flex;align-items:center;gap:2px}
-#btnKind::before,#btnGear2::before,#btnRate::before,#btnShopHome::before{
-  content:"";width:10px;height:10px;flex:none;background:center/contain no-repeat;
-  filter:contrast(1.15) brightness(.9)}
-#btnKind::before{background-image:url("../doseok/assets/img/ui2/icon_map.png")}
-#btnGear2::before{background-image:url("../doseok/assets/img/ui2/icon_gear.png")}
-#btnRate::before{background-image:url("../doseok/assets/img/ui2/icon_refresh.png")}
-#btnShopHome::before{background-image:url("../doseok/assets/img/ui2/arrow_l.png")}
-#btnShopHome{font-size:0!important}
+#v-shop .topRow .optbtn{padding:0 7px!important;font-size:10px!important;letter-spacing:0;border-width:8px!important}
+#btnKind,#btnGear2,#btnRate,#btnShopHome{display:inline-flex;align-items:center;justify-content:center;gap:3px}
+#btnKind::before,#btnGear2::before,#btnRate::before,#btnShopHome::before{content:none!important;display:none!important}
+#btnShopHome{font-size:10px!important;padding:0 8px!important}
 #btnShopHome::after{content:""}
 /* ===== [v8.9] 공방 보관함 핫스팟 이동(좌 1cm · 하 1cm) ===== */
 #v-ws .ws-hot[data-k="store"]{margin-left:-15.625vw;margin-top:15.625vw}
@@ -4812,7 +4806,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE. All rights reserved.</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">BUILD 20261227-dev-inkfix</span>
+      <span class="sh-bid">BUILD 20261227-dev-fix2</span>
     </div>
   </div>
 </div>
@@ -9792,7 +9786,7 @@ function drawCracks(shape, stone, ctx, mask, w, hair, cid, skinOnly, allowFn){
   var IM=null;
   try{ IM=ctx.getImageData(0,0,w,w).data; }catch(e){ IM=null; }
   var geo=crackGeo(stone,w,shape.cx,shape.cy,shape.R0*0.92,
-    function(x,y){return !!shape.mask[y*w+x];}, skinOnly?'skin':'in');
+    function(x,y){return !!shape.mask[y*w+x];}, (skinOnly==='skin'||skinOnly===true)?'skin':'in');
   if(!geo) return 0;
   var strokes=geo.strokes, rng=rngFrom((stone.seed||1)+1301);
   ctx.save();
@@ -12446,7 +12440,34 @@ function buildSong(){
   }catch(eV){ return null; }
  }
  window.__buildInkVeinCanvas = buildInkVeinCanvas;
- /* [v12.5-fix] 개창 玉肉 수묵(棉) 오버레이 — 발흑 바탕 + 하단 색근 + 棉 물번짐 + 상단 색근 + 거친 화선지(overlay) */
+ /* [v12.5-fix] 원본 내부 크랙(stone.masks.crack) 캔버스 추출 — 棉/화선지 위로 선명하게 재각인 */
+ function buildInkCrackCanvas(stone, outW){
+  try{
+   if(!stone||!stone.shape||!stone.crack||!(stone.crack.mult<1)) return null;
+   var mw=W, cv=document.createElement('canvas'); cv.width=mw; cv.height=mw;
+   var ctx=cv.getContext('2d');
+   var cm=stone.masks&&stone.masks.crack;
+   if(cm){
+    var im=ctx.createImageData(mw,mw), d=im.data;
+    for(var i=0,n=mw*mw;i<n;i++){
+     if(!cm[i]||!stone.shape.mask[i]) continue;
+     var o=i*4; d[o]=20; d[o+1]=16; d[o+2]=12; d[o+3]=235;
+    }
+    ctx.putImageData(im,0,0);
+   } else {
+    drawCracks(stone.shape, stone, ctx, null, mw, false, null, null);
+   }
+   if(outW && outW!==mw){
+    var sc=document.createElement('canvas'); sc.width=sc.height=outW;
+    var sx=sc.getContext('2d'); sx.imageSmoothingEnabled=true; sx.imageSmoothingQuality='high';
+    sx.drawImage(cv,0,0,outW,outW);
+    return sc;
+   }
+   return cv;
+  }catch(eCK){ return null; }
+ }
+ window.__buildInkCrackCanvas = buildInkCrackCanvas;
+ /* [v12.5-fix] 개창 玉肉 수묵(棉) 오버레이 — 발흑 바탕 + 하단 색근 + 棉 물번짐 + 상단 색근 + 거친 화선지(overlay) + 내부 크랙 */
  var INK={seed:-1,layers:0,ov:null,tmp:null,clip:null,clipRev:-1,stone:null,revSeen:-1};
  function inkPrepare(stone){
   if(!stone||!stone.shape) return;
@@ -12454,17 +12475,20 @@ function buildSong(){
   INK.seed=stone.seed; INK.stone=stone;
   INK.layers=InkCotton._layersForMult((stone.variety&&stone.variety.mult)||1);
   var veinCv=buildInkVeinCanvas(stone,GW);
+  var crackCv=buildInkCrackCanvas(stone,GW);
   var ov=document.createElement('canvas'); ov.width=ov.height=GW;
-  InkCotton.render(ov.getContext('2d'),GW,GW,{
+  var ovx=ov.getContext('2d');
+  InkCotton.render(ovx,GW,GW,{
    layers:INK.layers,
    skipBase:false,
    drawVein:veinCv ? function(c,w,h){ c.drawImage(veinCv,0,0,w,h); } : null
   });
+  if(crackCv){ ovx.save(); ovx.globalAlpha=0.88; ovx.drawImage(crackCv,0,0,GW,GW); ovx.restore(); }
   INK.ov=ov;
   INK.tmp=document.createElement('canvas'); INK.tmp.width=INK.tmp.height=GW;
   INK.clip=document.createElement('canvas'); INK.clip.width=INK.clip.height=W;
   INK.clipRev=-1;
-  try{ window.__INKDBG={seed:INK.seed,layers:INK.layers,hasVein:!!veinCv,mult:(stone.variety&&stone.variety.mult)||0}; }catch(eD2){}
+  try{ window.__INKDBG={seed:INK.seed,layers:INK.layers,hasVein:!!veinCv,hasCrack:!!crackCv,mult:(stone.variety&&stone.variety.mult)||0}; }catch(eD2){}
  }
  /* 개창 테두리(1px 안쪽 침식)를 보존해 엔진의 림 음영·입체감이 살아 있도록 클립 생성 */
  function inkClipBuild(g){
@@ -12761,6 +12785,10 @@ function ensureInkJade(stone){
       skipBase:false,
       drawVein:veinCv ? function(c,cw,ch){ c.drawImage(veinCv,0,0,cw,ch); } : null
     });
+    try{
+      var crackCv=window.__buildInkCrackCanvas?window.__buildInkCrackCanvas(stone,w):null;
+      if(crackCv){ ctx.save(); ctx.globalAlpha=0.88; ctx.drawImage(crackCv,0,0,w,h); ctx.restore(); }
+    }catch(eCK2){}
     /* 원본 jade 실루엣 알파로 깔끔하게 마스킹 */
     ctx.save();
     ctx.globalCompositeOperation='destination-in';
@@ -15314,7 +15342,7 @@ function wsCutCrackLayer(st, rollCd, cMore){
     var ctx=cv.getContext('2d');
     /* 감소 시 선이 옅어지도록(증가는 이미 최대 알파). 가닥별 개별 배율은 데이터/가격에 반영. */
     ctx.globalAlpha=Math.max(0.45,Math.min(1,avgF));
-    var kept=drawCracks(st.shape,st,ctx,new Uint8Array(W0*W0),W0,false,new Uint8Array(W0*W0),'in',function(tid){
+    var kept=drawCracks(st.shape,st,ctx,new Uint8Array(W0*W0),W0,false,new Uint8Array(W0*W0),null,function(tid){
       return tid ? !!keep[tid] : true;
     });
     ctx.globalAlpha=1;
@@ -23947,7 +23975,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261227-dev-inkfix';
+var DOSE_BUILD='20261227-dev-fix2';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -24693,17 +24721,17 @@ function drawLightGlow(x,y,rgb){
   try{ if(SM.st&&SM.st.shape){ var _b=shapeBBox(SM.st.shape); if(_b&&_b.w>4) sd=Math.max(_b.w,_b.h); } }catch(e){}
   var R=sd*0.44, LAMP=sd*0.17;
   var grd=ctx.createRadialGradient(x,y,1,x,y,R);
-  grd.addColorStop(0,'rgba(255,252,232,.98)');
-  grd.addColorStop(0.10,'rgba(255,250,226,.86)');
-  grd.addColorStop(0.28,'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',.44)');
-  grd.addColorStop(0.60,'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',.16)');
+  grd.addColorStop(0,'rgba(255,252,232,.66)');
+  grd.addColorStop(0.10,'rgba(255,250,226,.54)');
+  grd.addColorStop(0.28,'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',.38)');
+  grd.addColorStop(0.60,'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',.15)');
   grd.addColorStop(1,'rgba(0,0,0,0)');
   ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(x,y,R,0,6.2832); ctx.fill();
-  /* 라이트 조사면: 크게, 대신 가장자리 페더는 최소 */
+  /* 라이트 조사면: 크랙 실선이 백색에 날아가지 않도록 중심 불투명도 절제 */
   var lmp=ctx.createRadialGradient(x,y,0,x,y,LAMP);
-  lmp.addColorStop(0,'rgba(255,255,249,.78)');
-  lmp.addColorStop(0.66,'rgba(255,255,242,.74)');
-  lmp.addColorStop(0.88,'rgba(255,252,232,.50)');
+  lmp.addColorStop(0,'rgba(255,255,249,.46)');
+  lmp.addColorStop(0.66,'rgba(255,255,242,.40)');
+  lmp.addColorStop(0.88,'rgba(255,252,232,.26)');
   lmp.addColorStop(1,'rgba(255,250,226,0)');
   ctx.fillStyle=lmp; ctx.beginPath(); ctx.arc(x,y,LAMP,0,6.2832); ctx.fill();
   if(SM.glowT) clearTimeout(SM.glowT);
@@ -24757,7 +24785,7 @@ function cutPos(e){
 }
 function drawCutBase(){
   var ctx=$('cutCv').getContext('2d');
-  ctx.clearRect(0,0,W,W); ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,W,W); ctx.imageSmoothingEnabled=true; try{ctx.imageSmoothingQuality='high';}catch(e){}
   try{
     if(CUT.st && CUT.rev){
       var m=CUT.rev;
