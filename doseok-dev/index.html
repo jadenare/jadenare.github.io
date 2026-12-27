@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261228-dev-v127
+  BUILD: 20261228-dev-v128
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4817,7 +4817,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE. All rights reserved.</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">BUILD 20261228-dev-v127</span>
+      <span class="sh-bid">BUILD 20261228-dev-v128</span>
     </div>
   </div>
 </div>
@@ -18078,18 +18078,17 @@ window.WS_PEEL=wsPeel;
     x.fillStyle = '#d9e3cc'; x.fillRect(0, 0, PL, PL);
     if (bodyPL) { x.drawImage(bodyPL, 0, 0, PL, PL); }
     x.globalCompositeOperation = 'multiply';
-    /* [v11.10] 명암(곱하기) 세기 정규화 — 형틀별 shade PNG의 평균 휘도가 달라
-       신규 4종처럼 어두운 맵을 1.0으로 곱하면 제품이 새까맣게 죽고 볼륨이 사라진다.
-       실루엣 알파 가중 평균휘도를 재서 '전체 평균이 원본의 92%'가 되도록 알파를 환산한다. */
-    x.globalAlpha = Math.max(0, Math.min(1, (cfg.shade || 0) * rasterShadeK(key)));
+    /* [v12.8] 볼륨 복구 : 명암(multiply) 하한을 보강해 깊은 골짜기 음영을 살리고,
+       후속 'color' 블렌드로 원본 옥면의 색상·채도를 100% 고정한다. */
+    x.globalAlpha = Math.max(0, Math.min(1, Math.max((cfg.shade || 0) * 0.68, (cfg.shade || 0) * rasterShadeK(key) * 1.28)));
     x.drawImage(rasterImg(key, 'shade'), 0, 0, PL, PL);
-    /* [v11.7] 마무리 광택은 screen 대신 soft-light — screen은 흰 광택맵을 스크린해
-       옥면 채도를 날려(중앙 126→150) 절단/제단과 색이 달라 보인다. soft-light는 밝기만
-       살짝 들고 색상·채도를 유지한다. */
-    x.globalCompositeOperation = (cfg.gop === 'soft-light' ? 'soft-light' : 'screen');
-    x.globalAlpha = (cfg.gop === 'soft-light' ? Math.min(1, cfg.gloss * 1.7) : cfg.gloss);
-    /* [v11.3] 제품 광택맵의 딱딱한 하이라이트를 부드럽게 — 제품 간 마감 인상 통일 */
-    if (cfg.blur) { try { x.filter = 'blur(' + cfg.blur + 'px)'; } catch (eB) {} }
+    /* [v12.8] 능선 광택 복구 : soft-light + 얕은 screen 하이라이트 조합(과한 blur 축소) */
+    x.globalCompositeOperation = 'soft-light';
+    x.globalAlpha = Math.min(1, (cfg.gloss || 0) * 1.35);
+    if (cfg.blur) { try { x.filter = 'blur(' + Math.min(1.6, cfg.blur * 0.45) + 'px)'; } catch (eB) {} }
+    x.drawImage(rasterImg(key, 'gloss'), 0, 0, PL, PL);
+    x.globalCompositeOperation = 'screen';
+    x.globalAlpha = Math.min(0.42, (cfg.gloss || 0) * 0.52);
     x.drawImage(rasterImg(key, 'gloss'), 0, 0, PL, PL);
     try { x.filter = 'none'; } catch (eB2) {}
     /* 몰드 폴리곤 실루엣 클립. 클립 전 globalAlpha=1 복원 필수 —
@@ -18270,10 +18269,9 @@ window.WS_PEEL=wsPeel;
       for (var rst = 0; rst <= P_STAGE; rst++) {
         var stg = this._rasterStage(job.f.shape, RCFG[rst], bodyPL);
         var sgx = stg.getContext('2d');
-        /* [v11.7] 마무리 단계는 'color' 블렌드로 원본 옥면의 색상·채도만 되돌린다.
-           (소스-어탑 62% 혼합은 명암 볼륨까지 눌러 평평해졌다 — 색만 항등, 명암은 유지) */
-        sgx.globalCompositeOperation = (!rst || rst !== P_STAGE ? 'source-atop' : 'color');
-        sgx.globalAlpha = (!rst || rst !== P_STAGE ? PQ.tint : 1);
+        /* [v12.8] 전 단계 'color' 블렌드로 원본 옥면의 색상·채도만 100% 고정 — 명암 볼륨은 손실 없이 유지 */
+        sgx.globalCompositeOperation = 'color';
+        sgx.globalAlpha = 1;
         sgx.drawImage((rst === P_STAGE && bodyM) ? bodyM : bodyPL, 0, 0);
         sgx.globalAlpha = 1; sgx.globalCompositeOperation = 'source-over';
         pol.img.push(stg);
@@ -18285,8 +18283,9 @@ window.WS_PEEL=wsPeel;
         });
         var outCv = this.mk(PL, PL), ocx = outCv.getContext('2d');
         ocx.drawImage(baked.cv, 0, 0);
-        ocx.globalCompositeOperation = 'source-atop';
-        ocx.globalAlpha = POL_TINT;
+        /* [v12.8] source-atop 혼합이 볼륨을 평평하게 누르므로 'color' 블렌드로 색상·채도만 100% 고정 */
+        ocx.globalCompositeOperation = 'color';
+        ocx.globalAlpha = 1;
         ocx.drawImage(bodyPL, 0, 0);
         ocx.globalAlpha = 1; ocx.globalCompositeOperation = 'source-over';
         pol.img.push(outCv);
@@ -24006,7 +24005,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261228-dev-v127';
+var DOSE_BUILD='20261228-dev-v128';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
