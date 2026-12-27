@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261228-dev-v126
+  BUILD: 20261228-dev-v127
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -1342,7 +1342,7 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
   background:rgba(60,44,22,.55);border:1px solid rgba(190,160,104,.5);border-radius:3px;
   padding:3px 6px;font-family:"Noto Serif KR",serif}
 .sm-trans b{color:#f5e2b6}
-.mkt-note{display:inline-block;margin:4px 2px 0;padding:3px 9px;border-radius:6px;background:rgba(18,14,10,.76);font-size:10px;color:#eadcbf;letter-spacing:.2px;font-family:"Noto Serif KR",serif}
+.mkt-note{display:none!important}
 .mkt-note b{color:#f0cf84}
 .rankbar{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:9.5px;
   letter-spacing:.02em;color:#c3ab85;line-height:1.2;white-space:nowrap}
@@ -4817,7 +4817,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE. All rights reserved.</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">BUILD 20261228-dev-v126</span>
+      <span class="sh-bid">BUILD 20261228-dev-v127</span>
     </div>
   </div>
 </div>
@@ -5189,7 +5189,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <button data-t="pool3">대형 원석</button>
       <button data-t="blind">블라인드</button>
     </div>
-    <div class="mkt-note" id="mktNote">특급(5단) 매물은 일반 진열대에서 빠지고 <b>블라인드 개봉</b>에서만 등장합니다</div>
+    <div class="mkt-note" id="mktNote" style="display:none"></div>
   </div>
   <div id="shopList"></div>
   <div class="mkt-nav" id="mktNav">
@@ -15044,9 +15044,29 @@ function wsPickInfo(rec, mode, idx){
   }
   h+='</div>';
   var goLabel = mode==='cut' ? '절단하기' : '제단하기';
+  var canSellCut = !!(rec.cutDone && !rec.craftDone && !crafted);
+  var cutSellVal = canSellCut ? sellValueOf(rec, true) : 0;
   h+='<div class="wbtns2"><button class="wb2" id="wsPiBack">취소</button>'+
+     (canSellCut ? '<button class="wb2" id="wsPiSell" style="background:rgba(147,55,42,.12);border-color:rgba(147,55,42,.45);color:#7f2a1d">판매 · '+won(cutSellVal)+'</button>' : '')+
      '<button class="wb2 gold" id="wsPiGo"'+(blocked?' disabled style="opacity:.45"':'')+'>'+goLabel+'</button></div>';
   wsSheetOpen(h);
+  var sl=$('wsPiSell');
+  if(sl) sl.addEventListener('click',function(){
+    if(!canSellCut) return;
+    uiClick();
+    var val=sellValueOf(rec, true), nb=newsBonus(rec);
+    try{ saleDone(); }catch(e){}
+    state.cap=(state.cap||0)+val; saveCap(); updateHud();
+    if(idx>=0 && COLL[idx]===rec){ COLL.splice(idx,1); }
+    else { var fi=COLL.indexOf(rec); if(fi>=0) COLL.splice(fi,1); }
+    saveCOLL();
+    for(var q=DEX.length-1;q>=0;q--){ if((DEX[q].n||0)===(rec.n||0)){ DEX[q].act='판매'; break; } }
+    saveDEX(); coinSound();
+    wsSheetClose();
+    toast('절단면 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
+    try{ storeRender(); }catch(e){}
+    try{ wsShelfRender(); }catch(e){}
+  });
   var bk=$('wsPiBack'); if(bk) bk.addEventListener('click',function(){
     uiClick();
     if(wsPickSrc==='store'){ wsPickSrc=''; wsSheetClose(); storeRender(); return; }
@@ -15422,37 +15442,37 @@ function wsCutStageEnsure(){
   var st=document.createElement('style');
   st.textContent=
    '#wsCutStage{position:fixed;inset:0;z-index:220;display:none;flex-direction:column;'+
-   'background:radial-gradient(120% 90% at 50% 18%,#101a15 0%,#070b09 70%);'+
+   'background:radial-gradient(120% 95% at 50% 24%,rgba(255,252,244,.82) 0%,rgba(236,225,202,.96) 72%),url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f2e9d6;'+
    'padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);box-sizing:border-box}'+
    '#wsCutStage.on{display:flex}'+
-   '.wcs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#e8d9b4;font-size:13px;letter-spacing:.06em;padding:2px 4px 8px}'+
+   '.wcs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#2b2013;font-weight:700;font-size:13.5px;letter-spacing:.05em;padding:2px 4px 8px}'+
    '.wcs-top .wcs-r{display:flex;gap:8px;align-items:center}'+
    '.wcs-speed{display:flex;gap:5px}'+
-   '.wcs-speed button{border:1px solid rgba(214,188,140,.35);background:rgba(255,255,255,.04);color:#cdbb91;border-radius:999px;font-size:11px;padding:4px 9px;cursor:pointer}'+
-   '.wcs-speed button.on{background:rgba(214,188,140,.22);color:#ffe9b8;border-color:rgba(232,205,150,.7)}'+
-   '.wcs-skip{border:1px solid rgba(214,188,140,.35);background:transparent;color:#cdbb91;border-radius:999px;font-size:11px;padding:5px 11px;cursor:pointer}'+
+   '.wcs-speed button{border:1px solid rgba(43,32,19,.30);background:rgba(255,251,241,.75);color:#5c4932;border-radius:999px;font-size:11px;padding:4px 9px;cursor:pointer}'+
+   '.wcs-speed button.on{background:#2b2013;color:#f6ecd6;border-color:#2b2013}'+
+   '.wcs-skip{border:1px solid rgba(43,32,19,.30);background:rgba(255,251,241,.75);color:#5c4932;border-radius:999px;font-size:11px;padding:5px 11px;cursor:pointer}'+
    '.wcs-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}'+
-   '.wcs-wrap canvas{width:min(96vw,60vh);height:auto;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.55)}'+
-   '.wcs-wrap.done canvas{transform:scale(1.14);transition:transform .55s cubic-bezier(.2,.8,.2,1)}'+
-   '.wcs-bottom{display:none;width:min(94vw,480px);margin:6px auto 0;background:rgba(16,24,20,.94);border:1px solid rgba(214,188,140,.28);border-radius:16px;padding:12px 14px;box-sizing:border-box}'+
+   '.wcs-wrap canvas{width:min(96vw,60vh);height:auto;border-radius:14px;background:rgba(255,251,241,.48);box-shadow:0 12px 32px rgba(42,28,14,.22)}'+
+   '.wcs-wrap.done canvas{transform:scale(1.10);transition:transform .55s cubic-bezier(.2,.8,.2,1)}'+
+   '.wcs-bottom{display:none;width:min(94vw,480px);margin:6px auto 0;background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f4ead6;border:1px solid rgba(43,32,19,.28);border-radius:16px;padding:12px 14px;box-sizing:border-box;box-shadow:0 8px 24px rgba(42,28,14,.18)}'+
    '.wcs-bottom.on{display:block}'+
-   '.wcs-rows{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:12.5px;color:#c9bd9c;margin-bottom:10px}'+
-   '.wcs-rows b{color:#f3e6c4;font-weight:600;text-align:right}'+
-   '.wcs-rows .full{grid-column:1/-1;text-align:left;line-height:1.5;color:#a99c7c}'+
+   '.wcs-rows{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:12.5px;color:#5b4a33;margin-bottom:10px}'+
+   '.wcs-rows b{color:#231708;font-weight:700;text-align:right}'+
+   '.wcs-rows .full{grid-column:1/-1;text-align:left;line-height:1.5;color:#6b5842}'+
    '.wcs-btns{display:flex;gap:10px}'+
    '.wcs-btns .btn{flex:1;padding:12px 8px;font-size:14px}'+
    '.wcs-bottom{max-height:54vh;overflow-y:auto;-webkit-overflow-scrolling:touch}'+
    '.wcs-wrap.done canvas{width:min(92vw,42.5vh);transform:none}'+
    '.wcs-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}'+
-   '.wcs-cmp .cell{background:rgba(255,255,255,.045);border:1px solid rgba(214,188,140,.16);border-radius:10px;padding:7px 6px;text-align:center}'+
-   '.wcs-cmp .cell span{display:block;font-size:10.5px;color:#9c8f6d;margin-bottom:3px}'+
-   '.wcs-cmp .cell b{font-size:12px;line-height:1.35;word-break:keep-all}'+
-   '.wcs-cert{border-top:1px solid rgba(214,188,140,.18);padding-top:8px;margin-bottom:10px}'+
-   '.wcs-cert-h{font-size:11px;letter-spacing:.12em;color:#c9b585;margin-bottom:6px}'+
-   '.wcs-cert-r{display:grid;grid-template-columns:58px 1fr auto;gap:8px;font-size:11.5px;line-height:1.45;color:#c9bd9c;padding:3px 0;border-bottom:1px dashed rgba(214,188,140,.10)}'+
-   '.wcs-cert-r span{color:#8f8365}'+
-   '.wcs-cert-r em{font-style:normal;color:#e2d6b4;min-width:0}'+
-   '.wcs-cert-r i{font-style:normal;text-align:right;color:#b7a878;white-space:nowrap}'+
+   '.wcs-cmp .cell{background:rgba(255,251,241,.80);border:1px solid rgba(43,32,19,.22);border-radius:10px;padding:7px 6px;text-align:center}'+
+   '.wcs-cmp .cell span{display:block;font-size:10.5px;color:#6b5842;margin-bottom:3px}'+
+   '.wcs-cmp .cell b{font-size:12px;line-height:1.35;word-break:keep-all;color:#231708}'+
+   '.wcs-cert{border-top:1px dashed rgba(43,32,19,.28);padding-top:8px;margin-bottom:10px}'+
+   '.wcs-cert-h{font-size:11px;letter-spacing:.10em;color:#5c4932;font-weight:700;margin-bottom:6px}'+
+   '.wcs-cert-r{display:grid;grid-template-columns:58px 1fr auto;gap:8px;font-size:11.5px;line-height:1.45;color:#3f2e1b;padding:3px 0;border-bottom:1px dashed rgba(43,32,19,.16)}'+
+   '.wcs-cert-r span{color:#6b5842}'+
+   '.wcs-cert-r em{font-style:normal;color:#2b2013;min-width:0}'+
+   '.wcs-cert-r i{font-style:normal;text-align:right;color:#4a3924;white-space:nowrap}'+
    '.wcs-cert-r.sec{grid-template-columns:1fr;color:#e8d9b4;font-weight:600;border-bottom:none;padding-top:7px}'+
    '.wcs-cert-r.tot{border-bottom:none;padding-top:6px}'+
    '.wcs-cert-r.tot em{color:#ffe9b8;font-weight:700}'+
@@ -23986,7 +24006,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261228-dev-v126';
+var DOSE_BUILD='20261228-dev-v127';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -28127,15 +28147,14 @@ root.Vein = {
     function sceneCut(c, alpha) {
       tc.setTransform(1, 0, 0, 1, 0, 0);
       tc.clearRect(0, 0, S, S);
+      tc.imageSmoothingEnabled = true;
+      tc.imageSmoothingQuality = 'high';
       tc.drawImage(cut.cv, 0, 0);
-      tc.save();
-      tc.globalCompositeOperation = 'screen';
-      tc.globalAlpha = 0.5;
-      tc.drawImage(cut.edge, 0, 0);
-      tc.restore();
       c.save();
       setScene(c);
       c.globalAlpha = alpha == null ? 1 : alpha;
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = 'high';
       c.drawImage(tC, 0, 0);
       c.restore();
     }
