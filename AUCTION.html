@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0a0f0d">
+<meta name="theme-color" content="#0f1412">
+<link rel="manifest" href="auction-manifest.json">
+<link rel="apple-touch-icon" href="auction-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="옥조각 옥션">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>옥션 · 옥조각창작소 JADE NARE</title>
 <style>
   :root{
@@ -498,6 +504,28 @@
   .toast.warn{border-color:rgba(226,168,74,.62);color:#ffe0ad}
   .toast.bad{border-color:rgba(232,115,107,.62);color:#ffc2bc}
 
+  /* ---------- 홈 화면 바로가기 (PWA) ---------- */
+  .sc-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;height:30px;border-radius:999px;background:linear-gradient(180deg,rgba(201,164,92,.15),rgba(47,143,114,.11));border:1px solid rgba(201,164,92,.45);color:var(--gold-2);font-size:11.5px;font-weight:700;letter-spacing:-.1px;white-space:nowrap;line-height:1;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+  .sc-chip:hover{border-color:rgba(236,211,160,.72);background:linear-gradient(180deg,rgba(201,164,92,.22),rgba(47,143,114,.17))}
+  .sc-chip .ic{width:13px;height:13px;color:var(--jade-2)}
+  .sc-login-row{display:flex;justify-content:center;margin-top:10px;flex:none}
+  .sc-role-row{display:flex;justify-content:flex-end;margin-top:8px;flex:none}
+  .sc-sheet{max-width:372px}
+  .sc-kicker{font-size:10px;letter-spacing:1px;color:var(--jade-2);font-weight:800;margin-bottom:2px}
+  .sc-steps{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+  .sc-step{display:flex;gap:9px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 10px}
+  .sc-step .n{width:20px;height:20px;border-radius:50%;background:rgba(201,164,92,.14);border:1px solid rgba(201,164,92,.45);color:var(--gold-2);font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .sc-step .t{font-size:12.5px;line-height:1.42;color:var(--txt);font-weight:600;min-width:0}
+  .sc-step .t b{color:var(--gold-2);font-weight:800}
+  .sc-step .t span{display:block;font-size:10.8px;color:var(--muted);font-weight:500;margin-top:2px;line-height:1.42}
+  .sc-hint{font-size:11px;color:var(--muted);line-height:1.45;margin-top:8px}
+  .sc-url{margin-top:10px;font-size:10.5px;color:var(--muted);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:7px 9px;word-break:break-all;line-height:1.4;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .sc-actions{display:flex;gap:8px;margin-top:12px}
+  .sc-actions .btn,.sc-actions .btn-ghost{flex:1;padding:11px 10px;font-size:13px}
+  .pf-shortcut-row{margin-top:10px}
+  .pf-shortcut-row .btn-ghost{width:100%;padding:10px;font-size:12.5px;color:var(--gold-2);border-color:rgba(201,164,92,.38);background:rgba(201,164,92,.08);display:flex;align-items:center;justify-content:center;gap:6px}
+  .pf-shortcut-row .btn-ghost .ic{width:15px;height:15px}
+
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
   @keyframes toastIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
@@ -662,7 +690,9 @@ const ICON = {
   chev: '<path d="M9.5 5.5l6.5 6.5-6.5 6.5"/>',
   trophy: '<path d="M8 4h8v4.6a4 4 0 0 1-8 0z"/><path d="M8 5.8H5.2a3 3 0 0 0 2.9 3.1M16 5.8h2.8a3 3 0 0 1-2.9 3.1M12 12.6v3.6M8.4 20h7.2M10 16.2h4v3.8h-4z"/>',
   spark: '<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/>',
-  shield: '<path d="M12 3l7 3v5c0 4.4-2.9 8-7 10-4.1-2-7-5.6-7-10V6z"/><path d="M9.2 12.2l2 2 3.6-4"/>'
+  shield: '<path d="M12 3l7 3v5c0 4.4-2.9 8-7 10-4.1-2-7-5.6-7-10V6z"/><path d="M9.2 12.2l2 2 3.6-4"/>',
+  install: '<path d="M12 4v10m0 0l-3.6-3.6M12 14l3.6-3.6"/><path d="M5 15.5V19h14v-3.5"/>',
+  share: '<path d="M12 15V4m0 0L8.5 7.5M12 4l3.5 3.5"/><path d="M6 11.5V19h12v-7.5"/>'
 };
 function icon(name, cls){
   const p = ICON[name] || '';
@@ -860,6 +890,22 @@ let ringDraft = RING_DEFAULT_GUEST;
 let nickSetupDraft = '';
 let nickSetupError = '';
 let nickSetupBusy = false;
+
+/* 홈 화면 바로가기(PWA) 상태 — 설치 프롬프트 · 안내 모달 종류 · 추가/설치 후 버튼 숨김 */
+let deferredInstallPrompt = null;
+let shortcutModalKind = null;   /* 'ios' | 'inapp' | 'desktop' | null */
+let shortcutAdded = false;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  shortcutAdded = true;
+  try{ localStorage.setItem('auction_home_added_v1', '1'); }catch(e){}
+  toast('홈 화면에 추가되었어요', 'good');
+  render();
+});
 
 /* 셀러 승인제 · 관리자 패널 · 셀러 승인 안내 모달 */
 let approvedMasters = {};        /* uid -> { uid, code, memo, createdAt, ... } */
@@ -2137,7 +2183,7 @@ function render(){
   else if(route === 'room') html = viewRoom();
   else html = viewChoose();
 
-  const overlays = (session && !session.needsNickname) ? (noticeModal() + profileModal() + sellerGateModal() + adminPanelModal()) : '';
+  const overlays = ((session && !session.needsNickname) ? (noticeModal() + profileModal() + sellerGateModal() + adminPanelModal()) : '') + shortcutModal();
   $app.innerHTML = html + overlays;
   bindPlaybox();
   scrollFaceIntoView();
@@ -2190,6 +2236,7 @@ function viewLogin(){
         <button class="link-btn" onclick="doResetPassword()" ${loginBusy?'disabled':''}>비밀번호 찾기</button>
       </div>`}
       <p class="tiny" style="margin-top:8px;text-align:center">한 번 로그인하면 이 기기에서 자동으로 유지됩니다.</p>
+      ${shortcutSlot('sc-login-row')}
     </div>
   </div>`;
 }
@@ -2255,6 +2302,7 @@ function viewChoose(){
       </button>
     </div>
     <p class="tiny" style="margin-top:10px">마스터는 더치·실시간 방을 각각 하나씩 동시에 운영할 수 있고, 기간옥션은 상품으로 등록해 자동으로 진행합니다.</p>
+    ${shortcutSlot('sc-role-row')}
   </div>
   <div class="card notice-card" id="roleNotice" aria-label="입장 전 기본 안내">
     <div class="nc-title">${icon('spark')} 입장 전 기본 안내</div>
@@ -4110,6 +4158,137 @@ function noticeModal(){
 }
 
 /* ============================================================
+   홈 화면 바로가기 (PWA) — 설치 프롬프트 · 기기별 안내 모달 · 주소 복사
+   ============================================================ */
+const SHORTCUT_STORE_KEY = 'auction_home_added_v1';
+function isStandaloneMode(){
+  try{ if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; }catch(e){}
+  return window.navigator.standalone === true;
+}
+function shortcutHidden(){
+  if(shortcutAdded) return true;
+  try{ if(localStorage.getItem(SHORTCUT_STORE_KEY) === '1') return true; }catch(e){}
+  return isStandaloneMode();
+}
+function detectShortcutEnv(){
+  const ua = String(navigator.userAgent || '');
+  /* 인앱 브라우저(카카오톡·네이버앱·인스타·밴드·라인 등)를 먼저 판별 (iOS UA 포함) */
+  if(/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|DaumHost|MicroMessenger|TikTok|musical_ly|WhatsApp|Telegram|Band\/|Everytime/i.test(ua)) return 'inapp';
+  const ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+  if(ios) return 'ios';
+  return 'desktop';
+}
+function addToHome(){
+  if(shortcutHidden()) return;
+  const ev = deferredInstallPrompt;
+  if(ev){
+    deferredInstallPrompt = null;
+    const finish = (accepted) => {
+      if(accepted){
+        shortcutAdded = true;
+        try{ localStorage.setItem(SHORTCUT_STORE_KEY, '1'); }catch(e){}
+        toast('홈 화면에 추가되었어요', 'good');
+        render();
+      }else{
+        toast('나중에 다시 추가할 수 있어요', 'warn');
+      }
+    };
+    const after = (c) => finish(!!(c && c.outcome === 'accepted'));
+    try{
+      const p = (typeof ev.prompt === 'function') ? ev.prompt() : null;
+      const choice = (ev.userChoice && typeof ev.userChoice.then === 'function') ? ev.userChoice : null;
+      if(choice){
+        (p && typeof p.then === 'function' ? p.then(() => choice) : choice).then(after).catch(() => finish(false));
+      }else if(p && typeof p.then === 'function'){
+        p.then(() => finish(true)).catch(() => finish(false));
+      }else{
+        finish(true);
+      }
+    }catch(e){ finish(false); }
+    return;
+  }
+  shortcutModalKind = detectShortcutEnv();
+  render();
+}
+function closeShortcut(){ shortcutModalKind = null; render(); }
+async function copyAuctionUrl(){
+  const url = location.href;
+  let ok = false;
+  try{
+    if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    }
+  }catch(e){ ok = false; }
+  if(!ok){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try{ ta.setSelectionRange(0, url.length); }catch(e){}
+      ok = document.execCommand('copy');
+      ta.remove();
+    }catch(e){ ok = false; }
+  }
+  toast(ok ? '주소를 복사했어요' : '주소를 복사하지 못했어요. 주소창을 길게 눌러 복사해 주세요', ok ? 'good' : 'warn');
+}
+function shortcutChip(){
+  if(shortcutHidden()) return '';
+  return `<button class="sc-chip" data-shortcut="chip" data-shortcut-chip onclick="addToHome()" title="홈 화면에 바로가기 추가" aria-label="홈 화면에 추가">${icon('install')}<span>홈 화면에 추가</span></button>`;
+}
+function shortcutSlot(cls){
+  if(shortcutHidden()) return '';
+  return `<div class="${cls}">${shortcutChip()}</div>`;
+}
+function shortcutModal(){
+  if(!shortcutModalKind) return '';
+  const kind = shortcutModalKind;
+  let kicker = '', title = '', steps = [], hint = '';
+  if(kind === 'ios'){
+    kicker = 'iOS · SAFARI';
+    title = '홈 화면에 추가하기';
+    steps = [
+      { t:'하단 <b>공유 버튼(□↑)</b>을 누릅니다', s:'Safari 하단(또는 상단)의 공유 아이콘이에요.' },
+      { t:'<b>홈 화면에 추가</b>를 선택합니다', s:'목록에서 ‘홈 화면에 추가’를 누르고 <b>추가</b>를 탭하면 끝이에요.' }
+    ];
+    hint = 'Safari가 아니라면 같은 공유 버튼에서 ‘홈 화면에 추가’를 찾을 수 있어요.';
+  }else if(kind === 'inapp'){
+    kicker = '인앱 브라우저';
+    title = '브라우저로 열어 추가하기';
+    steps = [
+      { t:'<b>우측 상단/하단 메뉴(⋮)</b>를 누릅니다', s:'지금 보고 있는 앱(카카오톡·네이버 등)의 메뉴예요.' },
+      { t:'<b>다른 브라우저로 열기</b>를 선택합니다', s:'Chrome 또는 Safari를 골라 주세요.' },
+      { t:'열린 브라우저에서 <b>홈 화면에 추가</b>를 누릅니다', s:'아래 주소를 복사해 브라우저 주소창에 붙여넣어도 돼요.' }
+    ];
+  }else{
+    kicker = 'PC · 기타 브라우저';
+    title = '바로가기 · 앱 설치';
+    steps = [
+      { t:'<b>주소창 우측 설치 아이콘</b>을 누릅니다', s:'아이콘이 보이지 않으면 브라우저 메뉴를 열어 주세요.' },
+      { t:'<b>브라우저 메뉴 → 바로가기 생성(또는 앱 설치)</b>를 선택합니다', s:'Chrome·Edge는 ‘앱 설치’, Safari(맥)는 ‘Dock에 추가’예요.' }
+    ];
+  }
+  const rows = steps.map((st, i) => `<div class="sc-step"><span class="n">${i+1}</span><div class="t">${st.t}${st.s ? `<span>${st.s}</span>` : ''}</div></div>`).join('');
+  return `<div class="modal" data-shortcut-modal="${kind}" onclick="closeShortcut()">
+    <div class="sheet sc-sheet" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="홈 화면에 추가 안내">
+      <div class="sheet-head"><h3>${icon('install')} 홈 화면에 바로가기</h3><button class="sheet-x" onclick="closeShortcut()" aria-label="닫기">${icon('close')}</button></div>
+      <div class="sc-kicker">${esc(kicker)}</div>
+      <h2 style="font-size:15.5px">${esc(title)}</h2>
+      <div class="sc-steps">${rows}</div>
+      ${hint ? `<p class="sc-hint">${esc(hint)}</p>` : ''}
+      <div class="sc-url">${esc(location.href)}</div>
+      <div class="sc-actions">
+        <button class="btn-ghost" data-shortcut-copy onclick="copyAuctionUrl()">주소 복사하기</button>
+        <button class="btn" data-shortcut-close onclick="closeShortcut()">확인</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
    프로필 모달 · 닉네임 변경 · 아바타 테두리 색
    ============================================================ */
 function myAvatarFace(){
@@ -4248,6 +4427,7 @@ function profileModal(){
         <span class="pc-hex" id="profileHex">${col}</span>
       </div>
       ${isAdmin() ? `<div class="pf-admin-row"><button class="btn-ghost" onclick="openAdminPanel()" data-open-admin>${icon('shield')} 셀러 승인 관리</button></div>` : ''}
+      ${shortcutHidden() ? '' : `<div class="pf-shortcut-row"><button class="btn-ghost" data-shortcut-profile onclick="addToHome()">${icon('install')} 바탕화면 바로가기 추가</button></div>`}
       <div class="row" style="gap:8px;margin-top:14px">
         <button class="btn-ghost" style="flex:1" onclick="closeProfile()">취소</button>
         <button class="btn" style="flex:1" onclick="saveProfile()">저장</button>
@@ -4255,6 +4435,17 @@ function profileModal(){
     </div>
   </div>`;
 }
+
+/* 홈 화면 바로가기(PWA): AUCTION.html 범위(scope)로만 서비스워커 등록 — 루트 sw.js는 건드리지 않음 */
+(function registerAuctionSW(){
+  try{
+    if(!('serviceWorker' in navigator)) return;
+    const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if(location.protocol !== 'https:' && !local) return;
+    const scope = new URL('AUCTION.html', location.href).pathname;
+    navigator.serviceWorker.register('auction-sw.js', { scope: scope }).catch(() => {});
+  }catch(e){}
+})();
 
 render();
 </script>
