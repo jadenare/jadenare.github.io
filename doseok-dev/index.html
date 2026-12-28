@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261228-dev-v133-daynight
+  BUILD: 20261228-dev-v134-timeflow
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4806,7 +4806,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE. All rights reserved.</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">BUILD 20261228-dev-v133-daynight</span>
+      <span class="sh-bid">BUILD 20261228-dev-v134-timeflow</span>
     </div>
   </div>
 </div>
@@ -5541,11 +5541,9 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
     <div class="askt">하루 쉬기</div>
     <div class="askb">언제든 하루를 넘길 수 있습니다 · 오늘 구입한 원석 수에 따라 신뢰도가 바뀝니다</div>
     <div class="dayrules">
-      <div><b>원석 10점 이상 구입</b><i>신뢰 −10</i></div>
-      <div><b>5점 이상 구입</b><i>신뢰 −30</i></div>
-      <div><b>3점 이상 구입</b><i>신뢰 −50</i></div>
-      <div><b>1~2점 구입</b><i>신뢰 −70</i></div>
-      <div><b>한 점도 구입하지 않음</b><i>신뢰 −90</i></div>
+      <div><b>원석 3점 이상 구입</b><i>신뢰 0</i></div>
+      <div><b>원석 1~2점 구입</b><i>신뢰 −5</i></div>
+      <div><b>한 점도 구입하지 않음 (0점)</b><i>신뢰 −10</i></div>
       <div class="hi"><b>오늘 구입</b><i id="dayRuleNow">0점</i></div>
     </div>
     <div class="askbtns" style="margin-top:11px">
@@ -13997,12 +13995,11 @@ function nextDayNeed(){
 /* [v3.41] 3택 모달을 열고 각 버튼을 진행 모드에 연결 */
 /* [v10.56] 하루 넘기기 = 단일 버튼 + 구입 수량별 신뢰도 규칙(언제든 가능) */
 function dayTrustDelta(){
+  /* [v13.4-timeflow] 시간 떼우기 밸런스 : 0점 −10 / 1~2점 −5 / 3점 이상 0 */
   var n=(state.boughtToday||0);
-  if(n>=10) return -10;
-  if(n>=5)  return -30;
-  if(n>=3)  return -50;
-  if(n>=1)  return -70;
-  return -90;
+  if(n>=3) return 0;
+  if(n>=1) return -5;
+  return -10;
 }
 function dayTrustText(){
   var n=(state.boughtToday||0), d=dayTrustDelta();
@@ -21943,8 +21940,8 @@ function fitWs(){ /* v3.7 : 배경은 CSS cover로 처리 */ }
   var nd=$('btnNextDayHome');
   if(nd) nd.addEventListener('click',function(){
     uiClick();
-    /* [v13.3] 시간 떼우기 : 낮→밤(하루 유지) / 밤→낮(하루 넘기기) */
-    try{ timePass(); }catch(e){}
+    /* [v13.4] 시간 떼우기 : 확인 안내 모달(#timeDlg) → 시간 흐름 오버레이 → 전환 */
+    try{ timeConfirmOpen(); }catch(e){}
   });
   var o=$('btnOpenHome'); if(o) o.addEventListener('click',function(){
     uiClick();
@@ -24045,7 +24042,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261228-dev-v133-daynight';
+var DOSE_BUILD='20261228-dev-v134-timeflow';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -28835,11 +28832,9 @@ function lvgOpen(kind){
        '<div class="rk-row"><b>−6</b><span>파산으로 자본 초기화</span></div>'+
        '</div>';
     h+='<div class="rk-sec">시간 떼우기 · 오늘 구입 수량별</div><div class="rk-list">'+
-       '<div class="rk-row"><b>−10</b><span>원석 10점 이상 구입</span></div>'+
-       '<div class="rk-row"><b>−30</b><span>5점 이상 구입</span></div>'+
-       '<div class="rk-row"><b>−50</b><span>3점 이상 구입</span></div>'+
-       '<div class="rk-row"><b>−70</b><span>1~2점 구입</span></div>'+
-       '<div class="rk-row"><b>−90</b><span>한 점도 구입하지 않음</span></div>'+
+       '<div class="rk-row"><b>0</b><span>원석 3점 이상 구입</span></div>'+
+       '<div class="rk-row"><b>−5</b><span>1~2점 구입</span></div>'+
+       '<div class="rk-row"><b>−10</b><span>0점 · 한 점도 구입하지 않음</span></div>'+
        '</div>';
   } else if(kind==='ws'){
     var li=wsLvIdx(), L0=WLVS[li], nx=WLVS[li+1];
@@ -29012,40 +29007,116 @@ function updateTodUi(){
   var tr=document.getElementById('panoTrack'); if(tr) tr.classList.toggle('night', night);
   var b=document.querySelector('#panoTrack .pano-hot[data-pano="nb"]'); if(b) b.classList.toggle('q-ready', canSpawnQuest());
 }
-/* 시간 떼우기 : 낮 → 밤(하루 유지) / 밤 → 낮(하루 넘기기 = 기존 advanceDay 로직)
-   · 낮 전환은 파노라마를 먼저 부드럽게 넘긴 뒤(70ms) advanceDay 를 실행해 화면이 바로 반응한다
-   · 연타로 밤/낮이 두 번 뒤집히지 않도록 600ms 디바운스 */
-var _timePassBusy=false, _timePassNext=0;
-function timePass(){
-  var now=Date.now();
-  if(_timePassBusy || now<_timePassNext) return;
-  if(todIsNight()){
-    _timePassBusy=true; _timePassNext=now+600;
+/* [v13.4-timeflow] 시간 떼우기 : 확인 안내 모달(#timeDlg) → 시간 흐름 오버레이(#timeFlowOverlay) → 전환
+   · 낮→밤 : 하루(DAY) 유지 · 신뢰도 변동 0 (밤에는 새 의뢰 없음)
+   · 밤→낮 : 하루 경과 + 원석 시장 재입고(advanceDay) · 신뢰도 변동은 오늘 구입 수량별 (0점 −10 / 1~2점 −5 / 3점 이상 0)
+   · 최소 연출 1,800ms(낮→밤·밤→낮 동일한 호흡) · 오버레이가 완전히 덮인 시점(520ms)에 실제 전환 실행
+   · 전환 중 중복 클릭 완전 차단(_timeBusy) */
+var _timeBusy=false, _tfRaf=0, _tfTimer=0;
+function timeConfirmOpen(){
+  if(_timeBusy) return;
+  var d=document.getElementById('timeDlg'); if(!d) return;
+  var night=todIsNight();
+  var t=document.getElementById('timeTitle'), m=document.getElementById('timeMsg'),
+      tr=document.getElementById('timeTrust'), ok=document.getElementById('timeOk');
+  if(night){
+    var cur=Math.max(1,Math.round(state.day||1)), nxt=cur+1;
     var n=(state.boughtToday||0), td=dayTrustDelta();
-    state.timeOfDay='day';
-    try{ updateTodUi(); }catch(e){}
-    setTimeout(function(){
-      var ok=false;
-      try{ ok=advanceDay({cost:0, trustDelta:td, restock:true, msg:''}); }catch(e){}
-      _timePassBusy=false; _timePassNext=Date.now()+600;
+    if(t) t.textContent='시간 떼우기 · 다음 날 아침';
+    if(m) m.textContent='DAY '+cur+' → DAY '+nxt+' 로 넘어가며 원석 시장이 새로 입고됩니다.';
+    if(tr){
+      tr.textContent='신뢰도 변동: '+td+' ('+(td===0&&n>=3?'오늘 구입 3점 이상':'오늘 구입 '+n+'점')+')';
+      tr.classList.toggle('zero', td===0);
+    }
+    if(ok){ ok.textContent='아침 맞이하기'; ok.setAttribute('data-tod','day'); }
+  } else {
+    if(t) t.textContent='시간 떼우기 · 밤으로 넘어가기';
+    if(m) m.textContent='밤에는 새로운 의뢰가 발생하지 않습니다. 날짜(DAY)는 유지됩니다.';
+    if(tr){
+      tr.textContent='신뢰도 변동: 0 (변동 없음)';
+      tr.classList.add('zero');
+    }
+    if(ok){ ok.textContent='밤으로 보내기'; ok.setAttribute('data-tod','night'); }
+  }
+  d.setAttribute('data-tod', night?'day':'night');
+  d.classList.add('on');
+}
+function timeConfirmClose(){ var d=document.getElementById('timeDlg'); if(d) d.classList.remove('on'); }
+function timeFlowRun(){
+  if(_timeBusy) return;
+  var ov=document.getElementById('timeFlowOverlay'); if(!ov) return;
+  _timeBusy=true;
+  timeConfirmClose();
+  var toNight=!todIsNight();
+  var txt=document.getElementById('tfText');
+  if(txt) txt.textContent = toNight ? '해가 저물어 갑니다...' : '새벽이 밝아옵니다...';
+  ov.classList.remove('on','to-night','to-day');
+  ov.classList.add(toNight?'to-night':'to-day');
+  var orb=document.getElementById('tfOrb'), bar=document.getElementById('tfBar');
+  if(orb){ orb.style.opacity='0'; orb.setAttribute('cx','22'); orb.setAttribute('cy','112'); }
+  if(bar) bar.style.width='0%';
+  void ov.offsetWidth;   /* 리플로우 : 커튼 클립·페이드 애니메이션을 처음부터 다시 시작 */
+  ov.setAttribute('aria-hidden','false');
+  ov.classList.add('on');
+  var T0=performance.now(), MIN=1800, SWITCH=520;
+  var switched=false, ok=true, td=0, bought=0;
+  function applySwitch(){
+    if(switched) return; switched=true;
+    if(toNight){
+      /* 낮 → 밤 : 하루 유지, 신뢰도 변동 없음 */
+      state.timeOfDay='night';
+      try{ saveWorld(); }catch(e){}
+      try{ updateTodUi(); }catch(e){}
+      try{ updateHud(); }catch(e){}
+    } else {
+      /* 밤 → 낮 : 하루 경과 + 시장 재입고 (rollShop 동기 지연이 오버레이 안에서 흡수된다) */
+      bought=(state.boughtToday||0); td=dayTrustDelta();
+      state.timeOfDay='day';
+      try{ updateTodUi(); }catch(e){}
+      ok=false;
+      try{ ok=advanceDay({cost:0, trustDelta:td, restock:true, msg:''}); }catch(e){ ok=false; }
       if(!ok){
         state.timeOfDay='night';
-        try{ saveWorld(); }catch(e){} try{ updateTodUi(); }catch(e){}
-        return;
+        try{ saveWorld(); }catch(e){}
+        try{ updateTodUi(); }catch(e){}
+      } else {
+        try{ saveWorld(); }catch(e){}
+        try{ updateHud(); }catch(e){}
       }
-      try{ saveWorld(); }catch(e){}
-      try{ updateHud(); }catch(e){}
-      toast('낮이 되었습니다 · DAY '+Math.max(1,Math.round(state.day||1))+' · 신뢰 '+(td>0?'+':'')+td+' ('+n+'점 구입)');
-    }, 70);
-  } else {
-    /* 낮 → 밤 : 하루는 그대로, 파노라마만 밤으로 */
-    _timePassNext=now+600;
-    state.timeOfDay='night';
-    try{ saveWorld(); }catch(e){}
-    try{ updateTodUi(); }catch(e){}
-    toast('밤이 되었습니다. (밤에는 의뢰가 열리지 않아요)');
+      /* advanceDay 내부 토스트('DAY N')가 오버레이 걷힐 때 겹치지 않게 숨긴다 */
+      try{ var te=document.getElementById('toast'); if(te) te.classList.remove('on'); }catch(e){}
+    }
   }
+  function frame(now){
+    var t=now-T0, p=Math.min(1,t/MIN);
+    /* 해/달 궤적 아크(2차 베지어) 위를 오브가 지나간다 — 낮→밤은 지고, 밤→낮은 떠오른다 */
+    var u=toNight?Math.min(1,t/1500):Math.max(0,1-t/1500);
+    var omt=1-u;
+    var x=omt*omt*22 + 2*omt*u*110 + u*u*198;
+    var y=omt*omt*112 + 2*omt*u*(-10) + u*u*112;
+    if(orb){ orb.setAttribute('cx',x.toFixed(2)); orb.setAttribute('cy',y.toFixed(2));
+      orb.style.opacity=String(Math.min(1,t/320)); }
+    if(bar) bar.style.width=(p*100).toFixed(1)+'%';
+    if(!switched && t>=SWITCH) applySwitch();
+    if(t<MIN){ _tfRaf=requestAnimationFrame(frame); return; }
+    if(!switched) applySwitch();
+    /* 작업 완료 + 최소 1,800ms 경과 → 오버레이가 부드럽게 걷힌다(opacity 0, 0.45s ease) */
+    ov.classList.remove('on');
+    _tfTimer=setTimeout(function(){
+      ov.setAttribute('aria-hidden','true');
+      _timeBusy=false;
+      if(toNight){
+        try{ toast('밤이 되었습니다. (밤에는 의뢰가 열리지 않아요)'); }catch(e){}
+      } else if(ok){
+        try{ toast('낮이 되었습니다 · DAY '+Math.max(1,Math.round(state.day||1))+' · 신뢰 '+(td>0?'+':'')+td+' ('+bought+'점 구입)'); }catch(e){}
+      } else {
+        try{ toast('시간을 넘기지 못했습니다'); }catch(e){}
+      }
+    }, 470);
+  }
+  _tfRaf=requestAnimationFrame(frame);
 }
+function timePass(){ timeConfirmOpen(); }   /* [v13.3 호환] 시간 떼우기 = 확인 모달부터 */
 function questRender(){
   var night=todIsNight(), tr=Math.round(APPR.trust||0);
   var ct=document.getElementById('questTod'), ctr=document.getElementById('questTrust'), bd=document.getElementById('questBody');
@@ -29080,5 +29151,144 @@ function questClose(){ var d=document.getElementById('questDlg'); if(d) d.classL
 })();
 try{ updateTodUi(); }catch(e){}
 </script>
+<style id="pano_v134_css">
+/* =====================================================================
+   [v13.4-timeflow] 시간 떼우기 확인 안내 모달(#timeDlg) · 시간 흐름 오버레이(#timeFlowOverlay)
+   · 한지 톤은 v13.3 의뢰수첩(#questDlg)·dayDlg(paper_seam)와 같은 계열로 조화
+   · 오버레이 : 먹빛 커튼이 내려오고(0.52s clip) → 해/달 아크 + 한지 문구 + 얇은 진행 바 → 걷힘(0.45s)
+   ===================================================================== */
+
+/* ---------- 1) 확인 안내 모달 (한지 톤) ---------- */
+#timeDlg{position:fixed;inset:0;z-index:270;display:none;align-items:center;justify-content:center;
+  padding:18px 16px;box-sizing:border-box;background:rgba(6,4,2,.72)}
+#timeDlg.on{display:flex}
+#timeDlg .tcard{position:relative;width:100%;max-width:372px;box-sizing:border-box;
+  padding:17px 16px 15px;border-radius:3px;
+  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#efe2c9;
+  box-shadow:0 16px 44px rgba(0,0,0,.6),inset 0 0 46px rgba(96,64,32,.22),0 0 0 1px rgba(74,52,26,.36);
+  font-family:"Noto Serif KR",serif;color:#2b2013;text-align:left}
+#timeDlg .tx{position:absolute;right:5px;top:5px;width:32px;height:32px;padding:0;border:0;
+  background:none;box-shadow:none;cursor:pointer;font-family:inherit;font-size:15px;line-height:1;
+  color:#6b5334;-webkit-tap-highlight-color:transparent}
+#timeDlg .tx:active{filter:brightness(.8)}
+#timeDlg .qh{display:flex;align-items:baseline;gap:7px;padding-right:34px}
+#timeDlg .qt{font-size:16.5px;font-weight:700;letter-spacing:.05em;line-height:1.2;color:#231708}
+#timeDlg .qcn{font-size:9.5px;letter-spacing:.16em;color:#8a6b40;white-space:nowrap}
+#timeDlg .qrule{height:1px;margin:9px 0 11px;
+  background:linear-gradient(90deg,rgba(96,64,32,.48),rgba(96,64,32,.10))}
+#timeDlg .qmsg{padding:12px 12px 11px;border-radius:3px;background:rgba(255,252,244,.42);
+  box-shadow:inset 0 0 0 1px rgba(96,64,32,.16);
+  font-size:12.5px;line-height:1.65;letter-spacing:-.01em;color:#33220f;word-break:keep-all}
+#timeDlg .qtrust{display:flex;align-items:center;gap:7px;margin-top:9px;padding:9px 12px 8px;
+  border-radius:3px;background:rgba(255,252,244,.55);box-shadow:inset 0 0 0 1px rgba(96,64,32,.16);
+  font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.4;color:#8c2f1c}
+#timeDlg .qtrust::before{content:"";flex:none;display:block;width:6px;height:6px;border-radius:50%;
+  background:currentColor;opacity:.85}
+#timeDlg .qtrust.zero{color:#46613c}
+#timeDlg .tbtns{display:flex;gap:8px;margin-top:13px}
+#timeDlg .tbtns button{flex:1 1 0;min-width:0;height:42px;padding:0 8px;border-radius:3px;cursor:pointer;
+  font-family:"Noto Serif KR",serif;font-size:13px;font-weight:700;letter-spacing:.02em;
+  -webkit-tap-highlight-color:transparent;white-space:nowrap}
+#timeDlg .tno{background:rgba(255,252,244,.55);color:#5a4630;border:1px solid rgba(58,40,20,.34)}
+#timeDlg .tyes{background:#3a2a1a;color:#f5ead2;border:1px solid rgba(30,20,10,.55);
+  box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#timeDlg .tyes[data-tod="night"]{background:#1f2740;border-color:rgba(120,134,176,.45)}
+#timeDlg .tno:active,#timeDlg .tyes:active{filter:brightness(.92);transform:translateY(1px)}
+
+/* ---------- 2) 시간 흐름 오버레이 (풀스크린 · 수묵 먹빛 커튼 + 해/달 궤적 아크) ---------- */
+#timeFlowOverlay{position:fixed;inset:0;z-index:950;overflow:hidden;display:block;
+  opacity:0;visibility:hidden;pointer-events:none;background:#0a0f1d;
+  transition:opacity .45s ease,visibility 0s linear .45s;
+  font-family:"Noto Serif KR",serif;color:#efe4c8;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#timeFlowOverlay.on{opacity:1;visibility:visible;pointer-events:auto;
+  transition:opacity .45s ease,visibility 0s}
+/* 커튼 : 위에서 아래로 내려와 화면을 덮고, 걷힐 때는 아래에서 위로 걷힌다 */
+#timeFlowOverlay .tf-curtain{position:absolute;inset:0;clip-path:inset(0 0 100% 0);
+  transition:clip-path .52s cubic-bezier(.42,0,.2,1)}
+#timeFlowOverlay.on .tf-curtain{clip-path:inset(0 0 0 0)}
+/* 낮 → 밤 : 황혼의 주홍이 아래에서 번지고 먹빛 남색이 하늘을 덮는다 */
+#timeFlowOverlay.to-night .tf-curtain{
+  background:
+    radial-gradient(120% 64% at 50% 110%,rgba(196,96,40,.68) 0%,rgba(126,60,42,.34) 34%,rgba(0,0,0,0) 68%),
+    radial-gradient(95% 58% at 50% -4%,rgba(32,46,88,.94) 0%,rgba(10,15,29,0) 72%),
+    linear-gradient(180deg,#070b16 0%,#101828 46%,#2a2330 74%,#3a2820 100%)}
+/* 밤 → 낮 : 밤 남색 끝에서 여명의 금빛이 밝아온다 */
+#timeFlowOverlay.to-day .tf-curtain{
+  background:
+    radial-gradient(120% 64% at 50% 110%,rgba(240,198,124,.66) 0%,rgba(208,152,94,.32) 36%,rgba(0,0,0,0) 70%),
+    radial-gradient(95% 58% at 50% -4%,rgba(20,30,60,.94) 0%,rgba(10,15,29,0) 72%),
+    linear-gradient(180deg,#080c18 0%,#141d33 42%,#3b3348 72%,#6b4a3a 100%)}
+#timeFlowOverlay .tf-inner{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:22px;box-sizing:border-box;padding:24px;
+  opacity:0;transform:translateY(6px);transition:opacity .28s ease}
+#timeFlowOverlay.on .tf-inner{opacity:1;transform:translateY(0);
+  transition:opacity .55s ease .26s,transform .55s ease .26s}
+#timeFlowOverlay .tf-arc{width:min(60vw,236px);height:auto;overflow:visible;color:#d8c9a2;opacity:.92}
+#timeFlowOverlay .tf-orb{fill:#f6e2ae;opacity:0;
+  transform-box:fill-box;transform-origin:center;animation:tfOrbGlow 1.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 9px rgba(246,220,160,.95)) drop-shadow(0 0 22px rgba(214,150,84,.55))}
+@keyframes tfOrbGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#timeFlowOverlay.to-day .tf-orb{fill:#fbf1d2;
+  filter:drop-shadow(0 0 9px rgba(250,238,206,.95)) drop-shadow(0 0 24px rgba(255,198,132,.62))}
+#timeFlowOverlay .tf-text{font-size:17px;font-weight:700;letter-spacing:.16em;line-height:1.35;
+  color:#f3e7cc;text-shadow:0 1px 10px rgba(0,0,0,.65);text-align:center;word-break:keep-all}
+#timeFlowOverlay .tf-bar{width:min(46vw,168px);height:2px;border-radius:2px;overflow:hidden;
+  background:rgba(241,229,200,.22);box-shadow:0 0 0 1px rgba(241,229,200,.08)}
+#timeFlowOverlay .tf-bar i{display:block;height:100%;width:0;border-radius:2px;
+  background:linear-gradient(90deg,rgba(241,229,200,.5),#f6e7bd);box-shadow:0 0 8px rgba(246,231,189,.55);
+  animation:tfBarGlow 1.4s ease-in-out infinite}
+@keyframes tfBarGlow{0%,100%{opacity:.72}50%{opacity:1}}
+</style>
+<!-- [v13.4] 시간 떼우기 확인 안내 모달 (한지 톤) -->
+<div id="timeDlg" role="dialog" aria-modal="true" aria-label="시간 떼우기 확인" data-tod="night">
+  <div class="tcard">
+    <button type="button" class="tx" id="timeX" aria-label="닫기">✕</button>
+    <div class="qh"><b class="qt" id="timeTitle">시간 떼우기 · 밤으로 넘어가기</b><span class="qcn">時間稼ぎ</span></div>
+    <div class="qrule" aria-hidden="true"></div>
+    <div class="qmsg" id="timeMsg">밤에는 새로운 의뢰가 발생하지 않습니다. 날짜(DAY)는 유지됩니다.</div>
+    <div class="qtrust zero" id="timeTrust">신뢰도 변동: 0 (변동 없음)</div>
+    <div class="tbtns">
+      <button type="button" class="tno" id="timeCancel">취소</button>
+      <button type="button" class="tyes" id="timeOk" data-tod="night">밤으로 보내기</button>
+    </div>
+  </div>
+</div>
+<!-- [v13.4] 시간 흐름 오버레이 (낮→밤 · 밤→낮 공통 — 최소 1,800ms) -->
+<div id="timeFlowOverlay" aria-hidden="true">
+  <div class="tf-curtain"></div>
+  <div class="tf-inner">
+    <svg class="tf-arc" viewBox="0 0 220 130" aria-hidden="true">
+      <line x1="6" y1="113" x2="214" y2="113" stroke="currentColor" stroke-opacity=".32" stroke-width="1"/>
+      <path d="M 22 112 Q 110 -10 198 112" fill="none" stroke="currentColor" stroke-opacity=".5"
+            stroke-width="1.1" stroke-dasharray="2.5 6" stroke-linecap="round"/>
+      <circle class="tf-orb" id="tfOrb" cx="22" cy="112" r="9"/>
+    </svg>
+    <div class="tf-text" id="tfText">해가 저물어 갑니다...</div>
+    <div class="tf-bar"><i id="tfBar"></i></div>
+  </div>
+</div>
+<script id="pano_v134_js">
+/* [v13.4] 확인 모달(#timeDlg) 닫기 경로 : 배경 탭 · 취소 · ✕ / 확인(#timeOk) → 시간 흐름 오버레이 */
+(function bindTimeDlg(){
+  var d=document.getElementById('timeDlg'); if(!d) return;
+  d.addEventListener('click', function(e){
+    if(e.target===d){ try{ uiClick(); }catch(err){} timeConfirmClose(); }
+  });
+  var x=document.getElementById('timeX');
+  if(x) x.addEventListener('click', function(e){
+    e.stopPropagation(); try{ uiClick(); }catch(err){} timeConfirmClose();
+  });
+  var c=document.getElementById('timeCancel');
+  if(c) c.addEventListener('click', function(e){
+    e.stopPropagation(); try{ uiClick(); }catch(err){} timeConfirmClose();
+  });
+  var ok=document.getElementById('timeOk');
+  if(ok) ok.addEventListener('click', function(e){
+    e.stopPropagation(); try{ uiClick(); }catch(err){} try{ timeFlowRun(); }catch(err){}
+  });
+})();
+</script>
 </body>
 </html>
+
