@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261228-dev-v131-pano
+  BUILD: 20261228-dev-v132-hit
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4733,21 +4733,37 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
     <div class="pano-scroll" id="panoScroll" tabindex="-1" aria-label="서재와 공방 파노라마 · 좌우로 밀어 둘러보기">
       <div class="pano-track" id="panoTrack">
         <img class="pano-img" id="panoImg" src="./assets/home_panorama.webp" alt="서재와 공방이 이어진 수채화 파노라마" draggable="false">
-        <!-- 왼쪽 : 서재 — 감별 수첩 · 랭킹(책상 위 펼친 종이·두루마리) / 히스토리(책 더미) / 소장품(B: 옥 구슬 상자) / 짜투리(A: 원석 상자) -->
-        <button type="button" class="pano-hot" data-pano="nb"    style="left:30%;top:53.4%"   aria-label="감별 수첩"><span class="ph-t">감별 수첩</span></button>
-        <button type="button" class="pano-hot" data-pano="rank"  style="left:30%;top:58.9%"   aria-label="랭킹"><span class="ph-t">랭킹</span></button>
-        <button type="button" class="pano-hot" data-pano="hist"  style="left:12%;top:56%"     aria-label="히스토리"><span class="ph-t">히스토리</span></button>
-        <button type="button" class="pano-hot" data-pano="coll"  style="left:10%;top:69%"     aria-label="소장품"><span class="ph-t">소장품</span></button>
-        <button type="button" class="pano-hot" data-pano="scrap" style="left:13%;top:88%"     aria-label="짜투리"><span class="ph-t">짜투리</span></button>
+        <!-- [v13.2] 투명 확장 터치 영역(.pano-zone) — 오브젝트 그림 전체를 덮는 완전 투명 히트존. 테두리·배경·그림자 없음 -->
+        <button type="button" class="pano-zone" data-pano="rank" aria-hidden="true" tabindex="-1" style="left:0%;top:15.2%;width:9.9%;height:34.6%"></button><!-- 랭킹 · 왼쪽 벽걸이 두루마리 전체 -->
+        <button type="button" class="pano-zone" data-pano="hist" aria-hidden="true" tabindex="-1" style="left:5%;top:47.6%;width:15.7%;height:11.6%;-webkit-clip-path:polygon(40.76% 0%,100% 0%,100% 100%,0% 100%,0% 51.72%,40.76% 51.72%);clip-path:polygon(40.76% 0%,100% 0%,100% 100%,0% 100%,0% 51.72%,40.76% 51.72%)"></button><!-- 히스토리 · 책상 왼쪽 책 더미·두루마리 전체 -->
+        <button type="button" class="pano-zone" data-pano="nb" aria-hidden="true" tabindex="-1" style="left:20.8%;top:52.4%;width:16%;height:8%"></button><!-- 감별 수첩 · 책상 위 펼친 종이·작은 함 전체 -->
+        <button type="button" class="pano-zone" data-pano="coll" aria-hidden="true" tabindex="-1" style="left:0.2%;top:59.4%;width:18.3%;height:21.8%;-webkit-clip-path:polygon(0% 12.84%,40.98% 0%,59.02% 29.82%,99.45% 31.19%,100% 71.1%,66.12% 87.16%,39.34% 83.49%,0% 100%);clip-path:polygon(0% 12.84%,40.98% 0%,59.02% 29.82%,99.45% 31.19%,100% 71.1%,66.12% 87.16%,39.34% 83.49%,0% 100%)"></button><!-- 소장품 · 왼쪽 중간 옥 구슬 상자(B) 전체 -->
+        <button type="button" class="pano-zone" data-pano="scrap" aria-hidden="true" tabindex="-1" style="left:0%;top:77.6%;width:23.2%;height:19.6%;-webkit-clip-path:polygon(0% 21.43%,31.9% 0%,53.02% 33.67%,98.71% 44.9%,100% 100%,0% 100%);clip-path:polygon(0% 21.43%,31.9% 0%,53.02% 33.67%,98.71% 44.9%,100% 100%,0% 100%)"></button><!-- 짜투리 · 왼쪽 아래 원석 상자(A) 전체 -->
+        <button type="button" class="pano-zone" data-pano="rest" aria-hidden="true" tabindex="-1" style="left:30.2%;top:54.8%;width:16.3%;height:33.2%;-webkit-clip-path:polygon(46.63% 6.33%,63.8% 3.92%,90.8% 0%,100% 2.11%,94.48% 16.27%,92.64% 42.17%,94.48% 42.77%,94.48% 100%,0% 100%,0% 42.77%,31.29% 42.77%,34.36% 23.19%,42.33% 16.57%,44.79% 11.14%);clip-path:polygon(46.63% 6.33%,63.8% 3.92%,90.8% 0%,100% 2.11%,94.48% 16.27%,92.64% 42.17%,94.48% 42.77%,94.48% 100%,0% 100%,0% 42.77%,31.29% 42.77%,34.36% 23.19%,42.33% 16.57%,44.79% 11.14%)"></button><!-- 하루 쉬기 · 나무 의자 전체(등받이+좌판+다리) -->
+        <button type="button" class="pano-zone" data-pano="shop" aria-hidden="true" tabindex="-1" style="left:26.2%;top:25%;width:47.2%;height:24.9%;-webkit-clip-path:polygon(0% 0%,100% 0%,100% 69.48%,94.92% 69.48%,94.92% 100%,90.47% 100%,90.47% 93.98%,73.73% 93.98%,73.73% 100%,0% 100%);clip-path:polygon(0% 0%,100% 0%,100% 69.48%,94.92% 69.48%,94.92% 100%,90.47% 100%,90.47% 93.98%,73.73% 93.98%,73.73% 100%,0% 100%)"></button><!-- 원석 시장 · 열린 창문 전체(대나무 발 아래 ~ 창틀 위) -->
+        <button type="button" class="pano-zone" data-pano="store" aria-hidden="true" tabindex="-1" style="left:78.4%;top:13.5%;width:21.6%;height:26.5%;-webkit-clip-path:polygon(0% 50.19%,10.19% 26.79%,29.63% 9.43%,67.59% 0%,100% 0%,100% 100%,0% 100%);clip-path:polygon(0% 50.19%,10.19% 26.79%,29.63% 9.43%,67.59% 0%,100% 0%,100% 100%,0% 100%)"></button><!-- 보관함 · 오른쪽 위 원석 선반 전체 -->
+        <button type="button" class="pano-zone" data-pano="gear" aria-hidden="true" tabindex="-1" style="left:85.4%;top:40.2%;width:14.6%;height:19%;-webkit-clip-path:polygon(0% 0%,100% 0%,100% 100%,78.08% 100%,78.08% 88.42%,54.79% 88.42%,54.79% 83.16%,27.4% 83.16%,27.4% 69.47%,0% 69.47%);clip-path:polygon(0% 0%,100% 0%,100% 100%,78.08% 100%,78.08% 88.42%,54.79% 88.42%,54.79% 83.16%,27.4% 83.16%,27.4% 69.47%,0% 69.47%)"></button><!-- 도구 상점 · 오른쪽 벽 정·끌 걸이 전체 -->
+        <button type="button" class="pano-zone" data-pano="cut" aria-hidden="true" tabindex="-1" style="left:61%;top:48.5%;width:7.9%;height:8.5%"></button><!-- 절단 · 절단기(톱니 원판 기계) 전체 -->
+        <button type="button" class="pano-zone" data-pano="cut" aria-hidden="true" tabindex="-1" style="left:71.2%;top:42.4%;width:14.2%;height:13.9%"></button><!-- 절단 · 절단기(톱니 원판 기계) 전체 -->
+        <button type="button" class="pano-zone" data-pano="cut" aria-hidden="true" tabindex="-1" style="left:69.2%;top:53%;width:9.8%;height:3.3%"></button><!-- 절단 · 절단기(톱니 원판 기계) 전체 -->
+        <button type="button" class="pano-zone" data-pano="cut" aria-hidden="true" tabindex="-1" style="left:63%;top:56.2%;width:25.9%;height:6.2%"></button><!-- 절단 · 절단기(톱니 원판 기계) 전체 -->
+        <button type="button" class="pano-zone" data-pano="frame" aria-hidden="true" tabindex="-1" style="left:63%;top:58.3%;width:37%;height:15.7%;-webkit-clip-path:polygon(0% 26.11%,70% 26.11%,70% 0%,91.35% 0%,91.35% 8.28%,100% 8.28%,100% 91.08%,84.86% 91.08%,84.86% 93.63%,79.73% 93.63%,79.73% 100%,0% 100%);clip-path:polygon(0% 26.11%,70% 26.11%,70% 0%,91.35% 0%,91.35% 8.28%,100% 8.28%,100% 91.08%,84.86% 91.08%,84.86% 93.63%,79.73% 93.63%,79.73% 100%,0% 100%)"></button><!-- 제단 · 작업대 위 조각도 영역 전체 -->
+        <button type="button" class="pano-zone" data-pano="polish" aria-hidden="true" tabindex="-1" style="left:73.8%;top:72.6%;width:26.2%;height:13.9%;-webkit-clip-path:polygon(0% 10.07%,71.37% 10.07%,71.37% 2.88%,78.63% 2.88%,78.63% 0%,100% 0%,100% 100%,0% 100%);clip-path:polygon(0% 10.07%,71.37% 10.07%,71.37% 2.88%,78.63% 2.88%,78.63% 0%,100% 0%,100% 100%,0% 100%)"></button><!-- 연마 · 작업대 오른쪽 앞 사포·가죽 영역 전체 -->
+        <!-- 왼쪽 : 서재 — 랭킹(왼쪽 벽걸이 두루마리) · 히스토리(책 더미·두루마리) · 감별 수첩(책상 위 펼친 종이·작은 함) · 소장품(B: 옥 구슬 상자) · 짜투리(A: 원석 상자) -->
+        <button type="button" class="pano-hot" data-pano="rank"  style="left:5.8%;top:32.8%"    aria-label="랭킹"><span class="ph-t">랭킹</span></button>
+        <button type="button" class="pano-hot" data-pano="nb"    style="left:30%;top:55.6%"     aria-label="감별 수첩"><span class="ph-t">감별 수첩</span></button>
+        <button type="button" class="pano-hot" data-pano="hist"  style="left:12%;top:56%"       aria-label="히스토리"><span class="ph-t">히스토리</span></button>
+        <button type="button" class="pano-hot" data-pano="coll"  style="left:10%;top:69%"       aria-label="소장품"><span class="ph-t">소장품</span></button>
+        <button type="button" class="pano-hot" data-pano="scrap" style="left:13%;top:88%"       aria-label="짜투리"><span class="ph-t">짜투리</span></button>
         <!-- 가운데 : 열린 창문 너머 원석 시장 (대나무 발 아래 하늘·산) · 의자 등받이의 하루 쉬기 -->
         <button type="button" class="pano-hot pano-main" data-pano="shop" style="left:50%;top:25%" aria-label="원석 시장"><span class="ph-t">원석 시장</span></button>
         <button type="button" id="btnNextDayHome" class="pano-rest" style="--px:39%;--py:64.5%" aria-label="하루 쉬기">하루 쉬기</button>
         <!-- 오른쪽 : 공방 — 보관함(오른쪽 위 선반) · 도구 상점 · 절단 · 제단 · 연마 -->
-        <button type="button" class="pano-hot" data-pano="store" style="left:88%;top:30%"      aria-label="보관함"><span class="ph-t">보관함</span></button>
-        <button type="button" class="pano-hot" data-pano="gear"  style="left:92.5%;top:48.5%"  aria-label="도구 상점"><span class="ph-t">도구 상점</span></button>
-        <button type="button" class="pano-hot" data-pano="cut"   style="left:73.5%;top:51%"    aria-label="절단"><span class="ph-t">절단</span></button>
-        <button type="button" class="pano-hot" data-pano="frame" style="left:77%;top:66%"      aria-label="제단"><span class="ph-t">제단</span></button>
-        <button type="button" class="pano-hot" data-pano="polish" style="left:91%;top:77%"     aria-label="연마"><span class="ph-t">연마</span></button>
+        <button type="button" class="pano-hot" data-pano="store" style="left:88%;top:30%"         aria-label="보관함"><span class="ph-t">보관함</span></button>
+        <button type="button" class="pano-hot" data-pano="gear"  style="left:92.5%;top:48.5%"     aria-label="도구 상점"><span class="ph-t">도구 상점</span></button>
+        <button type="button" class="pano-hot" data-pano="cut"   style="left:73.5%;top:51%"       aria-label="절단"><span class="ph-t">절단</span></button>
+        <button type="button" class="pano-hot" data-pano="frame" style="left:77%;top:66%"         aria-label="제단"><span class="ph-t">제단</span></button>
+        <button type="button" class="pano-hot" data-pano="polish" style="left:91%;top:77%"        aria-label="연마"><span class="ph-t">연마</span></button>
       </div>
     </div>
     <div class="pano-vig" aria-hidden="true"></div>
@@ -4787,7 +4803,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE. All rights reserved.</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">BUILD 20261228-dev-v131-pano</span>
+      <span class="sh-bid">BUILD 20261228-dev-v132-hit</span>
     </div>
   </div>
 </div>
@@ -24025,7 +24041,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261228-dev-v131-pano';
+var DOSE_BUILD='20261228-dev-v132-hit';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -28611,22 +28627,40 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
   }
 
   /* --- 데스크톱 : 마우스·펜 드래그로 좌우 패닝 (터치는 네이티브 pan-x 스크롤) --- */
+  /* [v13.2] 스와이프 보호 강화 — 드래그 임계치(5px)를 넘겨 움직인 뒤의 클릭은
+     .pano-hot · .pano-zone 어느 쪽에서도 실행하지 않는다 (마우스·펜·터치 동일 적용) */
   var drag=null, dragged=false;
+  var tPtr=null, tMoved=false, tBlockUntil=0;
   sc.addEventListener('pointerdown', function(e){
-    if(e.pointerType==='touch') return;
+    if(e.pointerType==='touch'){
+      tPtr={id:e.pointerId, x:e.clientX, y:e.clientY};
+      tMoved=false; tBlockUntil=0;
+      return;
+    }
     if(e.button!==undefined && e.button!==0) return;
     drag={x:e.clientX, sl:sc.scrollLeft, id:e.pointerId};
     dragged=false;
     sc.classList.add('grabbing');
-  });
+  }, true);
   sc.addEventListener('pointermove', function(e){
+    if(e.pointerType==='touch'){
+      if(tPtr && e.pointerId===tPtr.id && !tMoved){
+        var tx=e.clientX-tPtr.x, ty=e.clientY-tPtr.y;
+        if(Math.abs(tx)>=5 || Math.abs(ty)>=5){
+          tMoved=true;
+          tBlockUntil=performance.now()+600;
+          if(Math.abs(tx)>3){ userMoved=true; hideHint(); }
+        }
+      }
+      return;
+    }
     if(!drag || e.pointerId!==drag.id) return;
     var dx=e.clientX-drag.x;
     if(!dragged && Math.abs(dx)<5) return;
     dragged=true;
     sc.scrollLeft=drag.sl-dx;
     if(e.cancelable) e.preventDefault();
-  });
+  }, true);
   function endDrag(){
     if(!drag) return;
     drag=null;
@@ -28634,10 +28668,15 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
     if(dragged){ userMoved=true; hideHint(); setTimeout(function(){ dragged=false; }, 0); }
   }
   sc.addEventListener('pointerup', endDrag);
-  sc.addEventListener('pointercancel', endDrag);
+  sc.addEventListener('pointercancel', function(e){
+    if(e.pointerType==='touch' && tPtr && e.pointerId===tPtr.id){
+      tMoved=true; tBlockUntil=performance.now()+600; userMoved=true; hideHint();
+    }
+    endDrag();
+  });
   sc.addEventListener('pointerleave', endDrag);
   sc.addEventListener('click', function(e){
-    if(dragged){ e.preventDefault(); e.stopPropagation(); }
+    if(dragged || performance.now()<tBlockUntil){ e.preventDefault(); e.stopPropagation(); }
   }, true);
   sc.addEventListener('wheel', function(e){
     if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
@@ -28659,10 +28698,12 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
     scrap: function(){ try{ wsOpenStore('scrap'); }catch(e){} },
     cut:   function(){ try{ wsOpenCutPick(); }catch(e){} },
     frame: function(){ try{ wsOpenPick(); }catch(e){} },
-    polish:function(){ try{ openAlb(); }catch(e){} }
+    polish:function(){ try{ openAlb(); }catch(e){} },
+    rest:  function(){ click('btnNextDayHome'); }
   };
   tr.addEventListener('click', function(e){
-    var b=(e.target&&e.target.closest)?e.target.closest('.pano-hot'):null;
+    /* [v13.2] 보이는 라벨(.pano-hot)과 투명 확장 터치 영역(.pano-zone) 모두 같은 기능 실행 */
+    var b=(e.target&&e.target.closest)?e.target.closest('.pano-hot,.pano-zone'):null;
     if(!b) return;
     var k=b.getAttribute('data-pano');
     if(!ACT[k]) return;
@@ -28844,5 +28885,35 @@ function lvgOpen(kind){
 }
 function lvgClose(){ var d=$('lvgDlg'); if(d) d.classList.remove('on'); }
 </script>
+<style id="pano_v132_css">
+/* =====================================================================
+   [v13.2] 파노라마 홈 투명 확장 터치 영역(.pano-zone) · 랭킹 이동
+   · 오브젝트 그림 전체를 덮는 완전 투명 히트존 — 테두리·배경색·그림자·윤곽선 없음
+   · 보이는 라벨(.pano-hot 88×34)은 기존 디자인 그대로, 히트존 위(z-index)에 올려
+     라벨을 누를 때의 눌림 피드백을 그대로 유지
+   ===================================================================== */
+#v-home #panoTrack > .pano-zone{
+  position:absolute;display:block;margin:0;padding:0;
+  border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;
+  -webkit-appearance:none;appearance:none;border-radius:0;
+  color:transparent;font-size:0;line-height:0;overflow:hidden;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  touch-action:pan-x;z-index:5;
+  transform:none!important;filter:none!important;opacity:1!important;
+  -webkit-user-select:none;user-select:none;
+}
+#v-home #panoTrack > .pano-zone:active,
+#v-home #panoTrack > .pano-zone:focus,
+#v-home #panoTrack > .pano-zone:focus-visible,
+#v-home #panoTrack > .pano-zone:hover{
+  border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;
+  transform:none!important;filter:none!important;
+}
+#v-home #panoTrack > .pano-zone::before,
+#v-home #panoTrack > .pano-zone::after{content:none!important;display:none!important;border:0!important;background:none!important}
+/* 보이는 라벨은 항상 히트존 위에 */
+#v-home #panoTrack > .pano-hot{z-index:6}
+#v-home #panoTrack > #btnNextDayHome{z-index:7!important}
+</style>
 </body>
 </html>
