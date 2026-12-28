@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261228-dev-v128
+  BUILD: 20261228-dev-v129
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -3090,17 +3090,19 @@ body.paper-page #v-report{min-height:100dvh}
   background:transparent!important;box-shadow:none!important;padding:0!important;
   text-shadow:0 1px 0 rgba(255,255,255,.5)!important}
 #stoneModal .sm-chips .ln{display:flex!important;align-items:baseline!important;justify-content:center!important;
-  gap:5px!important;line-height:1.45!important;width:100%!important;
-  font-family:"Noto Serif KR",serif!important;font-size:10px!important;color:var(--ink-deep)!important;
+  gap:6px!important;line-height:1.5!important;width:100%!important;
+  font-family:"Noto Serif KR",serif!important;font-size:11px!important;color:var(--ink-deep)!important;
   white-space:nowrap!important;overflow:hidden}
-#stoneModal .sm-chips .ln+ .ln{margin-top:1px}
-#stoneModal .sm-chips .ln .k{flex:none!important;width:23px!important;font-size:8px!important;
+#stoneModal .sm-chips .ln+ .ln{margin-top:2px}
+#stoneModal .sm-chips .ln .k{flex:none!important;width:23px!important;font-size:8.5px!important;
   letter-spacing:.1em!important;color:#8a6a3a!important;background:transparent!important;text-align:right!important}
-#stoneModal .sm-chips .ln b{font-weight:700!important;color:#221606!important;font-size:11.5px!important;background:transparent!important;letter-spacing:.01em!important}
-#stoneModal .sm-chips .ln i{font-style:normal!important;font-size:9.5px!important;color:#7a6a4e!important;
+#stoneModal .sm-chips .ln b{font-weight:700!important;color:#221606!important;font-size:13px!important;background:transparent!important;letter-spacing:.01em!important}
+#stoneModal .sm-chips .ln i{font-style:normal!important;font-size:11px!important;color:#66543a!important;
   letter-spacing:.02em!important;background:transparent!important}
+#stoneModal .sm-chips .ln.sm-dim b{font-size:11.5px!important;color:#3d2c16!important}
 #stoneModal .sm-stage{order:2;flex:1 1 auto!important;height:auto!important;min-height:0!important;margin:0!important;
-  display:flex;align-items:flex-end;justify-content:center}
+  display:flex;align-items:center;justify-content:center}
+#stoneModal .sm-stage canvas{width:96%!important;height:96%!important;object-fit:contain!important;image-rendering:auto!important}
 #stoneModal .sm-sheet{order:3;flex:none;margin-top:4px!important}
 /* 예측 버튼 선택 : 체크 표시 */
 #stoneModal .spr-row button.sel{
@@ -4817,7 +4819,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE. All rights reserved.</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">BUILD 20261228-dev-v128</span>
+      <span class="sh-bid">BUILD 20261228-dev-v129</span>
     </div>
   </div>
 </div>
@@ -24005,7 +24007,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261228-dev-v128';
+var DOSE_BUILD='20261228-dev-v129';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -24306,6 +24308,28 @@ function paintBlind(shape,st,w){
   var bands=tapeBands(shape,st,w);
   for(var i=0;i<bands.length;i++) ctx.drawImage(bands[i].cv,0,0);
   ctx.drawImage(tapeOverlap(bands,w),0,0);
+  /* [v12.9] 블라인드 원석 진한 묵화풍 외곽선 — 매대 위 겹쳐져도 낱개 구분 또렷하게 */
+  try{
+    if(shape && shape.mask){
+      var m=shape.mask, inkCv=makeCanvas(w), ictx=inkCv.getContext('2d'), iim=ictx.createImageData(w,w), id=iim.data;
+      for(var oy=1;oy<w-1;oy++){
+        var row=oy*w;
+        for(var ox=1;ox<w-1;ox++){
+          var oi=row+ox;
+          if(!m[oi]) continue;
+          if(!m[oi-1]||!m[oi+1]||!m[oi-w]||!m[oi+w]||!m[oi-w-1]||!m[oi-w+1]||!m[oi+w-1]||!m[oi+w+1]){
+            id[oi*4]=20; id[oi*4+1]=16; id[oi*4+2]=11; id[oi*4+3]=235;
+          }
+        }
+      }
+      ictx.putImageData(iim,0,0);
+      ctx.save();
+      ctx.drawImage(inkCv,0,0);
+      ctx.drawImage(inkCv,-0.8,0); ctx.drawImage(inkCv,0.8,0);
+      ctx.drawImage(inkCv,0,-0.8); ctx.drawImage(inkCv,0,0.8);
+      ctx.restore();
+    }
+  }catch(e){}
   /* [v10.0] 광택 제거 — 봉인 표시는 낙관(인장) 하나로 대신한다 */
   try{
     var sd=(st.seed||1);
@@ -24348,7 +24372,7 @@ function drawTape(ctx,bands,t){
     if(p>=1) continue;
     ctx.save();
     ctx.scale(sc,sc);
-    ctx.globalAlpha=1-0.55*p;
+    ctx.globalAlpha=Math.max(0, 1-0.88*p*p);
     /* 사선 밴드는 밴드의 긴 축(along)을 따라 벗겨지도록 반평면 클립을 쓴다.
        접힌 탭(각도 정보 없음)은 기존 축방향 크롭으로 처리. */
     var diagonal=(b.a!=null && b.msk && b.cx!=null);
@@ -24441,12 +24465,16 @@ function tapeShell(shape,st,w){
 
 /* ---------- 상점 상세 모달 ---------- */
 function stoneChips(st){
-  /* [v11.10] 두루마리 두 줄 : 앞 문구(산지/표피) 삭제 → 값만 중앙 정렬 */
+  /* [v12.9] 두루마리 3줄 : 산지명 · 표피정보 · 크기와 그람수 */
+  var szTxt = st.blind ? ('크기 미상 · '+fmtWeight(st.weight))
+    : ((st.L+'×'+st.Wd+'×'+st.T+'mm')+' · '+fmtWeight(st.weight));
   if(st.blind)
     return '<div class="ln"><b>미상</b> <i>產地未詳</i></div>'
-         + '<div class="ln"><b>테이프 밀봉</b> <i>표피 확인 불가</i></div>';
+         + '<div class="ln"><b>테이프 밀봉</b> <i>표피 확인 불가</i></div>'
+         + '<div class="ln sm-dim"><b>'+szTxt+'</b></div>';
   var org=(st.chang&&st.chang.name)?('<div class="ln"><b>'+st.chang.name+'</b> <i>'+(st.chang.cn||'')+'</i></div>'):'';
-  var h=org+'<div class="ln"><b>'+st.chang.skinKo+'</b> <i>'+st.chang.skinName+'</i></div>';
+  var h=org+'<div class="ln"><b>'+st.chang.skinKo+'</b> <i>'+st.chang.skinName+'</i></div>'
+       +'<div class="ln sm-dim"><b>'+szTxt+'</b></div>';
   filterSigns(st.signs).forEach(function(k){
     var i2=SIGNINFO[k]; if(!i2) return;
     h+='<span class="chip '+i2.kind+'">'+i2.label+' <b>'+i2.cn+'</b></span>';
@@ -27440,10 +27468,9 @@ root.Vein = {
     }
 
     /* ── 절단면 ──────────────────────────────────────────────────── */
-    /* [v11.7] 톱날 폭(kerf)을 최소화하고 1px 페더 — 단면이 표면보다 안쪽으로
-       파여 보이던 '이중 테두리' 제거 */
-    var rim = 3 + d * 5;
-    var mask = feather(erode(photo, rim, S), 1.1, S);
+    /* [v12.9] 테두리 물자국 제거 : erosion+feather로 안쪽이 파이며 비쳐 나오던 창백한 링 제거 */
+    var rim = 0;
+    var mask = photo;
 
     var cut = mk(S), x = g2(cut);
 
@@ -27492,13 +27519,7 @@ root.Vein = {
       x.restore();
     }
 
-    /* 5) 평면 광택 — 법선이 한 방향이라 좌상에서만 얕게 */
-    var sh = x.createLinearGradient(0, 0, S * 0.9, S * 0.95);
-    sh.addColorStop(0, 'rgba(255,255,245,0.12)');
-    sh.addColorStop(0.45, 'rgba(255,255,245,0.025)');
-    sh.addColorStop(1, 'rgba(255,255,245,0)');
-    x.globalCompositeOperation = 'screen';
-    x.fillStyle = sh; x.fillRect(0, 0, S, S);
+    /* 5) 평면 광택 제거 — 테두리 물자국 및 색 왜곡 방지 */
     x.globalCompositeOperation = 'source-over';
 
     /* 6) 형태 = 실루엣을 깎은 모양 */
