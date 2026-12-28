@@ -278,6 +278,76 @@
   .preset-row{margin-top:8px;gap:6px;flex-wrap:wrap}
   .preset-row .mini-btn{flex:1;padding:8px 6px}
 
+  /* ---------- 기간옥션 상품 목록 (timedItems) ---------- */
+  .timed-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;overflow-y:auto;flex:1;min-height:0;align-content:start;padding:1px 1px 4px}
+  .timed-grid::-webkit-scrollbar{width:4px}
+  .timed-grid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:2px}
+  .ti-card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.014));border:1px solid var(--line);border-radius:16px;cursor:pointer;display:flex;flex-direction:column;min-width:0}
+  .ti-card:hover{border-color:rgba(99,201,164,.4);transform:translateY(-1px)}
+  .ti-photo{position:relative;width:100%;aspect-ratio:4/3;border-radius:15px 15px 0 0;background:rgba(0,0,0,.25);overflow:hidden;flex:none}
+  .ti-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .ti-badge{position:absolute;top:7px;left:7px;font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(6,12,10,.8);color:var(--muted);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:700}
+  .ti-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+  .ti-badge.on{color:#7fe0bb;border-color:rgba(79,201,150,.4)}
+  .ti-badge.soon{color:#ffd9a0;border-color:rgba(226,168,74,.5);background:rgba(34,24,8,.84);animation:softPulse 1.4s infinite}
+  .ti-badge.sold{color:var(--gold-2);border-color:rgba(201,164,92,.45)}
+  .ti-badge.off{color:#9aa7a1}
+  .ti-ext{position:absolute;top:7px;right:7px;font-size:9.5px;padding:2px 6px;border-radius:999px;background:rgba(34,24,8,.86);color:#ffd9a0;border:1px solid rgba(226,168,74,.35);white-space:nowrap;font-weight:700}
+  .ti-body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+  .ti-title{font-size:13.5px;font-weight:800;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+  .ti-price{font-size:15px;font-weight:800;color:var(--gold-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .ti-sub{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+  .ti-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:5px;border-top:1px dashed rgba(255,255,255,.07)}
+  .ti-left{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--txt);white-space:nowrap}
+  .ti-left.soon{color:#ffcf8a}
+  .ti-left.ended{color:var(--muted);font-weight:700}
+  .ti-hb{font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72px}
+  .ti-owner{display:flex;gap:5px;padding:0 10px 10px}
+  .ti-owner .mini-btn{flex:1;padding:5px 4px;font-size:10.5px}
+  .ti-own{font-size:9.5px;padding:2px 7px;border-radius:999px;background:rgba(201,164,92,.12);color:var(--gold-2);border:1px solid rgba(201,164,92,.4);white-space:nowrap}
+  .reserve-chip{font-size:9.5px;padding:1px 5px;border-radius:6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .reserve-chip.met{color:#7fe0bb;border-color:rgba(79,201,150,.35);background:rgba(79,201,150,.08)}
+  .item-empty{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13.5px}
+
+  /* ---------- 기간옥션 상품 상세 / 등록 ---------- */
+  .item-sheet{max-width:390px}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .sheet-head h3{margin:0;text-align:left;font-size:15px;display:flex;align-items:center;gap:7px}
+  .sheet-head h3 .ti-badge{position:static}
+  .sheet-x{width:30px;height:30px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;flex:none}
+  .sheet-x .ic{width:14px;height:14px}
+  .item-photo{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:rgba(0,0,0,.25);cursor:pointer;flex:none}
+  .item-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .item-name{font-size:16px;font-weight:800;line-height:1.3;margin-top:9px;word-break:keep-all}
+  .item-meta{font-size:11px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .item-price-row{display:grid;grid-template-columns:1.15fr 1fr;gap:7px;margin-top:10px}
+  .item-price-row .price-box{padding:7px 8px;min-height:54px}
+  .item-specs{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .item-spec{font-size:10.5px;color:var(--muted);padding:4px 8px;border-radius:9px;background:var(--panel);border:1px solid var(--line);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .item-spec b{color:var(--txt);font-weight:700}
+  .item-spec b.met{color:#7fe0bb}
+  .item-deadline{margin-top:9px}
+  .item-actions{margin-top:11px;display:flex;gap:7px}
+  .item-actions .bid-bar{flex:1;grid-template-columns:42px 1fr 42px}
+  .item-actions .bid-btn{height:44px;font-size:14.5px}
+  .item-actions .adj-btn{height:44px}
+  .item-actions .btn-soft{height:44px}
+  .hist-head{font-size:11px;color:var(--muted);font-weight:700;margin:12px 0 5px;display:flex;justify-content:space-between}
+  .hist-list{display:flex;flex-direction:column;gap:4px;max-height:132px;overflow-y:auto}
+  .hist-row{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11.5px;padding:6px 9px;border-radius:9px;background:rgba(0,0,0,.2);border:1px solid var(--line)}
+  .hist-row b{color:var(--gold-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hist-row .hn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt);flex:1;min-width:0}
+  .hist-row .ht{font-size:10px;color:var(--dim);white-space:nowrap}
+  .item-form .form-photo{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .item-form .form-photo img{width:72px;height:54px;border-radius:11px;object-fit:cover;border:1px solid var(--line);background:rgba(0,0,0,.25);flex:none}
+  .item-form .form-photo .fp-txt{font-size:11px;color:var(--muted);line-height:1.45;min-width:0;flex:1}
+  .item-form .form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .item-form .form-grid label{margin-top:8px}
+  .item-form input{padding:9px 9px;font-size:13px}
+  .item-form .preset-row .mini-btn{padding:7px 4px;font-size:11px}
+  .item-form .form-actions{display:flex;gap:8px;margin-top:14px}
+  .item-form .form-actions .btn{padding:11px 12px;font-size:14px}
+
   /* 토스트 */
   .toasts{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:150;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:90vw}
   .toast{padding:10px 16px;border-radius:12px;background:rgba(15,23,20,.97);border:1px solid rgba(201,164,92,.42);color:var(--txt);font-size:13px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.45);animation:toastIn .22s ease;max-width:88vw;text-align:center;line-height:1.4}
@@ -298,8 +368,15 @@
     .room-card{min-height:112px;padding:11px 10px 10px}
     .room-card .rn{font-size:15px}
     .room-ttl{max-width:104px}
+    .ti-title{font-size:12.5px;min-height:33px}
+    .ti-price{font-size:14px}
+    .ti-body{padding:8px 9px 9px}
+    .item-form .form-grid{grid-template-columns:1fr 1fr 1fr;gap:5px}
     .brand .sub{display:none}
     .badge{max-width:110px}
+  }
+  @media (min-width:620px){
+    .timed-grid{grid-template-columns:repeat(3,1fr)}
   }
   @media (max-height:660px){
     #app{padding:6px 9px 8px;gap:6px}
@@ -313,6 +390,7 @@
     .type-card .tico{width:42px;height:42px}
     .bottom-row{height:48px}
     .ex-btn{width:48px}
+    .ti-photo{aspect-ratio:16/10}
   }
 </style>
 </head>
@@ -327,7 +405,8 @@
 /* ============================================================
    옥조각창작소 옥션 — Firebase Auth + Firestore 실시간 연동
    - 3종 경매: dutch(하락) / realtime(실시간 상승) / timed(기간)
-   - 방 하나 = 마스터 한 명 (문서 ID = 마스터 uid)
+   - 더치·실시간 = 방으로 운영 (마스터당 2개 독립 방: auctions/{uid}, auctions/{uid}_rt)
+   - 기간 = 상품 상세 자동 경매 (방 없음: timedItems/{itemId} + bids 하위컬렉션)
    - 사진은 Storage 없이 Firestore에 압축 base64로 저장
    ============================================================ */
 
@@ -354,6 +433,7 @@ const TYPE_META = {
   timed:    { name:'기간옥션',   en:'TIMED', sub:'기한 경매', desc:'정해진 마감까지 입찰 · 마감 10분 내 입찰은 +10분 자동 연장', ico:'hourglass' }
 };
 const TYPE_ORDER = ['dutch','realtime','timed'];
+const SEG_TYPES = ['dutch','realtime'];   /* 방 목록 탭: 더치·실시간만 (기간은 상품 목록) */
 const DOT_COLORS = ['#54c7a2','#e8b27c','#8fb8ff','#e8c98a','#e88a8a','#c39af0','#7fd3c9','#f0c86a'];
 
 /* ---------- 아이콘 (인라인 SVG) ---------- */
@@ -553,10 +633,26 @@ let stepPickOpen = false;
 let stepUnit = null;
 let editingField = null;
 let resultModalOpen = false;
-let endAtModalOpen = false;
 let closeConfirmOpen = false;
 let closingRoom = false;
-let convertConfirm = null;    /* { from, to } */
+
+/* 기간옥션 상품(timedItems) — 방 없이 상품 단위로 자동 운영 */
+let timedItems = [];
+let timedLoaded = false;
+let timedPrevStatus = {};
+let unsubTimed = null;
+let unsubItemBids = null;
+let itemBids = [];
+let itemDetailId = null;
+let itemDetailZoom = false;
+let itemBidAmount = null;
+let lastItemMin = null;
+let itemForm = null;          /* { name, photo, startPrice, floorPrice, step, endAt, error, busy } */
+let itemEndEditId = null;     /* 마감시간 변경 모달 대상 */
+let itemEndDraft = '';        /* datetime-local 문자열 */
+let itemDeleteId = null;      /* 삭제 확인 모달 대상 */
+let itemResultModalId = null; /* 낙찰 전환 직후 결과 모달 */
+let finalizingItems = {};
 
 let unsubRooms = null, unsubRoomDoc = null, unsubParts = null;
 let heartbeatTimer = null;
@@ -576,7 +672,7 @@ let firstSnap = true;
 let lastEventId = null;
 let lastMinNext = null;
 let bidAmount = null;         /* 게스트가 +/- 로 조절한 입찰가 (null = 최소가) */
-let finalizingCd = false, finalizingTimed = false;
+let finalizingCd = false;
 
 /* ---------- 유틸 ---------- */
 const won = n => '₩' + Number(n||0).toLocaleString('ko-KR');
@@ -603,6 +699,13 @@ function fmtDateTime(ms){
   const p = n => String(n).padStart(2,'0');
   const wd = '일월화수목금토'[d.getDay()];
   return (d.getMonth()+1) + '/' + d.getDate() + '(' + wd + ') ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function fmtShortTime(ts){
+  const ms = toMs(ts);
+  if(!ms) return '';
+  const d = new Date(ms);
+  const p = n => String(n).padStart(2,'0');
+  return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
 }
 function fmtRemain(ms){
   if(ms <= 0) return '00:00:00';
@@ -654,28 +757,73 @@ function defaultPhoto(label){
 }
 function photoOf(p){ return (p && p.photo) ? p.photo : defaultPhoto(p && p.name); }
 function roomPath(aid){ return 'auctions/' + aid; }
+function masterRoomId(uid, type){ return type === 'realtime' ? (uid + '_rt') : uid; }
+function roomSlotType(aid){ return (session && aid === session.uid + '_rt') ? 'realtime' : 'dutch'; }
+function isOwnRoomId(aid){ return !!session && (aid === session.uid || aid === session.uid + '_rt'); }
 function partRef(uid){ return db.doc(`${roomPath(room.aid)}/participants/${uid}`); }
 function isMasterMode(){ return !!room && room.mode === 'master'; }
 function isOnline(d){ return !!(d && d.online === true && now() - (Number(d.onlineAt)||0) < ONLINE_WINDOW); }
 
-/* ---------- 사진 압축 (Storage 대체) ---------- */
-function compressImage(file, maxSize = 800, quality = 0.65){
+/* ---------- 사진 압축 (Storage 대체 — Firebase 무료 Spark 요금제 대응) ----------
+   - 긴 변 760px 이하로 축소, webp(0.78) 우선 → jpeg 폴백, 필요하면 품질·해상도를 단계적으로 낮춤
+   - 최종 data URL 문자열 250,000자(≈185KB) 이하로 제한
+   - 끝까지 넘으면 null 반환 → 호출부에서 업로드 거절 안내 */
+const PHOTO_MAX_SIDE  = 760;
+const PHOTO_MAX_CHARS = 250000;
+const PHOTO_TOO_BIG_MSG = '사진 용량이 너무 커요. 더 작은 사진으로 올려 주세요';
+function loadImageFile(file){
   return new Promise((resolve, reject)=>{
     const img = new Image();
     const url = URL.createObjectURL(file);
-    img.onload = ()=>{
-      const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-      const w = Math.max(1, Math.round(img.width * scale));
-      const h = Math.max(1, Math.round(img.height * scale));
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(url);
-      resolve(canvas.toDataURL('image/jpeg', quality));
-    };
+    img.onload = ()=>{ resolve({ img, url }); };
     img.onerror = (e)=>{ URL.revokeObjectURL(url); reject(e); };
     img.src = url;
   });
+}
+function drawScaled(img, maxSide){
+  const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+  const w = Math.max(1, Math.round(img.width * scale));
+  const h = Math.max(1, Math.round(img.height * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#0a0f0d';          /* webp/jpeg变小 시 투명 배경을 어둡게 매움 */
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  return canvas;
+}
+async function compressImage(file){
+  const { img, url } = await loadImageFile(file);
+  try{
+    const canvasCache = {};
+    const getCanvas = side => canvasCache[side] || (canvasCache[side] = drawScaled(img, side));
+    const tryEncode = (canvas, mime, q)=>{
+      try{
+        const out = canvas.toDataURL(mime, q);
+        if(typeof out !== 'string' || out.indexOf('data:image/') !== 0) return '';
+        if(mime === 'image/webp' && out.indexOf('data:image/webp') !== 0) return '';  /* webp 미지원 브라우저 → jpeg 폴백 */
+        return out;
+      }catch(e){ return ''; }
+    };
+    const plans = [];
+    /* 1순위: 760px webp 0.78 → 용량이 크면 품질을 낮춰 재시도 */
+    [0.78, 0.68, 0.58, 0.48].forEach(q => plans.push({ side: PHOTO_MAX_SIDE, mime: 'image/webp', q }));
+    /* 2순위: 760px jpeg 0.72 → 낮춰가며 */
+    [0.72, 0.62, 0.52, 0.42].forEach(q => plans.push({ side: PHOTO_MAX_SIDE, mime: 'image/jpeg', q }));
+    /* 3순위: 해상도를 줄여 한 번 더 압축 */
+    [[640,0.62],[520,0.56],[420,0.5],[340,0.45],[260,0.4]].forEach(([side,q])=>{
+      plans.push({ side, mime: 'image/webp', q });
+      plans.push({ side, mime: 'image/jpeg', q });
+    });
+    for(const pl of plans){
+      const out = tryEncode(getCanvas(pl.side), pl.mime, pl.q);
+      if(!out) continue;
+      if(out.length <= PHOTO_MAX_CHARS) return out;
+    }
+    return null;
+  }finally{
+    URL.revokeObjectURL(url);
+  }
 }
 
 /* ---------- 오류 메시지 ---------- */
@@ -707,9 +855,26 @@ function unsubscribeRoom(){
   if(unsubParts){ try{ unsubParts(); }catch(e){} unsubParts = null; }
   if(heartbeatTimer){ clearInterval(heartbeatTimer); heartbeatTimer = null; }
 }
+function unsubscribeItemBids(){
+  if(unsubItemBids){ try{ unsubItemBids(); }catch(e){} unsubItemBids = null; }
+  itemBids = [];
+}
+function unsubscribeTimed(){
+  if(unsubTimed){ try{ unsubTimed(); }catch(e){} unsubTimed = null; }
+  unsubscribeItemBids();
+  timedLoaded = false;
+}
 function unsubscribeAll(){
   unsubscribeRooms();
   unsubscribeRoom();
+  unsubscribeTimed();
+}
+function resetTimedState(){
+  timedItems = []; timedLoaded = false; timedPrevStatus = {};
+  itemBids = []; itemDetailId = null; itemDetailZoom = false; itemBidAmount = null; lastItemMin = null;
+  itemForm = null; itemEndEditId = null; itemEndDraft = ''; itemDeleteId = null; itemResultModalId = null;
+  finalizingItems = {};
+  unsubscribeItemBids();
 }
 
 if(auth){
@@ -717,9 +882,15 @@ if(auth){
     if(!user){
       unsubscribeAll();
       session = null; rooms = []; room = null; auction = null; auctionExists = false; participants = [];
+      resetTimedState();
       route = 'login'; authReady = true; entryMode = null; loginBusy = false; render();
       return;
     }
+    unsubscribeRoom();
+    room = null; auction = null; auctionExists = false; roomLoaded = false; participants = [];
+    unsubscribeItemBids();
+    itemDetailId = null; itemDetailZoom = false; itemBidAmount = null; itemForm = null;
+    itemEndEditId = null; itemEndDraft = ''; itemDeleteId = null; itemResultModalId = null;
     try{
       const uref = db.doc(`users/${user.uid}`);
       let snap = null;
@@ -740,6 +911,7 @@ if(auth){
       authReady = true;
       loginBusy = false;
       subscribeRooms();
+      subscribeTimed();
 
       const resume = readLastRoom(user.uid);
       if(resume){ enterRoom(resume.aid, resume.mode, { resume:true }); }
@@ -827,21 +999,23 @@ async function logout(){
   try{ await auth.signOut(); }catch(e){}
   loginBusy = false;
   writeLastRoom(null);
-  session = null; rooms = []; room = null; auction = null; entryMode = null; route = 'login'; render();
+  session = null; rooms = []; room = null; auction = null; entryMode = null; route = 'login';
+  resetTimedState();
+  render();
 }
 
 function switchMode(m){ loginMode = m; loginError = ''; render(); }
 function goto(r){ route = r; render(); }
 
 /* ============================================================
-   방 목록 구독 (세 유형 모두)
+   방 목록 구독 (더치·실시간 방만 — 기간옥션은 timedItems 상품)
    ============================================================ */
 function subscribeRooms(){
   if(!db || !session) return;
   unsubscribeRooms();
   unsubRooms = db.collection('auctions').onSnapshot(snap=>{
     rooms = snap.docs.map(d=>Object.assign({ id:d.id }, d.data()))
-      .filter(d=>d && d.masterUid && d.id !== 'dutch-main' && TYPE_META[d.type])
+      .filter(d=>d && d.masterUid && d.id !== 'dutch-main' && (d.type === 'dutch' || d.type === 'realtime'))
       .sort((a,b)=>(Number(a.createdAt)||0)-(Number(b.createdAt)||0));
     if(route === 'rooms' || route === 'types') render();
   }, err=>{
@@ -850,11 +1024,52 @@ function subscribeRooms(){
 }
 
 /* ============================================================
+   기간옥션 상품 구독 (timedItems/{itemId})
+   ============================================================ */
+function subscribeTimed(){
+  if(!db || !session) return;
+  unsubscribeTimed();
+  timedPrevStatus = {};
+  unsubTimed = db.collection('timedItems').onSnapshot(snap=>{
+    const first = !timedLoaded;
+    const prevMap = timedPrevStatus;
+    timedItems = snap.docs.map(d=>Object.assign({ id:d.id }, d.data()))
+      .filter(d=>d && d.masterUid);
+    timedLoaded = true;
+    const nextMap = {};
+    timedItems.forEach(it=>{
+      const prev = prevMap[it.id];
+      if(!first && prev === 'active' && it.status === 'sold' && it.result){
+        const mineWon = it.result.winnerUid === session.uid;
+        const myItem = it.masterUid === session.uid;
+        if(mineWon || myItem){
+          itemResultModalId = it.id;
+          toast('기간옥션 낙찰 완료! ' + it.result.winner + '님 · ' + won(it.result.price), 'good');
+        }
+      }
+      nextMap[it.id] = it.status;
+    });
+    timedPrevStatus = nextMap;
+    if(itemResultModalId && !timedItems.find(x=>x.id === itemResultModalId)) itemResultModalId = null;
+    if(itemDetailId && !timedItems.find(x=>x.id === itemDetailId)){
+      itemDetailId = null; itemDetailZoom = false; unsubscribeItemBids();
+    }else if(itemDetailId){
+      const it = timedItems.find(x=>x.id === itemDetailId);
+      const mn = minNextOf(it);
+      if(lastItemMin !== null && lastItemMin !== mn) itemBidAmount = null;
+      lastItemMin = mn;
+    }
+    if(route === 'timed' || route === 'types') render();
+  }, err=>{
+    toastErr(err, '기간옥션 상품 오류');
+  });
+}
+
+/* ============================================================
    방 생성 · 입장 · 퇴장
    ============================================================ */
 function defaultProduct(type){
-  if(type === 'dutch') return { name:'시연 작품', photo:'', startPrice:100000, floorPrice:20000, step:5000, intervalSec:10 };
-  return { name:'시연 작품', photo:'', startPrice:100000, floorPrice:50000, step:5000, intervalSec:10 };
+  return { name:'시연 작품', photo:'', startPrice:100000, floorPrice: type === 'dutch' ? 20000 : 50000, step:5000, intervalSec:10 };
 }
 function freshRoom(type, product){
   const t = now();
@@ -870,7 +1085,7 @@ function freshRoom(type, product){
     nextPrice: type === 'dutch' ? Math.max(floor, start - step) : 0,
     highestBidder: null, bidCount: 0, extendedCount: 0,
     countdown: { active:false, startedAt:0, endsAt:0 },
-    endAt: type === 'timed' ? (t + 24 * 3600 * 1000) : 0,
+    endAt: 0,
     chat: [], result: null, masterFace: 'cool', event: null,
     mx: 50, my: 78,
     online: true, onlineAt: t,
@@ -904,20 +1119,25 @@ async function clearAllSub(aid){
   }
 }
 
-/* 방이 없으면 새로 만들고, 있으면 유형을 유지한 채 마스터 정보만 정리 */
-async function ensureRoom(type, convert){
+/* 방이 없으면 새로 만들고, 있으면 마스터 정보만 정리
+   - 더치 방 = auctions/{uid}, 실시간 방 = auctions/{uid}_rt — 두 방은 서로 덮어쓰지 않는 독립 슬롯 */
+async function ensureRoom(type){
   if(!session || !room) return type;
-  const ref = db.doc(roomPath(session.uid));
+  const slotType = roomSlotType(room.aid);
+  type = slotType;
+  const ref = db.doc(roomPath(room.aid));
   const snap = await ref.get();
 
   if(!snap.exists){
     let seed = null;
-    try{
-      const old = await db.doc('auctions/dutch-main').get();
-      if(old.exists && old.data().masterUid === session.uid && session.uid !== 'dutch-main') seed = old.data();
-    }catch(e){}
+    if(type === 'dutch'){
+      try{
+        const old = await db.doc('auctions/dutch-main').get();
+        if(old.exists && old.data().masterUid === session.uid && session.uid !== 'dutch-main') seed = old.data();
+      }catch(e){}
+    }
     const product = defaultProduct(type);
-    if(seed && seed.product && type === 'dutch'){
+    if(seed && seed.product){
       product.name = seed.product.name || product.name;
       product.photo = seed.product.photo || product.photo;
       product.startPrice = Number(seed.product.startPrice) || product.startPrice;
@@ -930,25 +1150,25 @@ async function ensureRoom(type, convert){
   }
 
   const d = snap.data() || {};
-  if(convert && d.type !== type){
+  /* 예전 버전은 모든 유형을 uid 문서 하나에 몰아넣었음 → 이 슬롯의 유형과 다르면 이 슬롯 유형으로 새로 시작 */
+  if(TYPE_META[d.type] && d.type !== type){
     await ref.set(freshRoom(type, defaultProduct(type)));
-    await clearBidsAndFlags(session.uid);
+    await clearBidsAndFlags(room.aid);
     return type;
   }
 
-  const curType = TYPE_META[d.type] ? d.type : 'dutch';
   const patch = {};
   if(d.masterName !== session.nickname) patch.masterName = session.nickname;
+  if(d.type !== type) patch.type = type;
   if(d.countdown === undefined) patch.countdown = { active:false, startedAt:0, endsAt:0 };
   if(d.highestBidder === undefined) patch.highestBidder = null;
   if(d.bidCount === undefined) patch.bidCount = 0;
   if(d.endAt === undefined) patch.endAt = 0;
   if(d.extendedCount === undefined) patch.extendedCount = 0;
-  if(d.type !== curType) patch.type = curType;
   patch.online = true; patch.onlineAt = now();
   patch.clockPing = firebase.firestore.FieldValue.serverTimestamp();
   await ref.update(patch);
-  return curType;
+  return type;
 }
 
 async function setOnline(v){
@@ -992,9 +1212,13 @@ async function enterRoom(aid, mode, opts){
   opts = opts || {};
   if(!session || !aid) return;
   await leaveRoom(true);
-  room = { aid, mode: (mode === 'master' && aid === session.uid) ? 'master' : 'guest', type: null };
-  if(room.mode === 'master'){ room.type = opts.type || listType || 'dutch'; listType = room.type; }
-  else { room.type = opts.type || listType || null; }
+  room = { aid, mode: (mode === 'master' && isOwnRoomId(aid)) ? 'master' : 'guest', type: null };
+  if(room.mode === 'master'){
+    room.type = roomSlotType(aid);
+    listType = room.type;
+  }else{
+    room.type = (opts.type === 'dutch' || opts.type === 'realtime') ? opts.type : null;
+  }
 
   /* 새로고침 후 재입장: 이미 폐쇄된 내 방을 실수로 다시 만들지 않는다 */
   if(room.mode === 'master' && opts.resume){
@@ -1008,8 +1232,10 @@ async function enterRoom(aid, mode, opts){
 
   auction = null; auctionExists = false; roomLoaded = false; participants = [];
   posMap = {}; hiddenBubble = {}; resultModalOpen = false; composerOpen = false; faceBandOpen = false;
-  stepPickOpen = false; stepUnit = null; editingField = null; endAtModalOpen = false; closeConfirmOpen = false;
-  convertConfirm = null; bidAmount = null; lastEventId = null; lastClockPing = 0; lastMinNext = null;
+  stepPickOpen = false; stepUnit = null; editingField = null; closeConfirmOpen = false;
+  bidAmount = null; lastEventId = null; lastClockPing = 0; lastMinNext = null;
+  itemDetailId = null; itemDetailZoom = false; unsubscribeItemBids(); itemForm = null;
+  itemEndEditId = null; itemEndDraft = ''; itemDeleteId = null; itemResultModalId = null;
   clockSynced = false; clockOffset = 0; firstSnap = true; closingRoom = false;
   route = 'room';
   writeLastRoom({ aid: room.aid, mode: room.mode });
@@ -1082,7 +1308,7 @@ async function enterRoom(aid, mode, opts){
 
   try{
     if(room.mode === 'master'){
-      const actual = await ensureRoom(room.type, !!opts.convert);
+      const actual = await ensureRoom(room.type);
       if(room && room.aid === aid){
         room.type = actual; listType = actual;
       }
@@ -1107,7 +1333,8 @@ async function leaveRoom(silent){
   if(!silent) writeLastRoom(null);
   room = null; auction = null; auctionExists = false; roomLoaded = false; participants = [];
   posMap = {}; hiddenBubble = {}; resultModalOpen = false; composerOpen = false; faceBandOpen = false; stepPickOpen = false;
-  editingField = null; endAtModalOpen = false; closeConfirmOpen = false; bidAmount = null; lastEventId = null;
+  editingField = null; closeConfirmOpen = false; bidAmount = null; lastEventId = null;
+  itemDetailId = null; itemDetailZoom = false; unsubscribeItemBids(); itemEndEditId = null; itemEndDraft = ''; itemDeleteId = null;
   if(!silent){ route = 'rooms'; if(!unsubRooms) subscribeRooms(); render(); }
 }
 
@@ -1133,7 +1360,7 @@ async function closeRoom(){
   writeLastRoom(null);
   room = null; auction = null; auctionExists = false; roomLoaded = false; participants = [];
   posMap = {}; hiddenBubble = {}; resultModalOpen = false; composerOpen = false; faceBandOpen = false; stepPickOpen = false;
-  editingField = null; endAtModalOpen = false; closingRoom = false;
+  editingField = null; closingRoom = false;
   route = 'rooms';
   toast('방을 폐쇄했습니다', 'good');
   render();
@@ -1148,46 +1375,38 @@ function pickEntry(mode){
 async function chooseType(type){
   if(!session || !TYPE_META[type]) return;
   listType = type;
+  if(type === 'timed'){
+    /* 기간옥션은 방이 아니라 상품 목록(timedItems) */
+    route = 'timed';
+    if(!unsubTimed) subscribeTimed();
+    render();
+    return;
+  }
   if(entryMode !== 'master'){
     route = 'rooms';
     if(!unsubRooms) subscribeRooms();
     render();
     return;
   }
-  try{
-    let cur = null;
-    try{
-      const snap = await db.doc(roomPath(session.uid)).get();
-      cur = snap.exists ? (snap.data().type || 'dutch') : null;
-    }catch(e){}
-    if(cur && cur !== type){
-      convertConfirm = { from: cur, to: type };
-      entryMode = 'master';
-      route = 'types';
-      render();
-      return;
-    }
-    enterRoom(session.uid, 'master', { type });
-  }catch(e){ toastErr(e, '방 확인 실패'); }
+  /* 마스터: 더치=auctions/{uid}, 실시간=auctions/{uid}_rt — 두 방은 서로 덮어쓰지 않는 독립 슬롯 */
+  enterRoom(masterRoomId(session.uid, type), 'master', { type });
 }
-function confirmConvert(){
-  const c = convertConfirm;
-  convertConfirm = null;
-  if(!c || !session) return;
-  enterRoom(session.uid, 'master', { type: c.to, convert: true });
-}
-function cancelConvert(){ convertConfirm = null; render(); }
 function openMasterFromList(){
   entryMode = 'master';
-  chooseType(listType);
+  if(listType === 'dutch' || listType === 'realtime'){
+    enterRoom(masterRoomId(session.uid, listType), 'master', { type: listType });
+  }else{
+    chooseType('dutch');
+  }
 }
 function switchListType(t){
-  if(!TYPE_META[t]) return;
+  if(t !== 'dutch' && t !== 'realtime') return;
   listType = t;
   render();
 }
 function backFromTypes(){ entryMode = null; route = 'choose'; render(); }
 function backFromRooms(){ route = 'types'; render(); }
+function backFromTimed(){ route = 'types'; render(); }
 
 /* ============================================================
    렌더
@@ -1206,6 +1425,7 @@ function render(){
   else if(route === 'choose') html = viewChoose();
   else if(route === 'types') html = viewTypes();
   else if(route === 'rooms') html = viewRooms();
+  else if(route === 'timed') html = viewTimed();
   else if(route === 'room') html = viewRoom();
   else html = viewChoose();
 
@@ -1285,48 +1505,39 @@ function viewChoose(){
         <span class="d">내 방을 열고<br>경매를 진행</span>
       </button>
     </div>
-    <p class="tiny" style="margin-top:12px">마스터는 유형별 방 하나를 운영하고, 다른 방에는 게스트로 들어갈 수 있습니다.</p>
+    <p class="tiny" style="margin-top:12px">마스터는 더치·실시간 방을 각각 하나씩 동시에 운영할 수 있고, 기간옥션은 상품으로 등록해 자동으로 진행합니다.</p>
   </div>
   <div class="card tip-card">
     <div class="tip-ic">${icon('spark')}</div>
-    <div><b>방은 폐쇄 전까지 유지됩니다</b><div class="tiny">마스터가 자리를 비우면 방은 그대로 남고 휴식중으로 표시됩니다.</div></div>
+    <div><b>방은 폐쇄 전까지 유지됩니다</b><div class="tiny">더치·실시간 방은 각각 따로 유지되고, 기간옥션 상품은 마감 시간에 자동 낙찰됩니다.</div></div>
   </div>`;
 }
 
 function viewTypes(){
   const isM = entryMode === 'master';
-  const myRoom = rooms.find(r=>r.masterUid === session.uid);
   const cards = TYPE_ORDER.map(t=>{
     const m = TYPE_META[t];
-    const list = rooms.filter(r=>r.type === t);
-    const onCount = list.filter(r=>roomStatus(r).cls === 'on' || roomStatus(r).cls === 'live').length;
-    const meta = list.length ? `${list.length}개 방 · 진행중 ${onCount}` : '열린 방 없음';
+    let meta;
+    if(t === 'timed'){
+      const active = timedItems.filter(i=>i && i.status === 'active').length;
+      meta = timedItems.length ? `${active}개 진행중 · 전체 ${timedItems.length}개` : '등록된 상품 없음';
+    }else{
+      const list = rooms.filter(r=>r.type === t);
+      const onCount = list.filter(r=>roomStatus(r).cls === 'on' || roomStatus(r).cls === 'live').length;
+      const mine = list.find(r=>r.masterUid === session.uid);
+      meta = list.length ? `${list.length}개 방 · 진행중 ${onCount}` : '열린 방 없음';
+      if(isM && mine) meta += ' · 내 방 있음';
+    }
     return `<button class="type-card ${t}" onclick="chooseType('${t}')">
       <span class="tico">${icon(m.ico)}</span>
       <span class="tbody">
         <span class="tt">${m.name}<span class="tag">${m.en} · ${m.sub}</span></span>
         <span class="td">${m.desc}</span>
-        <span class="tmeta"><span class="tdot ${t}"></span>${meta}${isM ? ' · 내 방 열기' : ''}</span>
+        <span class="tmeta"><span class="tdot ${t}"></span>${meta}${isM ? (t === 'timed' ? ' · 상품 등록' : ' · 내 방 열기') : ''}</span>
       </span>
       <span class="go">${icon('chev')}</span>
     </button>`;
   }).join('');
-
-  let extra = '';
-  if(convertConfirm){
-    const a = TYPE_META[convertConfirm.from] || TYPE_META.dutch;
-    const b = TYPE_META[convertConfirm.to];
-    extra = `<div class="modal" onclick="cancelConvert()">
-      <div class="sheet" onclick="event.stopPropagation()">
-        <h3>방 유형을 전환할까요?</h3>
-        <p class="muted" style="font-size:12.5px;text-align:center;line-height:1.65">마스터 방은 한 번에 하나만 운영합니다.<br>기존 <b style="color:var(--txt)">${a.name}</b> 방의 상품·입찰 기록이 초기화되고<br><b style="color:var(--txt)">${b.name}</b> 방으로 새로 열립니다.</p>
-        <div class="row" style="margin-top:16px;gap:8px">
-          <button class="btn-ghost" style="flex:1" onclick="cancelConvert()">취소</button>
-          <button class="btn" style="flex:1" onclick="confirmConvert()">전환하고 열기</button>
-        </div>
-      </div>
-    </div>`;
-  }
 
   return `<div class="topbar">
       <div class="row" style="gap:8px;min-width:0">
@@ -1337,10 +1548,8 @@ function viewTypes(){
     </div>
     <div class="type-wrap"><div class="type-list">${cards}</div></div>
     <p class="tiny" style="text-align:center;padding:0 6px 2px;flex:none">${isM
-      ? (myRoom ? `현재 내 방: <b style="color:var(--gold-2)">${(TYPE_META[myRoom.type]||TYPE_META.dutch).name}</b> · 다른 유형을 고르면 전환 확인 후 새로 엽니다.`
-                : '아직 내 방이 없습니다. 원하는 유형을 골라 방을 여세요.')
-      : '마스터가 방을 열면 실시간으로 목록에 나타납니다.'}</p>
-    ${extra}`;
+      ? '더치·실시간은 각각 별도 방으로 유지되며 동시에 운영할 수 있습니다.<br>기간옥션은 상품으로 등록하면 마감까지 자동으로 진행됩니다.'
+      : '마스터가 방을 열거나 기간옥션 상품을 등록하면 실시간으로 나타납니다.'}</p>`;
 }
 
 function roomStatus(d){
@@ -1360,18 +1569,14 @@ function roomInfoLine(d){
     if(d.highestBidder && d.highestBidder.name) return '최고 ' + esc(d.highestBidder.name) + ' · ' + won(d.currentPrice);
     return '시작가 ' + won(d.product && d.product.startPrice);
   }
-  if(d.status === 'sold' && d.result) return '낙찰 ' + esc(d.result.winner) + ' · ' + won(d.result.price);
-  if(d.status === 'expired') return '입찰자 없이 마감';
-  const endAt = toMs(d.endAt);
-  if(!endAt) return '마감 미설정';
-  const rem = endAt - now();
-  return '마감 ' + fmtDateTime(endAt) + (rem > 0 ? ' · ' + fmtRemain(rem) : ' · 마감됨');
+  return '';
 }
 
 function viewRooms(){
+  if(listType !== 'dutch' && listType !== 'realtime') listType = 'dutch';
   const m = TYPE_META[listType] || TYPE_META.dutch;
   const list = rooms.filter(r=>r.type === listType);
-  const segs = TYPE_ORDER.map(t=>{
+  const segs = SEG_TYPES.map(t=>{
     const n = rooms.filter(r=>r.type === t).length;
     const short = TYPE_META[t].name.replace('옥션','');
     return `<button class="${listType===t?'on':''}" onclick="switchListType('${t}')">${short}<span class="seg-n">${n}</span></button>`;
@@ -1474,25 +1679,6 @@ function upPriceStack(d, p, isMaster, type, minNext){
       </div>
     </div>`;
 }
-function deadlineBar(d, isMaster){
-  const endAt = toMs(d.endAt);
-  const ext = Number(d.extendedCount) || 0;
-  const st = d.status;
-  const leftTxt = st === 'sold' ? '낙찰 완료' : st === 'expired' ? '마감됨' : (endAt ? fmtRemain(endAt - serverNow()) : '미설정');
-  return `<div class="deadline-bar" id="deadlineBar">
-    <div class="dl">
-      <span class="dl-ico">${icon('hourglass')}</span>
-      <span class="dl-lb">마감까지</span>
-      <b id="timedLeft">${leftTxt}</b>
-      ${ext > 0 ? `<span class="ext-chip">+10분 연장 ×${ext}</span>` : ''}
-    </div>
-    <div class="dl-r">
-      <span class="dl-end">${endAt ? fmtDateTime(endAt) : '마감 미설정'}</span>
-      ${isMaster ? `<button class="mini-btn" onclick="openEndAtModal()">변경</button>` : ''}
-    </div>
-  </div>`;
-}
-
 function minNextOf(d){
   if(!d) return 0;
   const p = d.product || {};
@@ -1533,7 +1719,7 @@ function bottomRow(d, type, isMaster, sold, hasBid, cdActive, minNext){
     right = isMaster
       ? `<button class="bid-btn gold" onclick="dutchReset()">리셋</button>`
       : (sold ? `<button class="bid-btn" disabled>낙찰 완료</button>` : `<button class="bid-btn" onclick="dutchBid()">입찰하기 · ${won(d.currentPrice)}</button>`);
-  }else if(type === 'realtime'){
+  }else{
     if(isMaster){
       right = `<div class="act-row">
         <button class="btn-soft" onclick="resetRealtime()" ${cdActive?'disabled':''}>리셋</button>
@@ -1543,15 +1729,6 @@ function bottomRow(d, type, isMaster, sold, hasBid, cdActive, minNext){
       </div>`;
     }else{
       right = guestBidArea(d, type, sold, hasBid, cdActive, minNext);
-    }
-  }else{
-    if(isMaster){
-      right = `<div class="act-row">
-        <button class="btn-soft" onclick="resetTimed()">리셋</button>
-        <button class="bid-btn" onclick="openEndAtModal()">마감시간 변경</button>
-      </div>`;
-    }else{
-      right = guestBidArea(d, type, sold, hasBid, false, minNext);
     }
   }
   return `<div class="bottom-row">
@@ -1619,7 +1796,6 @@ function viewRoom(){
   </div>`;
 
   if(isMaster && type === 'dutch' && stepPickOpen) body += stepBand();
-  if(type === 'timed') body += deadlineBar(d, isMaster);
 
   body += `<div class="stage-card">
     <div class="stage-head">
@@ -1670,27 +1846,6 @@ function viewRoom(){
         <div class="row" style="margin-top:16px;gap:8px">
           <button class="btn-ghost" style="flex:1" onclick="closeCloseConfirm()">취소</button>
           <button class="btn-danger" style="flex:1" onclick="closeRoom()">방 폐쇄</button>
-        </div>
-      </div>
-    </div>`;
-  }
-  if(endAtModalOpen && isMaster && type === 'timed'){
-    const cur = toMs(d.endAt) || (now() + 3600 * 1000);
-    extra += `<div class="modal" onclick="closeEndAtModal()">
-      <div class="sheet" onclick="event.stopPropagation()">
-        <h3>최종 마감시간 설정</h3>
-        <label>마감 날짜 · 시간</label>
-        <input id="endAtInput" type="datetime-local" value="${toLocalInput(cur)}" min="${toLocalInput(now() + 60000)}">
-        <div class="row preset-row">
-          <button class="mini-btn" onclick="endAtPreset(10)">+10분</button>
-          <button class="mini-btn" onclick="endAtPreset(60)">+1시간</button>
-          <button class="mini-btn" onclick="endAtPreset(360)">+6시간</button>
-          <button class="mini-btn" onclick="endAtPreset(1440)">+24시간</button>
-        </div>
-        <p class="tiny" style="margin-top:8px">마감 10분 이내에 새 입찰이 들어오면 마감이 +10분 자동 연장됩니다.</p>
-        <div class="row" style="margin-top:14px;gap:8px">
-          <button class="btn-ghost" style="flex:1" onclick="closeEndAtModal()">취소</button>
-          <button class="btn" style="flex:1" onclick="saveEndAt()">저장</button>
         </div>
       </div>
     </div>`;
@@ -1961,63 +2116,69 @@ function physicsLoop(){
 requestAnimationFrame(physicsLoop);
 
 /* ============================================================
-   실시간 UI 틱 (카운트다운 10→0 · 기간옥션 남은 시간 · 자동 낙찰)
+   실시간 UI 틱 (카운트다운 10→0 · 자동 낙찰)
    ============================================================ */
 function tickUI(){
   if(!auction || !room) return;
   const type = TYPE_META[auction.type] ? auction.type : 'dutch';
-
-  if(type === 'realtime'){
-    const cd = auction.countdown;
-    if(cd && cd.active){
-      const endsAt = toMs(cd.endsAt);
-      const startedAt = toMs(cd.startedAt) || (endsAt - COUNTDOWN_MS);
-      const total = Math.max(1, endsAt - startedAt);
-      const rem = endsAt - serverNow();
-      const num = Math.min(10, Math.max(0, Math.ceil(rem / 1000)));
-      const numEl = document.getElementById('cdNum');
-      const barEl = document.getElementById('cdBar');
-      if(numEl){
-        if(numEl.textContent !== String(num)){
-          numEl.textContent = String(num);
-          numEl.classList.remove('pop'); void numEl.offsetWidth; numEl.classList.add('pop');
-        }
-        numEl.classList.toggle('hot', num <= 3);
+  if(type !== 'realtime') return;
+  const cd = auction.countdown;
+  if(cd && cd.active){
+    const endsAt = toMs(cd.endsAt);
+    const startedAt = toMs(cd.startedAt) || (endsAt - COUNTDOWN_MS);
+    const total = Math.max(1, endsAt - startedAt);
+    const rem = endsAt - serverNow();
+    const num = Math.min(10, Math.max(0, Math.ceil(rem / 1000)));
+    const numEl = document.getElementById('cdNum');
+    const barEl = document.getElementById('cdBar');
+    if(numEl){
+      if(numEl.textContent !== String(num)){
+        numEl.textContent = String(num);
+        numEl.classList.remove('pop'); void numEl.offsetWidth; numEl.classList.add('pop');
       }
-      if(barEl){
-        const frac = clamp(rem / total, 0, 1);
-        barEl.style.strokeDashoffset = String(CD_CIRC * (1 - frac));
-        barEl.classList.toggle('hot', num <= 3);
-      }
-      if(rem <= 0) finalizeCountdown();
-    }
-  }
-
-  if(type === 'timed'){
-    const endAt = toMs(auction.endAt);
-    const leftEl = document.getElementById('timedLeft');
-    const barEl = document.getElementById('deadlineBar');
-    const rem = endAt ? endAt - serverNow() : 0;
-    const st = auction.status;
-    if(leftEl){
-      let txt;
-      if(st === 'sold') txt = '낙찰 완료';
-      else if(st === 'expired') txt = '마감됨';
-      else if(!endAt) txt = '미설정';
-      else txt = fmtRemain(rem);
-      if(leftEl.textContent !== txt) leftEl.textContent = txt;
+      numEl.classList.toggle('hot', num <= 3);
     }
     if(barEl){
-      const soon = !!endAt && st !== 'sold' && st !== 'expired' && rem > 0 && rem <= ANTISNIPE_MS;
-      barEl.classList.toggle('soon', soon);
-      barEl.classList.toggle('ended', st === 'expired' || (!!endAt && rem <= 0 && st !== 'sold'));
+      const frac = clamp(rem / total, 0, 1);
+      barEl.style.strokeDashoffset = String(CD_CIRC * (1 - frac));
+      barEl.classList.toggle('hot', num <= 3);
     }
-    if(endAt && st !== 'sold' && st !== 'expired' && rem <= 0){
-      finalizeTimed();
-    }
+    if(rem <= 0) finalizeCountdown();
   }
 }
 setInterval(tickUI, 100);
+
+/* 기간옥션 상품 카드·상세의 남은 시간 · 상태 배지 실시간 갱신 + 마감 도달 시 자동 낙찰 */
+function tickTimed(){
+  if(!session || !db) return;
+  if(!timedItems.length) return;
+  const t = serverNow();
+  timedItems.forEach(it=>{
+    const id = it.id;
+    const st = tiStatusOf(it, t);
+    const txt = tiLeftText(it, t);
+    document.querySelectorAll(`[data-tleft="${cssEsc(id)}"]`).forEach(el=>{
+      if(el.textContent !== txt) el.textContent = txt;
+      el.classList.toggle('soon', st.cls === 'soon');
+      el.classList.toggle('ended', it.status !== 'active');
+      const bar = el.closest ? el.closest('.deadline-bar') : null;
+      if(bar){
+        bar.classList.toggle('soon', st.cls === 'soon');
+        bar.classList.toggle('ended', it.status !== 'active');
+      }
+    });
+    document.querySelectorAll(`[data-tbadge="${cssEsc(id)}"]`).forEach(el=>{
+      if(el.className !== 'ti-badge ' + st.cls) el.className = 'ti-badge ' + st.cls;
+      if(el.textContent !== st.label) el.textContent = st.label;
+    });
+    if(it.status === 'active'){
+      const endAt = toMs(it.endAt);
+      if(endAt && t >= endAt) finalizeTimedItem(id);
+    }
+  });
+}
+function cssEsc(s){ try{ return CSS.escape(String(s)); }catch(e){ return String(s).replace(/"/g,'\\"'); } }
+setInterval(tickTimed, 250);
 
 /* ---------- 말풍선 만료 / 방 목록 상태 갱신 ---------- */
 setInterval(()=>{
@@ -2348,160 +2509,583 @@ async function resetRealtime(){
 }
 
 /* ============================================================
-   기간옥션 (기한 경매 · 마감 10분 내 입찰 시 +10분 자동 연장)
+   기간옥션 (상품 단위 자동 경매 · timedItems/{itemId} + bids 하위컬렉션)
+   - 방 개념 없음: 상품 카드 목록 + 상세 모달에서 자동 입찰
+   - 마감 10분 내 입찰 시 +10분 자동 연장, 마감 도달 시 멱등 자동 낙찰/유찰
    ============================================================ */
-async function timedBid(){
-  if(!auction || !room) return;
-  if(isMasterMode()){ toast('마스터는 입찰할 수 없습니다', 'warn'); return; }
-  if(auction.status === 'sold'){ toast('이미 낙찰되었습니다', 'warn'); return; }
-  if(auction.status === 'expired'){ toast('마감된 경매입니다', 'warn'); return; }
-  const aid = room.aid;
-  const minNow = minNextOf(auction);
-  const amount = Math.max(minNow, Math.floor(Number(bidAmount) || minNow));
+function tiStatusOf(it, t){
+  if(!it) return { cls:'off', label:'유찰' };
+  if(it.status === 'sold') return { cls:'sold', label:'낙찰완료' };
+  if(it.status === 'expired') return { cls:'off', label:'유찰' };
+  const endAt = toMs(it.endAt);
+  const rem = endAt ? endAt - (t == null ? serverNow() : t) : 0;
+  if(rem <= ANTISNIPE_MS) return { cls:'soon', label:'마감임박' };
+  return { cls:'on', label:'진행중' };
+}
+function tiLeftText(it, t){
+  if(it.status === 'sold') return '낙찰완료';
+  if(it.status === 'expired') return '유찰';
+  const endAt = toMs(it.endAt);
+  if(!endAt) return '마감 미설정';
+  return fmtRemain(endAt - (t == null ? serverNow() : t));
+}
+function sortedTimedItems(){
+  const rank = it => it.status === 'active' ? 0 : 1;
+  return timedItems.slice().sort((a,b)=>{
+    const ra = rank(a), rb = rank(b);
+    if(ra !== rb) return ra - rb;
+    if(ra === 0) return (toMs(a.endAt)||0) - (toMs(b.endAt)||0);
+    return (toMs(b.endAt)||0) - (toMs(a.endAt)||0);
+  });
+}
+function floorMet(it){
+  const floor = Math.max(0, Number(it && it.product && it.product.floorPrice) || 0);
+  const cur = Number(it && it.currentPrice) || 0;
+  const hb = it && it.highestBidder;
+  return !!(hb && hb.uid && floor > 0 && cur >= floor);
+}
+
+/* ---------- 기간옥션 상품 목록 화면 ---------- */
+function viewTimed(){
+  const isMasterEntry = entryMode === 'master';
+  const items = sortedTimedItems();
+  const activeCount = items.filter(i=>i.status === 'active').length;
+
+  let grid = '';
+  if(!timedLoaded){
+    grid = `<div class="item-empty"><div class="spinner"></div><div class="muted" style="margin-top:10px">기간옥션 상품을 불러오는 중…</div></div>`;
+  }else if(!items.length){
+    grid = `<div class="item-empty">
+      <div class="empty-ic">${icon('hourglass')}</div>
+      <div>아직 등록된 기간옥션 상품이 없어요</div>
+      <div class="tiny" style="margin-top:4px">${isMasterEntry ? '아래 버튼으로 첫 상품을 등록해 보세요' : '마스터가 상품을 등록하면 여기에 표시됩니다'}</div>
+    </div>`;
+  }else{
+    grid = '<div class="timed-grid" id="timedGrid">' + items.map(it=>{
+      const p = it.product || {};
+      const mine = it.masterUid === session.uid;
+      const st = tiStatusOf(it, serverNow());
+      const ext = Number(it.extendedCount) || 0;
+      const hasBid = !!(it.highestBidder && it.highestBidder.uid);
+      const hb = hasBid ? (it.highestBidder.name || '') : '';
+      const cur = Number(it.currentPrice) || 0;
+      const priceTxt = (st.cls === 'sold' && it.result) ? won(it.result.price) : (hasBid ? won(cur) : won(p.startPrice));
+      const floor = Number(p.floorPrice) || 0;
+      const met = floorMet(it);
+      return `<div class="ti-card" onclick="openItemDetail('${esc(it.id)}')">
+        <div class="ti-photo">
+          <img src="${photoOf(p)}" alt="${esc(p.name || '상품')}" loading="lazy">
+          <span class="ti-badge ${st.cls}" data-tbadge="${esc(it.id)}">${st.label}</span>
+          ${ext > 0 ? `<span class="ti-ext">+10분 연장 ×${ext}</span>` : ''}
+        </div>
+        <div class="ti-body">
+          <div class="ti-title">${esc(p.name || '기간옥션 상품')}</div>
+          <div class="ti-price">${priceTxt}</div>
+          <div class="ti-sub">
+            <span class="reserve-chip ${met?'met':''}">하한가 ${won(floor)}${met?' 충족':''}</span>
+            ${hb ? `<span>최고 ${esc(hb)}</span>` : `<span>첫 입찰 대기</span>`}
+          </div>
+          <div class="ti-foot">
+            <span class="ti-left ${st.cls === 'soon' ? 'soon' : (it.status !== 'active' ? 'ended' : '')}" data-tleft="${esc(it.id)}">${tiLeftText(it, serverNow())}</span>
+            ${mine ? '<span class="ti-own">내 상품</span>' : `<span class="ti-hb">${esc(it.masterName || '')}</span>`}
+          </div>
+        </div>
+        ${mine ? `<div class="ti-owner" onclick="event.stopPropagation()">
+          <button class="mini-btn" onclick="openItemEndModal('${esc(it.id)}')">마감변경</button>
+          <button class="mini-btn danger" onclick="openItemDelete('${esc(it.id)}')">삭제</button>
+        </div>` : ''}
+      </div>`;
+    }).join('') + '</div>';
+  }
+
+  const bar = `<div class="topbar">
+      <div class="row" style="gap:8px;min-width:0">
+        <button class="btn-ghost icon-btn" onclick="backFromTimed()" title="방식 선택">◀</button>
+        <div style="min-width:0"><h1>기간옥션</h1><div class="sub">상품 경매 · 진행중 ${activeCount} · 전체 ${items.length}</div></div>
+      </div>
+      <div class="row" style="gap:6px"><span class="badge ${isMasterEntry?'master':''}">${esc(session.nickname)}</span><button class="btn-ghost" onclick="logout()">로그아웃</button></div>
+    </div>`;
+
+  let extra = '';
+  if(itemDetailId) extra += itemDetailModal();
+  if(itemForm) extra += itemFormModal();
+  if(itemEndEditId) extra += itemEndModal();
+  if(itemDeleteId) extra += itemDeleteModal();
+  if(itemResultModalId) extra += itemResultModal();
+  if(itemDetailZoom && itemDetailId){
+    const zit = timedItems.find(x=>x.id === itemDetailId);
+    if(zit) extra += `<div class="modal" onclick="closeItemZoom()">
+      <button class="modal-x" onclick="closeItemZoom()">${icon('close')}</button>
+      <img class="photo-large" src="${photoOf(zit.product||{})}" alt="상품 사진 크게 보기">
+    </div>`;
+  }
+
+  return bar + grid + (isMasterEntry
+    ? `<button class="btn-ghost master-open" onclick="openItemForm()">${icon('spark')} 기간옥션 상품 등록</button>`
+    : `<p class="tiny" style="text-align:center;padding:0 6px 2px;flex:none">상품 카드를 눌러 입찰할 수 있어요 · 마감 10분 내 입찰은 +10분 자동 연장</p>`) + extra;
+}
+
+/* ---------- 상품 상세 · 자동 입찰 모달 ---------- */
+function itemDetailModal(){
+  const it = timedItems.find(x=>x.id === itemDetailId);
+  if(!it) return '';
+  const p = it.product || {};
+  const st = tiStatusOf(it, serverNow());
+  const isMine = it.masterUid === session.uid;
+  const sold = it.status === 'sold';
+  const expired = it.status === 'expired';
+  const hasBid = !!(it.highestBidder && it.highestBidder.uid);
+  const topIsMe = hasBid && it.highestBidder.uid === session.uid;
+  const minNext = minNextOf(it);
+  const step = Math.max(1, Number(p.step) || 1000);
+  const endAt = toMs(it.endAt);
+  const ext = Number(it.extendedCount) || 0;
+  const met = floorMet(it);
+  const draft = Math.max(minNext, Number(itemBidAmount) || minNext);
+
+  let actions = '';
+  if(isMine){
+    actions = `<div class="item-actions">
+      <button class="btn-soft" style="flex:1" onclick="openItemEndModal('${esc(it.id)}')">마감시간 변경</button>
+      <button class="btn-soft" style="flex:1;color:#ff9d94;border-color:rgba(232,115,107,.36)" onclick="openItemDelete('${esc(it.id)}')">삭제</button>
+    </div><p class="tiny" style="text-align:center;margin-top:6px">내 상품 · 마스터는 입찰할 수 없습니다</p>`;
+  }else if(sold){
+    actions = `<div class="item-actions"><button class="bid-btn" disabled style="flex:1;height:44px">낙찰 완료</button></div>`;
+  }else if(expired){
+    actions = `<div class="item-actions"><button class="bid-btn" disabled style="flex:1;height:44px">마감된 경매</button></div>`;
+  }else if(topIsMe){
+    actions = `<div class="item-actions"><button class="bid-btn" disabled style="flex:1;height:44px">내가 최고 입찰자예요</button></div>`;
+  }else{
+    actions = `<div class="item-actions"><div class="bid-bar">
+      <button class="adj-btn" onclick="itemAdjustBid(-1)" title="입찰가 낮추기">−</button>
+      <button class="bid-btn" onclick="placeItemBid('${esc(it.id)}')">입찰 ${won(draft)}</button>
+      <button class="adj-btn" onclick="itemAdjustBid(1)" title="입찰가 올리기">＋</button>
+    </div></div>`;
+  }
+
+  const hist = itemBids.length
+    ? itemBids.slice(0, 8).map(b=>`<div class="hist-row"><span class="hn">${esc(b.name || '')}</span><b>${won(b.price)}</b><span class="ht">${fmtShortTime(b.time)}</span></div>`).join('')
+    : `<div class="tiny" style="text-align:center;padding:8px 0">아직 입찰이 없습니다</div>`;
+
+  const receipt = (sold && it.result) ? `<div class="result-box" style="margin-top:11px;margin-bottom:0">
+      <div class="rb-row"><span>낙찰자</span><b>${esc(it.result.winner)}</b></div>
+      <div class="rb-row"><span>낙찰 가격</span><b class="gold">${won(it.result.price)}</b></div>
+      <div class="rb-row"><span>낙찰 시간</span><span>${fmtTime(it.result.time)}</span></div>
+      <div class="rb-row"><span>상품</span><span>${esc(it.result.product || '')}</span></div>
+    </div>
+    <div class="row" style="gap:7px;margin-top:9px"><button class="btn" style="flex:1;padding:10px 12px;font-size:13.5px" onclick="exportTimedResultImage('${esc(it.id)}')">기록 이미지 저장</button></div>` : '';
+
+  return `<div class="modal" onclick="closeItemDetail()">
+    <div class="sheet item-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-head">
+        <h3>상품 상세 <span class="ti-badge ${st.cls}" data-tbadge="${esc(it.id)}">${st.label}</span></h3>
+        <button class="sheet-x" onclick="closeItemDetail()" aria-label="닫기">${icon('close')}</button>
+      </div>
+      <div class="item-photo" onclick="openItemZoom()">
+        <img src="${photoOf(p)}" alt="${esc(p.name || '상품')}">
+        <span class="photo-hint">탭하여 확대</span>
+      </div>
+      <div class="item-name">${esc(p.name || '기간옥션 상품')}</div>
+      <div class="item-meta"><span>마스터 ${esc(it.masterName || '')}</span>${ext > 0 ? `<span class="ext-chip">+10분 연장 ×${ext}</span>` : ''}</div>
+      <div class="item-price-row">
+        <div class="price-box now">
+          <div class="lb">현재 입찰가</div>
+          <div class="pv">${hasBid ? won(it.currentPrice) : '입찰 없음'}</div>
+          <div class="sub">${hasBid ? esc(it.highestBidder.name) + ' 님' : '시작가 ' + won(p.startPrice)}</div>
+        </div>
+        <div class="price-box">
+          <div class="lb">다음 최소 입찰가</div>
+          <div class="pv sm">${(sold || expired) ? '—' : won(minNext)}</div>
+          <div class="sub">${(sold || expired) ? st.label : '+' + step.toLocaleString('ko-KR') + '원씩'}</div>
+        </div>
+      </div>
+      <div class="item-specs">
+        <span class="item-spec">시작가 <b>${won(p.startPrice)}</b></span>
+        <span class="item-spec">하한가 <b class="${met?'met':''}">${won(p.floorPrice)}${met ? ' 충족' : ''}</b></span>
+        <span class="item-spec">입찰단위 <b>${step.toLocaleString('ko-KR')}원</b></span>
+      </div>
+      <div class="deadline-bar item-deadline ${st.cls === 'soon' ? 'soon' : ''} ${it.status !== 'active' ? 'ended' : ''}" id="itemDeadlineBar">
+        <div class="dl">
+          <span class="dl-ico">${icon('hourglass')}</span>
+          <span class="dl-lb">마감까지</span>
+          <b data-tleft="${esc(it.id)}">${tiLeftText(it, serverNow())}</b>
+          ${ext > 0 ? `<span class="ext-chip">+10분 연장 ×${ext}</span>` : ''}
+        </div>
+        <div class="dl-r"><span class="dl-end">${endAt ? fmtDateTime(endAt) : '마감 미설정'}</span></div>
+      </div>
+      ${actions}
+      ${receipt}
+      <div class="hist-head"><span>최근 입찰</span><span>${Number(it.bidCount) || 0}회</span></div>
+      <div class="hist-list">${hist}</div>
+    </div>
+  </div>`;
+}
+
+function openItemDetail(id){
+  itemDetailId = id; itemDetailZoom = false; itemBidAmount = null; lastItemMin = null;
+  subscribeItemBids(id);
+  render();
+}
+function closeItemDetail(){
+  itemDetailId = null; itemDetailZoom = false; itemBidAmount = null;
+  unsubscribeItemBids();
+  render();
+}
+function openItemZoom(){ itemDetailZoom = true; render(); }
+function closeItemZoom(){ itemDetailZoom = false; render(); }
+function subscribeItemBids(id){
+  unsubscribeItemBids();
+  unsubItemBids = db.collection('timedItems/' + id + '/bids').onSnapshot(snap=>{
+    itemBids = snap.docs.map(d=>Object.assign({ id:d.id }, d.data()))
+      .sort((a,b)=>(Number(b.time)||0)-(Number(a.time)||0)).slice(0, 12);
+    if(itemDetailId === id) render();
+  }, err=>{});
+}
+function itemAdjustBid(dir){
+  const it = timedItems.find(x=>x.id === itemDetailId);
+  if(!it) return;
+  const min = minNextOf(it);
+  const step = Math.max(1, Number(it.product && it.product.step) || 1000);
+  const cur = Math.max(min, Number(itemBidAmount) || min);
+  const next = cur + dir * step;
+  if(next <= min) itemBidAmount = null;
+  else itemBidAmount = Math.min(next, min + step * 50);
+  render();
+}
+
+/* 게스트 입찰 — runTransaction: 마감 검증 · 최고입찰자 중복 방지 · +10분 자동 연장 */
+async function placeItemBid(itemId){
+  if(!session || !db) return;
+  const it = timedItems.find(x=>x.id === itemId);
+  if(!it) return;
+  if(it.masterUid === session.uid){ toast('마스터는 입찰할 수 없습니다', 'warn'); return; }
+  if(it.status === 'sold'){ toast('이미 낙찰되었습니다', 'warn'); return; }
+  if(it.status === 'expired'){ toast('마감된 경매입니다', 'warn'); return; }
+  const ref = db.doc('timedItems/' + itemId);
+  const minNow = minNextOf(it);
+  const amount = Math.max(minNow, Math.floor(Number(itemBidAmount) || minNow));
   let extended = false;
   try{
     await db.runTransaction(async tx=>{
-      const ref = db.doc(roomPath(aid));
       const snap = await tx.get(ref);
-      const d = snap.data();
-      if(!d || d.type !== 'timed') throw new Error('기간옥션 방이 아닙니다');
+      const d = snap.exists ? snap.data() : null;
+      if(!d) throw new Error('상품을 찾을 수 없습니다');
       if(d.status === 'sold') throw new Error('이미 낙찰되었습니다');
       if(d.status === 'expired') throw new Error('마감된 경매입니다');
       const endAt = toMs(d.endAt);
-      if(!endAt) throw new Error('마감시간이 아직 설정되지 않았습니다');
       const nowS = serverNow();
-      if(nowS >= endAt) throw new Error('마감된 경매입니다');
+      if(!endAt || nowS >= endAt) throw new Error('마감된 경매입니다');
       const mn = minNextOf(d);
       if(amount < mn) throw new Error('MIN:' + mn);
       if(d.highestBidder && d.highestBidder.uid === session.uid) throw new Error('이미 최고 입찰자입니다');
-      const remain = endAt - nowS;
       const upd = {
         currentPrice: amount,
         highestBidder: { name: session.nickname, uid: session.uid, at: nowS },
         bidCount: (Number(d.bidCount) || 0) + 1,
         updatedAt: now()
       };
-      if(remain <= ANTISNIPE_MS){
+      if(endAt - nowS <= ANTISNIPE_MS){
         upd.endAt = endAt + EXTEND_MS;
         upd.extendedCount = (Number(d.extendedCount) || 0) + 1;
         upd.event = mkEvent('마감 +10분 자동 연장됨!', 'warn');
         extended = true;
       }
       tx.update(ref, upd);
-      tx.set(db.collection(`${roomPath(aid)}/bids`).doc(), { name: session.nickname, uid: session.uid, price: amount, time: nowS, type: 'timed' });
-      tx.set(db.doc(`${roomPath(aid)}/participants/${session.uid}`), {
-        bid: true, uid: session.uid, name: session.nickname,
-        bubble: '₩' + Number(amount).toLocaleString('ko-KR') + ' 입찰!', bubbleAt: now()
-      }, { merge:true });
+      tx.set(db.collection('timedItems/' + itemId + '/bids').doc(), {
+        name: session.nickname, uid: session.uid, price: amount, time: nowS, type: 'timed'
+      });
     });
-    bidAmount = null;
-    if(!extended) toast('입찰 성공! 최고 입찰자가 되었어요', 'good');
+    itemBidAmount = null;
+    if(extended) toast('마감 +10분 자동 연장됨!', 'warn');
+    else toast('입찰 성공! 최고 입찰자가 되었어요', 'good');
   }catch(e){
     const msg = String((e && e.message) || '');
     if(msg.indexOf('MIN:') === 0){
       toast('최소 입찰가보다 낮아요 (' + won(Number(msg.slice(4))) + ' 이상)', 'warn');
-      bidAmount = null; render();
-    }else toastErr(e, '입찰 실패');
+      itemBidAmount = null; render();
+    }else if(msg === '이미 낙찰되었습니다' || msg === '마감된 경매입니다' || msg === '이미 최고 입찰자입니다' || msg === '상품을 찾을 수 없습니다'){
+      toast(msg, 'bad');
+    }else{
+      toastErr(e, '입찰 실패');
+    }
   }
 }
 
-/* 마감 도달 → 멱등 자동 낙찰 / 유찰 */
-async function finalizeTimed(){
-  if(finalizingTimed || !auction || !room || auction.type !== 'timed') return;
-  const endAt = toMs(auction.endAt);
-  if(!endAt) return;
-  if(auction.status === 'sold' || auction.status === 'expired') return;
-  if(serverNow() < endAt) return;
-  finalizingTimed = true;
-  const aid = room.aid;
+/* 마감 도달 → 멱등 자동 낙찰 / 유찰 (모든 클라이언트 호출 가능) */
+async function finalizeTimedItem(itemId){
+  if(!itemId || !db) return;
+  const guard = finalizingItems[itemId];
+  const t0 = now();
+  if(guard && t0 - guard < 1200) return;
+  finalizingItems[itemId] = t0;
+  const ref = db.doc('timedItems/' + itemId);
   let done = false;
   try{
     await db.runTransaction(async tx=>{
-      const ref = db.doc(roomPath(aid));
       const snap = await tx.get(ref);
+      if(!snap.exists) return;
       const d = snap.data();
-      if(!d || d.type !== 'timed') return;
-      if(d.status === 'sold' || d.status === 'expired') return;
+      if(!d || d.status !== 'active') return;
       const ea = toMs(d.endAt);
       if(!ea || serverNow() < ea) return;
       const hb = d.highestBidder;
       if(hb && hb.uid && Number(d.currentPrice) > 0){
         const result = {
           winner: hb.name, winnerUid: hb.uid, price: d.currentPrice,
-          time: now(), product: (d.product && d.product.name) || '', type: '기간옥션'
+          time: now(), product: (d.product && d.product.name) || '', type: '기간옥션',
+          masterName: d.masterName || ''
         };
-        tx.update(ref, {
-          status: 'sold', result,
-          event: mkEvent('기간옥션 낙찰 완료! ' + hb.name + '님 · ' + won(d.currentPrice), 'good'),
-          updatedAt: now()
-        });
+        tx.update(ref, { status: 'sold', result, updatedAt: now() });
         done = true;
       }else{
-        tx.update(ref, {
-          status: 'expired',
-          event: mkEvent('입찰자가 없어 유찰되었습니다', 'warn'),
-          updatedAt: now()
-        });
+        tx.update(ref, { status: 'expired', updatedAt: now() });
         done = true;
       }
     });
   }catch(e){ /* 다음 틱에서 재시도 */ }
-  setTimeout(()=>{ finalizingTimed = false; }, done ? 400 : 1200);
+  if(done) setTimeout(()=>{ finalizingItems[itemId] = 0; }, 500);
+  else setTimeout(()=>{ finalizingItems[itemId] = 0; }, 1200);
 }
 
-async function resetTimed(){
-  if(!isMasterMode() || !room || !auction || auction.type !== 'timed') return;
-  const aid = room.aid;
+/* ---------- 마스터: 기간옥션 상품 등록 ---------- */
+function openItemForm(){
+  if(!session) return;
+  const t = now();
+  itemForm = {
+    name:'', photo:'', startPrice:'100000', floorPrice:'50000', step:'5000',
+    endAt: t + 24 * 3600 * 1000, error:'', busy:false
+  };
+  itemDetailId = null; itemDetailZoom = false; unsubscribeItemBids();
+  render();
+}
+function closeItemForm(){
+  if(itemForm && itemForm.busy) return;
+  itemForm = null; render();
+}
+function itemFormSet(k, v){
+  if(!itemForm) return;
+  if(k === 'endAt'){
+    const ms = new Date(v).getTime();
+    if(isFinite(ms)) itemForm.endAt = ms;
+  }else{
+    itemForm[k] = v;
+  }
+}
+function itemEndPreset(minutes){
+  if(!itemForm) return;
+  itemForm.endAt = now() + minutes * 60000;
+  const inp = document.getElementById('itemEndAt');
+  if(inp) inp.value = toLocalInput(itemForm.endAt);
+}
+async function uploadItemPhoto(input){
+  const f = input.files && input.files[0];
+  if(!f || !itemForm) return;
   try{
-    await db.doc(roomPath(aid)).update({
-      status:'idle', currentPrice:0, highestBidder:null, bidCount:0, extendedCount:0,
-      endAt: now() + 24 * 3600 * 1000,
-      chat:[], result:null, event:null, updatedAt: now()
-    });
-    await clearBidsAndFlags(aid);
-    resultModalOpen = false; bidAmount = null;
-    toast('경매를 리셋했습니다 · 마감시간을 다시 설정해 주세요', 'good');
-  }catch(e){ toastErr(e, '리셋 실패'); }
+    toast('사진 처리 중…', 'info');
+    const dataUrl = await compressImage(f);
+    if(!dataUrl){ toast(PHOTO_TOO_BIG_MSG, 'warn'); render(); return; }
+    itemForm.photo = dataUrl;
+    toast('사진을 첨부했습니다', 'good');
+  }catch(e){ toastErr(e, '사진 처리 실패'); }
   render();
+}
+async function submitItemForm(){
+  if(!session || !itemForm || itemForm.busy) return;
+  const name = String(itemForm.name || '').trim();
+  const startPrice = Math.floor(Number(itemForm.startPrice));
+  const floorPrice = Math.floor(Number(itemForm.floorPrice));
+  const step = Math.floor(Number(itemForm.step));
+  const endAt = Number(itemForm.endAt);
+  const fail = m => { itemForm.error = m; render(); };
+  if(!name){ fail('상품 제목을 입력해 주세요'); return; }
+  if(!isFinite(startPrice) || startPrice <= 0){ fail('시작가를 입력해 주세요'); return; }
+  if(!isFinite(floorPrice) || floorPrice <= 0){ fail('하한가를 입력해 주세요'); return; }
+  if(!isFinite(step) || step <= 0){ fail('입찰단위를 입력해 주세요'); return; }
+  if(!isFinite(endAt) || endAt <= serverNow() + 30000){ fail('마감 시간을 지금보다 이후로 선택해 주세요'); return; }
+  itemForm.error = ''; itemForm.busy = true; render();
+  try{
+    const ref = db.collection('timedItems').doc();
+    const t = now();
+    await ref.set({
+      masterUid: session.uid, masterName: session.nickname,
+      product: { name, photo: itemForm.photo || '', startPrice, floorPrice, step },
+      currentPrice: 0, highestBidder: null, bidCount: 0, extendedCount: 0,
+      endAt, status: 'active', result: null, event: null,
+      createdAt: t, updatedAt: t
+    });
+    itemForm = null;
+    toast('기간옥션 상품을 등록했습니다', 'good');
+  }catch(e){
+    if(itemForm){ itemForm.busy = false; itemForm.error = '등록에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
+    toastErr(e, '상품 등록 실패');
+  }
+  render();
+}
+function itemFormModal(){
+  const f = itemForm;
+  if(!f) return '';
+  const preview = f.photo ? f.photo : defaultPhoto(f.name || '기간옥션 상품');
+  return `<div class="modal" onclick="closeItemForm()">
+    <div class="sheet item-form" onclick="event.stopPropagation()">
+      <div class="sheet-head"><h3>기간옥션 상품 등록</h3><button class="sheet-x" onclick="closeItemForm()" aria-label="닫기">${icon('close')}</button></div>
+      <div class="form-photo">
+        <img src="${preview}" alt="상품 사진 미리보기">
+        <div class="fp-txt">상품 사진 (선택)<br>마감 10분 내 입찰 시 +10분 자동 연장됩니다.</div>
+        <button class="mini-btn" style="flex:none" onclick="document.getElementById('itemPhotoInput').click()">사진 선택</button>
+        <input type="file" id="itemPhotoInput" accept="image/*" style="display:none" onchange="uploadItemPhoto(this)">
+      </div>
+      <label>상품 제목</label>
+      <input id="itemName" maxlength="40" value="${esc(f.name)}" oninput="itemFormSet('name', this.value)" placeholder="예) 천연 비취 오동자">
+      <div class="form-grid">
+        <div><label>시작가</label><input id="itemStart" type="number" inputmode="numeric" value="${esc(f.startPrice)}" oninput="itemFormSet('startPrice', this.value)"></div>
+        <div><label>하한가</label><input id="itemFloor" type="number" inputmode="numeric" value="${esc(f.floorPrice)}" oninput="itemFormSet('floorPrice', this.value)"></div>
+        <div><label>입찰단위</label><input id="itemStep" type="number" inputmode="numeric" value="${esc(f.step)}" oninput="itemFormSet('step', this.value)"></div>
+      </div>
+      <label>마감 시간</label>
+      <input id="itemEndAt" type="datetime-local" value="${toLocalInput(f.endAt)}" min="${toLocalInput(now() + 60000)}" oninput="itemFormSet('endAt', this.value)">
+      <div class="row preset-row">
+        <button class="mini-btn" onclick="itemEndPreset(10)">+10분</button>
+        <button class="mini-btn" onclick="itemEndPreset(60)">+1시간</button>
+        <button class="mini-btn" onclick="itemEndPreset(360)">+6시간</button>
+        <button class="mini-btn" onclick="itemEndPreset(1440)">+24시간</button>
+      </div>
+      ${f.error ? `<p class="err" style="margin-top:8px">${esc(f.error)}</p>` : ''}
+      <div class="form-actions">
+        <button class="btn-ghost" style="flex:1" onclick="closeItemForm()" ${f.busy?'disabled':''}>취소</button>
+        <button class="btn" style="flex:1" onclick="submitItemForm()" ${f.busy?'disabled':''}>${f.busy ? '등록 중…' : '등록하기'}</button>
+      </div>
+    </div>
+  </div>`;
 }
 
-function openEndAtModal(){
-  if(!isMasterMode() || !auction || auction.type !== 'timed') return;
-  if(auction.status === 'sold'){ toast('이미 낙찰된 경매입니다. 리셋 후 변경해 주세요', 'warn'); return; }
-  endAtModalOpen = true;
+/* ---------- 마스터: 마감시간 변경 / 상품 삭제 ---------- */
+function openItemEndModal(id){
+  const it = timedItems.find(x=>x.id === id);
+  if(!it) return;
+  if(it.masterUid !== session.uid){ toast('내 상품만 변경할 수 있습니다', 'warn'); return; }
+  if(it.status === 'sold'){ toast('이미 낙찰된 상품입니다', 'warn'); return; }
+  const cur = toMs(it.endAt) || (now() + 3600 * 1000);
+  itemEndEditId = id;
+  itemEndDraft = toLocalInput(Math.max(cur, now() + 60000));
   render();
 }
-function closeEndAtModal(){ endAtModalOpen = false; render(); }
-function endAtPreset(minutes){
-  const inp = document.getElementById('endAtInput');
-  if(!inp) return;
-  let base = inp.value ? new Date(inp.value).getTime() : now();
-  if(!isFinite(base)) base = now();
-  if(base < now() + 60000) base = now() + 60000;
-  const next = base + minutes * 60000;
-  inp.value = toLocalInput(next);
+function closeItemEndModal(){ itemEndEditId = null; itemEndDraft = ''; render(); }
+function itemEndEditSet(v){ itemEndDraft = v; }
+function itemEndEditPreset(minutes){
+  itemEndDraft = toLocalInput(now() + minutes * 60000);
+  const inp = document.getElementById('itemEndInput');
+  if(inp) inp.value = itemEndDraft;
 }
-async function saveEndAt(){
-  if(!isMasterMode() || !auction || !room) return;
-  if(auction.status === 'sold'){ toast('이미 낙찰된 경매입니다. 리셋 후 다시 설정해 주세요', 'warn'); return; }
-  const inp = document.getElementById('endAtInput');
-  const ms = inp && inp.value ? new Date(inp.value).getTime() : NaN;
+async function saveItemEnd(){
+  if(!itemEndEditId || !session) return;
+  const it = timedItems.find(x=>x.id === itemEndEditId);
+  if(!it){ closeItemEndModal(); return; }
+  if(it.masterUid !== session.uid){ toast('내 상품만 변경할 수 있습니다', 'warn'); return; }
+  if(it.status === 'sold'){ toast('이미 낙찰된 상품입니다', 'warn'); closeItemEndModal(); return; }
+  const ms = new Date(itemEndDraft).getTime();
   if(!isFinite(ms) || ms <= serverNow() + 30000){ toast('지금보다 이후 시간을 선택해 주세요', 'warn'); return; }
   try{
     const patch = { endAt: ms, updatedAt: now() };
-    if(auction.status === 'expired'){ patch.status = 'idle'; patch.result = null; }
-    await db.doc(roomPath(room.aid)).update(patch);
-    endAtModalOpen = false;
+    if(it.status === 'expired'){ patch.status = 'active'; patch.result = null; }
+    await db.doc('timedItems/' + itemEndEditId).update(patch);
+    itemEndEditId = null; itemEndDraft = '';
     toast('마감시간을 저장했습니다', 'good');
   }catch(e){ toastErr(e, '저장 실패'); }
   render();
+}
+function itemEndModal(){
+  if(!itemEndEditId) return '';
+  const it = timedItems.find(x=>x.id === itemEndEditId);
+  if(!it) return '';
+  return `<div class="modal" onclick="closeItemEndModal()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-head"><h3>마감시간 변경</h3><button class="sheet-x" onclick="closeItemEndModal()" aria-label="닫기">${icon('close')}</button></div>
+      <p class="tiny" style="margin-bottom:6px"><b style="color:var(--txt)">${esc((it.product && it.product.name) || '상품')}</b></p>
+      <label>마감 날짜 · 시간</label>
+      <input id="itemEndInput" type="datetime-local" value="${itemEndDraft}" min="${toLocalInput(now() + 60000)}" oninput="itemEndEditSet(this.value)">
+      <div class="row preset-row">
+        <button class="mini-btn" onclick="itemEndEditPreset(10)">+10분</button>
+        <button class="mini-btn" onclick="itemEndEditPreset(60)">+1시간</button>
+        <button class="mini-btn" onclick="itemEndEditPreset(360)">+6시간</button>
+        <button class="mini-btn" onclick="itemEndEditPreset(1440)">+24시간</button>
+      </div>
+      <p class="tiny" style="margin-top:8px">마감 10분 이내에 새 입찰이 들어오면 마감이 +10분 자동 연장됩니다.</p>
+      <div class="row" style="margin-top:14px;gap:8px">
+        <button class="btn-ghost" style="flex:1" onclick="closeItemEndModal()">취소</button>
+        <button class="btn" style="flex:1" onclick="saveItemEnd()">저장</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openItemDelete(id){ itemDeleteId = id; render(); }
+function closeItemDelete(){ itemDeleteId = null; render(); }
+async function deleteTimedItem(){
+  if(!itemDeleteId || !session) return;
+  const it = timedItems.find(x=>x.id === itemDeleteId);
+  if(!it){ itemDeleteId = null; render(); return; }
+  if(it.masterUid !== session.uid){ toast('내 상품만 삭제할 수 있습니다', 'warn'); itemDeleteId = null; render(); return; }
+  const id = itemDeleteId;
+  itemDeleteId = null;
+  try{
+    try{
+      const bids = await db.collection('timedItems/' + id + '/bids').get();
+      if(!bids.empty){ const b = db.batch(); bids.docs.forEach(d=>b.delete(d.ref)); await b.commit(); }
+    }catch(e){}
+    await db.doc('timedItems/' + id).delete();
+    if(itemDetailId === id){ itemDetailId = null; itemDetailZoom = false; unsubscribeItemBids(); }
+    if(itemEndEditId === id) itemEndEditId = null;
+    if(itemResultModalId === id) itemResultModalId = null;
+    toast('상품을 삭제했습니다', 'good');
+  }catch(e){ toastErr(e, '삭제 실패'); }
+  render();
+}
+function itemDeleteModal(){
+  if(!itemDeleteId) return '';
+  const it = timedItems.find(x=>x.id === itemDeleteId);
+  if(!it) return '';
+  return `<div class="modal" onclick="closeItemDelete()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <h3>상품을 삭제할까요?</h3>
+      <p class="muted" style="font-size:12.5px;text-align:center;line-height:1.7"><b style="color:var(--txt)">${esc((it.product && it.product.name) || '상품')}</b>의 입찰 기록과 함께<br>목록에서 완전히 삭제됩니다.<br>이 작업은 되돌릴 수 없습니다.</p>
+      <div class="row" style="margin-top:16px;gap:8px">
+        <button class="btn-ghost" style="flex:1" onclick="closeItemDelete()">취소</button>
+        <button class="btn-danger" style="flex:1" onclick="deleteTimedItem()">삭제</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function closeItemResult(){ itemResultModalId = null; render(); }
+function itemResultModal(){
+  const it = timedItems.find(x=>x.id === itemResultModalId);
+  if(!it || !it.result) return '';
+  const r = it.result;
+  return `<div class="modal" onclick="closeItemResult()">
+    <div class="sheet result" onclick="event.stopPropagation()">
+      <div class="res-head">
+        <div class="res-ic">${icon('trophy')}</div>
+        <div><div class="res-ttl">낙찰 완료</div><div class="res-sub">TIMED · 기한 경매</div></div>
+      </div>
+      <div class="result-box">
+        <div class="rb-row"><span>낙찰자</span><b>${esc(r.winner)}</b></div>
+        <div class="rb-row"><span>낙찰 가격</span><b class="gold">${won(r.price)}</b></div>
+        <div class="rb-row"><span>낙찰 시간</span><span>${fmtTime(r.time)}</span></div>
+        <div class="rb-row"><span>상품</span><span>${esc(r.product || '')}</span></div>
+        <div class="rb-row"><span>마스터</span><span>${esc(it.masterName || '')}</span></div>
+      </div>
+      <div class="row" style="gap:8px">
+        <button class="btn" style="flex:1" onclick="exportTimedResultImage('${esc(it.id)}')">기록 이미지 저장</button>
+        <button class="btn-ghost" onclick="closeItemResult()">닫기</button>
+      </div>
+    </div>
+  </div>`;
 }
 
 /* ---------- 공통 입찰 helpers ---------- */
 function placeBid(){
   if(!auction) return;
   if(auction.type === 'realtime') realtimeBid();
-  else if(auction.type === 'timed') timedBid();
 }
 function adjustBid(dir){
   if(!auction || auction.type === 'dutch') return;
@@ -2523,7 +3107,7 @@ async function uploadPhoto(input){
   try{
     toast('사진 처리 중…', 'info');
     const dataUrl = await compressImage(f);
-    if(dataUrl.length > 700000){ toast('사진이 너무 큽니다. 다른 사진을 선택해 주세요', 'warn'); render(); return; }
+    if(!dataUrl){ toast(PHOTO_TOO_BIG_MSG, 'warn'); render(); return; }
     await db.doc(roomPath(room.aid)).update({ 'product.photo': dataUrl, updatedAt: now() });
     toast('사진을 변경했습니다', 'good');
   }catch(e){
@@ -2570,7 +3154,15 @@ document.addEventListener('visibilitychange', ()=>{
 function exportResultImage(){
   const d = auction;
   if(!d || !d.result){ toast('낙찰 기록이 없습니다', 'warn'); return; }
-  const r = d.result;
+  exportResultPng(d.product || {}, d.result, d.masterName || '');
+}
+function exportTimedResultImage(itemId){
+  const it = timedItems.find(x=>x.id === itemId);
+  if(!it || !it.result){ toast('낙찰 기록이 없습니다', 'warn'); return; }
+  exportResultPng(it.product || {}, it.result, it.masterName || (it.result && it.result.masterName) || '');
+}
+function exportResultPng(product, result, masterName){
+  const r = result || {};
   const W = 720, H = 980;
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
@@ -2598,7 +3190,7 @@ function exportResultImage(){
       ['낙찰 가격', '₩' + Number(r.price||0).toLocaleString('ko-KR')],
       ['낙찰 시간', new Date(toMs(r.time) || now()).toLocaleString('ko-KR',{hour12:false})],
       ['경매 방식', String(r.type || '')],
-      ['마스터', String(d.masterName || '')]
+      ['마스터', String(masterName || '')]
     ];
     let y = H-238;
     rows.forEach(([k,v])=>{
@@ -2627,7 +3219,7 @@ function exportResultImage(){
     drawTexts();
   };
   img.onerror = ()=>{ g.fillStyle = '#0a0f0d'; g.fillRect(0, 0, W, H); drawTexts(); };
-  img.src = photoOf(d.product || {});
+  img.src = photoOf(product || {});
 }
 
 render();
