@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261228-dev-v135-npc
+  BUILD: 20261228-dev-v136-fix
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -853,11 +853,6 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 .smslot.on em{display:block;font-style:normal;font-size:9px;color:#a08c69;line-height:1.35}
 .smslot.g{border-color:rgba(120,220,170,.34);background:rgba(24,52,40,.92)}
 .smslot.w{border-color:rgba(220,140,110,.30);background:rgba(72,30,24,.9)}
-.sm-hints{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-.sm-hint{font-size:10px;line-height:1.45;color:#cfe0d6;background:var(--bg-2);border:1px solid #302517;border-radius:8px;padding:5px 8px}
-.sm-hint b{color:var(--gold-bright);font-family:"Noto Serif KR",serif;margin-right:4px}
-.sm-hint.w{color:#e0c98a;border-color:#4a4028}
-.sm-hint.n{color:#c6a978}
 .sm-hud{display:inline-flex;align-items:center;gap:7px}
 .sm-batt{width:56px;height:7px;border-radius:99px;background:#241b10;border:1px solid #3a2c1b;overflow:hidden;flex:0 0 auto}
 .sm-batt i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#7fc98a,#d8e8a0);transition:width .25s}
@@ -3100,7 +3095,11 @@ body.paper-page #v-report{min-height:100dvh}
 #stoneModal .sm-chips .ln b{font-weight:700!important;color:#221606!important;font-size:13px!important;background:transparent!important;letter-spacing:.01em!important}
 #stoneModal .sm-chips .ln i{font-style:normal!important;font-size:11px!important;color:#66543a!important;
   letter-spacing:.02em!important;background:transparent!important}
-#stoneModal .sm-chips .ln.sm-dim b{font-size:11.5px!important;color:#3d2c16!important}
+#stoneModal .sm-chips .ln.sm-size b{font-size:11.5px!important;color:#3d2c16!important}
+#stoneModal .sm-chips .ln.sm-size{margin-top:1px!important}
+/* [v13.6-fix] 도구 상점 하단 안내문이 하단 판본 푸터(JADENARE · 도석의 길)에 닿지 않도록 여유 확보 */
+#v-gear{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}
+#v-gear .gtip{padding-bottom:6px}
 #stoneModal .sm-stage{order:2;flex:1 1 auto!important;height:auto!important;min-height:0!important;margin:0!important;
   display:flex;align-items:center;justify-content:center}
 #stoneModal .sm-stage canvas{width:96%!important;height:96%!important;object-fit:contain!important;image-rendering:auto!important}
@@ -4721,7 +4720,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.5-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.6-개발판 · © 2026</span>
   </div>
 
 
@@ -4814,7 +4813,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261228-dev-v135-npc</span>
+      <span class="sh-bid">판본 20261228-dev-v136-fix</span>
     </div>
   </div>
 </div>
@@ -24054,7 +24053,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261228-dev-v135-npc';
+var DOSE_BUILD='20261228-dev-v136-fix';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -24518,10 +24517,10 @@ function stoneChips(st){
   if(st.blind)
     return '<div class="ln"><b>미상</b> <i>產地未詳</i></div>'
          + '<div class="ln"><b>테이프 밀봉</b> <i>표피 확인 불가</i></div>'
-         + '<div class="ln sm-dim"><b>'+szTxt+'</b></div>';
+         + '<div class="ln sm-size"><b>'+szTxt+'</b></div>';
   var org=(st.chang&&st.chang.name)?('<div class="ln"><b>'+st.chang.name+'</b> <i>'+(st.chang.cn||'')+'</i></div>'):'';
   var h=org+'<div class="ln"><b>'+st.chang.skinKo+'</b> <i>'+st.chang.skinName+'</i></div>'
-       +'<div class="ln sm-dim"><b>'+szTxt+'</b></div>';
+       +'<div class="ln sm-size"><b>'+szTxt+'</b></div>';
   filterSigns(st.signs).forEach(function(k){
     var i2=SIGNINFO[k]; if(!i2) return;
     h+='<span class="chip '+i2.kind+'">'+i2.label+' <b>'+i2.cn+'</b></span>';
@@ -29464,12 +29463,14 @@ try{ updateTodUi(); }catch(e){}
   filter:drop-shadow(0 6px 14px rgba(12,8,5,.34));
   padding:15px 24px 15px 24px;
   display:flex;flex-direction:column;justify-content:center;
-  pointer-events:auto;
+  pointer-events:none;
   transform:translateX(-50%) translateY(-6px);
   opacity:0;
   transition:transform .3s cubic-bezier(.22,1,.36,1) .06s,opacity .25s ease .06s;
 }
-.vn-layer.open .vn-quest-slip{transform:translateX(-50%) translateY(0);opacity:1}
+.vn-layer.open .vn-quest-slip{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+/* [v13.6-fix] 닫힌 대화 레이어는 opacity:0 이어도 자식이 터치를 가로채지 못하게(상단 HUD 클릭 버그 근본 해결) */
+.vn-layer:not(.open),.vn-layer:not(.open) *{pointer-events:none!important}
 @media (min-width:680px){
   .vn-layer .vn-quest-slip{left:auto;right:20px;top:calc(28px + env(safe-area-inset-top));
     width:290px;transform:translateY(-6px) rotate(.8deg)}
@@ -29581,23 +29582,6 @@ try{ updateTodUi(); }catch(e){}
 .vn-layer .vn-btn.primary{color:#1f1710;filter:drop-shadow(0 3px 6px rgba(24,16,8,.28)) brightness(.97)}
 .vn-layer .vn-btn.skip{color:#9b2618;filter:drop-shadow(0 3px 6px rgba(155,38,24,.2)) sepia(.18) hue-rotate(-14deg) saturate(1.15)}
 .vn-layer .vn-btn.jade{color:#1e5745;filter:drop-shadow(0 3px 6px rgba(30,87,69,.22)) sepia(.15) hue-rotate(88deg) saturate(1.1)}
-
-/* ---------- 4) 원석 상세(투광·개창 전 예측) : 산지·표피 · 감정 힌트 (한지 톤) ---------- */
-#stoneModal .sm-hints{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-#stoneModal .sm-hint{
-  font-size:9.5px;line-height:1.52;letter-spacing:-.01em;
-  color:#3a2a18!important;background:rgba(255,252,244,.62)!important;
-  border:1px solid rgba(96,64,32,.24)!important;border-radius:3px!important;
-  padding:5px 8px!important;word-break:keep-all;
-}
-#stoneModal .sm-hint b{
-  color:#7a4a1d!important;font-family:"Noto Serif KR",serif;font-weight:800;
-  margin-right:5px;
-}
-#stoneModal .sm-hint.n{background:rgba(250,240,220,.66)!important}
-/* 감정 등급 안내 : 힌트 줄은 라벨 폭을 조금 넓게 */
-#lvgDlg .hint-list .rk-row b{width:58px;flex:none}
-#lvgDlg .hint-list .rk-row span b{color:#7a4a1d!important}
 
 </style>
 <!-- [v13.5-npc] 수묵 두루마리 대화 화면 (프로토 확정안 · 상단 X 버튼 없음) -->
@@ -30301,7 +30285,7 @@ window.openGearModal=function(id){
   else { status='구매 후 자본 '+won(cap-price); }
   body.innerHTML='<div class="gart"><img src="'+it.icon+'" alt=""></div>'+
     '<div class="gt2">'+it.name+'</div>'+
-    '<div class="gp2">'+(it.kind==='lamp'||it.kind==='saw'?'의뢰 보상':won(price))+' · '+it.desc+'</div>'+
+    '<div class="gp2">'+(it.kind==='lamp'||it.kind==='saw'?it.desc:(won(price)+' · '+it.desc))+'</div>'+
     '<div class="gd">'+(it.note||it.desc)+'</div>'+
     '<div class="gst'+(bad?' bad':'')+'">'+status+'</div>'+
     '<div class="gbtns"><button class="buy" data-gbuy="'+it.id+'" '+dis+'>'+buyLabel+'</button>'+
@@ -30309,7 +30293,7 @@ window.openGearModal=function(id){
   $('gearModal').classList.add('on');
 };
 
-/* ---------- 12. 감정 등급 · 신뢰 · 공방 등급 안내 + 감정 힌트 (현재 게임에 맞춤) ---------- */
+/* ---------- 12. 감정 등급 · 신뢰 · 공방 등급 안내 (현재 게임에 맞춤) ---------- */
 window.lvgOpen=function(kind){
   var d=$('lvgDlg'); if(!d) return;
   var t=$('lvgTitle'), b=$('lvgBody'); if(!t||!b) return;
@@ -30378,15 +30362,6 @@ window.lvgOpen=function(kind){
        (n?('까지 '+n.need+' 숙련 · 기준 '+n.at+' 숙련'):'모든 혜택 개방')+'</i></div></div>';
     h+='<div class="rk-sec">감정 흐름</div>';
     h+='<div class="rk-txt">원석 상세에서 <b>손전등 투광(打燈)</b>으로 속을 살피고 → <b>개창 전 예측</b>(종·색·균열)을 고르고 → 원석을 구매해 개창(문질러 깎기)한 뒤 → <b>감정서</b>를 발급하면 예측이 자동으로 채점됩니다. 밀봉 원석은 예측할 수 없습니다.</div>';
-    h+='<div class="rk-sec">감정 힌트 · 투광(打燈) 읽기</div><div class="rk-list hint-list">'+
-       '<div class="rk-row"><b>손전등</b><span>원석을 누르면 10초간 빛이 켜지고 켜진 시간만큼 전지가 줄어듭니다. 빛은 <b>종수가 높을수록 멀리 퍼지고</b>(두종은 거의 통하지 않고 유리종은 환하게), <b>균열 앞에서 끊기며</b> 그 경계에 얇은 <b>백광</b>이 맺힙니다. <b>색근(色根)</b> 위를 지나면 빛이 그 색으로 물듭니다.</span></div>'+
-       '<div class="rk-row"><b>손전등 등급</b><span>기본 손전등(0.50배) → 입문자용(1.00배) → 숙련자용(1.45배) → 전문가용(1.90배). 단계가 높을수록 두꺼운 표피를 뚫어 보는 범위와 관통력이 올라갑니다.</span></div>'+
-       '<div class="rk-row"><b>종 예측</b><span>두종·나종 = 하종 / 세나종·나화종·나빙종 = 중종 / 정빙종·고빙종·유리종 = 상종. 투광이 맑게 퍼질수록 상종 가능성이 높습니다. 다만 상종이라도 어둡게 가라앉는 <b>발흑(發黑)</b>이 있을 수 있으니 어두움만으로 단정하지 마세요.</span></div>'+
-       '<div class="rk-row"><b>색 예측</b><span>색은 색맥(色脈)이 아니라 뿌리처럼 박힌 <b>색근(色根)</b>을 따라 읽습니다. 색근이 보이거나 투광이 색으로 물들면 「유」, 색이 돌지 않으면 「무」.</span></div>'+
-       '<div class="rk-row"><b>균열 예측</b><span>표피에 裂(균열) 가닥이 많을수록 속으로 전이될 확률이 올라갑니다(원석 상세에 전이 확률 표시). 투광에서 빛이 끊기고 백광 경계가 보이면 균열을 의심하세요.</span></div>'+
-       '<div class="rk-row"><b>면(棉)</b><span>두종은 면이 거칠고 크고 많으며, 유리종은 곱고 작고 적습니다. 무나 산지의 빙종 이상에서만 아주 가끔 <b>설화면(雪花棉)</b>이 나오며 값이 오릅니다.</span></div>'+
-       '<div class="rk-row"><b>산지·표피</b><span>다마칸=황사피·반산반수(황비·홍비 계열) / 모시사=얇은 표피로 고빙종·유리종이 많지만 색은 드묾 / 무나=설화면의 상징 / 후이카=표피색과 속색이 어긋나기 쉬움 / 모완지=두꺼운 흑납피로 도박성이 큼. 산지 특성은 확률이며 보장이 아닙니다.</span></div>'+
-       '</div>';
     h+='<div class="rk-sec">등급별 기준 · 혜택</div><div class="rk-list lvg-rows">';
     GRADE_BENEFIT.forEach(function(txt,i){
       var lv=i+1, cls=(lv===g?'cur':(lv>g?'lock':''));
@@ -30409,60 +30384,12 @@ window.lvgOpen=function(kind){
   try{ var w=d.querySelector('.rkwrap'); if(w) w.scrollTop=0; }catch(e){}
 };
 
-/* ---------- 13. 원석 상세 : 산지·표피 힌트 + 감정 힌트 복원 ---------- */
-var Q_ORIGIN_HINT={
-  damakan:'황사피·반산반수 — 물석이라 표피가 얇고 속이 비교적 잘 읽힘. 황비·홍비 계열이 잘 나옴',
-  hpakan:'흑오사·황염사 — 품종이 가장 다양하고 균열이 적어 안정적. 잔량이 적어 소장 가치가 높음',
-  moxisha:'백사피·수니피 — 표피가 얇아 속을 보기 쉽고 고빙종·유리종이 가장 많지만 색은 드묾',
-  muna:'백염사피·양매사피 — 빙종 이상에서 아주 가끔 설화면(눈꽃 면)이 나옴. 균열이 적고 물빛이 깊음',
-  huika:'납피·청와피 — 색은 넓지만 지질이 불안정하고 표피색과 속색이 어긋나기 쉬움',
-  hujang:'회록납각 — 작은 물석. 연마하면 색이 더 진해지는 번색(色深化)이 있음',
-  mowanji:'흑오사·유피 — 두꺼운 흑납피로 속을 볼 수 없어 도박성이 큼. 임페리얼 그린의 핵심 산지',
-  nanqi:'황사피·박백무 — 안개층이 적어 투명도가 높고 청록(晴水) 계열이 독보적'
-};
-function qHintEnsure(){
-  var box=document.getElementById('smPred'); if(!box) return null;
-  var el=document.getElementById('smHintBox');
-  if(!el){
-    el=document.createElement('div');
-    el.id='smHintBox'; el.className='sm-hints';
-    var notes=box.querySelectorAll('.spr-note');
-    var last=notes.length?notes[notes.length-1]:null;
-    if(last && last.parentNode===box) box.insertBefore(el, last);
-    else box.appendChild(el);
-  }
-  return el;
-}
-function qHintFill(st){
-  var el=qHintEnsure(); if(!el) return;
-  if(!st || st.blind){ el.style.display='none'; el.innerHTML=''; return; }
-  el.style.display='';
-  var org=st.chang||{};
-  var ori=Q_ORIGIN_HINT[org.key]||(org.note||'');
-  var cnt=(st.skinDef&&st.skinDef.type==='裂')?(st.skinDef.count||2):0;
-  var h='';
-  if(ori) h+='<div class="sm-hint"><b>산지·표피 힌트</b>'+ori+'</div>';
-  h+='<div class="sm-hint"><b>투광 힌트</b>빛은 종수가 높을수록 멀리 퍼지고, 균열 앞에서 끊기며 경계에 백광이 맺힙니다. 색근(色根) 위를 지나면 빛이 그 색으로 물듭니다.</div>';
-  h+='<div class="sm-hint"><b>예측 힌트</b>두종·나종=하종 · 세나종·나화종·나빙종=중종 · 정빙종 이상=상종'+
-     (cnt>0?(' · 표피 裂 '+cnt+'가닥(내부 균열 전이 '+Math.round(skinTransP(cnt)*100)+'%)'):' · 표피 裂 가닥이 많을수록 내부 균열 전이가 늘어납니다')+'</div>';
-  h+='<div class="sm-hint n"><b>면(棉)·발흑</b>면은 두종이 거칠고 크고 많으며 유리종이 곱고 작고 적습니다. 상종이라도 어둡게 가라앉는 발흑(發黑)이 있을 수 있어요.</div>';
-  el.innerHTML=h;
-}
-(function(){
-  var base=(typeof window.renderPredBlock==='function')?window.renderPredBlock:null;
-  window.renderPredBlock=function(st){
-    if(base) try{ base.apply(this,arguments); }catch(e){}
-    try{ qHintFill(st); }catch(e){}
-  };
-})();
-
 /* ---------- 14. 초기화 ---------- */
 function qInit(){
   qNormState();
   qBindWindow();
   vnBind();
   qBindLedger();
-  try{ qHintEnsure(); }catch(e){}
   try{ if(typeof updateTodUi==='function') updateTodUi(); }catch(e){}
   try{ qRefreshWindow(); }catch(e){}
 }
