@@ -5,11 +5,12 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261228-dev-v132-hit
+  BUILD: 20261228-dev-v133-daynight
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>도석의 길</title>
+<link rel="preload" as="image" href="./assets/home_panorama_night.webp">
 <link rel="apple-touch-icon" sizes="180x180" href="../doseok/assets/icon/icon180.png">
 <link rel="apple-touch-icon" sizes="192x192" href="../doseok/assets/icon/icon192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../doseok/assets/icon/icon32.png">
@@ -4683,7 +4684,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <div class="pf-ava" id="pfAva" role="button" tabindex="0" title="프로필 · 랭킹"><span id="pfAvaT">玉</span></div>
       <div class="st-cap" id="stCap" role="button" title="프로필 · 랭킹" tabindex="0">
         <span class="st-k">자본 · CAPITAL</span>
-        <div class="st-caprow"><b id="hCap">—</b><span class="st-day" id="hDay">DAY 1</span></div>
+        <div class="st-caprow"><b id="hCap">—</b><span class="st-day" id="hDay">DAY 1</span><span class="tod-chip" id="hTod" data-tod="day" aria-label="시간대">낮</span></div>
         <div class="rankbar" id="rankBar"><span class="rg" id="rankLev">감별 1급</span><i></i><span class="rg2" id="rankTrust">신뢰 50</span><i></i><span class="rg3" id="rankWs">공방 입문자</span></div>
       </div>
       <div class="st-ico">
@@ -4732,14 +4733,16 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
   <div class="pano-wrap">
     <div class="pano-scroll" id="panoScroll" tabindex="-1" aria-label="서재와 공방 파노라마 · 좌우로 밀어 둘러보기">
       <div class="pano-track" id="panoTrack">
-        <img class="pano-img" id="panoImg" src="./assets/home_panorama.webp" alt="서재와 공방이 이어진 수채화 파노라마" draggable="false">
+        <img class="pano-img pano-day" id="panoImg" src="./assets/home_panorama.webp" alt="서재와 공방이 이어진 수채화 파노라마" draggable="false">
+        <!-- [v13.3] 밤 파노라마 : 낮 이미지와 같은 좌표로 겹쳐 두고 opacity 로 부드럽게 전환(프리로드) -->
+        <img class="pano-img pano-night" id="panoImgNight" src="./assets/home_panorama_night.webp" alt="밤이 된 서재와 공방 파노라마" draggable="false">
         <!-- [v13.2] 투명 확장 터치 영역(.pano-zone) — 오브젝트 그림 전체를 덮는 완전 투명 히트존. 테두리·배경·그림자 없음 -->
         <button type="button" class="pano-zone" data-pano="rank" aria-hidden="true" tabindex="-1" style="left:0%;top:15.2%;width:9.9%;height:34.6%"></button><!-- 랭킹 · 왼쪽 벽걸이 두루마리 전체 -->
         <button type="button" class="pano-zone" data-pano="hist" aria-hidden="true" tabindex="-1" style="left:5%;top:47.6%;width:15.7%;height:11.6%;-webkit-clip-path:polygon(40.76% 0%,100% 0%,100% 100%,0% 100%,0% 51.72%,40.76% 51.72%);clip-path:polygon(40.76% 0%,100% 0%,100% 100%,0% 100%,0% 51.72%,40.76% 51.72%)"></button><!-- 히스토리 · 책상 왼쪽 책 더미·두루마리 전체 -->
-        <button type="button" class="pano-zone" data-pano="nb" aria-hidden="true" tabindex="-1" style="left:20.8%;top:52.4%;width:16%;height:8%"></button><!-- 감별 수첩 · 책상 위 펼친 종이·작은 함 전체 -->
+        <button type="button" class="pano-zone" data-pano="nb" aria-hidden="true" tabindex="-1" style="left:20.8%;top:52.4%;width:16%;height:8%"></button><!-- 의뢰수첩 · 책상 위 펼친 종이·작은 함 전체 -->
         <button type="button" class="pano-zone" data-pano="coll" aria-hidden="true" tabindex="-1" style="left:0.2%;top:59.4%;width:18.3%;height:21.8%;-webkit-clip-path:polygon(0% 12.84%,40.98% 0%,59.02% 29.82%,99.45% 31.19%,100% 71.1%,66.12% 87.16%,39.34% 83.49%,0% 100%);clip-path:polygon(0% 12.84%,40.98% 0%,59.02% 29.82%,99.45% 31.19%,100% 71.1%,66.12% 87.16%,39.34% 83.49%,0% 100%)"></button><!-- 소장품 · 왼쪽 중간 옥 구슬 상자(B) 전체 -->
         <button type="button" class="pano-zone" data-pano="scrap" aria-hidden="true" tabindex="-1" style="left:0%;top:77.6%;width:23.2%;height:19.6%;-webkit-clip-path:polygon(0% 21.43%,31.9% 0%,53.02% 33.67%,98.71% 44.9%,100% 100%,0% 100%);clip-path:polygon(0% 21.43%,31.9% 0%,53.02% 33.67%,98.71% 44.9%,100% 100%,0% 100%)"></button><!-- 짜투리 · 왼쪽 아래 원석 상자(A) 전체 -->
-        <button type="button" class="pano-zone" data-pano="rest" aria-hidden="true" tabindex="-1" style="left:30.2%;top:54.8%;width:16.3%;height:33.2%;-webkit-clip-path:polygon(46.63% 6.33%,63.8% 3.92%,90.8% 0%,100% 2.11%,94.48% 16.27%,92.64% 42.17%,94.48% 42.77%,94.48% 100%,0% 100%,0% 42.77%,31.29% 42.77%,34.36% 23.19%,42.33% 16.57%,44.79% 11.14%);clip-path:polygon(46.63% 6.33%,63.8% 3.92%,90.8% 0%,100% 2.11%,94.48% 16.27%,92.64% 42.17%,94.48% 42.77%,94.48% 100%,0% 100%,0% 42.77%,31.29% 42.77%,34.36% 23.19%,42.33% 16.57%,44.79% 11.14%)"></button><!-- 하루 쉬기 · 나무 의자 전체(등받이+좌판+다리) -->
+        <button type="button" class="pano-zone" data-pano="rest" aria-hidden="true" tabindex="-1" style="left:30.2%;top:54.8%;width:16.3%;height:33.2%;-webkit-clip-path:polygon(46.63% 6.33%,63.8% 3.92%,90.8% 0%,100% 2.11%,94.48% 16.27%,92.64% 42.17%,94.48% 42.77%,94.48% 100%,0% 100%,0% 42.77%,31.29% 42.77%,34.36% 23.19%,42.33% 16.57%,44.79% 11.14%);clip-path:polygon(46.63% 6.33%,63.8% 3.92%,90.8% 0%,100% 2.11%,94.48% 16.27%,92.64% 42.17%,94.48% 42.77%,94.48% 100%,0% 100%,0% 42.77%,31.29% 42.77%,34.36% 23.19%,42.33% 16.57%,44.79% 11.14%)"></button><!-- 시간 떼우기 · 나무 의자 전체(등받이+좌판+다리) -->
         <button type="button" class="pano-zone" data-pano="shop" aria-hidden="true" tabindex="-1" style="left:26.2%;top:25%;width:47.2%;height:24.9%;-webkit-clip-path:polygon(0% 0%,100% 0%,100% 69.48%,94.92% 69.48%,94.92% 100%,90.47% 100%,90.47% 93.98%,73.73% 93.98%,73.73% 100%,0% 100%);clip-path:polygon(0% 0%,100% 0%,100% 69.48%,94.92% 69.48%,94.92% 100%,90.47% 100%,90.47% 93.98%,73.73% 93.98%,73.73% 100%,0% 100%)"></button><!-- 원석 시장 · 열린 창문 전체(대나무 발 아래 ~ 창틀 위) -->
         <button type="button" class="pano-zone" data-pano="store" aria-hidden="true" tabindex="-1" style="left:78.4%;top:13.5%;width:21.6%;height:26.5%;-webkit-clip-path:polygon(0% 50.19%,10.19% 26.79%,29.63% 9.43%,67.59% 0%,100% 0%,100% 100%,0% 100%);clip-path:polygon(0% 50.19%,10.19% 26.79%,29.63% 9.43%,67.59% 0%,100% 0%,100% 100%,0% 100%)"></button><!-- 보관함 · 오른쪽 위 원석 선반 전체 -->
         <button type="button" class="pano-zone" data-pano="gear" aria-hidden="true" tabindex="-1" style="left:85.4%;top:40.2%;width:14.6%;height:19%;-webkit-clip-path:polygon(0% 0%,100% 0%,100% 100%,78.08% 100%,78.08% 88.42%,54.79% 88.42%,54.79% 83.16%,27.4% 83.16%,27.4% 69.47%,0% 69.47%);clip-path:polygon(0% 0%,100% 0%,100% 100%,78.08% 100%,78.08% 88.42%,54.79% 88.42%,54.79% 83.16%,27.4% 83.16%,27.4% 69.47%,0% 69.47%)"></button><!-- 도구 상점 · 오른쪽 벽 정·끌 걸이 전체 -->
@@ -4749,15 +4752,15 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
         <button type="button" class="pano-zone" data-pano="cut" aria-hidden="true" tabindex="-1" style="left:63%;top:56.2%;width:25.9%;height:6.2%"></button><!-- 절단 · 절단기(톱니 원판 기계) 전체 -->
         <button type="button" class="pano-zone" data-pano="frame" aria-hidden="true" tabindex="-1" style="left:63%;top:58.3%;width:37%;height:15.7%;-webkit-clip-path:polygon(0% 26.11%,70% 26.11%,70% 0%,91.35% 0%,91.35% 8.28%,100% 8.28%,100% 91.08%,84.86% 91.08%,84.86% 93.63%,79.73% 93.63%,79.73% 100%,0% 100%);clip-path:polygon(0% 26.11%,70% 26.11%,70% 0%,91.35% 0%,91.35% 8.28%,100% 8.28%,100% 91.08%,84.86% 91.08%,84.86% 93.63%,79.73% 93.63%,79.73% 100%,0% 100%)"></button><!-- 제단 · 작업대 위 조각도 영역 전체 -->
         <button type="button" class="pano-zone" data-pano="polish" aria-hidden="true" tabindex="-1" style="left:73.8%;top:72.6%;width:26.2%;height:13.9%;-webkit-clip-path:polygon(0% 10.07%,71.37% 10.07%,71.37% 2.88%,78.63% 2.88%,78.63% 0%,100% 0%,100% 100%,0% 100%);clip-path:polygon(0% 10.07%,71.37% 10.07%,71.37% 2.88%,78.63% 2.88%,78.63% 0%,100% 0%,100% 100%,0% 100%)"></button><!-- 연마 · 작업대 오른쪽 앞 사포·가죽 영역 전체 -->
-        <!-- 왼쪽 : 서재 — 랭킹(왼쪽 벽걸이 두루마리) · 히스토리(책 더미·두루마리) · 감별 수첩(책상 위 펼친 종이·작은 함) · 소장품(B: 옥 구슬 상자) · 짜투리(A: 원석 상자) -->
+        <!-- 왼쪽 : 서재 — 랭킹(왼쪽 벽걸이 두루마리) · 히스토리(책 더미·두루마리) · 의뢰수첩(책상 위 펼친 종이·작은 함) · 소장품(B: 옥 구슬 상자) · 짜투리(A: 원석 상자) -->
         <button type="button" class="pano-hot" data-pano="rank"  style="left:5.8%;top:32.8%"    aria-label="랭킹"><span class="ph-t">랭킹</span></button>
-        <button type="button" class="pano-hot" data-pano="nb"    style="left:30%;top:55.6%"     aria-label="감별 수첩"><span class="ph-t">감별 수첩</span></button>
+        <button type="button" class="pano-hot" data-pano="nb"    style="left:30%;top:55.6%"     aria-label="의뢰수첩"><span class="ph-t">의뢰수첩</span></button>
         <button type="button" class="pano-hot" data-pano="hist"  style="left:12%;top:56%"       aria-label="히스토리"><span class="ph-t">히스토리</span></button>
         <button type="button" class="pano-hot" data-pano="coll"  style="left:10%;top:69%"       aria-label="소장품"><span class="ph-t">소장품</span></button>
         <button type="button" class="pano-hot" data-pano="scrap" style="left:13%;top:88%"       aria-label="짜투리"><span class="ph-t">짜투리</span></button>
-        <!-- 가운데 : 열린 창문 너머 원석 시장 (대나무 발 아래 하늘·산) · 의자 등받이의 하루 쉬기 -->
+        <!-- 가운데 : 열린 창문 너머 원석 시장 (대나무 발 아래 하늘·산) · 의자 등받이의 시간 떼우기 -->
         <button type="button" class="pano-hot pano-main" data-pano="shop" style="left:50%;top:25%" aria-label="원석 시장"><span class="ph-t">원석 시장</span></button>
-        <button type="button" id="btnNextDayHome" class="pano-rest" style="--px:39%;--py:64.5%" aria-label="하루 쉬기">하루 쉬기</button>
+        <button type="button" id="btnNextDayHome" class="pano-rest" style="--px:39%;--py:64.5%" aria-label="시간 떼우기">시간 떼우기</button>
         <!-- 오른쪽 : 공방 — 보관함(오른쪽 위 선반) · 도구 상점 · 절단 · 제단 · 연마 -->
         <button type="button" class="pano-hot" data-pano="store" style="left:88%;top:30%"         aria-label="보관함"><span class="ph-t">보관함</span></button>
         <button type="button" class="pano-hot" data-pano="gear"  style="left:92.5%;top:48.5%"     aria-label="도구 상점"><span class="ph-t">도구 상점</span></button>
@@ -4803,7 +4806,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE. All rights reserved.</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">BUILD 20261228-dev-v132-hit</span>
+      <span class="sh-bid">BUILD 20261228-dev-v133-daynight</span>
     </div>
   </div>
 </div>
@@ -6954,6 +6957,7 @@ function saveWorld(){
       deals:state.deals||0,
       news:state.news||[],
       bought:state.boughtToday||0,
+      tod:(state.timeOfDay==='night'?'night':'day'),
       pool:(state.pool||[]).map(pk),
       blind:(state.blindPool||[]).map(pk),
       p3:(state.pool3||[]).map(pk)
@@ -6977,6 +6981,7 @@ function loadWorld(){
       return st;
     };
     state.day=d.day;
+    state.timeOfDay=(d.tod==='night')?'night':'day';
     if(d.news&&d.news.length) state.news=d.news;
     if(d.pool&&d.pool.length) state.pool=d.pool.map(function(o){ return mk(o,false); });
     if(d.blind&&d.blind.length) state.blindPool=d.blind.map(function(o){ return mk(o,true); });
@@ -6994,7 +6999,7 @@ function loadWorld(){
 var state = {
   cap:loadCap(), deals:0, view:'home', pool:[], pool3:[], stone:null,
   brush:3, spent:0, hist:[], started:false, pendingIdx:-1,
-  day:1, news:[], newsDay:0, soldPoolIdx:-1
+  day:1, news:[], newsDay:0, soldPoolIdx:-1, timeOfDay:'day'
 };
 var G = null;      /* 개창 화면 상태 */
 var audioCtx = null;
@@ -10815,12 +10820,14 @@ var pageLoadT=null;
 })();
 
 function pageLoad(v){
-  if(v==='home'||v==='ws'||v==='store') return;   /* [v8.0] 홈/공방/보관함 이동은 로딩 카드 없이 즉시 */
+  /* [v13.3] 로딩 제거 — 홈 파노라마에서 열리는 로컬 화면(시장·보관함·짜투리·소장품·히스토리·도구 상점·감정서)은
+     로딩 카드 없이 0ms 진입. 캔버스 렌더가 무거운 화면(개창 open · 절단 cut · 제단 craft · 연마 alb)만 유지. */
+  if(v!=='open' && v!=='cut' && v!=='craft' && v!=='alb') return;
   var el=$('busy'), t=$('busyTxt');
   if(!el||!t) return;
   if(el.classList.contains('on')) return;      /* busyShow/busyHold가 이미 띄운 경우 양보 */
   if(busySuppress && Date.now()-busySuppress<600){ busySuppress=0; return; }   /* [판매중] 직후 [이동중] 중복 금지(1회) */
-  busyHold('['+(VIEWGO[v]||'이동중')+']', (v==='shop')?2000:1000, null);
+  busyHold('['+(VIEWGO[v]||'이동중')+']', 1000, null);
 }
 function show(v){
   /* [v13.0-pano] 서재·공방 통합 파노라마 : 공방 허브 요청은 같은 홈(파노라마) 화면으로 보낸다 */
@@ -10833,13 +10840,8 @@ function show(v){
   if(v==='home') setTimeout(syncDockH,30);
   var _ov=$('crOverlay'); if(_ov && v!=='cut') _ov.classList.remove('on');
   if(v==='shop'||v==='open'||v==='report') state.lastPlayView=v;
-  /* [v10.56] 공방↔서재 이동은 동일한 페이드 모션(살짝 어두워졌다 밝아짐) */
-  if(v!==_prev && ((v==='ws'&&_prev==='home')||(v==='home'&&_prev==='ws'))){
-    try{
-      var _fd=$('viewFade');
-      if(_fd){ _fd.classList.remove('on'); void _fd.offsetWidth; _fd.classList.add('on'); }
-    }catch(e){}
-  }
+  /* [v13.3] 페이드 오버레이(#viewFade) 제거 — v13.0 파노라마 통합으로 'ws' 뷰가 'home' 으로 합쳐져
+     이 블록은 도달할 수 없는 dead code 였다(깜빡임·지연 없음). */
   ['home','shop','open','report','hist','coll','cut','gear','ws','craft','alb','store'].forEach(function(k){
     var el=$('v-'+k);
     if(!el) return;
@@ -11040,6 +11042,7 @@ function updateHud(){
   var hd=document.getElementById('hDay');
   if(hd) hd.textContent='DAY '+Math.max(1,Math.round(state.day||1));
   try{ syncRankBar(); }catch(e){}
+  try{ updateTodUi(); }catch(e){}
   try{ renderGear(); }catch(e){}
   try{ syncNextDayBtn(); }catch(e){}
 }
@@ -11723,10 +11726,10 @@ function renderShop(){
 /* [v7.0] 다음날 다시오기 : 메인화면 버튼 하나로 통합 */
 function syncNextDayBtn(){
   var b=$('btnNextDayHome'); if(!b) return;
-  /* [v10.56] 언제든 넘길 수 있음 — 버튼은 항상 활성, 라벨은 '하루 쉬기' */
+  /* [v13.3] 버튼은 항상 활성 — 라벨 '시간 떼우기' (낮↔밤 전환) */
   b.disabled=false;
   b.classList.remove('off');
-  b.textContent='하루 쉬기';
+  b.textContent='시간 떼우기';
 }
 function openRate(){
   try{ renderNewsBar(); }catch(e){}
@@ -13644,22 +13647,22 @@ function settleSell(){
   var i=state.pendingIdx, rec=i>=0?DEX[i]:null;
   if(!rec || rec.act!=='미정') return;
   rec.act='판매';
-  busyShow('[판매중]', 1800, function(){
-    var val=sellValueOf(rec, true), nb=newsBonus(rec);
-    try{ saleDone(); }catch(e){}
-    state.cap += val;
-    try{ logEvent({type:'sell', pay:val, channel:'immediate'}); }catch(e){}
-    saveCap(); saveDEX(); updateHud();
-    coinSound();
-    toast('감정가로 판매 · +'+won(val)+(nb?(' · 시세 프리미엄 '+Math.round(nb*100)+'%'):''));
-    afterDeal();
-  });
+  /* [v13.3] 로컬 판매 처리 — [판매중] 로딩 카드(1.8초) 없이 즉시 반영 */
+  var val=sellValueOf(rec, true), nb=newsBonus(rec);
+  try{ saleDone(); }catch(e){}
+  state.cap += val;
+  try{ logEvent({type:'sell', pay:val, channel:'immediate'}); }catch(e){}
+  saveCap(); saveDEX(); updateHud();
+  coinSound();
+  toast('감정가로 판매 · +'+won(val)+(nb?(' · 시세 프리미엄 '+Math.round(nb*100)+'%'):''));
+  afterDeal();
 }
 function settleKeep(){
   var i=state.pendingIdx, rec=i>=0?DEX[i]:null;
   if(!rec || rec.act!=='미정') return;
   rec.act='소장';
-  busyShow('[소장중]', 1600, function(){ keepToColl(rec); });
+  /* [v13.3] [소장중] 로딩 카드(1.6초) 없이 즉시 보관 */
+  keepToColl(rec);
 }
 function keepToColl(rec){
   saveDEX();
@@ -21940,8 +21943,8 @@ function fitWs(){ /* v3.7 : 배경은 CSS cover로 처리 */ }
   var nd=$('btnNextDayHome');
   if(nd) nd.addEventListener('click',function(){
     uiClick();
-    /* [v10.56] 로딩 없이 즉시 모달 · 구입 게이트 없음 */
-    nextDayVisit();
+    /* [v13.3] 시간 떼우기 : 낮→밤(하루 유지) / 밤→낮(하루 넘기기) */
+    try{ timePass(); }catch(e){}
   });
   var o=$('btnOpenHome'); if(o) o.addEventListener('click',function(){
     uiClick();
@@ -22229,7 +22232,7 @@ function albFatStop(){
   try{ albSndStop(); }catch(eP2){}
   try{ var st=document.getElementById('albStart'); if(st) { st.classList.add('dis'); st.textContent='납품'; } }catch(eP3){}
   try{ var hi=document.getElementById('albHint');
-    if(hi) hi.textContent='손목 피로 한계 · 오늘은 연마 불가 · [하루 쉬기] 후 회복'; }catch(eP4){}
+    if(hi) hi.textContent='손목 피로 한계 · 오늘은 연마 불가 · [시간 떼우기] 후 회복'; }catch(eP4){}
   try{ errSound(); toast('손목이 한계 · 연마 중지 · 마무리까지 끝낸 제품만 납품 가능'); }catch(eP5){}
 }
 /* [5.0] 사포 4종 : 500 → 1000 → 1500 → 마무리 */
@@ -23350,7 +23353,8 @@ function doStallSell(){
   rec.saleMoney=money; rec.trustAt=Math.round(APPR.trust);
   var isProd=(STALL.kind==='prod'), prodCi=STALL.collIndex;
   closeStall();
-  busyShow('[판매중]',1500,function(){
+  /* [v13.3] 매대 판매 — [판매중] 로딩 카드(1.5초) 없이 즉시 정산 */
+  (function(){
     state.cap+=money; saveCap(); updateHud();
     coinSound();
     if(isProd){
@@ -23365,7 +23369,7 @@ function doStallSell(){
       toast('판매 +'+won(money)+' · 신뢰 '+(dT>=0?'+':'')+dT);
       afterDeal();
     }
-  });
+  })();
 }
 function bindStall(){
   var b=$('btnSell');
@@ -24041,7 +24045,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261228-dev-v132-hit';
+var DOSE_BUILD='20261228-dev-v133-daynight';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -25764,7 +25768,8 @@ $('crKeep').addEventListener('click',function(){
   var rec=CUT.rec; if(!rec) return;
   if(CUT.i>=0){ toast('소장 유지 · 재감정가 '+won(rec.value)); show('coll'); renderColl(); return; }
   rec.act='소장';
-  busyShow('[소장중]', 1200, function(){ keepToColl(rec); });
+  /* [v13.3] [소장중] 로딩 카드(1.2초) 없이 즉시 보관 */
+  keepToColl(rec);
 });
 $('crSell').addEventListener('click',function(){
   var rec=CUT.rec; if(!rec) return;
@@ -25778,12 +25783,11 @@ $('crSell').addEventListener('click',function(){
     CUT.rec=null; try{$('crOverlay').classList.remove('on');}catch(e){}; show('coll'); renderColl();
   } else {
     rec.act='판매';
-    busyShow('[판매중]', 1400, function(){
-      state.cap+=val; saveCap(); saveDEX(); updateHud();
-      for(var q2=DEX.length-1;q2>=0;q2--){ if((DEX[q2].n||0)===(rec.n||0)){ DEX[q2].value=val; DEX[q2].act='판매'; break; } }
-      coinSound(); toast('커팅 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
-      CUT.rec=null; afterDeal();
-    });
+    /* [v13.3] [판매중] 로딩 카드(1.4초) 없이 즉시 정산 */
+    state.cap+=val; saveCap(); saveDEX(); updateHud();
+    for(var q2=DEX.length-1;q2>=0;q2--){ if((DEX[q2].n||0)===(rec.n||0)){ DEX[q2].value=val; DEX[q2].act='판매'; break; } }
+    coinSound(); toast('커팅 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
+    CUT.rec=null; afterDeal();
   }
 });
 
@@ -28692,7 +28696,7 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
     hist:  function(){ try{ openHist(); }catch(e){} },
     coll:  function(){ try{ openColl(); }catch(e){} },
     rank:  function(){ if(!click('btnRank')){ try{ rankBoardOpen(); }catch(e){} } },
-    nb:    function(){ try{ nbOpen(); }catch(e){} },
+    nb:    function(){ try{ questOpen(); }catch(e){} },
     gear:  function(){ try{ openGear(); }catch(e){} },
     store: function(){ try{ wsOpenStore('raw'); }catch(e){} },
     scrap: function(){ try{ wsOpenStore('scrap'); }catch(e){} },
@@ -28830,7 +28834,7 @@ function lvgOpen(kind){
        '<div class="rk-row"><b>−2</b><span>만기 미이행 의뢰 1건당</span></div>'+
        '<div class="rk-row"><b>−6</b><span>파산으로 자본 초기화</span></div>'+
        '</div>';
-    h+='<div class="rk-sec">하루 쉬기 · 오늘 구입 수량별</div><div class="rk-list">'+
+    h+='<div class="rk-sec">시간 떼우기 · 오늘 구입 수량별</div><div class="rk-list">'+
        '<div class="rk-row"><b>−10</b><span>원석 10점 이상 구입</span></div>'+
        '<div class="rk-row"><b>−30</b><span>5점 이상 구입</span></div>'+
        '<div class="rk-row"><b>−50</b><span>3점 이상 구입</span></div>'+
@@ -28915,5 +28919,166 @@ function lvgClose(){ var d=$('lvgDlg'); if(d) d.classList.remove('on'); }
 #v-home #panoTrack > .pano-hot{z-index:6}
 #v-home #panoTrack > #btnNextDayHome{z-index:7!important}
 </style>
+
+<style id="pano_v133_css">
+/* =====================================================================
+   [v13.3-daynight] 의뢰수첩 · 시간 떼우기(낮↔밤 파노라마) · HUD 낮/밤 칩
+   ===================================================================== */
+
+/* ---------- 1) 낮/밤 파노라마 크로스페이드 ---------- */
+#v-home .pano-img.pano-night{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  z-index:1;opacity:0;pointer-events:none;will-change:opacity;
+  transition:opacity .45s ease}
+#v-home #panoTrack.night .pano-img.pano-night{opacity:1}
+
+/* ---------- 2) HUD : DAY 옆 낮/밤 칩 ---------- */
+.st-caprow .tod-chip{flex:none;display:inline-flex;align-items:center;justify-content:center;
+  height:15px;padding:0 5px;border-radius:4px;box-sizing:border-box;
+  font-family:"Noto Serif KR",serif;font-size:8.5px;font-weight:700;letter-spacing:.04em;line-height:1;
+  color:#4a2c12;background:linear-gradient(180deg,#f8e6b8,#e3c684);
+  border:1px solid rgba(120,80,36,.5);box-shadow:0 1px 2px rgba(0,0,0,.35);
+  white-space:nowrap;transform:translateY(-1px)}
+.st-caprow .tod-chip[data-tod="night"]{color:#efe4c8;background:linear-gradient(180deg,#343950,#1c1f2e);
+  border-color:rgba(150,160,196,.45);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+body.paper-page .sc-top .tod-chip{color:#4a3620!important;background:rgba(255,252,244,.55)!important;
+  border:0!important;box-shadow:none!important}
+
+/* ---------- 3) 의뢰수첩 버튼 : 조건 충족 시 은은한 주홍 인장 점 ---------- */
+#v-home #panoTrack > .pano-hot.q-ready::after{content:"";position:absolute;right:2px;top:2px;
+  width:6px;height:6px;border-radius:50%;background:#a8321e;
+  box-shadow:0 0 4px rgba(168,50,30,.55);opacity:.88;pointer-events:none}
+
+/* ---------- 4) 의뢰수첩 모달 (한지 톤) ---------- */
+#questDlg{position:fixed;inset:0;z-index:165;display:none;align-items:center;justify-content:center;
+  padding:18px 16px;box-sizing:border-box;background:rgba(6,4,2,.72)}
+#questDlg.on{display:flex}
+#questDlg .qcard{position:relative;width:100%;max-width:372px;box-sizing:border-box;
+  padding:17px 16px 15px;border-radius:3px;
+  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#efe2c9;
+  box-shadow:0 16px 44px rgba(0,0,0,.6),inset 0 0 46px rgba(96,64,32,.22),0 0 0 1px rgba(74,52,26,.36);
+  font-family:"Noto Serif KR",serif;color:#2b2013;text-align:left}
+#questDlg .qx{position:absolute;right:5px;top:5px;width:32px;height:32px;padding:0;border:0;
+  background:none;box-shadow:none;cursor:pointer;font-family:inherit;font-size:15px;line-height:1;
+  color:#6b5334;-webkit-tap-highlight-color:transparent}
+#questDlg .qx:active{filter:brightness(.8)}
+#questDlg .qh{display:flex;align-items:baseline;gap:7px;padding-right:34px}
+#questDlg .qt{font-size:17px;font-weight:700;letter-spacing:.06em;line-height:1.15;color:#231708}
+#questDlg .qcn{font-size:9.5px;letter-spacing:.16em;color:#8a6b40}
+#questDlg .qrule{height:1px;margin:9px 0 11px;
+  background:linear-gradient(90deg,rgba(96,64,32,.48),rgba(96,64,32,.10))}
+#questDlg .qstat{display:flex;gap:7px;margin-bottom:11px}
+#questDlg .qs{flex:1;display:flex;flex-direction:column;gap:1px;padding:7px 10px 6px;border-radius:3px;
+  background:rgba(255,252,244,.55);box-shadow:inset 0 0 0 1px rgba(96,64,32,.16)}
+#questDlg .qs span{font-size:8.5px;letter-spacing:.14em;color:#7a5f3c;line-height:1.2}
+#questDlg .qs b{font-size:13px;font-weight:700;line-height:1.25;color:#231708}
+#questDlg .qs b[data-tod="night"]{color:#2b3252}
+#questDlg .qbadge{display:inline-flex;align-items:center;gap:6px;margin-bottom:9px;
+  padding:3px 8px 3px 7px;border-radius:2px;background:rgba(168,50,30,.12);
+  font-size:10.5px;font-weight:700;letter-spacing:.03em;line-height:1.2;color:#8c2f1c}
+#questDlg .qbadge i{display:block;width:6px;height:6px;border-radius:50%;background:#a8321e;
+  box-shadow:0 0 5px rgba(168,50,30,.55)}
+#questDlg .qbadge.mute{background:rgba(96,64,32,.10);color:#6b5334}
+#questDlg .qbadge.mute i{background:#8a7a5a;box-shadow:none}
+#questDlg .qmsg{padding:12px 12px 11px;border-radius:3px;background:rgba(255,252,244,.42);
+  box-shadow:inset 0 0 0 1px rgba(96,64,32,.16);
+  font-size:12.5px;line-height:1.65;letter-spacing:-.01em;color:#33220f;word-break:keep-all}
+#questDlg .qmsg b{font-weight:700;color:#8c2f1c}
+#questDlg .qnote{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(96,64,32,.24);
+  font-size:11px;line-height:1.55;color:#6b5734}
+</style>
+<!-- [v13.3] 의뢰수첩 모달 (한지 톤) — 시간대·신뢰도 상태와 의뢰 발생 조건 안내 -->
+<div id="questDlg" role="dialog" aria-modal="true" aria-label="의뢰수첩">
+  <div class="qcard">
+    <button type="button" class="qx" id="questX" aria-label="닫기">✕</button>
+    <div class="qh"><b class="qt">의뢰수첩</b><span class="qcn">委託手帖</span></div>
+    <div class="qrule" aria-hidden="true"></div>
+    <div class="qstat">
+      <div class="qs"><span>시간대</span><b id="questTod" data-tod="day">낮</b></div>
+      <div class="qs"><span>신뢰도</span><b id="questTrust">50</b></div>
+    </div>
+    <div id="questBody"></div>
+  </div>
+</div>
+<script id="pano_v133_js">
+/* [v13.3-daynight] 의뢰수첩 · 시간 떼우기(낮↔밤) · 낮/밤 HUD */
+function todIsNight(){ return (state.timeOfDay||'day')==='night'; }
+function isDayTime(){ return !todIsNight(); }
+/* 의뢰 발생 조건 : 낮 && 신뢰도 70 이상 */
+function canSpawnQuest(){ return isDayTime() && Math.round(APPR.trust||0)>=70; }
+function updateTodUi(){
+  var night=todIsNight();
+  var chip=document.getElementById('hTod');
+  if(chip){ chip.textContent=night?'밤':'낮'; chip.setAttribute('data-tod', night?'night':'day'); }
+  var tr=document.getElementById('panoTrack'); if(tr) tr.classList.toggle('night', night);
+  var b=document.querySelector('#panoTrack .pano-hot[data-pano="nb"]'); if(b) b.classList.toggle('q-ready', canSpawnQuest());
+}
+/* 시간 떼우기 : 낮 → 밤(하루 유지) / 밤 → 낮(하루 넘기기 = 기존 advanceDay 로직)
+   · 낮 전환은 파노라마를 먼저 부드럽게 넘긴 뒤(70ms) advanceDay 를 실행해 화면이 바로 반응한다
+   · 연타로 밤/낮이 두 번 뒤집히지 않도록 600ms 디바운스 */
+var _timePassBusy=false, _timePassNext=0;
+function timePass(){
+  var now=Date.now();
+  if(_timePassBusy || now<_timePassNext) return;
+  if(todIsNight()){
+    _timePassBusy=true; _timePassNext=now+600;
+    var n=(state.boughtToday||0), td=dayTrustDelta();
+    state.timeOfDay='day';
+    try{ updateTodUi(); }catch(e){}
+    setTimeout(function(){
+      var ok=false;
+      try{ ok=advanceDay({cost:0, trustDelta:td, restock:true, msg:''}); }catch(e){}
+      _timePassBusy=false; _timePassNext=Date.now()+600;
+      if(!ok){
+        state.timeOfDay='night';
+        try{ saveWorld(); }catch(e){} try{ updateTodUi(); }catch(e){}
+        return;
+      }
+      try{ saveWorld(); }catch(e){}
+      try{ updateHud(); }catch(e){}
+      toast('낮이 되었습니다 · DAY '+Math.max(1,Math.round(state.day||1))+' · 신뢰 '+(td>0?'+':'')+td+' ('+n+'점 구입)');
+    }, 70);
+  } else {
+    /* 낮 → 밤 : 하루는 그대로, 파노라마만 밤으로 */
+    _timePassNext=now+600;
+    state.timeOfDay='night';
+    try{ saveWorld(); }catch(e){}
+    try{ updateTodUi(); }catch(e){}
+    toast('밤이 되었습니다. (밤에는 의뢰가 열리지 않아요)');
+  }
+}
+function questRender(){
+  var night=todIsNight(), tr=Math.round(APPR.trust||0);
+  var ct=document.getElementById('questTod'), ctr=document.getElementById('questTrust'), bd=document.getElementById('questBody');
+  if(ct){ ct.textContent=night?'밤':'낮'; ct.setAttribute('data-tod', night?'night':'day'); }
+  if(ctr) ctr.textContent=String(tr);
+  if(!bd) return;
+  var h='';
+  if(night){
+    h+='<div class="qbadge mute"><i></i>밤 · 의뢰 없음</div>';
+    h+='<div class="qmsg">밤에는 의뢰가 발생하지 않아요.<br><b>[시간 떼우기]</b>로 낮이 되면 열립니다.</div>';
+  } else if(tr>=70){
+    h+='<div class="qbadge"><i></i>의뢰 발생 조건 충족</div>';
+    h+='<div class="qmsg">현재 의뢰가 발생할 수 있는 조건이에요.'
+      +'<div class="qnote">NPC·의뢰 목록은 검토 후 추가 예정입니다.</div></div>';
+  } else {
+    h+='<div class="qbadge mute"><i></i>신뢰도 70 미만</div>';
+    h+='<div class="qmsg">신뢰도 70 이상부터 의뢰가 발생해요. (현재 신뢰 '+tr+')</div>';
+  }
+  bd.innerHTML=h;
+}
+function questOpen(){
+  var d=document.getElementById('questDlg'); if(!d) return;
+  questRender();
+  d.classList.add('on');
+}
+function questClose(){ var d=document.getElementById('questDlg'); if(d) d.classList.remove('on'); }
+(function bindQuestDlg(){
+  var d=document.getElementById('questDlg'); if(!d) return;
+  d.addEventListener('click', function(e){ if(e.target===d) questClose(); });
+  var x=document.getElementById('questX');
+  if(x) x.addEventListener('click', function(e){ e.stopPropagation(); try{uiClick();}catch(err){} questClose(); });
+})();
+try{ updateTodUi(); }catch(e){}
+</script>
 </body>
 </html>
