@@ -407,6 +407,42 @@
   .pf-color-row .pc-hex{font-size:11px;color:var(--gold-2);font-family:ui-monospace,Menlo,Consolas,monospace;flex:none}
   .setup-card{width:100%;max-width:380px;background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:20px;padding:20px 18px 16px;box-shadow:var(--shadow)}
 
+  /* ---------- 입금 계좌 안내 (낙찰 영수증) / 계좌 설정 ---------- */
+  .bank-box{margin:0 0 12px;padding:11px 12px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(201,164,92,.1),rgba(201,164,92,.03));border:1px solid rgba(201,164,92,.36)}
+  .bank-box .bk-title{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--gold-2);letter-spacing:.1px;margin-bottom:6px;line-height:1.3}
+  .bank-box .bk-title .ic{width:14px;height:14px;flex:none}
+  .bank-box .bk-title em{font-style:normal;color:var(--muted);font-weight:700;font-size:11px}
+  .bank-box .bk-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;padding:3px 0}
+  .bank-box .bk-row .bk-lb{color:var(--muted);flex:none;font-size:11.5px}
+  .bank-box .bk-row b{text-align:right;word-break:break-all;font-weight:800;line-height:1.35}
+  .bank-box .bk-acct{font-size:14.5px;color:#fff}
+  .bank-box .bk-holder{color:var(--gold-2);letter-spacing:.4px}
+  .bank-box .bk-copy{width:100%;margin-top:7px;padding:8px 10px;border-radius:10px;background:var(--panel-2);border:1px solid rgba(201,164,92,.42);color:var(--gold-2);font-size:12.5px;font-weight:800}
+  .bank-box .bk-copy:hover{background:rgba(201,164,92,.16)}
+  .bank-box .bk-note{font-size:12px;color:#c9d3cd;line-height:1.5;font-weight:600;word-break:keep-all}
+  .bank-form{margin-top:11px;padding:9px 10px 10px;border-radius:13px;background:rgba(201,164,92,.055);border:1px solid rgba(201,164,92,.26)}
+  .bank-form .bf-head{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--gold-2);line-height:1.35;flex-wrap:wrap}
+  .bank-form .bf-head .ic{width:13px;height:13px;flex:none}
+  .bank-form .bf-head .bf-tag{color:var(--muted);font-weight:600;font-size:10px}
+  .bank-form .bf-sub{font-size:10px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .bank-form label{margin:6px 0 3px;font-size:10.5px;color:var(--muted)}
+  .bank-form input{padding:8px 10px;font-size:13px;border-radius:10px}
+  .bank-form .bf-prev{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px;padding:5px 9px;border-radius:9px;background:rgba(0,0,0,.26);border:1px dashed rgba(201,164,92,.3);font-size:11px;color:var(--muted)}
+  .bank-form .bf-prev b{color:var(--gold-2);font-size:13px;letter-spacing:.5px}
+  .bank-setup-sheet{max-width:380px}
+  .bank-setup-sheet .bs-ic{background:rgba(201,164,92,.14);border:1px solid rgba(201,164,92,.4);color:var(--gold-2)}
+
+  /* ---------- 기간옥션 종료 섹션 · 내 낙찰 필터 ---------- */
+  .ti-sec-head{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--muted);padding:3px 2px 0;letter-spacing:.1px}
+  .ti-sec-head.ended{margin-top:4px;color:var(--gold-2);padding-top:6px;border-top:1px dashed rgba(255,255,255,.09)}
+  .ti-sec-head .ti-sec-n{font-size:10px;font-weight:700;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 6px;white-space:nowrap}
+  .ti-sec-head.ended .ti-sec-n{color:var(--gold-2);border-color:rgba(201,164,92,.35);background:rgba(201,164,92,.08)}
+  .ti-filters{display:flex;gap:6px;flex:none;padding:0 1px}
+  .ti-filter{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .ti-filter.on{color:var(--gold-2);border-color:rgba(201,164,92,.42);background:rgba(201,164,92,.1)}
+  .ti-card.is-ended{opacity:.94}
+  .ti-win{font-size:9.5px;padding:2px 7px;border-radius:999px;background:rgba(79,201,150,.12);color:#7fe0bb;border:1px solid rgba(79,201,150,.4);white-space:nowrap;font-weight:700}
+
   /* 토스트 */
   .toasts{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:150;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:90vw}
   .toast{padding:10px 16px;border-radius:12px;background:rgba(15,23,20,.97);border:1px solid rgba(201,164,92,.42);color:var(--txt);font-size:13px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.45);animation:toastIn .22s ease;max-width:88vw;text-align:center;line-height:1.4}
@@ -568,7 +604,8 @@ const ICON = {
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   chev: '<path d="M9.5 5.5l6.5 6.5-6.5 6.5"/>',
   trophy: '<path d="M8 4h8v4.6a4 4 0 0 1-8 0z"/><path d="M8 5.8H5.2a3 3 0 0 0 2.9 3.1M16 5.8h2.8a3 3 0 0 1-2.9 3.1M12 12.6v3.6M8.4 20h7.2M10 16.2h4v3.8h-4z"/>',
-  spark: '<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/>'
+  spark: '<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/>',
+  card: '<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18M7 14.5h4"/>'
 };
 function icon(name, cls){
   const p = ICON[name] || '';
@@ -767,6 +804,16 @@ let nickSetupDraft = '';
 let nickSetupError = '';
 let nickSetupBusy = false;
 
+/* 입금 계좌(마스터 은행 정보) · 낙찰 안내용 계좌 설정 모달 */
+let bankSetupOpen = false;
+let bankSetupDraft = { bankName:'', accountNumber:'', holderName:'' };
+let bankSetupError = '';
+let bankSetupBusy = false;
+let bankPromptShown = false;     /* 이번 로그인에서 입장 안내를 이미 띄웠는지 */
+let bankPromptNext = null;       /* 계좌 설정 모달 처리 후 이어서 할 동작 */
+let profileBankDraft = { bankName:'', accountNumber:'', holderName:'' };
+let profileBankError = '';
+
 /* 기간옥션 상품(timedItems) — 방 없이 상품 단위로 자동 운영 */
 let timedItems = [];
 let timedLoaded = false;
@@ -784,6 +831,7 @@ let itemEndDraft = '';        /* datetime-local 문자열 */
 let itemDeleteId = null;      /* 삭제 확인 모달 대상 */
 let itemResultModalId = null; /* 낙찰 전환 직후 결과 모달 */
 let finalizingItems = {};
+let timedFilter = 'all';      /* 'all' | 'won' (내 낙찰만 보기) */
 
 let unsubRooms = null, unsubRoomDoc = null, unsubParts = null;
 let heartbeatTimer = null;
@@ -827,6 +875,101 @@ function todayLocalKey(){
 }
 function noticeStorageKey(type){ return 'noticeHide_' + type + '_' + todayLocalKey(); }
 function isNoticeHidden(type){ try{ return localStorage.getItem(noticeStorageKey(type)) === '1'; }catch(e){ return false; } }
+
+/* ---------- 입금 계좌 마스킹 · 저장/표시 헬퍼 ---------- */
+/* 예금주 이름 가림: 1글자 그대로 · 2글자 이름* · 3글자 가*수 · 4글자 이상 가**수 */
+function maskName(name){
+  const s = String(name == null ? '' : name).trim();
+  const c = Array.from(s);
+  const n = c.length;
+  if(n <= 1) return s;
+  if(n === 2) return c[0] + '*';
+  if(n === 3) return c[0] + '*' + c[2];
+  return c[0] + '*'.repeat(n - 2) + c[n - 1];
+}
+/* 마스터 본인 문서(users/{uid}.bankInfo)에 저장하는 원본 계좌 정보 */
+function sanitizeBankInfo(b){
+  if(!b || typeof b !== 'object') return null;
+  const bankName = String(b.bankName == null ? '' : b.bankName).trim().slice(0, 30);
+  const accountNumber = String(b.accountNumber == null ? '' : b.accountNumber).trim().replace(/\s+/g, ' ').slice(0, 40);
+  const holderName = String(b.holderName == null ? '' : b.holderName).trim().slice(0, 20);
+  if(!bankName || !accountNumber || !holderName) return null;
+  return { bankName, accountNumber, holderName };
+}
+/* 공개 문서(방·기간상품·낙찰 result)에 남기는 가린 형태 — 원본 성명은 절대 포함하지 않는다 */
+function masterBankOf(b){
+  const s = sanitizeBankInfo(b);
+  if(!s) return null;
+  return { bankName: s.bankName, accountNumber: s.accountNumber, maskedHolder: maskName(s.holderName) };
+}
+function myMasterBank(){
+  return masterBankOf(session && session.bankInfo);
+}
+function sanitizeResultBank(b){
+  if(!b || typeof b !== 'object') return null;
+  const bankName = String(b.bankName == null ? '' : b.bankName).trim().slice(0, 30);
+  const accountNumber = String(b.accountNumber == null ? '' : b.accountNumber).trim().replace(/\s+/g, ' ').slice(0, 40);
+  const maskedHolder = String(b.maskedHolder == null ? '' : b.maskedHolder).trim().slice(0, 20);
+  if(!bankName || !accountNumber || !maskedHolder) return null;
+  return { bankName, accountNumber, maskedHolder };
+}
+/* result.bank(낙찰 시 스냅샷) 우선, 없으면 방/상품 문서의 현재 masterBank로 폴백 */
+function resolveResultBank(result, docBank){
+  return sanitizeResultBank(result && result.bank) || sanitizeResultBank(docBank);
+}
+/* 입금 계좌는 낙찰 완료(sold) 상태에서 낙찰자 본인 또는 마스터에게만 보인다 */
+function canSeeResultBank(doc, result){
+  if(!session || !doc || !result) return false;
+  if(doc.masterUid && doc.masterUid === session.uid) return true;
+  if(result.winnerUid && result.winnerUid === session.uid) return true;
+  return false;
+}
+/* 낙찰 영수증 모달용 입금 계좌 안내 블록 (호출부에서 권한 확인 후에만 호출) */
+function bankBlockHtml(bank){
+  if(bank && bank.accountNumber){
+    const copyText = bank.bankName + ' ' + bank.accountNumber;
+    return `<div class="bank-box" data-bank-box="1">
+      <div class="bk-title">${icon('card')}<span>입금 계좌 안내 <em>(당일 결제)</em></span></div>
+      <div class="bk-row"><span class="bk-lb">은행 · 계좌</span><b class="bk-acct">${esc(bank.bankName)} ${esc(bank.accountNumber)}</b></div>
+      <div class="bk-row"><span class="bk-lb">예금주</span><b class="bk-holder">${esc(bank.maskedHolder)}</b></div>
+      <button class="bk-copy" type="button" data-copy="${esc(copyText)}" onclick="copyBankFromEl(this)">계좌 복사</button>
+    </div>`;
+  }
+  return `<div class="bank-box empty" data-bank-box="1">
+    <div class="bk-title">${icon('card')}<span>입금 계좌 안내 <em>(당일 결제)</em></span></div>
+    <div class="bk-note">마스터가 계좌를 아직 등록하지 않았어요 (카페에서 문의해 주세요)</div>
+  </div>`;
+}
+async function copyBankText(text){
+  const val = String(text || '');
+  if(!val) return false;
+  let ok = false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+      await navigator.clipboard.writeText(val);
+      ok = true;
+    }
+  }catch(e){ ok = false; }
+  if(!ok){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ ta.setSelectionRange(0, val.length); }catch(e){}
+      ok = document.execCommand('copy');
+      ta.remove();
+    }catch(e){ ok = false; }
+  }
+  toast('계좌번호가 복사되었어요', ok ? 'good' : 'info');
+  return ok;
+}
+function copyBankFromEl(el){
+  if(!el) return;
+  copyBankText(el.getAttribute('data-copy') || '');
+}
 function toMs(v){
   if(v == null) return 0;
   if(typeof v === 'number') return v;
@@ -1021,6 +1164,7 @@ function resetTimedState(){
   itemBids = []; itemDetailId = null; itemDetailZoom = false; itemBidAmount = null; lastItemMin = null;
   itemForm = null; itemEndEditId = null; itemEndDraft = ''; itemDeleteId = null; itemResultModalId = null;
   finalizingItems = {};
+  timedFilter = 'all';
   unsubscribeItemBids();
 }
 
@@ -1031,6 +1175,8 @@ if(auth){
       session = null; rooms = []; room = null; auction = null; auctionExists = false; participants = [];
       resetTimedState();
       profileOpen = false; noticeOpen = null; noticeHideCheck = false; roomNoticeDone = false;
+      bankSetupOpen = false; bankSetupError = ''; bankSetupBusy = false; bankPromptShown = false; bankPromptNext = null;
+      bankSetupDraft = { bankName:'', accountNumber:'', holderName:'' }; profileBankDraft = { bankName:'', accountNumber:'', holderName:'' }; profileBankError = '';
       route = 'login'; authReady = true; entryMode = null; loginBusy = false; render();
       return;
     }
@@ -1040,6 +1186,8 @@ if(auth){
     itemDetailId = null; itemDetailZoom = false; itemBidAmount = null; itemForm = null;
     itemEndEditId = null; itemEndDraft = ''; itemDeleteId = null; itemResultModalId = null;
     profileOpen = false; noticeOpen = null; noticeHideCheck = false; roomNoticeDone = false;
+    bankSetupOpen = false; bankSetupError = ''; bankSetupBusy = false; bankPromptShown = false; bankPromptNext = null;
+    bankSetupDraft = { bankName:'', accountNumber:'', holderName:'' }; profileBankDraft = { bankName:'', accountNumber:'', holderName:'' }; profileBankError = '';
     nickSetupError = ''; nickSetupBusy = false;
     try{
       const uref = db.doc(`users/${user.uid}`);
@@ -1048,19 +1196,20 @@ if(auth){
       const d = (snap && snap.exists) ? (snap.data() || {}) : null;
       const savedNick = d && typeof d.nickname === 'string' ? d.nickname.trim() : '';
       const savedRing = d ? validHex(d.ringColor) : '';
+      const savedBank = d ? sanitizeBankInfo(d.bankInfo) : null;
       const preNick = (pendingNickname || '').trim();
       const preNickOk = !!preNick && !preNick.includes('/') && preNick.length <= 20;
 
       if(savedNick){
-        /* 복귀 사용자: 저장된 닉네임·테두리 색을 그대로 사용 (재질문 없음) */
-        session = { uid:user.uid, email:user.email || d.email || '', nickname:savedNick, ringColor:savedRing, needsNickname:false };
+        /* 복귀 사용자: 저장된 닉네임·테두리 색·입금 계좌를 그대로 사용 (재질문 없음) */
+        session = { uid:user.uid, email:user.email || d.email || '', nickname:savedNick, ringColor:savedRing, bankInfo:savedBank, needsNickname:false };
       }else if(!d && preNickOk){
         /* 회원가입 직후: 가입 폼에서 입력한 닉네임을 1회 저장 */
-        session = { uid:user.uid, email:user.email || '', nickname:preNick, ringColor:'', needsNickname:false };
+        session = { uid:user.uid, email:user.email || '', nickname:preNick, ringColor:'', bankInfo:null, needsNickname:false };
         try{ await uref.set({ nickname:preNick, email:user.email || '', ringColor:'', createdAt:now(), updatedAt:now() }); }catch(e){}
       }else{
         /* users/{uid}에 닉네임이 아직 없음 → 1회 닉네임 설정 화면 */
-        session = { uid:user.uid, email:user.email || (d && d.email) || '', nickname:'', ringColor:savedRing, needsNickname:true, isNewDoc:!d };
+        session = { uid:user.uid, email:user.email || (d && d.email) || '', nickname:'', ringColor:savedRing, bankInfo:savedBank, needsNickname:true, isNewDoc:!d };
       }
       pendingNickname = '';
       authReady = true;
@@ -1194,6 +1343,8 @@ async function logout(){
   writeLastRoom(null);
   session = null; rooms = []; room = null; auction = null; entryMode = null; route = 'login';
   noticeOpen = null; noticeHideCheck = false; roomNoticeDone = false; profileOpen = false;
+  bankSetupOpen = false; bankSetupError = ''; bankSetupBusy = false; bankPromptShown = false; bankPromptNext = null;
+  bankSetupDraft = { bankName:'', accountNumber:'', holderName:'' }; profileBankDraft = { bankName:'', accountNumber:'', holderName:'' }; profileBankError = '';
   resetTimedState();
   render();
 }
@@ -1275,6 +1426,7 @@ function freshRoom(type, product){
     status: 'idle',
     masterUid: session.uid, masterName: session.nickname,
     masterRingColor: validHex(session.ringColor) || '',
+    masterBank: myMasterBank(),
     product,
     currentPrice: type === 'dutch' ? start : 0,
     nextPrice: type === 'dutch' ? Math.max(floor, start - step) : 0,
@@ -1356,6 +1508,9 @@ async function ensureRoom(type){
   if(d.masterName !== session.nickname) patch.masterName = session.nickname;
   const myRing = validHex(session.ringColor) || '';
   if((validHex(d.masterRingColor) || '') !== myRing) patch.masterRingColor = myRing;
+  const myMB = myMasterBank();
+  const curMB = sanitizeResultBank(d.masterBank);
+  if(JSON.stringify(curMB) !== JSON.stringify(myMB)) patch.masterBank = myMB;
   if(d.type !== type) patch.type = type;
   if(d.countdown === undefined) patch.countdown = { active:false, startedAt:0, endsAt:0 };
   if(d.highestBidder === undefined) patch.highestBidder = null;
@@ -1436,6 +1591,7 @@ async function enterRoom(aid, mode, opts){
   posMap = {}; hiddenBubble = {}; resultModalOpen = false; composerOpen = false; faceBandOpen = false;
   stepPickOpen = false; stepUnit = null; editingField = null; closeConfirmOpen = false;
   noticeOpen = null; noticeHideCheck = false; roomNoticeDone = false; profileOpen = false;
+  bankSetupOpen = false; bankPromptNext = null;
   bidAmount = null; lastEventId = null; lastClockPing = 0; lastMinNext = null;
   itemDetailId = null; itemDetailZoom = false; unsubscribeItemBids(); itemForm = null;
   itemEndEditId = null; itemEndDraft = ''; itemDeleteId = null; itemResultModalId = null;
@@ -1544,6 +1700,7 @@ async function leaveRoom(silent){
   posMap = {}; hiddenBubble = {}; resultModalOpen = false; composerOpen = false; faceBandOpen = false; stepPickOpen = false;
   editingField = null; closeConfirmOpen = false; bidAmount = null; lastEventId = null;
   noticeOpen = null; noticeHideCheck = false; roomNoticeDone = false; profileOpen = false;
+  bankSetupOpen = false; bankPromptNext = null;
   itemDetailId = null; itemDetailZoom = false; unsubscribeItemBids(); itemEndEditId = null; itemEndDraft = ''; itemDeleteId = null;
   if(!silent){ route = 'rooms'; if(!unsubRooms) subscribeRooms(); render(); }
 }
@@ -1581,6 +1738,8 @@ async function closeRoom(){
 function pickEntry(mode){
   entryMode = (mode === 'master') ? 'master' : 'guest';
   noticeOpen = null; profileOpen = false;
+  bankSetupOpen = false; bankPromptNext = null;
+  if(entryMode === 'master') maybePromptBankSetup();
   route = 'types';
   render();
 }
@@ -1588,6 +1747,7 @@ async function chooseType(type){
   if(!session || !TYPE_META[type]) return;
   listType = type;
   noticeOpen = null; profileOpen = false;
+  bankSetupOpen = false; bankPromptNext = null;
   if(type === 'timed'){
     /* 기간옥션은 방이 아니라 상품 목록(timedItems) */
     route = 'timed';
@@ -1607,20 +1767,29 @@ async function chooseType(type){
 }
 function openMasterFromList(){
   entryMode = 'master';
-  if(listType === 'dutch' || listType === 'realtime'){
-    enterRoom(masterRoomId(session.uid, listType), 'master', { type: listType });
-  }else{
-    chooseType('dutch');
+  const go = ()=>{
+    if(listType === 'dutch' || listType === 'realtime'){
+      enterRoom(masterRoomId(session.uid, listType), 'master', { type: listType });
+    }else{
+      chooseType('dutch');
+    }
+  };
+  bankSetupOpen = false; bankPromptNext = null;
+  if(maybePromptBankSetup()){
+    bankPromptNext = go;
+    render();
+    return;
   }
+  go();
 }
 function switchListType(t){
   if(t !== 'dutch' && t !== 'realtime') return;
   listType = t;
   render();
 }
-function backFromTypes(){ entryMode = null; noticeOpen = null; profileOpen = false; route = 'choose'; render(); }
-function backFromRooms(){ noticeOpen = null; profileOpen = false; route = 'types'; render(); }
-function backFromTimed(){ noticeOpen = null; profileOpen = false; route = 'types'; render(); }
+function backFromTypes(){ entryMode = null; noticeOpen = null; profileOpen = false; bankSetupOpen = false; bankPromptNext = null; route = 'choose'; render(); }
+function backFromRooms(){ noticeOpen = null; profileOpen = false; bankSetupOpen = false; bankPromptNext = null; route = 'types'; render(); }
+function backFromTimed(){ noticeOpen = null; profileOpen = false; bankSetupOpen = false; bankPromptNext = null; route = 'types'; render(); }
 
 /* ============================================================
    렌더
@@ -1644,7 +1813,7 @@ function render(){
   else if(route === 'room') html = viewRoom();
   else html = viewChoose();
 
-  const overlays = (session && !session.needsNickname) ? (noticeModal() + profileModal()) : '';
+  const overlays = (session && !session.needsNickname) ? (noticeModal() + profileModal() + bankSetupModal()) : '';
   $app.innerHTML = html + overlays;
   bindPlaybox();
   scrollFaceIntoView();
@@ -2077,6 +2246,8 @@ function viewRoom(){
   }
   if(resultModalOpen && sold && d.result){
     const r = d.result;
+    const canSeeBank = canSeeResultBank(d, r);
+    const bank = canSeeBank ? resolveResultBank(r, d.masterBank) : null;
     extra += `<div class="modal">
       <div class="sheet result" onclick="event.stopPropagation()">
         <div class="res-head">
@@ -2090,6 +2261,7 @@ function viewRoom(){
           <div class="rb-row"><span>상품</span><span>${esc(r.product || '')}</span></div>
           <div class="rb-row"><span>마스터</span><span>${esc(d.masterName || '')}</span></div>
         </div>
+        ${canSeeBank ? bankBlockHtml(bank) : ''}
         <div class="row" style="gap:8px">
           <button class="btn" style="flex:1" onclick="exportResultImage()">기록 이미지 저장</button>
           <button class="btn-ghost" onclick="closeResultModal()">닫기</button>
@@ -2558,8 +2730,9 @@ async function dutchBid(){
       if(!d || d.status === 'sold') throw new Error('이미 낙찰되었습니다');
       const price = d.currentPrice;
       const result = {
-        winner: session.nickname, price,
-        time: now(), product: (d.product && d.product.name) || '', type: '더치옥션'
+        winner: session.nickname, winnerUid: session.uid, price,
+        time: now(), product: (d.product && d.product.name) || '', type: '더치옥션',
+        bank: sanitizeResultBank(d.masterBank)
       };
       tx.update(ref, { status:'sold', result, updatedAt: now() });
       tx.set(db.collection(`${roomPath(aid)}/bids`).doc(), { name: session.nickname, uid: session.uid, price, time: result.time });
@@ -2726,7 +2899,8 @@ async function finalizeCountdown(){
       if(hb && hb.uid && Number(d.currentPrice) > 0){
         const result = {
           winner: hb.name, winnerUid: hb.uid, price: d.currentPrice,
-          time: now(), product: (d.product && d.product.name) || '', type: '실시간옥션'
+          time: now(), product: (d.product && d.product.name) || '', type: '실시간옥션',
+          bank: sanitizeResultBank(d.masterBank)
         };
         tx.update(ref, {
           status: 'sold', result, countdown: cdOff,
@@ -2801,10 +2975,54 @@ function floorMet(it){
 }
 
 /* ---------- 기간옥션 상품 목록 화면 ---------- */
+function timedCardHtml(it){
+  const p = it.product || {};
+  const mine = it.masterUid === session.uid;
+  const st = tiStatusOf(it, serverNow());
+  const ext = Number(it.extendedCount) || 0;
+  const hasBid = !!(it.highestBidder && it.highestBidder.uid);
+  const hb = hasBid ? (it.highestBidder.name || '') : '';
+  const cur = Number(it.currentPrice) || 0;
+  const priceTxt = (st.cls === 'sold' && it.result) ? won(it.result.price) : (hasBid ? won(cur) : won(p.startPrice));
+  const floor = Number(p.floorPrice) || 0;
+  const met = floorMet(it);
+  const myWin = !!(it.result && it.result.winnerUid === session.uid);
+  const ended = it.status !== 'active';
+  return `<div class="ti-card ${ended ? 'is-ended' : ''}" onclick="openItemDetail('${esc(it.id)}')">
+    <div class="ti-photo">
+      <img src="${photoOf(p)}" alt="${esc(p.name || '상품')}" loading="lazy">
+      <span class="ti-badge ${st.cls}" data-tbadge="${esc(it.id)}">${st.label}</span>
+      ${ext > 0 ? `<span class="ti-ext">+10분 연장 ×${ext}</span>` : ''}
+    </div>
+    <div class="ti-body">
+      <div class="ti-title">${esc(p.name || '기간옥션 상품')}</div>
+      <div class="ti-price">${priceTxt}</div>
+      <div class="ti-sub">
+        <span class="reserve-chip ${met?'met':''}">하한가 ${won(floor)}${met?' 충족':''}</span>
+        ${hb ? `<span>최고 ${esc(hb)}</span>` : `<span>첫 입찰 대기</span>`}
+      </div>
+      <div class="ti-foot">
+        <span class="ti-left ${st.cls === 'soon' ? 'soon' : (ended ? 'ended' : '')}" data-tleft="${esc(it.id)}">${tiLeftText(it, serverNow())}</span>
+        ${myWin ? '<span class="ti-win">내 낙찰</span>' : ''}
+        ${mine ? '<span class="ti-own">내 상품</span>' : `<span class="ti-hb">${esc(it.masterName || '')}</span>`}
+      </div>
+    </div>
+    ${mine ? `<div class="ti-owner" onclick="event.stopPropagation()">
+      <button class="mini-btn" onclick="openItemEndModal('${esc(it.id)}')">마감변경</button>
+      <button class="mini-btn danger" onclick="openItemDelete('${esc(it.id)}')">삭제</button>
+    </div>` : ''}
+  </div>`;
+}
+function setTimedFilter(f){ timedFilter = (f === 'won') ? 'won' : 'all'; render(); }
 function viewTimed(){
   const isMasterEntry = entryMode === 'master';
   const items = sortedTimedItems();
   const activeCount = items.filter(i=>i.status === 'active').length;
+  const wonItems = items.filter(it => it.result && it.result.winnerUid === session.uid);
+  const wonCount = wonItems.length;
+  const showWonOnly = timedFilter === 'won' && wonCount > 0;
+  const activeList = showWonOnly ? [] : items.filter(it => it.status === 'active');
+  const endedList = showWonOnly ? wonItems : items.filter(it => it.status !== 'active');
 
   let grid = '';
   if(!timedLoaded){
@@ -2816,42 +3034,26 @@ function viewTimed(){
       <div class="tiny" style="margin-top:4px">${isMasterEntry ? '아래 버튼으로 첫 상품을 등록해 보세요' : '마스터가 상품을 등록하면 여기에 표시됩니다'}</div>
     </div>`;
   }else{
-    grid = '<div class="timed-grid" id="timedGrid">' + items.map(it=>{
-      const p = it.product || {};
-      const mine = it.masterUid === session.uid;
-      const st = tiStatusOf(it, serverNow());
-      const ext = Number(it.extendedCount) || 0;
-      const hasBid = !!(it.highestBidder && it.highestBidder.uid);
-      const hb = hasBid ? (it.highestBidder.name || '') : '';
-      const cur = Number(it.currentPrice) || 0;
-      const priceTxt = (st.cls === 'sold' && it.result) ? won(it.result.price) : (hasBid ? won(cur) : won(p.startPrice));
-      const floor = Number(p.floorPrice) || 0;
-      const met = floorMet(it);
-      return `<div class="ti-card" onclick="openItemDetail('${esc(it.id)}')">
-        <div class="ti-photo">
-          <img src="${photoOf(p)}" alt="${esc(p.name || '상품')}" loading="lazy">
-          <span class="ti-badge ${st.cls}" data-tbadge="${esc(it.id)}">${st.label}</span>
-          ${ext > 0 ? `<span class="ti-ext">+10분 연장 ×${ext}</span>` : ''}
-        </div>
-        <div class="ti-body">
-          <div class="ti-title">${esc(p.name || '기간옥션 상품')}</div>
-          <div class="ti-price">${priceTxt}</div>
-          <div class="ti-sub">
-            <span class="reserve-chip ${met?'met':''}">하한가 ${won(floor)}${met?' 충족':''}</span>
-            ${hb ? `<span>최고 ${esc(hb)}</span>` : `<span>첫 입찰 대기</span>`}
-          </div>
-          <div class="ti-foot">
-            <span class="ti-left ${st.cls === 'soon' ? 'soon' : (it.status !== 'active' ? 'ended' : '')}" data-tleft="${esc(it.id)}">${tiLeftText(it, serverNow())}</span>
-            ${mine ? '<span class="ti-own">내 상품</span>' : `<span class="ti-hb">${esc(it.masterName || '')}</span>`}
-          </div>
-        </div>
-        ${mine ? `<div class="ti-owner" onclick="event.stopPropagation()">
-          <button class="mini-btn" onclick="openItemEndModal('${esc(it.id)}')">마감변경</button>
-          <button class="mini-btn danger" onclick="openItemDelete('${esc(it.id)}')">삭제</button>
-        </div>` : ''}
-      </div>`;
-    }).join('') + '</div>';
+    let inner = '';
+    if(showWonOnly){
+      inner = endedList.map(timedCardHtml).join('');
+    }else{
+      if(activeList.length){
+        if(endedList.length) inner += `<div class="ti-sec-head" style="grid-column:1/-1"><span>진행중인 상품</span><span class="ti-sec-n">${activeList.length}</span></div>`;
+        inner += activeList.map(timedCardHtml).join('');
+      }
+      if(endedList.length){
+        inner += `<div class="ti-sec-head ended" style="grid-column:1/-1"><span>종료된 상품 (낙찰·유찰)</span><span class="ti-sec-n">${endedList.length}</span></div>`;
+        inner += endedList.map(timedCardHtml).join('');
+      }
+    }
+    grid = '<div class="timed-grid" id="timedGrid">' + inner + '</div>';
   }
+
+  const filterRow = wonCount > 0 ? `<div class="ti-filters">
+      <button class="ti-filter ${showWonOnly ? '' : 'on'}" onclick="setTimedFilter('all')">전체 ${items.length}</button>
+      <button class="ti-filter ${showWonOnly ? 'on' : ''}" onclick="setTimedFilter('won')">내 낙찰 ${wonCount}</button>
+    </div>` : '';
 
   const bar = `<div class="topbar">
       <div class="row" style="gap:8px;min-width:0">
@@ -2875,7 +3077,7 @@ function viewTimed(){
     </div>`;
   }
 
-  return bar + grid + (isMasterEntry
+  return bar + filterRow + grid + (isMasterEntry
     ? `<button class="btn-ghost master-open" onclick="openItemForm()">${icon('spark')} 기간옥션 상품 등록</button>`
     : `<p class="tiny" style="text-align:center;padding:0 6px 2px;flex:none">상품 카드를 눌러 입찰할 수 있어요 · 마감 10분 내 입찰은 +10분 자동 연장</p>`) + extra;
 }
@@ -2922,12 +3124,15 @@ function itemDetailModal(){
     ? itemBids.slice(0, 8).map(b=>`<div class="hist-row"><span class="hn">${esc(b.name || '')}</span><b>${won(b.price)}</b><span class="ht">${fmtShortTime(b.time)}</span></div>`).join('')
     : `<div class="tiny" style="text-align:center;padding:8px 0">아직 입찰이 없습니다</div>`;
 
+  const canSeeBank = sold && it.result && canSeeResultBank(it, it.result);
+  const bank = canSeeBank ? resolveResultBank(it.result, it.masterBank) : null;
   const receipt = (sold && it.result) ? `<div class="result-box" style="margin-top:11px;margin-bottom:0">
       <div class="rb-row"><span>낙찰자</span><b>${esc(it.result.winner)}</b></div>
       <div class="rb-row"><span>낙찰 가격</span><b class="gold">${won(it.result.price)}</b></div>
       <div class="rb-row"><span>낙찰 시간</span><span>${fmtTime(it.result.time)}</span></div>
       <div class="rb-row"><span>상품</span><span>${esc(it.result.product || '')}</span></div>
     </div>
+    ${canSeeBank ? `<div style="margin-top:10px">${bankBlockHtml(bank)}</div>` : ''}
     <div class="row" style="gap:7px;margin-top:9px"><button class="btn" style="flex:1;padding:10px 12px;font-size:13.5px" onclick="exportTimedResultImage('${esc(it.id)}')">기록 이미지 저장</button></div>` : '';
 
   return `<div class="modal" onclick="closeItemDetail()">
@@ -3088,7 +3293,8 @@ async function finalizeTimedItem(itemId){
         const result = {
           winner: hb.name, winnerUid: hb.uid, price: d.currentPrice,
           time: now(), product: (d.product && d.product.name) || '', type: '기간옥션',
-          masterName: d.masterName || ''
+          masterName: d.masterName || '',
+          bank: sanitizeResultBank(d.masterBank)
         };
         tx.update(ref, { status: 'sold', result, updatedAt: now() });
         done = true;
@@ -3163,6 +3369,7 @@ async function submitItemForm(){
     const t = now();
     await ref.set({
       masterUid: session.uid, masterName: session.nickname,
+      masterBank: myMasterBank(),
       product: { name, photo: itemForm.photo || '', startPrice, floorPrice, step },
       currentPrice: 0, highestBidder: null, bidCount: 0, extendedCount: 0,
       endAt, status: 'active', result: null, event: null,
@@ -3316,6 +3523,8 @@ function itemResultModal(){
   const it = timedItems.find(x=>x.id === itemResultModalId);
   if(!it || !it.result) return '';
   const r = it.result;
+  const canSeeBank = canSeeResultBank(it, r);
+  const bank = canSeeBank ? resolveResultBank(r, it.masterBank) : null;
   return `<div class="modal" onclick="closeItemResult()">
     <div class="sheet result" onclick="event.stopPropagation()">
       <div class="res-head">
@@ -3329,6 +3538,7 @@ function itemResultModal(){
         <div class="rb-row"><span>상품</span><span>${esc(r.product || '')}</span></div>
         <div class="rb-row"><span>마스터</span><span>${esc(it.masterName || '')}</span></div>
       </div>
+      ${canSeeBank ? bankBlockHtml(bank) : ''}
       <div class="row" style="gap:8px">
         <button class="btn" style="flex:1" onclick="exportTimedResultImage('${esc(it.id)}')">기록 이미지 저장</button>
         <button class="btn-ghost" onclick="closeItemResult()">닫기</button>
@@ -3409,16 +3619,24 @@ document.addEventListener('visibilitychange', ()=>{
 function exportResultImage(){
   const d = auction;
   if(!d || !d.result){ toast('낙찰 기록이 없습니다', 'warn'); return; }
-  exportResultPng(d.product || {}, d.result, d.masterName || '');
+  const canSee = canSeeResultBank(d, d.result);
+  const bank = canSee ? resolveResultBank(d.result, d.masterBank) : null;
+  exportResultPng(d.product || {}, d.result, d.masterName || '', bank, canSee);
 }
 function exportTimedResultImage(itemId){
   const it = timedItems.find(x=>x.id === itemId);
   if(!it || !it.result){ toast('낙찰 기록이 없습니다', 'warn'); return; }
-  exportResultPng(it.product || {}, it.result, it.masterName || (it.result && it.result.masterName) || '');
+  const canSee = canSeeResultBank(it, it.result);
+  const bank = canSee ? resolveResultBank(it.result, it.masterBank) : null;
+  exportResultPng(it.product || {}, it.result, it.masterName || (it.result && it.result.masterName) || '', bank, canSee);
 }
-function exportResultPng(product, result, masterName){
+function exportResultPng(product, result, masterName, bank, showBank){
   const r = result || {};
-  const W = 720, H = 980;
+  const showSection = !!showBank;          /* 낙찰자 본인·마스터에게만 계좌 섹션을 그린다 */
+  const W = 720;
+  const photoH = 590;
+  const boxH = showSection ? 550 : 390;
+  const H = photoH + boxH;                 /* 1140(계좌 포함) 또는 980 */
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   const g = canvas.getContext('2d');
@@ -3432,13 +3650,35 @@ function exportResultPng(product, result, masterName){
       toast('낙찰 기록 이미지를 저장했습니다', 'good');
     }catch(e){ toast('이미지 저장에 실패했습니다', 'bad'); }
   };
+  const fitText = (text, weight, size, maxW)=>{
+    let s = size;
+    while(s > 12){
+      g.font = weight + ' ' + s + 'px sans-serif';
+      if(g.measureText(text).width <= maxW) break;
+      s -= 1;
+    }
+    g.font = weight + ' ' + s + 'px sans-serif';
+  };
+  const roundRect = (x, y, w, h, rad)=>{
+    g.beginPath();
+    if(g.roundRect){ g.roundRect(x, y, w, h, rad); }
+    else{
+      g.moveTo(x + rad, y);
+      g.arcTo(x + w, y, x + w, y + h, rad);
+      g.arcTo(x + w, y + h, x, y + h, rad);
+      g.arcTo(x, y + h, x, y, rad);
+      g.arcTo(x, y, x + w, y, rad);
+      g.closePath();
+    }
+  };
 
   const drawTexts = ()=>{
-    g.fillStyle = '#0a0f0d'; g.fillRect(0, H-390, W, 390);
+    const y0 = H - boxH;
+    g.fillStyle = '#0a0f0d'; g.fillRect(0, y0, W, boxH);
     g.fillStyle = '#ecd3a0'; g.font = 'bold 22px sans-serif';
-    g.fillText('낙찰 완료', 48, H-330);
+    g.fillText('낙찰 완료', 48, y0 + 60);
     g.fillStyle = '#ffffff'; g.font = 'bold 34px sans-serif';
-    g.fillText(String(r.product || ''), 48, H-280);
+    g.fillText(String(r.product || ''), 48, y0 + 110);
 
     const rows = [
       ['낙찰자', String(r.winner || '')],
@@ -3447,7 +3687,7 @@ function exportResultPng(product, result, masterName){
       ['경매 방식', String(r.type || '')],
       ['마스터', String(masterName || '')]
     ];
-    let y = H-238;
+    let y = y0 + 152;
     rows.forEach(([k,v])=>{
       g.fillStyle = '#93a39b'; g.font = '18px sans-serif';
       g.fillText(k, 48, y);
@@ -3457,15 +3697,44 @@ function exportResultPng(product, result, masterName){
       g.textAlign = 'left';
       y += 42;
     });
+
+    if(showSection){
+      const bx = 48, bw = W - 96, by = H - 218, bh = 168;
+      roundRect(bx, by, bw, bh, 18);
+      g.fillStyle = 'rgba(201,164,92,0.09)'; g.fill();
+      g.strokeStyle = 'rgba(201,164,92,0.48)'; g.lineWidth = 2; g.stroke();
+      g.fillStyle = '#ecd3a0'; g.font = 'bold 20px sans-serif';
+      g.fillText('입금 계좌 안내 (당일 결제)', bx + 20, by + 36);
+      if(bank && bank.accountNumber){
+        g.fillStyle = '#93a39b'; g.font = '15px sans-serif';
+        g.fillText('은행 · 계좌', bx + 20, by + 68);
+        g.fillStyle = '#ffffff';
+        fitText(bank.bankName + ' ' + bank.accountNumber, 'bold', 24, bw - 40);
+        g.fillText(bank.bankName + ' ' + bank.accountNumber, bx + 20, by + 99);
+        g.fillStyle = '#93a39b'; g.font = '15px sans-serif';
+        g.fillText('예금주', bx + 20, by + 130);
+        const lw = g.measureText('예금주').width;
+        g.fillStyle = '#ecd3a0'; g.font = 'bold 21px sans-serif';
+        g.fillText(bank.maskedHolder, bx + 20 + lw + 14, by + 131);
+        g.fillStyle = '#93a39b'; g.font = '14px sans-serif';
+        g.fillText('낙찰 당일 입금 · 입금 후 카페에 인증해 주세요', bx + 20, by + 155);
+      }else{
+        g.fillStyle = '#c9d3cd'; g.font = '17px sans-serif';
+        g.fillText('마스터가 계좌를 아직 등록하지 않았어요', bx + 20, by + 86);
+        g.fillStyle = '#93a39b'; g.font = '15px sans-serif';
+        g.fillText('(카페에서 문의해 주세요)', bx + 20, by + 118);
+      }
+    }
+
     g.fillStyle = '#6f7f77'; g.font = '15px sans-serif';
-    g.fillText('옥조각창작소 옥션 · ' + new Date().toLocaleString('ko-KR',{hour12:false}), 48, H-24);
+    g.fillText('옥조각창작소 옥션 · ' + new Date().toLocaleString('ko-KR',{hour12:false}), 48, H - 24);
     download();
   };
 
   const img = new Image();
   img.onload = ()=>{
     g.fillStyle = '#0a0f0d'; g.fillRect(0, 0, W, H);
-    const tw = W, th = H - 390;
+    const tw = W, th = photoH;
     const s = Math.max(tw / img.width, th / img.height);
     const dw = img.width * s, dh = img.height * s;
     g.save(); g.beginPath(); g.rect(0, 0, tw, th); g.clip();
@@ -3534,11 +3803,25 @@ function openProfile(){
   profileOpen = true;
   profileDraft = session.nickname || '';
   ringDraft = validHex(session.ringColor) || (isMasterMode() ? RING_DEFAULT_MASTER : RING_DEFAULT_GUEST);
+  const b = sanitizeBankInfo(session.bankInfo);
+  profileBankDraft = b ? { bankName:b.bankName, accountNumber:b.accountNumber, holderName:b.holderName } : { bankName:'', accountNumber:'', holderName:'' };
   profileError = '';
+  profileBankError = '';
   noticeOpen = null;
   render();
 }
-function closeProfile(){ profileOpen = false; profileError = ''; render(); }
+function closeProfile(){ profileOpen = false; profileError = ''; profileBankError = ''; render(); }
+function profileBankSet(k, v){
+  if(!(k in profileBankDraft)) return;
+  profileBankDraft[k] = String(v == null ? '' : v);
+  const pv = document.getElementById('profileBankPreview');
+  if(pv) pv.textContent = maskName(profileBankDraft.holderName) || '—';
+  if(profileBankError){
+    profileBankError = '';
+    const er = document.getElementById('profileBankErr');
+    if(er) er.remove();
+  }
+}
 function setRingDraft(v){
   const h = validHex(v);
   if(!h) return;
@@ -3560,7 +3843,7 @@ function updateProfilePreview(){
   if(nm) nm.textContent = String(profileDraft || '').trim() || '닉네임';
   if(profileError){
     profileError = '';
-    const er = document.querySelector('.profile-sheet .err');
+    const er = document.getElementById('profileNickErr');
     if(er) er.remove();
   }
 }
@@ -3571,12 +3854,22 @@ async function saveProfile(){
   const colEl = document.getElementById('profileColor');
   const color = validHex(colEl ? colEl.value : ringDraft) || validHex(ringDraft) || RING_DEFAULT_GUEST;
   profileDraft = nick;
-  profileError = '';
+  profileError = ''; profileBankError = '';
   if(!nick){ profileError = '닉네임을 입력해 주세요.'; render(); return; }
   if(nick.includes('/') || nick.length > 20){ profileError = '닉네임은 20자 이하, 슬래시(/) 없이 입력해 주세요.'; render(); return; }
+  /* 입금 계좌(마스터용): 모두 비우면 삭제, 하나라도 입력했으면 세 항목 모두 필요 */
+  const bName = String(profileBankDraft.bankName || '').trim();
+  const bAcct = String(profileBankDraft.accountNumber || '').trim();
+  const bHolder = String(profileBankDraft.holderName || '').trim();
+  let bank = null;
+  if(bName || bAcct || bHolder){
+    bank = sanitizeBankInfo({ bankName:bName, accountNumber:bAcct, holderName:bHolder });
+    if(!bank){ profileBankError = '입금 계좌는 은행명·계좌번호·예금주를 모두 입력해 주세요.'; render(); return; }
+  }
   const t = now();
+  const mb = masterBankOf(bank);
   try{
-    await db.doc('users/' + session.uid).set({ nickname:nick, ringColor:color, email:session.email || '', updatedAt:t }, { merge:true });
+    await db.doc('users/' + session.uid).set({ nickname:nick, ringColor:color, bankInfo:bank, email:session.email || '', updatedAt:t }, { merge:true });
   }catch(e){
     profileError = '프로필 저장에 실패했습니다. 잠시 후 다시 시도해 주세요.';
     toastErr(e, '프로필 저장 실패');
@@ -3584,15 +3877,18 @@ async function saveProfile(){
   }
   session.nickname = nick;
   session.ringColor = color;
+  session.bankInfo = bank;
   /* 내가 소유한 더치·실시간 방(auctions/{uid}, auctions/{uid}_rt)이 있으면 마스터 정보 동기화 */
   for(const type of ['dutch','realtime']){
     const aid = masterRoomId(session.uid, type);
     try{
       const ref = db.doc(roomPath(aid));
       const sn = await ref.get();
-      if(sn.exists){ await ref.update({ masterName:nick, masterRingColor:color, updatedAt:t }); }
+      if(sn.exists){ await ref.update({ masterName:nick, masterRingColor:color, masterBank:mb, updatedAt:t }); }
     }catch(e){}
   }
+  /* 내가 등록한 기간옥션 상품에도 masterBank 동기화 */
+  await syncOwnedTimedBank(mb, t);
   /* 게스트로 참여 중인 방 참여자 문서 동기화 */
   if(room && room.mode === 'guest'){
     try{ await db.doc(`${roomPath(room.aid)}/participants/${session.uid}`).set({ name:nick, ringColor:color, uid:session.uid }, { merge:true }); }catch(e){}
@@ -3624,7 +3920,7 @@ function profileModal(){
       </div>
       <label>닉네임 변경</label>
       <input id="profileNick" maxlength="20" autocomplete="nickname" value="${esc(profileDraft)}" oninput="updateProfilePreview()" placeholder="20자 이하 · 슬래시(/) 없이">
-      ${profileError ? `<p class="err" style="margin-top:6px">${esc(profileError)}</p>` : ''}
+      ${profileError ? `<p class="err" id="profileNickErr" style="margin-top:6px">${esc(profileError)}</p>` : ''}
       <label>아바타 테두리 색</label>
       <div class="pf-swatches">${sw}</div>
       <div class="pf-color-row">
@@ -3632,10 +3928,143 @@ function profileModal(){
         <div class="pc-lb">직접 색 고르기<span>원하는 색을 자유롭게 고를 수 있어요</span></div>
         <span class="pc-hex" id="profileHex">${col}</span>
       </div>
+      <div class="bank-form" id="profileBankSection">
+        <div class="bf-head">${icon('card')}<span>입금 계좌 (마스터용 · 낙찰자에게만 표시)</span></div>
+        <div class="bf-sub">낙찰된 분에게만 낙찰 안내·영수증·기록 이미지에 표시되고, 낙찰 전에는 누구에게도 보이지 않아요.</div>
+        <label>은행명</label>
+        <input id="profileBankName" maxlength="30" autocomplete="off" value="${esc(profileBankDraft.bankName)}" oninput="profileBankSet('bankName', this.value)" placeholder="예) 국민은행">
+        <label>계좌번호</label>
+        <input id="profileBankAccount" maxlength="40" inputmode="numeric" autocomplete="off" value="${esc(profileBankDraft.accountNumber)}" oninput="profileBankSet('accountNumber', this.value)" placeholder="입금받을 계좌번호">
+        <label>예금주</label>
+        <input id="profileBankHolder" maxlength="20" autocomplete="off" value="${esc(profileBankDraft.holderName)}" oninput="profileBankSet('holderName', this.value)" placeholder="실명 (중간 글자는 *로 가려져요)">
+        <div class="bf-prev"><span>예금주 표시 미리보기</span><b id="profileBankPreview">${esc(maskName(profileBankDraft.holderName) || '—')}</b></div>
+        ${profileBankError ? `<p class="err" id="profileBankErr" style="margin-top:6px">${esc(profileBankError)}</p>` : ''}
+      </div>
       <div class="row" style="gap:8px;margin-top:14px">
         <button class="btn-ghost" style="flex:1" onclick="closeProfile()">취소</button>
         <button class="btn" style="flex:1" onclick="saveProfile()">저장</button>
       </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   낙찰 안내용 계좌 설정 (마스터 첫 입장 안내 모달)
+   ============================================================ */
+async function syncOwnedTimedBank(mb, t){
+  if(!session || !db) return;
+  let list = timedItems;
+  if(!timedLoaded){
+    try{
+      const snap = await db.collection('timedItems').get();
+      list = snap.docs.map(d=>Object.assign({ id:d.id }, d.data()));
+    }catch(e){ list = []; }
+  }
+  for(const it of list){
+    if(it && it.masterUid === session.uid){
+      try{ await db.doc('timedItems/' + it.id).update({ masterBank: mb, updatedAt: t }); }catch(e){}
+    }
+  }
+}
+async function persistBankInfo(bank){
+  if(!session || !db) return;
+  const t = now();
+  await db.doc('users/' + session.uid).set({ bankInfo: bank, updatedAt: t }, { merge:true });
+  session.bankInfo = bank;
+  const mb = masterBankOf(bank);
+  for(const type of ['dutch','realtime']){
+    const aid = masterRoomId(session.uid, type);
+    try{
+      const ref = db.doc(roomPath(aid));
+      const sn = await ref.get();
+      if(sn.exists){ await ref.update({ masterBank: mb, updatedAt: t }); }
+    }catch(e){}
+  }
+  await syncOwnedTimedBank(mb, t);
+}
+function maybePromptBankSetup(){
+  if(!session || session.needsNickname) return false;
+  if(session.bankInfo && String(session.bankInfo.accountNumber || '').trim()) return false;
+  if(bankPromptShown) return false;
+  bankPromptShown = true;
+  bankSetupOpen = true;
+  bankSetupDraft = { bankName:'', accountNumber:'', holderName:'' };
+  bankSetupError = '';
+  bankSetupBusy = false;
+  return true;
+}
+function bankSetupSet(k, v){
+  if(!(k in bankSetupDraft)) return;
+  bankSetupDraft[k] = String(v == null ? '' : v);
+  const pv = document.getElementById('bankSetupPreview');
+  if(pv) pv.textContent = maskName(bankSetupDraft.holderName) || '—';
+  if(bankSetupError){
+    bankSetupError = '';
+    const er = document.getElementById('bankSetupErr');
+    if(er) er.remove();
+  }
+}
+function finishBankSetupPrompt(){
+  bankSetupOpen = false;
+  bankSetupBusy = false;
+  const nextFn = bankPromptNext;
+  bankPromptNext = null;
+  render();
+  if(typeof nextFn === 'function') nextFn();
+}
+function dismissBankSetup(){
+  if(bankSetupBusy) return;
+  finishBankSetupPrompt();
+}
+async function saveBankSetup(){
+  if(!session || bankSetupBusy) return;
+  const bank = sanitizeBankInfo(bankSetupDraft);
+  if(!bank){
+    bankSetupError = '은행명·계좌번호·예금주를 모두 입력해 주세요.';
+    render(); return;
+  }
+  bankSetupError = '';
+  bankSetupBusy = true;
+  render();
+  try{
+    await persistBankInfo(bank);
+    bankSetupDraft = { bankName:'', accountNumber:'', holderName:'' };
+    toast('입금 계좌를 저장했습니다', 'good');
+    finishBankSetupPrompt();
+  }catch(e){
+    bankSetupBusy = false;
+    bankSetupError = '저장에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+    toastErr(e, '계좌 저장 실패');
+    render();
+  }
+}
+function bankSetupModal(){
+  if(!bankSetupOpen || !session) return '';
+  const d = bankSetupDraft;
+  const prev = maskName(d.holderName) || '—';
+  return `<div class="modal bank-setup-modal" role="dialog" aria-modal="true" aria-label="낙찰 안내용 계좌 설정" data-bank-setup="1" onclick="dismissBankSetup()">
+    <div class="sheet bank-setup-sheet" onclick="event.stopPropagation()">
+      <div class="res-head">
+        <div class="res-ic bs-ic">${icon('card')}</div>
+        <div><div class="res-ttl">낙찰 안내용 계좌 설정</div><div class="res-sub">마스터 전용 · 낙찰 후에만 보여요</div></div>
+        <button class="sheet-x" style="margin-left:auto" onclick="dismissBankSetup()" aria-label="닫기">${icon('close')}</button>
+      </div>
+      <p class="tiny">마스터로 입장했어요. 낙찰자에게 보여 줄 <b style="color:var(--gold-2)">입금 계좌</b>를 미리 등록해 두면 낙찰 안내(영수증·기록 이미지)에 자동으로 표시돼요. <b style="color:var(--gold-2)">낙찰 전에는 누구에게도 보이지 않아요.</b></p>
+      <div class="bank-form" style="margin-top:10px">
+        <label>은행명</label>
+        <input id="bankSetupName" maxlength="30" autocomplete="off" value="${esc(d.bankName)}" oninput="bankSetupSet('bankName', this.value)" placeholder="예) 국민은행">
+        <label>계좌번호</label>
+        <input id="bankSetupAccount" maxlength="40" inputmode="numeric" autocomplete="off" value="${esc(d.accountNumber)}" oninput="bankSetupSet('accountNumber', this.value)" placeholder="입금받을 계좌번호">
+        <label>예금주</label>
+        <input id="bankSetupHolder" maxlength="20" autocomplete="off" value="${esc(d.holderName)}" oninput="bankSetupSet('holderName', this.value)" placeholder="실명 (중간 글자는 *로 가려져요)">
+        <div class="bf-prev"><span>예금주 표시 미리보기</span><b id="bankSetupPreview">${esc(prev)}</b></div>
+      </div>
+      ${bankSetupError ? `<p class="err" id="bankSetupErr" style="margin-top:8px">${esc(bankSetupError)}</p>` : ''}
+      <div class="row" style="gap:8px;margin-top:12px">
+        <button class="btn-ghost" style="flex:1" onclick="dismissBankSetup()" ${bankSetupBusy?'disabled':''}>나중에 설정</button>
+        <button class="btn" style="flex:1" onclick="saveBankSetup()" ${bankSetupBusy?'disabled':''}>${bankSetupBusy ? '저장 중…' : '저장하고 계속'}</button>
+      </div>
+      <p class="tiny" style="text-align:center;margin-top:8px">프로필(✎)에서도 언제든 변경할 수 있어요.</p>
     </div>
   </div>`;
 }
