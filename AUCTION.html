@@ -377,6 +377,7 @@
   .notice-sheet .nt-tx{font-size:12px;line-height:1.5;color:#d6dfd9;word-break:keep-all;font-weight:500}
   .notice-sheet .nt-tx b{color:#fff;font-weight:800}
   .notice-sheet .nt-callout{margin-top:8px;display:flex;gap:7px;align-items:flex-start;background:rgba(226,168,74,.09);border:1px solid rgba(226,168,74,.35);border-radius:11px;padding:7px 9px;font-size:11.5px;line-height:1.5;color:#ffe2b8;word-break:keep-all;font-weight:600}
+  .notice-sheet .nt-safety{margin-top:8px;display:flex;gap:6px;align-items:flex-start;background:rgba(47,143,114,.13);border:1px solid rgba(99,201,164,.34);border-radius:11px;padding:7px 9px;font-size:11.5px;line-height:1.5;color:#c9f2e3;word-break:keep-all;font-weight:700}
   .notice-sheet .nt-cau{flex:none;font-size:9.5px;font-weight:800;color:#2a1c04;background:#e2a84a;border-radius:6px;padding:1px 5px;margin-top:1px}
   .notice-sheet .nt-hide{display:flex;align-items:center;gap:7px;margin:10px 0 0;font-size:12px;color:var(--muted);font-weight:600;cursor:pointer}
   .notice-sheet .nt-hide input{width:15px;height:15px;padding:0;margin:0;accent-color:var(--jade-2);flex:none}
@@ -418,6 +419,78 @@
   .ti-card.is-ended{opacity:.94}
   .ti-win{font-size:9.5px;padding:2px 7px;border-radius:999px;background:rgba(79,201,150,.12);color:#7fe0bb;border:1px solid rgba(79,201,150,.4);white-space:nowrap;font-weight:700}
 
+  /* ---------- 보안: 공식 배지 · 고유태그 · 셀러 승인 · 검증 코드 ---------- */
+  .m-badge{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.5;border:1px solid;vertical-align:middle}
+  .m-badge.official{color:#f6e0aa;border-color:rgba(201,164,92,.62);background:linear-gradient(180deg,rgba(201,164,92,.28),rgba(47,143,114,.18));box-shadow:inset 0 0 0 1px rgba(99,201,164,.14)}
+  .m-badge.seller{color:#a9efd5;border-color:rgba(99,201,164,.52);background:rgba(47,143,114,.18)}
+  .m-badge .m-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;opacity:.92;font-size:9px}
+  .pb-tag{color:var(--muted);font-weight:600;font-size:10px;flex:none}
+  .badge.profile-badge.master .pb-tag{color:rgba(236,211,160,.8)}
+  .nm-tag{font-size:8.5px;color:#93a39b;font-weight:600;margin-left:1px}
+  .rb-tag{color:var(--muted);font-weight:600;font-size:11px;margin-left:2px}
+  .verify-code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.4px;color:var(--gold-2);font-weight:800}
+  .verify-row{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+  .verify-row .mini-btn{padding:3px 8px;font-size:10px}
+  .room-sub .m-badge{font-size:9px;padding:1px 6px}
+  .room-card .rbadge{margin-top:3px;display:flex;min-width:0}
+  .room-card .rn .pb-tag{font-size:10px}
+  .ti-badge-row{margin-top:1px;display:flex}
+  .ti-badge-row .m-badge{font-size:9px;padding:1px 6px}
+  .item-meta .m-badge{font-size:9px;padding:1px 6px}
+  .res-badge-line{margin:-6px 0 10px;display:flex;justify-content:flex-end}
+  .res-badge-line .m-badge{font-size:10.5px;padding:3px 9px}
+  .admin-mini{flex:none;width:24px;height:24px;border-radius:8px;background:rgba(201,164,92,.1);border:1px solid rgba(201,164,92,.34);color:var(--gold-2);display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .admin-mini .ic{width:13px;height:13px}
+  .admin-mini:hover{border-color:rgba(201,164,92,.6);background:rgba(201,164,92,.18)}
+  .pf-admin-row{margin-top:10px}
+  .pf-admin-row .btn-ghost{width:100%;padding:10px;font-size:12.5px;color:var(--gold-2);border-color:rgba(201,164,92,.38);background:rgba(201,164,92,.08)}
+  .pf-official-line{margin-top:5px;font-size:10.5px;color:var(--gold-2);font-weight:700;word-break:break-all}
+
+  /* 셀러 승인 안내 모달 */
+  .seller-sheet{max-width:382px}
+  .sg-hero{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,rgba(201,164,92,.1),rgba(255,255,255,.02));border:1px solid rgba(201,164,92,.3);border-radius:14px;padding:10px 11px}
+  .sg-ic{width:38px;height:38px;border-radius:12px;background:rgba(201,164,92,.14);border:1px solid rgba(201,164,92,.36);color:var(--gold-2);display:flex;align-items:center;justify-content:center;flex:none}
+  .sg-ic .ic{width:19px;height:19px}
+  .sg-hero .sg-t{font-size:13px;font-weight:800;line-height:1.35;word-break:keep-all}
+  .sg-hero .tiny{margin-top:2px}
+  .sg-steps{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:9px}
+  .sg-steps li{display:flex;gap:8px;align-items:flex-start;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:11px;padding:7px 9px}
+  .sg-steps .sg-n{flex:none;width:18px;height:18px;border-radius:50%;background:rgba(99,201,164,.16);border:1px solid rgba(99,201,164,.42);color:var(--jade-2);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .sg-steps b{display:block;font-size:12px;color:var(--txt);margin-bottom:1px}
+  .sg-steps span{display:block;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all;font-weight:500}
+  .sg-steps span b{display:inline;color:#fff;font-size:inherit}
+  .sg-me{margin-top:9px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:13px;padding:9px 10px}
+  .sg-me-head{font-size:10.5px;font-weight:800;color:var(--jade-2);margin-bottom:5px}
+  .sg-me-rows{display:flex;flex-direction:column;gap:3px}
+  .sg-me-rows > div{display:flex;gap:8px;font-size:11px;align-items:baseline}
+  .sg-me-rows span{flex:none;width:42px;color:var(--muted);font-weight:700}
+  .sg-me-rows code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--txt);word-break:break-all;font-weight:600}
+  .sg-copyblock{margin-top:7px;background:rgba(0,0,0,.35);border:1px dashed rgba(255,255,255,.14);border-radius:10px;padding:7px 9px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.6;color:#d6dfd9;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all}
+  .sg-me .btn{width:100%;margin-top:8px;padding:10px 12px;font-size:13.5px;border-radius:12px}
+  .sg-actions{display:flex;gap:8px;margin-top:11px}
+  .sg-actions .btn-ghost{flex:1;padding:10px 8px;font-size:12.5px}
+
+  /* 셀러 승인 관리 모달 */
+  .admin-sheet{max-width:420px}
+  .adm-self{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,rgba(201,164,92,.14),rgba(47,143,114,.07));border:1px solid rgba(201,164,92,.4);border-radius:12px;padding:8px 10px;margin-bottom:10px}
+  .adm-self .tiny{flex:1;min-width:0;word-break:break-all;font-size:10.5px;color:#d6dfd9;line-height:1.5}
+  .adm-form{background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:13px;padding:1px 10px 10px}
+  .adm-form label{margin-top:8px}
+  .adm-form input{padding:9px 10px;font-size:13px}
+  .adm-form .adm-two{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .adm-form .btn{width:100%;margin-top:10px;padding:10px 12px;font-size:13.5px;border-radius:12px}
+  .adm-list-head{font-size:11px;font-weight:800;color:var(--muted);margin:12px 0 5px;display:flex;justify-content:space-between}
+  .adm-list{display:flex;flex-direction:column;gap:5px}
+  .adm-row{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:11px;padding:7px 9px}
+  .adm-row .adm-code{flex:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;font-weight:800;color:var(--gold-2);background:rgba(201,164,92,.1);border:1px solid rgba(201,164,92,.35);border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .adm-row .adm-info{flex:1;min-width:0}
+  .adm-row .adm-memo{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .adm-row .adm-uid{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;color:var(--muted);word-break:break-all;line-height:1.4;margin-top:1px}
+  .adm-del-confirm{flex-direction:column;align-items:stretch;background:rgba(232,115,107,.07);border-color:rgba(232,115,107,.35)}
+  .adm-del-confirm .adm-cbtns{display:flex;gap:6px}
+  .adm-del-confirm .adm-cbtns .mini-btn{flex:1;padding:5px 6px}
+  .adm-empty{font-size:11.5px;color:var(--muted);text-align:center;padding:10px 0}
+
   /* 토스트 */
   .toasts{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:150;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:90vw}
   .toast{padding:10px 16px;border-radius:12px;background:rgba(15,23,20,.97);border:1px solid rgba(201,164,92,.42);color:var(--txt);font-size:13px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.45);animation:toastIn .22s ease;max-width:88vw;text-align:center;line-height:1.4}
@@ -444,6 +517,8 @@
     .item-form .form-grid{grid-template-columns:1fr 1fr 1fr;gap:5px}
     .brand .sub{display:none}
     .badge{max-width:110px}
+    .room-bar .profile-badge{max-width:118px}
+    .room-bar .pb-role{display:none}
   }
   @media (min-width:620px){
     .timed-grid{grid-template-columns:repeat(3,1fr)}
@@ -513,6 +588,13 @@ const TYPE_META = {
 };
 const TYPE_ORDER = ['dutch','realtime','timed'];
 const SEG_TYPES = ['dutch','realtime'];   /* 방 목록 탭: 더치·실시간만 (기간은 상품 목록) */
+/* ---------- 보안/승인 ---------- */
+const ADMIN_EMAIL = 'power9848@gmail.com';   /* 직영 마스터(관리자) — 소문자 비교 */
+const OFFICIAL_CODE = 'M-00';
+const NICK_MAX = 12;
+const RESERVED_NICK_WORDS = ['운영자','관리자','옥조각','창작소','마스터','공식','직영','admin','master','official','nare'];
+const VERIFY_NOTICE = '계좌는 사이트에 직접 표시되지 않습니다. 공식 인증 배지(✓)와 검증 코드를 꼭 확인하세요.';
+const VERIFY_NOTICE_PNG = '계좌는 사이트에 표시되지 않습니다 · 공식 배지(✓)와 검증 코드를 확인하세요';
 const DOT_COLORS = ['#54c7a2','#e8b27c','#8fb8ff','#e8c98a','#e88a8a','#c39af0','#7fd3c9','#f0c86a'];
 const RING_DEFAULT_MASTER = '#c9a45c';   /* 마스터 기본 테두리: 골드 */
 const RING_DEFAULT_GUEST  = '#63c9a4';   /* 게스트 기본 테두리: 비취 */
@@ -579,7 +661,8 @@ const ICON = {
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   chev: '<path d="M9.5 5.5l6.5 6.5-6.5 6.5"/>',
   trophy: '<path d="M8 4h8v4.6a4 4 0 0 1-8 0z"/><path d="M8 5.8H5.2a3 3 0 0 0 2.9 3.1M16 5.8h2.8a3 3 0 0 1-2.9 3.1M12 12.6v3.6M8.4 20h7.2M10 16.2h4v3.8h-4z"/>',
-  spark: '<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/>'
+  spark: '<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.4-2.9 8-7 10-4.1-2-7-5.6-7-10V6z"/><path d="M9.2 12.2l2 2 3.6-4"/>'
 };
 function icon(name, cls){
   const p = ICON[name] || '';
@@ -778,6 +861,14 @@ let nickSetupDraft = '';
 let nickSetupError = '';
 let nickSetupBusy = false;
 
+/* 셀러 승인제 · 관리자 패널 · 셀러 승인 안내 모달 */
+let approvedMasters = {};        /* uid -> { uid, code, memo, createdAt, ... } */
+let approvedMastersLoaded = false;
+let unsubApproved = null;
+let sellerGateOpen = false;
+let sellerGateCopied = false;
+let adminPanel = { open:false, uid:'', code:'', memo:'', error:'', busy:false, delUid:null };
+
 /* 기간옥션 상품(timedItems) — 방 없이 상품 단위로 자동 운영 */
 let timedItems = [];
 let timedLoaded = false;
@@ -923,6 +1014,339 @@ function partRef(uid){ return db.doc(`${roomPath(room.aid)}/participants/${uid}`
 function isMasterMode(){ return !!room && room.mode === 'master'; }
 function isOnline(d){ return !!(d && d.online === true && now() - (Number(d.onlineAt)||0) < ONLINE_WINDOW); }
 
+/* ============================================================
+   보안 도우미 — 직영/승인 셀러 · 공식 배지 · 고유태그 · 닉네임 · 검증 코드
+   ============================================================ */
+function isAdminEmail(email){ return String(email || '').trim().toLowerCase() === ADMIN_EMAIL; }
+function isAdmin(){ return !!(session && isAdminEmail(session.email)); }
+function masterAllowed(){ return !!(session && (isAdmin() || approvedMasters[session.uid])); }
+function myMasterBadge(){
+  if(isAdmin()) return { kind:'official', label:'직영 공식', code: OFFICIAL_CODE };
+  const am = session ? approvedMasters[session.uid] : null;
+  if(am) return { kind:'seller', label:'인증 셀러', code: am.code || '' };
+  return null;
+}
+/* 방·상품 문서에서 배지 계산: 대표님 문서(official) 또는 approvedMasters 실시간 보조 확인 */
+function masterBadgeOf(doc){
+  if(!doc) return null;
+  if(doc.masterBadge === 'official') return { kind:'official', label:'직영 공식', code: doc.masterCode || OFFICIAL_CODE };
+  const uid = doc.masterUid;
+  const am = uid ? approvedMasters[uid] : null;
+  if(am) return { kind:'seller', label:'인증 셀러', code: am.code || doc.masterCode || '' };
+  return null;
+}
+function badgeChip(badge){
+  if(!badge) return '';
+  const cls = badge.kind === 'official' ? 'official' : 'seller';
+  const label = badge.kind === 'official' ? '직영 공식' : '인증 셀러';
+  const code = badge.code ? ` · <span class="m-code">${esc(badge.code)}</span>` : '';
+  return `<span class="m-badge ${cls}" data-badge="${cls}">✓ ${label}${code}</span>`;
+}
+function hash32(str){
+  let h = 0x811c9dc5;
+  for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return h >>> 0;
+}
+/* UID 기반 결정론적·변경 불가 4자리 고유태그 (0000~9999) */
+function userTag(uid){ return String(hash32(String(uid || '')) % 10000).padStart(4,'0'); }
+function nickWithTag(nick, uid){ return String(nick || '') + '#' + userTag(uid); }
+function tagOf(uid, tag){ return tag || (uid ? userTag(uid) : ''); }
+function nickKey(nick){ return String(nick == null ? '' : nick).trim().replace(/\s+/g,' ').toLowerCase(); }
+function hasReservedNick(nick){
+  const low = String(nick || '').toLowerCase();
+  return RESERVED_NICK_WORDS.some(w => low.indexOf(w.toLowerCase()) >= 0);
+}
+function isValidNickname(nick, emailOverride){
+  const raw = String(nick == null ? '' : nick);
+  const s = raw.trim().replace(/\s+/g,' ');
+  if(s.length < 1 || s.length > NICK_MAX) return { ok:false, error:'닉네임은 1~' + NICK_MAX + '자로 입력해 주세요.' };
+  if(/[\u0000-\u001f\u007f]/.test(raw)) return { ok:false, error:'닉네임에 사용할 수 없는 문자가 포함되어 있어요.' };
+  if(s.indexOf('/') >= 0) return { ok:false, error:'닉네임에 슬래시(/)는 사용할 수 없어요.' };
+  if(s === '.' || s === '..') return { ok:false, error:'사용할 수 없는 닉네임이에요.' };
+  const email = emailOverride != null ? emailOverride : (session && session.email);
+  if(!isAdminEmail(email) && hasReservedNick(s)) return { ok:false, error:'운영·공식 사칭 방지를 위해 사용할 수 없는 예약어가 포함되어 있어요.' };
+  return { ok:true, value:s };
+}
+/* 닉네임 선점(중복 방지): nicknames/{normalizedLower} 트랜잭션 확인 후 저장, 변경 시 기존 키 정리(본인 소유만) */
+async function claimNickname(nick, uid, oldNick){
+  const key = nickKey(nick);
+  if(!key) throw new Error('닉네임을 입력해 주세요.');
+  const display = String(nick).trim().replace(/\s+/g,' ');
+  await db.runTransaction(async tx=>{
+    const ref = db.doc('nicknames/' + key);
+    const snap = await tx.get(ref);
+    if(snap.exists){
+      const o = (snap.data() || {}).ownerUid;
+      if(o && o !== uid) throw new Error('이미 사용 중인 닉네임이에요.');
+    }
+    tx.set(ref, { nickname: display, ownerUid: uid, updatedAt: now() });
+  });
+  const oldKey = oldNick ? nickKey(oldNick) : '';
+  if(oldKey && oldKey !== key){
+    try{
+      const oref = db.doc('nicknames/' + oldKey);
+      const os = await oref.get();
+      if(os.exists && (os.data() || {}).ownerUid === uid) await oref.delete();
+    }catch(e){}
+  }
+  return key;
+}
+/* 기존 유저 마이그레이션: 닉네임 키가 비어 있거나 본인 소유일 때만 조용히 선점 */
+async function ensureNicknameClaim(nick, uid){
+  try{
+    const key = nickKey(nick);
+    if(!key) return;
+    const ref = db.doc('nicknames/' + key);
+    const snap = await ref.get();
+    if(snap.exists){
+      const o = (snap.data() || {}).ownerUid;
+      if(o === uid) return;
+      return;   /* 다른 사용자가 선점한 기존 닉네임은 건드리지 않음 */
+    }
+    await ref.set({ nickname: String(nick).trim(), ownerUid: uid, updatedAt: now() }, { merge:true });
+  }catch(e){}
+}
+function genVerifyCode(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  const mmdd = p(d.getMonth()+1) + p(d.getDate());
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let s = '';
+  for(let i=0;i<4;i++){
+    let r;
+    try{ const buf = new Uint32Array(1); crypto.getRandomValues(buf); r = buf[0]; }catch(e){ r = Math.floor(Math.random() * 0xffffffff); }
+    s += chars.charAt(r % chars.length);
+  }
+  return 'DN-' + mmdd + '-' + s;
+}
+async function copyText(txt){
+  let ok = false;
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(txt); ok = true; } }catch(e){}
+  if(!ok){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly','');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    }catch(e){}
+  }
+  return ok;
+}
+async function copyVerifyCode(code){
+  if(!code) return;
+  const ok = await copyText(String(code));
+  toast(ok ? ('검증 코드를 복사했습니다: ' + code) : '복사에 실패했어요. 코드를 길게 눌러 복사해 주세요', ok ? 'good' : 'warn');
+}
+/* 영수증 공통 조각: 낙찰자#태그 · 검증 코드 행(코드 복사 버튼) · 검증코드 없으면 빈 문자열 */
+function winnerNameHtml(r){
+  const tag = r ? tagOf(r.winnerUid, r.winnerTag) : '';
+  return esc((r && r.winner) || '') + (tag ? ` <span class="rb-tag">#${esc(tag)}</span>` : '');
+}
+function verifyRowHtml(r){
+  const code = (r && r.verifyCode) ? String(r.verifyCode) : '';
+  if(!code) return '';
+  return `<div class="rb-row"><span>검증 코드</span><b class="verify-row"><span class="verify-code" data-verify-code>${esc(code)}</span><button class="mini-btn" onclick="copyVerifyCode('${esc(code)}')">코드 복사</button></b></div>`;
+}
+/* ---------- 승인 셀러 목록 구독/로드 ---------- */
+async function loadApprovedMasters(){
+  if(!db || !session) return;
+  try{
+    const snap = await db.collection('approvedMasters').get();
+    const map = {};
+    snap.docs.forEach(d=>{ map[d.id] = Object.assign({ uid:d.id }, d.data() || {}); });
+    approvedMasters = map;
+  }catch(e){}
+  approvedMastersLoaded = true;
+}
+function unsubscribeApprovedMasters(){
+  if(unsubApproved){ try{ unsubApproved(); }catch(e){} unsubApproved = null; }
+}
+function subscribeApprovedMasters(){
+  if(!db || !session) return;
+  unsubscribeApprovedMasters();
+  unsubApproved = db.collection('approvedMasters').onSnapshot(snap=>{
+    const map = {};
+    snap.docs.forEach(d=>{ map[d.id] = Object.assign({ uid:d.id }, d.data() || {}); });
+    approvedMasters = map;
+    approvedMastersLoaded = true;
+    /* 승인이 해제된 셀러가 마스터로 방을 운영 중이면 즉시 내보냄 */
+    if(session && room && room.mode === 'master' && !masterAllowed()){
+      toast('셀러 승인이 해제되어 마스터 방에서 나왔습니다', 'warn');
+      leaveRoom(true).then(()=>{ writeLastRoom(null); entryMode = null; route = 'choose'; render(); });
+      return;
+    }
+    if(session) render();
+  }, err=>{});
+}
+/* ---------- 셀러 승인 안내 모달 ---------- */
+function openSellerGate(){
+  if(!session) return;
+  sellerGateOpen = true; sellerGateCopied = false;
+  noticeOpen = null; profileOpen = false; adminPanel.open = false;
+  render();
+}
+function closeSellerGate(){ sellerGateOpen = false; sellerGateCopied = false; render(); }
+function sellerGateToGuest(){
+  sellerGateOpen = false; sellerGateCopied = false;
+  entryMode = 'guest'; noticeOpen = null; profileOpen = false;
+  route = 'types'; render();
+}
+function sellerRequestText(){
+  if(!session) return '';
+  return '[옥션 셀러 승인 요청]\nUID: ' + session.uid + '\n이메일: ' + (session.email || '') + '\n닉네임: ' + nickWithTag(session.nickname, session.uid);
+}
+async function copySellerRequest(){
+  const ok = await copyText(sellerRequestText());
+  sellerGateCopied = ok;
+  toast(ok ? '승인 요청 정보를 복사했습니다. 카카오톡에서 대표님께 보내 주세요' : '복사에 실패했어요. 정보 블록을 길게 눌러 직접 복사해 주세요', ok ? 'good' : 'warn');
+  render();
+}
+/* 마스터 기능 가드: 미승인이면 안내 모달을 띄우고 true 반환 */
+function gateMasterNeeded(){
+  if(!session) return false;
+  if(masterAllowed()) return false;
+  openSellerGate();
+  return true;
+}
+function sellerGateModal(){
+  if(!sellerGateOpen || !session) return '';
+  const txt = sellerRequestText();
+  const tag = userTag(session.uid);
+  return `<div class="modal" data-seller-gate role="dialog" aria-modal="true" aria-label="셀러 승인 안내" onclick="closeSellerGate()">
+    <div class="sheet seller-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-head"><h3>${icon('shield')} 셀러 승인 안내</h3><button class="sheet-x" onclick="closeSellerGate()" aria-label="닫기">${icon('close')}</button></div>
+      <div class="sg-hero">
+        <div class="sg-ic">${icon('crown')}</div>
+        <div><div class="sg-t">현재는 승인된 셀러만 경매를 열 수 있어요</div><div class="tiny">마스터 입장 · 방 생성 · 기간상품 등록은 대표님 승인 후 이용할 수 있습니다.</div></div>
+      </div>
+      <ol class="sg-steps">
+        <li><span class="sg-n">1</span><div><b>카카오톡으로 승인 요청</b><span>카카오톡에서 대표님(<b>옥조각창작소</b>)에게 아래 내 정보를 복사해 메시지로 보내 주세요.</span></div></li>
+        <li><span class="sg-n">2</span><div><b>증빙 확인</b><span>승인 시 <b>본인 증빙서류 또는 사업자등록증</b> 확인이 필요합니다.</span></div></li>
+      </ol>
+      <div class="sg-me">
+        <div class="sg-me-head">내 정보 — 복사해서 대표님께 보내세요</div>
+        <div class="sg-me-rows">
+          <div><span>UID</span><code>${esc(session.uid)}</code></div>
+          <div><span>이메일</span><code>${esc(session.email || '')}</code></div>
+          <div><span>닉네임</span><code>${esc(session.nickname)}#${esc(tag)}</code></div>
+        </div>
+        <pre class="sg-copyblock" id="sellerCopyBlock">${esc(txt)}</pre>
+        <button class="btn" onclick="copySellerRequest()">${sellerGateCopied ? '복사됨 ✓' : '승인 요청 정보 복사하기'}</button>
+      </div>
+      <div class="sg-actions">
+        <button class="btn-ghost" onclick="sellerGateToGuest()">게스트로 입장하기</button>
+        <button class="btn-ghost" onclick="closeSellerGate()">닫기</button>
+      </div>
+    </div>
+  </div>`;
+}
+/* ---------- 관리자 전용: 셀러 승인 관리 ---------- */
+function openAdminPanel(){
+  if(!isAdmin()){ toast('대표님 계정에서만 사용할 수 있습니다', 'warn'); return; }
+  adminPanel = { open:true, uid:'', code:'', memo:'', error:'', busy:false, delUid:null };
+  profileOpen = false; noticeOpen = null; sellerGateOpen = false;
+  render();
+}
+function closeAdminPanel(){ adminPanel.open = false; adminPanel.delUid = null; adminPanel.error = ''; render(); }
+function adminSet(k, v){ adminPanel[k] = v; if(k !== 'busy') adminPanel.error = ''; }
+function adminNextCode(){
+  const used = {};
+  Object.keys(approvedMasters).forEach(uid=>{ const c = String(approvedMasters[uid].code || '').toUpperCase(); if(c) used[c] = true; });
+  for(let i=1;i<=99;i++){ const c = 'M-' + String(i).padStart(2,'0'); if(!used[c]) return c; }
+  return 'M-' + Date.now().toString(36).slice(-4).toUpperCase();
+}
+async function addApprovedSeller(){
+  if(!isAdmin() || adminPanel.busy) return;
+  const uid = String(adminPanel.uid || '').trim();
+  let code = String(adminPanel.code || '').trim().toUpperCase();
+  const memo = String(adminPanel.memo || '').trim();
+  const fail = m => { adminPanel.error = m; render(); };
+  if(!uid) return fail('셀러 UID를 입력해 주세요.');
+  if(!/^[A-Za-z0-9_-]{1,128}$/.test(uid)) return fail('UID 형식이 올바르지 않아요. (영문·숫자·_·- 만, 슬래시 없이)');
+  if(memo.length > 40) return fail('메모/상호명은 40자 이하로 입력해 주세요.');
+  if(!code) code = adminNextCode();
+  if(code.length > 10) return fail('셀러 코드는 10자 이하로 입력해 주세요. (예: M-01)');
+  if(!/^[A-Z0-9-]+$/.test(code)) return fail('셀러 코드는 영문 대문자·숫자·- 조합으로 입력해 주세요. (예: M-01)');
+  const dup = Object.keys(approvedMasters).find(u => u !== uid && String(approvedMasters[u].code || '').toUpperCase() === code);
+  if(dup) return fail('이미 사용 중인 셀러 코드예요: ' + code);
+  adminPanel.busy = true; adminPanel.error = ''; render();
+  try{
+    const prev = approvedMasters[uid] || {};
+    const t = now();
+    await db.doc('approvedMasters/' + uid).set({
+      uid, code, memo, createdAt: prev.createdAt || t, updatedAt: t, approvedBy: session.uid
+    }, { merge:true });
+    approvedMasters[uid] = Object.assign({}, prev, { uid, code, memo, updatedAt: t });
+    adminPanel.busy = false; adminPanel.uid = ''; adminPanel.code = ''; adminPanel.memo = '';
+    toast(((memo ? memo + ' · ' : '') + code + ' 셀러를 승인했습니다'), 'good');
+    render();
+  }catch(e){
+    adminPanel.busy = false;
+    adminPanel.error = '승인 저장에 실패했어요. 규칙 게시/네트워크를 확인해 주세요.';
+    toastErr(e, '셀러 승인 실패');
+    render();
+  }
+}
+function adminAskRemove(uid){ adminPanel.delUid = uid; render(); }
+function adminCancelRemove(){ adminPanel.delUid = null; render(); }
+async function removeApprovedSeller(uid){
+  if(!isAdmin() || !uid) return;
+  try{
+    await db.doc('approvedMasters/' + uid).delete();
+    delete approvedMasters[uid];
+    adminPanel.delUid = null;
+    toast('셀러 승인을 해제했습니다 (' + uid + ')', 'good');
+  }catch(e){ toastErr(e, '승인 해제 실패'); }
+  render();
+}
+function adminPanelModal(){
+  if(!adminPanel.open || !session || !isAdmin()) return '';
+  const uids = Object.keys(approvedMasters).sort((a,b)=>String(approvedMasters[a].code || '').localeCompare(String(approvedMasters[b].code || '')));
+  const listHtml = uids.length ? uids.map(uid=>{
+    const m = approvedMasters[uid] || {};
+    const code = m.code || '';
+    const memo = m.memo || '';
+    if(adminPanel.delUid === uid){
+      return `<div class="adm-row adm-del-confirm" data-admin-row="${esc(uid)}">
+        <div class="adm-info"><div class="adm-memo">${esc(memo || '(메모 없음)')} · <span class="adm-code">${esc(code || '—')}</span></div><div class="adm-uid">${esc(uid)}</div></div>
+        <div class="adm-cbtns">
+          <button class="mini-btn danger" onclick="removeApprovedSeller('${esc(uid)}')">승인 해제</button>
+          <button class="mini-btn" onclick="adminCancelRemove()">취소</button>
+        </div>
+      </div>`;
+    }
+    return `<div class="adm-row" data-admin-row="${esc(uid)}">
+      <span class="adm-code">${esc(code || '—')}</span>
+      <div class="adm-info"><div class="adm-memo">${esc(memo || '(메모 없음)')}</div><div class="adm-uid">${esc(uid)}</div></div>
+      <button class="mini-btn danger" onclick="adminAskRemove('${esc(uid)}')">승인 해제</button>
+    </div>`;
+  }).join('') : `<div class="adm-empty">아직 승인된 셀러가 없습니다.</div>`;
+  return `<div class="modal" data-admin-panel role="dialog" aria-modal="true" aria-label="셀러 승인 관리" onclick="closeAdminPanel()">
+    <div class="sheet admin-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-head"><h3>${icon('shield')} 셀러 승인 관리</h3><button class="sheet-x" onclick="closeAdminPanel()" aria-label="닫기">${icon('close')}</button></div>
+      <div class="adm-self">
+        ${badgeChip({ kind:'official', label:'직영 공식', code: OFFICIAL_CODE })}
+        <div class="tiny"><b style="color:#fff">${esc(ADMIN_EMAIL)}</b> · ${esc(OFFICIAL_CODE)} · 직영 공식<br>관리자는 별도 승인 없이 항상 마스터로 입장합니다.</div>
+      </div>
+      <div class="adm-form">
+        <label>새 셀러 승인 · UID (필수)</label>
+        <input id="admUid" value="${esc(adminPanel.uid)}" placeholder="승인할 계정의 Firebase UID" autocomplete="off" oninput="adminSet('uid', this.value)">
+        <div class="adm-two">
+          <div><label>셀러 코드 (비우면 자동)</label><input id="admCode" value="${esc(adminPanel.code)}" placeholder="예) M-01" maxlength="10" autocomplete="off" oninput="adminSet('code', this.value)"></div>
+          <div><label>메모 / 상호명 (선택)</label><input id="admMemo" value="${esc(adminPanel.memo)}" placeholder="예) 홍길동 공방" maxlength="40" autocomplete="off" oninput="adminSet('memo', this.value)"></div>
+        </div>
+        ${adminPanel.error ? `<p class="err" style="margin-top:7px">${esc(adminPanel.error)}</p>` : ''}
+        <button class="btn" onclick="addApprovedSeller()" ${adminPanel.busy ? 'disabled' : ''}>${adminPanel.busy ? '승인 저장 중…' : '승인 추가'}</button>
+      </div>
+      <div class="adm-list-head"><span>승인된 셀러</span><span>${uids.length}명</span></div>
+      <div class="adm-list" id="admList">${listHtml}</div>
+      <p class="tiny" style="margin-top:9px">승인 해제 시 해당 셀러의 마스터 입장·방/상품 운영이 즉시 차단됩니다. 카카오톡 <b>옥조각창작소</b>로 받은 승인 요청의 UID를 추가하세요.</p>
+    </div>
+  </div>`;
+}
+
 /* ---------- 사진 압축 (Storage 대체 — Firebase 무료 Spark 요금제 대응) ----------
    - 긴 변 760px 이하로 축소, webp(0.78) 우선 → jpeg 폴백, 필요하면 품질·해상도를 단계적으로 낮춤
    - 최종 data URL 문자열 250,000자(≈185KB) 이하로 제한
@@ -1041,6 +1465,10 @@ if(auth){
   auth.onAuthStateChanged(async (user)=>{
     if(!user){
       unsubscribeAll();
+      unsubscribeApprovedMasters();
+      approvedMasters = {}; approvedMastersLoaded = false;
+      sellerGateOpen = false; sellerGateCopied = false;
+      adminPanel = { open:false, uid:'', code:'', memo:'', error:'', busy:false, delUid:null };
       session = null; rooms = []; room = null; auction = null; auctionExists = false; participants = [];
       resetTimedState();
       profileOpen = false; noticeOpen = null; noticeHideCheck = false; roomNoticeDone = false;
@@ -1048,6 +1476,10 @@ if(auth){
       return;
     }
     unsubscribeRoom();
+    unsubscribeApprovedMasters();
+    approvedMasters = {}; approvedMastersLoaded = false;
+    sellerGateOpen = false; sellerGateCopied = false;
+    adminPanel = { open:false, uid:'', code:'', memo:'', error:'', busy:false, delUid:null };
     room = null; auction = null; auctionExists = false; roomLoaded = false; participants = [];
     unsubscribeItemBids();
     itemDetailId = null; itemDetailZoom = false; itemBidAmount = null; itemForm = null;
@@ -1062,15 +1494,29 @@ if(auth){
       const savedNick = d && typeof d.nickname === 'string' ? d.nickname.trim() : '';
       const savedRing = d ? validHex(d.ringColor) : '';
       const preNick = (pendingNickname || '').trim();
-      const preNickOk = !!preNick && !preNick.includes('/') && preNick.length <= 20;
+      const preNickOk = !!preNick;
 
       if(savedNick){
         /* 복귀 사용자: 저장된 닉네임·테두리 색을 그대로 사용 (재질문 없음) */
         session = { uid:user.uid, email:user.email || d.email || '', nickname:savedNick, ringColor:savedRing, needsNickname:false };
+        /* 기존 유저 마이그레이션: 닉네임 키가 비어 있으면 조용히 본인 것으로 선점 (실패해도 로그인은 계속) */
+        ensureNicknameClaim(savedNick, user.uid);
       }else if(!d && preNickOk){
-        /* 회원가입 직후: 가입 폼에서 입력한 닉네임을 1회 저장 */
-        session = { uid:user.uid, email:user.email || '', nickname:preNick, ringColor:'', needsNickname:false };
-        try{ await uref.set({ nickname:preNick, email:user.email || '', ringColor:'', createdAt:now(), updatedAt:now() }); }catch(e){}
+        /* 회원가입 직후: 가입 폼에서 입력한 닉네임을 검증·선점 후 1회 저장 */
+        const v = isValidNickname(preNick, user.email || '');
+        let claimed = false, claimErr = '';
+        if(v.ok){
+          try{ await claimNickname(v.value, user.uid, ''); claimed = true; }
+          catch(e){ claimErr = (e && e.message && e.message.indexOf('이미 사용 중') === 0) ? e.message : '이미 사용 중인 닉네임이에요.'; }
+        }
+        if(v.ok && claimed){
+          session = { uid:user.uid, email:user.email || '', nickname:v.value, ringColor:'', needsNickname:false };
+          try{ await uref.set({ nickname:v.value, email:user.email || '', ringColor:'', tag:userTag(user.uid), createdAt:now(), updatedAt:now() }); }catch(e){}
+        }else{
+          session = { uid:user.uid, email:user.email || '', nickname:'', ringColor:savedRing, needsNickname:true, isNewDoc:!d };
+          nickSetupError = v.ok ? claimErr : v.error;
+          nickSetupDraft = v.ok ? v.value : '';
+        }
       }else{
         /* users/{uid}에 닉네임이 아직 없음 → 1회 닉네임 설정 화면 */
         session = { uid:user.uid, email:user.email || (d && d.email) || '', nickname:'', ringColor:savedRing, needsNickname:true, isNewDoc:!d };
@@ -1095,9 +1541,11 @@ if(auth){
   authReady = true;
 }
 
-function proceedAfterAuth(user){
+async function proceedAfterAuth(user){
   subscribeRooms();
   subscribeTimed();
+  await loadApprovedMasters();
+  subscribeApprovedMasters();
   const uid = user && user.uid ? user.uid : (session && session.uid);
   const resume = readLastRoom(uid);
   if(resume){ enterRoom(resume.aid, resume.mode, { resume:true }); }
@@ -1111,20 +1559,30 @@ async function submitNicknameSetup(){
   nickSetupDraft = nick;
   nickSetupError = '';
   if(!nick){ nickSetupError = '닉네임을 입력해 주세요.'; render(); return; }
-  if(nick.includes('/') || nick.length > 20){ nickSetupError = '닉네임은 20자 이하, 슬래시(/) 없이 입력해 주세요.'; render(); return; }
+  const v = isValidNickname(nick, session.email);
+  if(!v.ok){ nickSetupError = v.error; render(); return; }
   nickSetupBusy = true; render();
+  /* 닉네임 중복 방지: nicknames/{key} 선점 */
+  try{
+    await claimNickname(v.value, session.uid, '');
+  }catch(e){
+    nickSetupBusy = false;
+    const msg = String((e && e.message) || '');
+    nickSetupError = msg.indexOf('이미 사용 중') === 0 ? msg : '닉네임 확인에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+    render(); return;
+  }
   try{
     const t = now();
-    const doc = { nickname:nick, email:session.email || '', ringColor:validHex(session.ringColor) || '', updatedAt:t };
+    const doc = { nickname:v.value, email:session.email || '', ringColor:validHex(session.ringColor) || '', tag:userTag(session.uid), updatedAt:t };
     if(session.isNewDoc) doc.createdAt = t;
     await db.doc('users/' + session.uid).set(doc, { merge:true });
-    session.nickname = nick;
+    session.nickname = v.value;
     session.needsNickname = false;
     delete session.isNewDoc;
     nickSetupBusy = false;
-    nickSetupDraft = '';
+    nickSetupDraft = ''; nickSetupError = '';
     toast('닉네임을 설정했습니다', 'good');
-    proceedAfterAuth({ uid:session.uid });
+    await proceedAfterAuth({ uid:session.uid });
   }catch(e){
     nickSetupBusy = false;
     nickSetupError = '저장에 실패했습니다. 잠시 후 다시 시도해 주세요.';
@@ -1165,7 +1623,8 @@ async function doLogin(){
   if(!pass || pass.length < 6){ loginError = '비밀번호는 6자 이상 입력해 주세요.'; render(); return; }
   if(loginMode === 'signup'){
     if(!nick){ loginError = '닉네임을 입력해 주세요.'; render(); return; }
-    if(nick.includes('/') || nick.length > 20){ loginError = '닉네임은 20자 이하, 슬래시(/) 없이 입력해 주세요.'; render(); return; }
+    const v = isValidNickname(nick, email);
+    if(!v.ok){ loginError = v.error; render(); return; }
   }
 
   pendingNickname = nick;
@@ -1202,6 +1661,10 @@ async function doResetPassword(){
 async function logout(){
   await leaveRoom(true);
   unsubscribeRooms();
+  unsubscribeApprovedMasters();
+  approvedMasters = {}; approvedMastersLoaded = false;
+  sellerGateOpen = false; sellerGateCopied = false;
+  adminPanel = { open:false, uid:'', code:'', memo:'', error:'', busy:false, delUid:null };
   try{ await auth.signOut(); }catch(e){}
   loginBusy = false;
   writeLastRoom(null);
@@ -1212,7 +1675,7 @@ async function logout(){
 }
 
 function switchMode(m){ loginMode = m; loginError = ''; render(); }
-function goto(r){ noticeOpen = null; profileOpen = false; route = r; render(); }
+function goto(r){ noticeOpen = null; profileOpen = false; sellerGateOpen = false; adminPanel.open = false; route = r; render(); }
 
 /* ============================================================
    방 목록 구독 (더치·실시간 방만 — 기간옥션은 timedItems 상품)
@@ -1283,11 +1746,13 @@ function freshRoom(type, product){
   const start = Number(product.startPrice) || 0;
   const floor = Number(product.floorPrice) || 0;
   const step = Number(product.step) || 0;
+  const myBadge = myMasterBadge() || { kind:'', code:'' };
   return {
     type, title: (TYPE_META[type] || TYPE_META.dutch).name,
     status: 'idle',
     masterUid: session.uid, masterName: session.nickname,
     masterRingColor: validHex(session.ringColor) || '',
+    masterBadge: myBadge.kind || '', masterCode: myBadge.code || '', masterTag: userTag(session.uid),
     product,
     currentPrice: type === 'dutch' ? start : 0,
     nextPrice: type === 'dutch' ? Math.max(floor, start - step) : 0,
@@ -1369,6 +1834,11 @@ async function ensureRoom(type){
   if(d.masterName !== session.nickname) patch.masterName = session.nickname;
   const myRing = validHex(session.ringColor) || '';
   if((validHex(d.masterRingColor) || '') !== myRing) patch.masterRingColor = myRing;
+  /* 기존 방에도 공식/승인 배지·코드·태그 반영 */
+  const myBadge = myMasterBadge() || { kind:'', code:'' };
+  if((d.masterBadge || '') !== (myBadge.kind || '')) patch.masterBadge = myBadge.kind || '';
+  if((d.masterCode || '') !== (myBadge.code || '')) patch.masterCode = myBadge.code || '';
+  if((d.masterTag || '') !== userTag(session.uid)) patch.masterTag = userTag(session.uid);
   if(d.type !== type) patch.type = type;
   if(d.countdown === undefined) patch.countdown = { active:false, startedAt:0, endsAt:0 };
   if(d.highestBidder === undefined) patch.highestBidder = null;
@@ -1412,12 +1882,14 @@ async function ensureParticipant(){
   const ref = db.doc(`${roomPath(room.aid)}/participants/${session.uid}`);
   const snap = await ref.get();
   const myRing = validHex(session.ringColor) || '';
+  const myTag = userTag(session.uid);
   if(!snap.exists){
-    await ref.set({ name: session.nickname, ringColor: myRing, face:'smile', bid:false, joinedAt: now(), uid: session.uid });
+    await ref.set({ name: session.nickname, tag: myTag, ringColor: myRing, face:'smile', bid:false, joinedAt: now(), uid: session.uid });
   }else{
     const pd = snap.data() || {};
     const patch = {};
     if(pd.name !== session.nickname) patch.name = session.nickname;
+    if((pd.tag || '') !== myTag) patch.tag = myTag;
     if((validHex(pd.ringColor) || '') !== myRing) patch.ringColor = myRing;
     if(Object.keys(patch).length){ patch.uid = session.uid; await ref.set(patch, { merge:true }); }
   }
@@ -1426,6 +1898,11 @@ async function ensureParticipant(){
 async function enterRoom(aid, mode, opts){
   opts = opts || {};
   if(!session || !aid) return;
+  /* 마스터 입장은 승인된 셀러(또는 대표님)만 — 미승인이면 셀러 승인 안내 모달 */
+  if(mode === 'master' && isOwnRoomId(aid) && gateMasterNeeded()){
+    writeLastRoom(null);
+    return;
+  }
   await leaveRoom(true);
   room = { aid, mode: (mode === 'master' && isOwnRoomId(aid)) ? 'master' : 'guest', type: null };
   if(room.mode === 'master'){
@@ -1592,6 +2069,7 @@ async function closeRoom(){
 
 /* ---------- 입장 흐름 ---------- */
 function pickEntry(mode){
+  if(mode === 'master' && gateMasterNeeded()) return;
   entryMode = (mode === 'master') ? 'master' : 'guest';
   noticeOpen = null; profileOpen = false;
   route = 'types';
@@ -1599,6 +2077,7 @@ function pickEntry(mode){
 }
 async function chooseType(type){
   if(!session || !TYPE_META[type]) return;
+  if(entryMode === 'master' && gateMasterNeeded()) return;
   listType = type;
   noticeOpen = null; profileOpen = false;
   if(type === 'timed'){
@@ -1619,6 +2098,7 @@ async function chooseType(type){
   enterRoom(masterRoomId(session.uid, type), 'master', { type });
 }
 function openMasterFromList(){
+  if(gateMasterNeeded()) return;
   entryMode = 'master';
   if(listType === 'dutch' || listType === 'realtime'){
     enterRoom(masterRoomId(session.uid, listType), 'master', { type: listType });
@@ -1657,7 +2137,7 @@ function render(){
   else if(route === 'room') html = viewRoom();
   else html = viewChoose();
 
-  const overlays = (session && !session.needsNickname) ? (noticeModal() + profileModal()) : '';
+  const overlays = (session && !session.needsNickname) ? (noticeModal() + profileModal() + sellerGateModal() + adminPanelModal()) : '';
   $app.innerHTML = html + overlays;
   bindPlaybox();
   scrollFaceIntoView();
@@ -1701,7 +2181,7 @@ function viewLogin(){
       <label>비밀번호</label>
       <input id="loginPass" type="password" autocomplete="${isSignup?'new-password':'current-password'}" placeholder="6자 이상" onkeydown="if(event.key==='Enter')doLogin()">
       ${isSignup ? `<label>닉네임</label>
-      <input id="loginName" autocomplete="nickname" placeholder="카페와 동일한 닉네임 (20자 이하)">` : ''}
+      <input id="loginName" maxlength="${NICK_MAX}" autocomplete="nickname" placeholder="카페와 동일한 닉네임 (1~${NICK_MAX}자)">` : ''}
       ${loginError ? `<p class="err" style="margin-top:8px">${esc(loginError)}</p>` : ''}
       <div class="row" style="margin-top:14px">
         <button class="btn" style="flex:1" onclick="doLogin()" ${loginBusy?'disabled':''}>${loginBusy ? '처리 중…' : (isSignup ? '가입하기' : '로그인')}</button>
@@ -1730,7 +2210,7 @@ function viewNicknameSetup(){
       </div>
       <p class="tiny" style="margin-top:10px">처음 한 번만 설정하면 다음부터는 자동으로 유지돼요. 네이버 카페 <b style="color:var(--gold-2)">옥조각창작소_NARE</b>와 동일한 닉네임으로 참여해 주세요.</p>
       <label>닉네임</label>
-      <input id="setupNick" maxlength="20" autocomplete="nickname" placeholder="20자 이하 · 슬래시(/) 없이" value="${esc(nickSetupDraft)}" onkeydown="if(event.key==='Enter')submitNicknameSetup()" oninput="nickSetupDraft=this.value">
+      <input id="setupNick" maxlength="${NICK_MAX}" autocomplete="nickname" placeholder="1~${NICK_MAX}자 · 예약어 사용 불가" value="${esc(nickSetupDraft)}" onkeydown="if(event.key==='Enter')submitNicknameSetup()" oninput="nickSetupDraft=this.value">
       ${nickSetupError ? `<p class="err" style="margin-top:8px">${esc(nickSetupError)}</p>` : ''}
       <button class="btn" style="width:100%;margin-top:14px" onclick="submitNicknameSetup()" ${nickSetupBusy?'disabled':''}>${nickSetupBusy ? '저장 중…' : '시작하기'}</button>
     </div>
@@ -1746,15 +2226,18 @@ function profileBadge(roleText, master){
   return `<button class="badge profile-badge ${master?'master':''}" onclick="openProfile()" title="프로필 · 닉네임 · 아바타 테두리 색">
     <span class="ring-dot" style="--dot:${col};--glow:${hexToRgba(col,.25)}"></span>
     ${roleText ? `<span class="pb-role">${esc(roleText)} ·</span>` : ''}
-    <span class="pb-name">${esc(session.nickname)}</span>
+    <span class="pb-name">${esc(session.nickname)}<span class="pb-tag">#${userTag(session.uid)}</span></span>
     <span class="pb-pen" aria-hidden="true">✎</span>
   </button>`;
+}
+function adminMiniBtn(){
+  return isAdmin() ? `<button class="admin-mini" onclick="openAdminPanel()" title="셀러 승인 관리" aria-label="셀러 승인 관리" data-admin-btn>${icon('shield')}</button>` : '';
 }
 
 function viewChoose(){
   return `<div class="topbar">
     <div class="brand"><span class="logo">${icon('brand')}</span><div><h1>옥션</h1><div class="sub">옥조각창작소 · JADE NARE</div></div></div>
-    <div class="row" style="gap:6px">${profileBadge(null, false)}<button class="btn-ghost" onclick="logout()">로그아웃</button></div>
+    <div class="row" style="gap:6px">${adminMiniBtn()}${profileBadge(null, false)}<button class="btn-ghost" onclick="logout()">로그아웃</button></div>
   </div>
   <div class="card" style="padding:16px 16px 14px">
     <h2>어떤 자격으로 입장할까요?</h2>
@@ -1780,6 +2263,7 @@ function viewChoose(){
       <li><b>신중한 입찰</b>: 장난·허위 입찰이나 낙찰 후 단순 변심 취소는 다음 경매 참여가 제한될 수 있어요.</li>
       <li><b>서로 배려하기</b>: 말풍선·채팅에서는 타인을 비방하거나 경매 진행을 방해하지 말아 주세요.</li>
       <li><b>당일 결제 원칙</b>: 모든 경매 낙찰 건은 <b>낙찰 당일 결제 완료</b>가 기본입니다.</li>
+      <li><b>사칭·사기 주의</b>: ${esc(VERIFY_NOTICE)}</li>
     </ul>
   </div>`;
 }
@@ -1815,7 +2299,7 @@ function viewTypes(){
         <button class="btn-ghost icon-btn" onclick="backFromTypes()" title="입장 방식으로">◀</button>
         <div><h1>경매 방식 선택</h1><div class="sub">${isM ? '마스터 · 내 방 열기' : '게스트 · 방 목록 보기'}</div></div>
       </div>
-      ${profileBadge(null, isM)}
+      <div class="row" style="gap:6px">${adminMiniBtn()}${profileBadge(null, isM)}</div>
     </div>
     <div class="type-wrap"><div class="type-list">${cards}</div></div>    <p class="tiny" style="text-align:center;padding:0 6px 2px;flex:none">${isM
       ? '더치·실시간은 각각 별도 방으로 유지되며 동시에 운영할 수 있습니다.<br>기간옥션은 상품으로 등록하면 마감까지 자동으로 진행됩니다.'
@@ -1835,8 +2319,8 @@ function roomInfoLine(d){
     return '현재가 ' + won(d.currentPrice);
   }
   if(d.type === 'realtime'){
-    if(d.status === 'sold' && d.result) return '낙찰 ' + esc(d.result.winner) + ' · ' + won(d.result.price);
-    if(d.highestBidder && d.highestBidder.name) return '최고 ' + esc(d.highestBidder.name) + ' · ' + won(d.currentPrice);
+    if(d.status === 'sold' && d.result) return '낙찰 ' + esc(d.result.winner) + (d.result.winnerUid ? '#' + tagOf(d.result.winnerUid, d.result.winnerTag) : '') + ' · ' + won(d.result.price);
+    if(d.highestBidder && d.highestBidder.name) return '최고 ' + esc(d.highestBidder.name) + (d.highestBidder.uid ? '#' + tagOf(d.highestBidder.uid, d.highestBidder.tag) : '') + ' · ' + won(d.currentPrice);
     return '시작가 ' + won(d.product && d.product.startPrice);
   }
   return '';
@@ -1864,11 +2348,14 @@ function viewRooms(){
       const st = roomStatus(d);
       const mine = d.masterUid === session.uid;
       const info = roomInfoLine(d);
+      const mBadge = masterBadgeOf(d);
+      const mTag = tagOf(d.masterUid, d.masterTag);
       return `<div class="room-card" onclick="enterRoom('${esc(d.id)}','${mine?'master':'guest'}',{type:'${esc(d.type)}'})">
         ${mine ? '<span class="mine">내 방</span>' : ''}
         <div>
           <div class="rt"><span class="tdot ${esc(d.type)}"></span>${(TYPE_META[d.type]||TYPE_META.dutch).name}</div>
-          <div class="rn">${esc(d.masterName || '마스터')}</div>
+          <div class="rn">${esc(d.masterName || '마스터')}${mTag ? `<span class="pb-tag"> #${esc(mTag)}</span>` : ''}</div>
+          ${mBadge ? `<div class="rbadge">${badgeChip(mBadge)}</div>` : ''}
           ${info ? `<div class="rinfo">${info}</div>` : ''}
         </div>
         <div class="rs ${st.cls}"><span class="dot"></span>${st.label}</div>
@@ -1883,7 +2370,7 @@ function viewRooms(){
         <button class="btn-ghost icon-btn" onclick="backFromRooms()" title="방식 선택">◀</button>
         <div style="min-width:0"><h1>${m.name}</h1><div class="sub">${m.sub} · 열린 방 ${list.length}</div></div>
       </div>
-      <div class="row" style="gap:6px">${profileBadge(null, false)}<button class="btn-ghost" onclick="logout()">로그아웃</button></div>
+      <div class="row" style="gap:6px">${adminMiniBtn()}${profileBadge(null, false)}<button class="btn-ghost" onclick="logout()">로그아웃</button></div>
     </div>
     <div class="seg" style="margin:0">${segs}</div>
     ${grid}
@@ -1931,7 +2418,7 @@ function upPriceStack(d, p, isMaster, type, minNext){
   const sold = d.status === 'sold';
   const expired = d.status === 'expired';
   const curLabel = hasBid ? (type === 'realtime' ? '최고 입찰가' : '현재 입찰가') : '현재 입찰가';
-  const sub = hasBid ? (esc(d.highestBidder.name) + ' 님') : '첫 입찰을 기다리는 중';
+  const sub = hasBid ? (esc(d.highestBidder.name) + (d.highestBidder.uid ? '<span class="nm-tag">#' + esc(tagOf(d.highestBidder.uid, d.highestBidder.tag)) + '</span>' : '') + ' 님') : '첫 입찰을 기다리는 중';
   return `<div class="ps-pair">
       ${cfgField('시작가', p.startPrice||0, 'start', isMaster, false)}
       ${cfgField('하한가', p.floorPrice||0, 'floor', isMaster, false)}
@@ -2011,16 +2498,19 @@ function viewRoom(){
   const title = (auction && auction.masterName) ? auction.masterName : '옥션';
   const tMeta = (auction && TYPE_META[auction.type]) ? TYPE_META[auction.type] : TYPE_META.dutch;
   const roomNoticeType = (auction && NOTICE_TEXT[auction.type]) ? auction.type : ((room && (room.type === 'realtime' || room.type === 'dutch')) ? room.type : 'dutch');
+  const mBadge = auction ? masterBadgeOf(auction) : null;
+  const mTag = auction ? tagOf(auction.masterUid, auction.masterTag) : '';
   const bar = `<div class="topbar room-bar">
     <div class="row" style="gap:7px;min-width:0;flex-wrap:nowrap">
       <button class="btn-ghost icon-btn" onclick="leaveRoom()" title="목록으로">◀</button>
-      <div style="min-width:0">
-        <div class="room-ttl">${esc(title)}</div>
+      <div style="min-width:0;overflow:hidden">
+        <div class="room-ttl">${esc(title)}${mTag ? `<span class="pb-tag"> #${esc(mTag)}</span>` : ''}</div>
         <div class="room-sub"><span class="tdot ${esc(auction && TYPE_META[auction.type] ? auction.type : 'dutch')}"></span>${tMeta.name}</div>
       </div>
     </div>
     <div class="row" style="gap:6px;flex-wrap:nowrap">
       <button class="notice-mini" onclick="openNotice('${roomNoticeType}')" title="안내 다시 보기" aria-label="안내 다시 보기">?</button>
+      ${adminMiniBtn()}
       ${profileBadge(isMasterMode()?'마스터':'게스트', isMasterMode())}
       ${isMasterMode() ? `<button class="mini-btn danger" onclick="openCloseConfirm()">방 폐쇄</button>` : ''}
     </div>
@@ -2071,7 +2561,7 @@ function viewRoom(){
 
   body += `<div class="stage-card">
     <div class="stage-head">
-      <span class="sh">참여자 <b>${participants.length}</b>${(type === 'realtime' && hasBid) ? ` · 최고 <b>${esc(d.highestBidder.name)}</b>` : ''}</span>
+      <span class="sh">${mBadge ? badgeChip(mBadge) + ' ' : ''}참여자 <b>${participants.length}</b>${(type === 'realtime' && hasBid) ? ` · 최고 <b>${esc(d.highestBidder.name)}</b><span class="nm-tag">#${esc(tagOf(d.highestBidder.uid, d.highestBidder.tag))}</span>` : ''}</span>
       <span class="status-chip ${st.cls}">${st.label}</span>
     </div>
     ${marbleBox(cdActive, d)}
@@ -2090,18 +2580,20 @@ function viewRoom(){
   }
   if(resultModalOpen && sold && d.result){
     const r = d.result;
-    extra += `<div class="modal">
+    extra += `<div class="modal" data-result-modal>
       <div class="sheet result" onclick="event.stopPropagation()">
         <div class="res-head">
           <div class="res-ic">${icon('trophy')}</div>
           <div><div class="res-ttl">낙찰 완료</div><div class="res-sub">${esc(tMeta.en)} · ${esc(tMeta.sub)}</div></div>
         </div>
+        ${mBadge ? `<div class="res-badge-line">${badgeChip(mBadge)}</div>` : ''}
         <div class="result-box">
-          <div class="rb-row"><span>낙찰자</span><b>${esc(r.winner)}</b></div>
+          <div class="rb-row"><span>낙찰자</span><b>${winnerNameHtml(r)}</b></div>
           <div class="rb-row"><span>낙찰 가격</span><b class="gold">${won(r.price)}</b></div>
           <div class="rb-row"><span>낙찰 시간</span><span>${fmtTime(r.time)}</span></div>
           <div class="rb-row"><span>상품</span><span>${esc(r.product || '')}</span></div>
-          <div class="rb-row"><span>마스터</span><span>${esc(d.masterName || '')}</span></div>
+          <div class="rb-row"><span>마스터</span><b>${esc(d.masterName || '')}${mTag ? ` <span class="rb-tag">#${esc(mTag)}</span>` : ''}</b></div>
+          ${verifyRowHtml(r)}
         </div>
         <div class="row" style="gap:8px">
           <button class="btn" style="flex:1" onclick="exportResultImage()">기록 이미지 저장</button>
@@ -2138,11 +2630,13 @@ function displayList(){
   const list = [];
   const mn = masterLabel();
   if(mn) list.push({ key: MASTER_KEY, name: mn, isMaster:true, joinedAt:-1, face: (auction && auction.masterFace) || 'cool',
+    tag: auction ? tagOf(auction.masterUid, auction.masterTag) : '',
     ring: validHex(auction && auction.masterRingColor) || RING_DEFAULT_MASTER });
   participants.forEach(p=>{
     list.push({
       key: p.uid || p.id || p.name,
       name: p.name || '참여자',
+      tag: tagOf(p.uid || p.id, p.tag),
       isMaster: false,
       face: p.face,
       ring: validHex(p.ringColor) || RING_DEFAULT_GUEST,
@@ -2193,7 +2687,7 @@ function marbleBox(cdActive, d){
       ${masterBubble ? `<div class="speech master${below}">${esc(masterBubble)}</div>` : ''}
       ${fresh ? `<div class="speech${below}">${esc(p.bubble)}</div>` : ''}
       <div class="avatar ${p.isMaster?'master':''}" style="${ringVars(color)}">${faceSvg(p.face)}</div>
-      <div class="nm">${esc(p.name)}</div>
+      <div class="nm">${esc(p.name)}${p.tag ? `<span class="nm-tag">#${esc(p.tag)}</span>` : ''}</div>
     </div>`;
   });
 
@@ -2571,12 +3065,13 @@ async function dutchBid(){
       if(!d || d.status === 'sold') throw new Error('이미 낙찰되었습니다');
       const price = d.currentPrice;
       const result = {
-        winner: session.nickname, winnerUid: session.uid, price,
-        time: now(), product: (d.product && d.product.name) || '', type: '더치옥션'
+        winner: session.nickname, winnerUid: session.uid, winnerTag: userTag(session.uid), price,
+        time: now(), product: (d.product && d.product.name) || '', type: '더치옥션',
+        verifyCode: genVerifyCode()
       };
       tx.update(ref, { status:'sold', result, updatedAt: now() });
-      tx.set(db.collection(`${roomPath(aid)}/bids`).doc(), { name: session.nickname, uid: session.uid, price, time: result.time });
-      tx.set(db.doc(`${roomPath(aid)}/participants/${session.uid}`), { bid:true, uid: session.uid, name: session.nickname }, { merge:true });
+      tx.set(db.collection(`${roomPath(aid)}/bids`).doc(), { name: session.nickname, uid: session.uid, tag: userTag(session.uid), price, time: result.time });
+      tx.set(db.doc(`${roomPath(aid)}/participants/${session.uid}`), { bid:true, uid: session.uid, name: session.nickname, tag: userTag(session.uid) }, { merge:true });
     });
     resultModalOpen = true;
     toast('낙찰되었습니다!', 'good');
@@ -2691,7 +3186,7 @@ async function realtimeBid(){
       const wasCd = !!cd.active;
       const upd = {
         currentPrice: amount,
-        highestBidder: { name: session.nickname, uid: session.uid, at: now() },
+        highestBidder: { name: session.nickname, uid: session.uid, tag: userTag(session.uid), at: now() },
         bidCount: (Number(d.bidCount) || 0) + 1,
         status: 'idle',
         countdown: Object.assign({}, cd, { active:false }),
@@ -2699,9 +3194,9 @@ async function realtimeBid(){
       };
       if(wasCd) upd.event = mkEvent('새 입찰! 카운트다운이 취소되었어요', 'warn');
       tx.update(ref, upd);
-      tx.set(db.collection(`${roomPath(aid)}/bids`).doc(), { name: session.nickname, uid: session.uid, price: amount, time: now(), type: 'realtime' });
+      tx.set(db.collection(`${roomPath(aid)}/bids`).doc(), { name: session.nickname, uid: session.uid, tag: userTag(session.uid), price: amount, time: now(), type: 'realtime' });
       tx.set(db.doc(`${roomPath(aid)}/participants/${session.uid}`), {
-        bid: true, uid: session.uid, name: session.nickname,
+        bid: true, uid: session.uid, name: session.nickname, tag: userTag(session.uid),
         bubble: '₩' + Number(amount).toLocaleString('ko-KR') + ' 입찰!', bubbleAt: now()
       }, { merge:true });
       cancelled = wasCd;
@@ -2738,8 +3233,9 @@ async function finalizeCountdown(){
       const cdOff = Object.assign({}, d.countdown, { active:false });
       if(hb && hb.uid && Number(d.currentPrice) > 0){
         const result = {
-          winner: hb.name, winnerUid: hb.uid, price: d.currentPrice,
-          time: now(), product: (d.product && d.product.name) || '', type: '실시간옥션'
+          winner: hb.name, winnerUid: hb.uid, winnerTag: tagOf(hb.uid, hb.tag), price: d.currentPrice,
+          time: now(), product: (d.product && d.product.name) || '', type: '실시간옥션',
+          verifyCode: genVerifyCode()
         };
         tx.update(ref, {
           status: 'sold', result, countdown: cdOff,
@@ -2827,6 +3323,9 @@ function timedCardHtml(it){
   const met = floorMet(it);
   const myWin = !!(it.result && it.result.winnerUid === session.uid);
   const ended = it.status !== 'active';
+  const mBadge = masterBadgeOf(it);
+  const mTag = tagOf(it.masterUid, it.masterTag);
+  const hbTag = hasBid ? tagOf(it.highestBidder.uid, it.highestBidder.tag) : '';
   return `<div class="ti-card ${ended ? 'is-ended' : ''}" onclick="openItemDetail('${esc(it.id)}')">
     <div class="ti-photo">
       <img src="${photoOf(p)}" alt="${esc(p.name || '상품')}" loading="lazy">
@@ -2835,15 +3334,16 @@ function timedCardHtml(it){
     </div>
     <div class="ti-body">
       <div class="ti-title">${esc(p.name || '기간옥션 상품')}</div>
+      ${mBadge ? `<div class="ti-badge-row" data-item-badge>${badgeChip(mBadge)}</div>` : ''}
       <div class="ti-price">${priceTxt}</div>
       <div class="ti-sub">
         <span class="reserve-chip ${met?'met':''}">하한가 ${won(floor)}${met?' 충족':''}</span>
-        ${hb ? `<span>최고 ${esc(hb)}</span>` : `<span>첫 입찰 대기</span>`}
+        ${hb ? `<span>최고 ${esc(hb)}${hbTag ? '#' + esc(hbTag) : ''}</span>` : `<span>첫 입찰 대기</span>`}
       </div>
       <div class="ti-foot">
         <span class="ti-left ${st.cls === 'soon' ? 'soon' : (ended ? 'ended' : '')}" data-tleft="${esc(it.id)}">${tiLeftText(it, serverNow())}</span>
         ${myWin ? '<span class="ti-win">내 낙찰</span>' : ''}
-        ${mine ? '<span class="ti-own">내 상품</span>' : `<span class="ti-hb">${esc(it.masterName || '')}</span>`}
+        ${mine ? '<span class="ti-own">내 상품</span>' : `<span class="ti-hb">${esc(it.masterName || '')}${mTag ? '#' + esc(mTag) : ''}</span>`}
       </div>
     </div>
     ${mine ? `<div class="ti-owner" onclick="event.stopPropagation()">
@@ -2899,7 +3399,7 @@ function viewTimed(){
         <button class="btn-ghost icon-btn" onclick="backFromTimed()" title="방식 선택">◀</button>
         <div style="min-width:0"><div class="row" style="gap:5px"><h1>기간옥션</h1><button class="notice-mini" onclick="openNotice('timed')" title="기간옥션 안내 다시 보기" aria-label="기간옥션 안내">?</button></div><div class="sub">상품 경매 · 진행중 ${activeCount} · 전체 ${items.length}</div></div>
       </div>
-      <div class="row" style="gap:6px">${profileBadge(null, isMasterEntry)}<button class="btn-ghost" onclick="logout()">로그아웃</button></div>
+      <div class="row" style="gap:6px">${adminMiniBtn()}${profileBadge(null, isMasterEntry)}<button class="btn-ghost" onclick="logout()">로그아웃</button></div>
     </div>`;
 
   let extra = '';
@@ -2938,6 +3438,9 @@ function itemDetailModal(){
   const ext = Number(it.extendedCount) || 0;
   const met = floorMet(it);
   const draft = Math.max(minNext, Number(itemBidAmount) || minNext);
+  const mBadge = masterBadgeOf(it);
+  const mTag = tagOf(it.masterUid, it.masterTag);
+  const hbTag = hasBid ? tagOf(it.highestBidder.uid, it.highestBidder.tag) : '';
 
   let actions = '';
   if(isMine){
@@ -2960,14 +3463,16 @@ function itemDetailModal(){
   }
 
   const hist = itemBids.length
-    ? itemBids.slice(0, 8).map(b=>`<div class="hist-row"><span class="hn">${esc(b.name || '')}</span><b>${won(b.price)}</b><span class="ht">${fmtShortTime(b.time)}</span></div>`).join('')
+    ? itemBids.slice(0, 8).map(b=>`<div class="hist-row"><span class="hn">${esc(b.name || '')}${b.uid ? `<span class="nm-tag">#${esc(tagOf(b.uid, b.tag))}</span>` : ''}</span><b>${won(b.price)}</b><span class="ht">${fmtShortTime(b.time)}</span></div>`).join('')
     : `<div class="tiny" style="text-align:center;padding:8px 0">아직 입찰이 없습니다</div>`;
 
-  const receipt = (sold && it.result) ? `<div class="result-box" style="margin-top:11px;margin-bottom:0">
-      <div class="rb-row"><span>낙찰자</span><b>${esc(it.result.winner)}</b></div>
+  const receipt = (sold && it.result) ? `${mBadge ? `<div class="res-badge-line" style="margin-top:11px;margin-bottom:0">${badgeChip(mBadge)}</div>` : ''}<div class="result-box" style="margin-top:11px;margin-bottom:0">
+      <div class="rb-row"><span>낙찰자</span><b>${winnerNameHtml(it.result)}</b></div>
       <div class="rb-row"><span>낙찰 가격</span><b class="gold">${won(it.result.price)}</b></div>
       <div class="rb-row"><span>낙찰 시간</span><span>${fmtTime(it.result.time)}</span></div>
       <div class="rb-row"><span>상품</span><span>${esc(it.result.product || '')}</span></div>
+      <div class="rb-row"><span>마스터</span><b>${esc(it.masterName || '')}${mTag ? ` <span class="rb-tag">#${esc(mTag)}</span>` : ''}</b></div>
+      ${verifyRowHtml(it.result)}
     </div>
     <div class="row" style="gap:7px;margin-top:9px"><button class="btn" style="flex:1;padding:10px 12px;font-size:13.5px" onclick="exportTimedResultImage('${esc(it.id)}')">기록 이미지 저장</button></div>` : '';
 
@@ -2982,12 +3487,12 @@ function itemDetailModal(){
         <span class="photo-hint">탭하여 확대</span>
       </div>
       <div class="item-name">${esc(p.name || '기간옥션 상품')}</div>
-      <div class="item-meta"><span>마스터 ${esc(it.masterName || '')}</span>${ext > 0 ? `<span class="ext-chip">+10분 연장 ×${ext}</span>` : ''}</div>
+      <div class="item-meta"><span>마스터 ${esc(it.masterName || '')}${mTag ? ` <span class="rb-tag">#${esc(mTag)}</span>` : ''}</span>${mBadge ? badgeChip(mBadge) : ''}${ext > 0 ? `<span class="ext-chip">+10분 연장 ×${ext}</span>` : ''}</div>
       <div class="item-price-row">
         <div class="price-box now">
           <div class="lb">현재 입찰가</div>
           <div class="pv">${hasBid ? won(it.currentPrice) : '입찰 없음'}</div>
-          <div class="sub">${hasBid ? esc(it.highestBidder.name) + ' 님' : '시작가 ' + won(p.startPrice)}</div>
+          <div class="sub">${hasBid ? esc(it.highestBidder.name) + (hbTag ? '#' + esc(hbTag) : '') + ' 님' : '시작가 ' + won(p.startPrice)}</div>
         </div>
         <div class="price-box">
           <div class="lb">다음 최소 입찰가</div>
@@ -3076,7 +3581,7 @@ async function placeItemBid(itemId){
       if(d.highestBidder && d.highestBidder.uid === session.uid) throw new Error('이미 최고 입찰자입니다');
       const upd = {
         currentPrice: amount,
-        highestBidder: { name: session.nickname, uid: session.uid, at: nowS },
+        highestBidder: { name: session.nickname, uid: session.uid, tag: userTag(session.uid), at: nowS },
         bidCount: (Number(d.bidCount) || 0) + 1,
         updatedAt: now()
       };
@@ -3088,7 +3593,7 @@ async function placeItemBid(itemId){
       }
       tx.update(ref, upd);
       tx.set(db.collection('timedItems/' + itemId + '/bids').doc(), {
-        name: session.nickname, uid: session.uid, price: amount, time: nowS, type: 'timed'
+        name: session.nickname, uid: session.uid, tag: userTag(session.uid), price: amount, time: nowS, type: 'timed'
       });
     });
     itemBidAmount = null;
@@ -3127,9 +3632,10 @@ async function finalizeTimedItem(itemId){
       const hb = d.highestBidder;
       if(hb && hb.uid && Number(d.currentPrice) > 0){
         const result = {
-          winner: hb.name, winnerUid: hb.uid, price: d.currentPrice,
+          winner: hb.name, winnerUid: hb.uid, winnerTag: tagOf(hb.uid, hb.tag), price: d.currentPrice,
           time: now(), product: (d.product && d.product.name) || '', type: '기간옥션',
-          masterName: d.masterName || ''
+          masterName: d.masterName || '',
+          verifyCode: genVerifyCode()
         };
         tx.update(ref, { status: 'sold', result, updatedAt: now() });
         done = true;
@@ -3146,6 +3652,7 @@ async function finalizeTimedItem(itemId){
 /* ---------- 마스터: 기간옥션 상품 등록 ---------- */
 function openItemForm(){
   if(!session) return;
+  if(gateMasterNeeded()) return;
   const t = now();
   itemForm = {
     name:'', photo:'', startPrice:'100000', floorPrice:'50000', step:'5000',
@@ -3202,8 +3709,10 @@ async function submitItemForm(){
   try{
     const ref = db.collection('timedItems').doc();
     const t = now();
+    const myBadge = myMasterBadge() || { kind:'', code:'' };
     await ref.set({
       masterUid: session.uid, masterName: session.nickname,
+      masterBadge: myBadge.kind || '', masterCode: myBadge.code || '', masterTag: userTag(session.uid),
       product: { name, photo: itemForm.photo || '', startPrice, floorPrice, step },
       currentPrice: 0, highestBidder: null, bidCount: 0, extendedCount: 0,
       endAt, status: 'active', result: null, event: null,
@@ -3357,18 +3866,22 @@ function itemResultModal(){
   const it = timedItems.find(x=>x.id === itemResultModalId);
   if(!it || !it.result) return '';
   const r = it.result;
-  return `<div class="modal" onclick="closeItemResult()">
+  const mBadge = masterBadgeOf(it);
+  const mTag = tagOf(it.masterUid, it.masterTag);
+  return `<div class="modal" data-item-result-modal onclick="closeItemResult()">
     <div class="sheet result" onclick="event.stopPropagation()">
       <div class="res-head">
         <div class="res-ic">${icon('trophy')}</div>
         <div><div class="res-ttl">낙찰 완료</div><div class="res-sub">TIMED · 기한 경매</div></div>
       </div>
+      ${mBadge ? `<div class="res-badge-line">${badgeChip(mBadge)}</div>` : ''}
       <div class="result-box">
-        <div class="rb-row"><span>낙찰자</span><b>${esc(r.winner)}</b></div>
+        <div class="rb-row"><span>낙찰자</span><b>${winnerNameHtml(r)}</b></div>
         <div class="rb-row"><span>낙찰 가격</span><b class="gold">${won(r.price)}</b></div>
         <div class="rb-row"><span>낙찰 시간</span><span>${fmtTime(r.time)}</span></div>
         <div class="rb-row"><span>상품</span><span>${esc(r.product || '')}</span></div>
-        <div class="rb-row"><span>마스터</span><span>${esc(it.masterName || '')}</span></div>
+        <div class="rb-row"><span>마스터</span><b>${esc(it.masterName || '')}${mTag ? ` <span class="rb-tag">#${esc(mTag)}</span>` : ''}</b></div>
+        ${verifyRowHtml(r)}
       </div>
       <div class="row" style="gap:8px">
         <button class="btn" style="flex:1" onclick="exportTimedResultImage('${esc(it.id)}')">기록 이미지 저장</button>
@@ -3450,16 +3963,22 @@ document.addEventListener('visibilitychange', ()=>{
 function exportResultImage(){
   const d = auction;
   if(!d || !d.result){ toast('낙찰 기록이 없습니다', 'warn'); return; }
-  exportResultPng(d.product || {}, d.result, d.masterName || '');
+  exportResultPng(d.product || {}, d.result, d.masterName || '', d);
 }
 function exportTimedResultImage(itemId){
   const it = timedItems.find(x=>x.id === itemId);
   if(!it || !it.result){ toast('낙찰 기록이 없습니다', 'warn'); return; }
-  exportResultPng(it.product || {}, it.result, it.masterName || (it.result && it.result.masterName) || '');
+  exportResultPng(it.product || {}, it.result, it.masterName || (it.result && it.result.masterName) || '', it);
 }
-function exportResultPng(product, result, masterName){
+/* 낙찰 기록 PNG: 하단에 공식 배지 · 검증 코드(DN-MMDD-XXXX) · 공식 안내 한 줄 — 계좌 정보는 절대 그리지 않음 */
+function exportResultPng(product, result, masterName, srcDoc){
   const r = result || {};
-  const W = 720, H = 980;
+  const doc = srcDoc || {};
+  const badge = masterBadgeOf(doc);
+  const winnerTag = tagOf(r.winnerUid, r.winnerTag);
+  const masterTag = tagOf(doc.masterUid, doc.masterTag);
+  const verifyCode = r.verifyCode ? String(r.verifyCode) : '';
+  const W = 720, H = 1040, BH = 470;
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   const g = canvas.getContext('2d');
@@ -3475,38 +3994,65 @@ function exportResultPng(product, result, masterName){
   };
 
   const drawTexts = ()=>{
-    g.fillStyle = '#0a0f0d'; g.fillRect(0, H-390, W, 390);
+    const top = H - BH;
+    g.fillStyle = '#0a0f0d'; g.fillRect(0, top, W, BH);
+    /* 헤딩 + 공식 배지 */
     g.fillStyle = '#ecd3a0'; g.font = 'bold 22px sans-serif';
-    g.fillText('낙찰 완료', 48, H-330);
+    g.fillText('낙찰 완료', 48, top + 48);
+    if(badge){
+      const btxt = (badge.kind === 'official' ? '✓ 직영 공식' : '✓ 인증 셀러') + (badge.code ? ' · ' + badge.code : '');
+      g.font = 'bold 17px sans-serif';
+      g.textAlign = 'right';
+      g.fillStyle = badge.kind === 'official' ? '#ecd3a0' : '#9be9cc';
+      g.fillText(btxt, W - 56, top + 48);
+      g.textAlign = 'left';
+      const bw = g.measureText(btxt).width;
+      g.strokeStyle = badge.kind === 'official' ? 'rgba(201,164,92,.65)' : 'rgba(99,201,164,.6)';
+      g.lineWidth = 1.5;
+      try{
+        if(typeof g.roundRect === 'function'){
+          g.beginPath(); g.roundRect(W - 48 - bw - 20, top + 26, bw + 20, 30, 15); g.stroke();
+        }
+      }catch(e){}
+    }
     g.fillStyle = '#ffffff'; g.font = 'bold 34px sans-serif';
-    g.fillText(String(r.product || ''), 48, H-280);
+    g.fillText(String(r.product || ''), 48, top + 100);
 
     const rows = [
-      ['낙찰자', String(r.winner || '')],
+      ['낙찰자', String(r.winner || '') + (winnerTag ? ' #' + winnerTag : '')],
       ['낙찰 가격', '₩' + Number(r.price||0).toLocaleString('ko-KR')],
       ['낙찰 시간', new Date(toMs(r.time) || now()).toLocaleString('ko-KR',{hour12:false})],
       ['경매 방식', String(r.type || '')],
-      ['마스터', String(masterName || '')]
+      ['마스터', String(masterName || '') + (masterTag ? ' #' + masterTag : '')]
     ];
-    let y = H-238;
+    let y = top + 150;
     rows.forEach(([k,v])=>{
       g.fillStyle = '#93a39b'; g.font = '18px sans-serif';
       g.fillText(k, 48, y);
-      g.fillStyle = '#ffffff'; g.font = 'bold 23px sans-serif';
+      g.fillStyle = '#ffffff'; g.font = 'bold 22px sans-serif';
       g.textAlign = 'right';
       g.fillText(v, W-48, y);
       g.textAlign = 'left';
       y += 42;
     });
-    g.fillStyle = '#6f7f77'; g.font = '15px sans-serif';
-    g.fillText('옥조각창작소 옥션 · ' + new Date().toLocaleString('ko-KR',{hour12:false}), 48, H-24);
+    /* 구분선 · 검증 코드 · 공식 안내 한 줄 */
+    g.strokeStyle = 'rgba(255,255,255,.1)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(48, H - 126); g.lineTo(W - 48, H - 126); g.stroke();
+    if(verifyCode){
+      g.fillStyle = '#ecd3a0'; g.font = 'bold 26px ui-monospace, Menlo, Consolas, monospace';
+      g.fillText('검증코드: ' + verifyCode, 48, H - 84);
+    }
+    g.fillStyle = '#93a39b'; g.font = '13.5px sans-serif';
+    g.fillText(VERIFY_NOTICE_PNG, 48, H - 46);
+    g.fillStyle = '#6f7f77'; g.font = '12px sans-serif';
+    g.fillText('옥조각창작소 옥션 · ' + new Date().toLocaleString('ko-KR',{hour12:false}), 48, H - 18);
     download();
   };
 
   const img = new Image();
   img.onload = ()=>{
     g.fillStyle = '#0a0f0d'; g.fillRect(0, 0, W, H);
-    const tw = W, th = H - 390;
+    const tw = W, th = H - BH;
     const s = Math.max(tw / img.width, th / img.height);
     const dw = img.width * s, dh = img.height * s;
     g.save(); g.beginPath(); g.rect(0, 0, tw, th); g.clip();
@@ -3555,6 +4101,7 @@ function noticeModal(){
         <div><div class="nt-kicker">${esc(n.kicker)}</div><h3>${esc(n.title)}</h3></div>
       </div>
       <div class="nt-rows">${rows}</div>
+      <div class="nt-safety" data-notice-safety><div>${esc(VERIFY_NOTICE)}</div></div>
       <div class="nt-callout"><span class="nt-cau">주의</span><div>${esc(n.callout)}</div></div>
       <label class="nt-hide"><input type="checkbox" id="noticeHideToday" ${noticeHideCheck?'checked':''} onchange="noticeHideCheck=this.checked"><span>오늘 하루 보지 않기</span></label>
       <button class="btn nt-ok" onclick="confirmNotice()">확인했어요</button>
@@ -3598,7 +4145,7 @@ function updateProfilePreview(){
   const inp = document.getElementById('profileNick');
   profileDraft = inp ? inp.value : profileDraft;
   const nm = document.getElementById('profilePreviewName');
-  if(nm) nm.textContent = String(profileDraft || '').trim() || '닉네임';
+  if(nm) nm.innerHTML = esc(String(profileDraft || '').trim() || '닉네임') + `<span class="pb-tag"> #${esc(userTag(session.uid))}</span>`;
   if(profileError){
     profileError = '';
     const er = document.querySelector('.profile-sheet .err');
@@ -3608,16 +4155,36 @@ function updateProfilePreview(){
 async function saveProfile(){
   if(!session || !profileOpen || !db) return;
   const inp = document.getElementById('profileNick');
-  const nick = String(inp ? inp.value : profileDraft).trim();
+  const nickInput = String(inp ? inp.value : profileDraft).trim();
   const colEl = document.getElementById('profileColor');
   const color = validHex(colEl ? colEl.value : ringDraft) || validHex(ringDraft) || RING_DEFAULT_GUEST;
-  profileDraft = nick;
+  profileDraft = nickInput;
   profileError = '';
-  if(!nick){ profileError = '닉네임을 입력해 주세요.'; render(); return; }
-  if(nick.includes('/') || nick.length > 20){ profileError = '닉네임은 20자 이하, 슬래시(/) 없이 입력해 주세요.'; render(); return; }
+  const oldNick = session.nickname || '';
+  const changed = nickInput !== oldNick.trim();
+  let nick = oldNick;
+  if(changed){
+    const v = isValidNickname(nickInput, session.email);
+    if(!v.ok){ profileError = v.error; render(); return; }
+    nick = v.value;
+    /* 닉네임 변경: nicknames/{newKey} 선점 확인 → 저장 → 기존 키 정리(본인 소유일 때만) */
+    try{
+      await claimNickname(nick, session.uid, oldNick);
+    }catch(e){
+      const msg = String((e && e.message) || '');
+      profileError = msg.indexOf('이미 사용 중') === 0 ? msg : '닉네임 저장에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+      toastErr(e, '닉네임 저장 실패');
+      render(); return;
+    }
+  }else if(!nickInput){
+    profileError = '닉네임을 입력해 주세요.'; render(); return;
+  }else{
+    /* 기존 유저 마이그레이션: 기존 닉네임 키가 비어 있으면 본인 것으로 선점 */
+    await ensureNicknameClaim(nick, session.uid);
+  }
   const t = now();
   try{
-    await db.doc('users/' + session.uid).set({ nickname:nick, ringColor:color, email:session.email || '', updatedAt:t }, { merge:true });
+    await db.doc('users/' + session.uid).set({ nickname:nick, ringColor:color, email:session.email || '', tag:userTag(session.uid), updatedAt:t }, { merge:true });
   }catch(e){
     profileError = '프로필 저장에 실패했습니다. 잠시 후 다시 시도해 주세요.';
     toastErr(e, '프로필 저장 실패');
@@ -3631,12 +4198,12 @@ async function saveProfile(){
     try{
       const ref = db.doc(roomPath(aid));
       const sn = await ref.get();
-      if(sn.exists){ await ref.update({ masterName:nick, masterRingColor:color, updatedAt:t }); }
+      if(sn.exists){ await ref.update({ masterName:nick, masterRingColor:color, masterTag:userTag(session.uid), updatedAt:t }); }
     }catch(e){}
   }
   /* 게스트로 참여 중인 방 참여자 문서 동기화 */
   if(room && room.mode === 'guest'){
-    try{ await db.doc(`${roomPath(room.aid)}/participants/${session.uid}`).set({ name:nick, ringColor:color, uid:session.uid }, { merge:true }); }catch(e){}
+    try{ await db.doc(`${roomPath(room.aid)}/participants/${session.uid}`).set({ name:nick, ringColor:color, uid:session.uid, tag:userTag(session.uid) }, { merge:true }); }catch(e){}
   }
   ringDraft = color;
   profileOpen = false;
@@ -3653,18 +4220,25 @@ function profileModal(){
       <span class="sn">${esc(p.name)}</span>
     </button>`;
   }).join('');
+  const myTag = userTag(session.uid);
+  const myBadge = myMasterBadge();
+  const badgeLine = myBadge
+    ? (myBadge.kind === 'official' ? `${esc(ADMIN_EMAIL)} · ${esc(OFFICIAL_CODE)} · 직영 공식` : `${esc(myBadge.label)} · ${esc(myBadge.code || '')}`)
+    : '';
   return `<div class="modal" onclick="closeProfile()">
     <div class="sheet profile-sheet" onclick="event.stopPropagation()">
       <div class="sheet-head"><h3>${icon('user')} 내 프로필</h3><button class="sheet-x" onclick="closeProfile()" aria-label="닫기">${icon('close')}</button></div>
       <div class="pf-preview">
         <div class="pf-avatar" id="profileAvatar" style="${ringVars(col)}">${faceSvg(myAvatarFace())}</div>
         <div class="pf-info">
-          <div class="pf-nm" id="profilePreviewName">${esc((profileDraft||'').trim() || '닉네임')}</div>
+          <div class="pf-nm" id="profilePreviewName">${esc((profileDraft||'').trim() || '닉네임')}<span class="pb-tag"> #${esc(myTag)}</span></div>
           <div class="tiny">옥령이 아바타 · 테두리 색 미리보기</div>
+          <div class="tiny">고유태그 <b style="color:var(--txt)">#${esc(myTag)}</b>는 계정에 고정되어 바뀌지 않아요.</div>
+          ${badgeLine ? `<div class="pf-official-line" data-profile-badge>${badgeLine}</div>` : ''}
         </div>
       </div>
       <label>닉네임 변경</label>
-      <input id="profileNick" maxlength="20" autocomplete="nickname" value="${esc(profileDraft)}" oninput="updateProfilePreview()" placeholder="20자 이하 · 슬래시(/) 없이">
+      <input id="profileNick" maxlength="${NICK_MAX}" autocomplete="nickname" value="${esc(profileDraft)}" oninput="updateProfilePreview()" placeholder="1~${NICK_MAX}자 · 예약어 사용 불가">
       ${profileError ? `<p class="err" style="margin-top:6px">${esc(profileError)}</p>` : ''}
       <label>아바타 테두리 색</label>
       <div class="pf-swatches">${sw}</div>
@@ -3673,6 +4247,7 @@ function profileModal(){
         <div class="pc-lb">직접 색 고르기<span>원하는 색을 자유롭게 고를 수 있어요</span></div>
         <span class="pc-hex" id="profileHex">${col}</span>
       </div>
+      ${isAdmin() ? `<div class="pf-admin-row"><button class="btn-ghost" onclick="openAdminPanel()" data-open-admin>${icon('shield')} 셀러 승인 관리</button></div>` : ''}
       <div class="row" style="gap:8px;margin-top:14px">
         <button class="btn-ghost" style="flex:1" onclick="closeProfile()">취소</button>
         <button class="btn" style="flex:1" onclick="saveProfile()">저장</button>
