@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261228-dev-v130-pano
+  BUILD: 20261228-dev-v131-pano
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4684,7 +4684,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <div class="st-cap" id="stCap" role="button" title="프로필 · 랭킹" tabindex="0">
         <span class="st-k">자본 · CAPITAL</span>
         <div class="st-caprow"><b id="hCap">—</b><span class="st-day" id="hDay">DAY 1</span></div>
-        <div class="rankbar" id="rankBar"><span class="rg" id="rankLev">감별 1급</span><i></i><span class="rg2" id="rankTrust">신뢰 50</span><i></i><span id="rankWs">공방 입문자</span></div>
+        <div class="rankbar" id="rankBar"><span class="rg" id="rankLev">감별 1급</span><i></i><span class="rg2" id="rankTrust">신뢰 50</span><i></i><span class="rg3" id="rankWs">공방 입문자</span></div>
       </div>
       <div class="st-ico">
         <button class="sic" id="scBgm" aria-label="배경음악" title="배경음악">
@@ -4733,19 +4733,21 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
     <div class="pano-scroll" id="panoScroll" tabindex="-1" aria-label="서재와 공방 파노라마 · 좌우로 밀어 둘러보기">
       <div class="pano-track" id="panoTrack">
         <img class="pano-img" id="panoImg" src="./assets/home_panorama.webp" alt="서재와 공방이 이어진 수채화 파노라마" draggable="false">
-        <!-- 왼쪽 : 서재 -->
-        <button type="button" class="pano-hot" data-pano="nb"     style="left:5.6%;top:33%"     aria-label="감별 수첩"><span class="ph-t">감별 수첩</span><span class="ph-e">NOTEBOOK</span></button>
-        <button type="button" class="pano-hot" data-pano="rank"   style="left:17.5%;top:33.5%"  aria-label="랭킹"><span class="ph-t">랭킹</span><span class="ph-e">RANKING</span></button>
-        <button type="button" class="pano-hot" data-pano="hist"   style="left:12%;top:56%"      aria-label="히스토리"><span class="ph-t">히스토리</span><span class="ph-e">HISTORY</span></button>
-        <button type="button" class="pano-hot" data-pano="store"  style="left:13.5%;top:85.5%"    aria-label="원석 보관함"><span class="ph-t">원석 보관함</span><span class="ph-e">STORAGE</span></button>
-        <!-- 가운데 : 열린 창문 너머 원석 시장 -->
-        <button type="button" class="pano-hot pano-main" data-pano="shop" style="left:50%;top:37%" aria-label="원석 시장"><span class="ph-t">원석 시장</span><span class="ph-e">RAW STONE MARKET</span></button>
-        <!-- 오른쪽 : 공방 -->
-        <button type="button" class="pano-hot" data-pano="coll"   style="left:88%;top:30%"      aria-label="소장품"><span class="ph-t">소장품</span><span class="ph-e">COLLECTION</span></button>
-        <button type="button" class="pano-hot" data-pano="gear"   style="left:92.5%;top:48.5%"  aria-label="도구 상점"><span class="ph-t">도구 상점</span><span class="ph-e">TOOL SHOP</span></button>
-        <button type="button" class="pano-hot" data-pano="cut"    style="left:73.5%;top:51%"    aria-label="절단"><span class="ph-t">절단</span><span class="ph-e">CUT</span></button>
-        <button type="button" class="pano-hot" data-pano="frame"  style="left:77%;top:66%"      aria-label="제단"><span class="ph-t">제단</span><span class="ph-e">FRAME</span></button>
-        <button type="button" class="pano-hot" data-pano="polish" style="left:91%;top:77%"      aria-label="연마"><span class="ph-t">연마</span><span class="ph-e">POLISH</span></button>
+        <!-- 왼쪽 : 서재 — 감별 수첩 · 랭킹(책상 위 펼친 종이·두루마리) / 히스토리(책 더미) / 소장품(B: 옥 구슬 상자) / 짜투리(A: 원석 상자) -->
+        <button type="button" class="pano-hot" data-pano="nb"    style="left:30%;top:53.4%"   aria-label="감별 수첩"><span class="ph-t">감별 수첩</span></button>
+        <button type="button" class="pano-hot" data-pano="rank"  style="left:30%;top:58.9%"   aria-label="랭킹"><span class="ph-t">랭킹</span></button>
+        <button type="button" class="pano-hot" data-pano="hist"  style="left:12%;top:56%"     aria-label="히스토리"><span class="ph-t">히스토리</span></button>
+        <button type="button" class="pano-hot" data-pano="coll"  style="left:10%;top:69%"     aria-label="소장품"><span class="ph-t">소장품</span></button>
+        <button type="button" class="pano-hot" data-pano="scrap" style="left:13%;top:88%"     aria-label="짜투리"><span class="ph-t">짜투리</span></button>
+        <!-- 가운데 : 열린 창문 너머 원석 시장 (대나무 발 아래 하늘·산) · 의자 등받이의 하루 쉬기 -->
+        <button type="button" class="pano-hot pano-main" data-pano="shop" style="left:50%;top:25%" aria-label="원석 시장"><span class="ph-t">원석 시장</span></button>
+        <button type="button" id="btnNextDayHome" class="pano-rest" style="--px:39%;--py:64.5%" aria-label="하루 쉬기">하루 쉬기</button>
+        <!-- 오른쪽 : 공방 — 보관함(오른쪽 위 선반) · 도구 상점 · 절단 · 제단 · 연마 -->
+        <button type="button" class="pano-hot" data-pano="store" style="left:88%;top:30%"      aria-label="보관함"><span class="ph-t">보관함</span></button>
+        <button type="button" class="pano-hot" data-pano="gear"  style="left:92.5%;top:48.5%"  aria-label="도구 상점"><span class="ph-t">도구 상점</span></button>
+        <button type="button" class="pano-hot" data-pano="cut"   style="left:73.5%;top:51%"    aria-label="절단"><span class="ph-t">절단</span></button>
+        <button type="button" class="pano-hot" data-pano="frame" style="left:77%;top:66%"      aria-label="제단"><span class="ph-t">제단</span></button>
+        <button type="button" class="pano-hot" data-pano="polish" style="left:91%;top:77%"     aria-label="연마"><span class="ph-t">연마</span></button>
       </div>
     </div>
     <div class="pano-vig" aria-hidden="true"></div>
@@ -4758,7 +4760,6 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
     <button type="button" class="spot s-rank" id="btnRank" hidden aria-hidden="true">랭킹</button>
   </div>
 
-  <button type="button" id="btnNextDayHome">하루 쉬기</button>
   <div id="viewFade" aria-hidden="true"></div>
 </section>
 
@@ -4786,7 +4787,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE. All rights reserved.</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">BUILD 20261228-dev-v130-pano</span>
+      <span class="sh-bid">BUILD 20261228-dev-v131-pano</span>
     </div>
   </div>
 </div>
@@ -5012,21 +5013,26 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
 </script>
 
 <!-- ============ [v10.56] 원석 보관함 : 별도 페이지(상하 40:40) ============ -->
-<section id="v-store" class="view storeview">
+<section id="v-store" class="view storeview" data-tab="raw">
   <div class="shophead">
     <div class="t">원석 보관함</div>
     <div class="optrow"><button class="optbtn home" id="btnStoreBack">← 공방</button></div>
   </div>
-  <div class="st-sec">
+  <!-- [v13.1] 보관함 · 짜투리 분리 탭 -->
+  <div class="st-tabs" id="storeTabs" role="tablist" aria-label="보관함 구분">
+    <button type="button" class="st-tab on" data-t="raw" role="tab" aria-selected="true">원석 보관함</button>
+    <button type="button" class="st-tab" data-t="scrap" role="tab" aria-selected="false">짜투리</button>
+  </div>
+  <div class="st-sec" id="stSecRaw">
     <div class="st-sh"><b>원석 · 原石</b><span id="storeRawN">0점 · 개창 그대로</span></div>
     <div class="st-grid" id="storeRaw"></div>
   </div>
-  <div class="st-sec">
+  <div class="st-sec" id="stSecCut">
     <div class="st-sh"><b>절단면 · 切面</b><span id="storeCutN">0점 · 절단 완료</span></div>
     <div class="st-grid" id="storeCut"></div>
   </div>
   <!-- [v11.5] 짜투리 · 殘料 : 제단 후 남은 재료(형틀 자리 제외) -->
-  <div class="st-sec">
+  <div class="st-sec" id="stSecScrap">
     <div class="st-sh"><b>짜투리 · 殘料</b><span id="storeScrapN">0점 · 제단 후 남은 재료</span>
       <button class="st-sellall" id="storeScrapSell">일괄 판매</button></div>
     <div class="st-grid" id="storeScrap"></div>
@@ -5485,13 +5491,19 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
       <input id="pfNickIn" maxlength="12" placeholder="닉네임 입력" autocomplete="off">
       <button id="pfNickSave">저장</button>
     </div>
-    <div class="rk-sec" style="margin-top:13px">감별사 등급 · 신뢰도 · 공방 등급</div>
-    <div class="rk-top">
-      <div class="rk-box"><span>감별사</span><b id="pfgGrade">1급</b><i id="pfgXp">XP 0</i></div>
-      <div class="rk-box"><span>신뢰도</span><b id="pfgTrust">50</b><i id="pfgTrustLb">보통</i></div>
-      <div class="rk-box"><span>공방</span><b id="pfgWs">입문자</b><i id="pfgWsXp">0 XP</i></div>
+    <div class="rk-sec" style="margin-top:13px">감정 · 신뢰 · 공방 <span style="color:#7f7059;letter-spacing:0">눌러서 등급별 안내 보기</span></div>
+    <div class="rk-top pf-lv3">
+      <button type="button" class="rk-box link" id="pfGAppr" aria-label="감정 등급 안내"><span>감정</span><b id="pfgGrade">1급</b><i id="pfgXp">XP 0</i></button>
+      <button type="button" class="rk-box link" id="pfGTrust" aria-label="신뢰 등급 안내"><span>신뢰</span><b id="pfgTrust">50</b><i id="pfgTrustLb">보통</i></button>
+      <button type="button" class="rk-box link" id="pfGWs" aria-label="공방 등급 안내"><span>공방</span><b id="pfgWs">입문자</b><i id="pfgWsXp">0 XP</i></button>
     </div>
-    <div id="pfgList" class="rk-list"></div>
+  </div>
+</div>
+<!-- [v13.1] 감정 · 신뢰 · 공방 등급별 안내 (프로필 카드 클릭 → 플로팅 모달) -->
+<div id="lvgDlg" role="dialog" aria-modal="true" aria-labelledby="lvgTitle">
+  <div class="rkwrap lvg-wrap">
+    <div class="rk-h"><b id="lvgTitle">등급 안내</b><button type="button" id="lvgClose" aria-label="닫기">✕</button></div>
+    <div id="lvgBody" class="lvg-body"></div>
   </div>
 </div>
 <div id="askDlg">
@@ -14874,13 +14886,39 @@ function wsScrapInfo(rec, idx){
     });
   });
 }
-function wsOpenStore(){
+var storeTab='raw';
+function storeApplyTab(){
+  var v=$('v-store'); if(v) v.setAttribute('data-tab', storeTab);
+  var tabs=$('storeTabs');
+  if(tabs){
+    var bs=tabs.querySelectorAll('.st-tab');
+    for(var i=0;i<bs.length;i++){
+      var on=(bs[i].getAttribute('data-t')===storeTab);
+      bs[i].classList.toggle('on',on);
+      bs[i].setAttribute('aria-selected', on?'true':'false');
+    }
+  }
+  var t=v&&v.querySelector('.shophead .t');
+  if(t) t.textContent=(storeTab==='scrap')?'짜투리':'원석 보관함';
+}
+/* [v13.1] wsOpenStore('raw'|'scrap') : 보관함(원석·절단면) / 짜투리 전용 탭 */
+function wsOpenStore(tab){
   try{ uiClick(); }catch(e){}
+  storeTab=(tab==='scrap')?'scrap':'raw';
+  storeApplyTab();
   show('store'); storeRender();
 }
 (function bindStorePage(){
   var b=$('btnStoreBack');
   if(b) b.addEventListener('click',function(){ try{ uiClick(); }catch(e){} show('ws'); });
+  var tabs=$('storeTabs');
+  if(tabs) tabs.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('.st-tab'):null;
+    if(!t) return;
+    try{ uiClick(); }catch(err){}
+    storeTab=(t.getAttribute('data-t')==='scrap')?'scrap':'raw';
+    storeApplyTab(); storeRender();
+  });
 })();
 /* ---------- 원석 선택 → 정보 확인 → 가공 ---------- */
 /* 제단(형틀) 선택 : 절단면이 있는 원석만. 표피가 있는 원석·완성품은 제외 */
@@ -23886,7 +23924,7 @@ function pfgRender(){
   if($('pfgGrade')) $('pfgGrade').textContent=g+'급';
   if($('pfgXp')) $('pfgXp').textContent=n?('XP '+APPR.xp+' / '+n.at):('XP '+APPR.xp+' · 최고급');
   if($('pfgTrust')) $('pfgTrust').textContent=Math.round(APPR.trust);
-  if($('pfgTrustLb')) $('pfgTrustLb').textContent='지불 ×'+trustCoef().toFixed(2)+' · '+trustBandName();
+  if($('pfgTrustLb')) $('pfgTrustLb').textContent='×'+trustCoef().toFixed(2)+' · '+trustBandName();
   try{
     if($('pfgWs')) $('pfgWs').textContent=wsLv().n;
     if($('pfgWsXp')) $('pfgWsXp').textContent=WS.xp+' XP'+(WLVS[wsLvIdx()+1]?(' / '+WLVS[wsLvIdx()+1].xp):'');
@@ -23969,6 +24007,16 @@ function profBind(){
       pfBase();
     });
   });
+  /* --- [v13.1] 감정 · 신뢰 · 공방 카드 → 등급별 안내 모달 --- */
+  ['pfGAppr','pfGTrust','pfGWs'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('click',function(e){
+      e.stopPropagation(); try{ uiClick(); }catch(err){}
+      lvgOpen(id==='pfGAppr'?'appr':(id==='pfGTrust'?'trust':'ws'));
+    });
+  });
+  var lc=$('lvgClose'); if(lc) lc.addEventListener('click',function(){ try{uiClick();}catch(e){} lvgClose(); });
+  var ld=$('lvgDlg'); if(ld) ld.addEventListener('click',function(e){ if(e.target===ld) lvgClose(); });
 }
 
 /* ---------- 부트 ---------- */
@@ -23977,7 +24025,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261228-dev-v130-pano';
+var DOSE_BUILD='20261228-dev-v131-pano';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -28464,27 +28512,22 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
 #v-home .pano-vig{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(125% 95% at 50% 46%,rgba(0,0,0,0) 54%,rgba(10,7,4,.20) 82%,rgba(10,7,4,.44) 100%)}
 
-/* --- 핫스팟 : 화선지 칩 + 주홍 인장 점 (그림을 가리지 않게 컴팩트) --- */
+/* --- [v13.1] 핫스팟 : 하루 쉬기 박스(먹선 화선지 프레임) 디자인으로 전면 통일 ---
+   · 영문 서브라벨 없음 · 한글만 · 모든 버튼 88×34px 동일 사이즈 --- */
 #v-home .pano-hot{position:absolute;transform:translate(-50%,-50%);z-index:3;
-  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:5px 11px 4px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;
-  font-family:"Noto Serif KR",serif;font-weight:700;font-size:clamp(11px,2.9vw,13px);
-  line-height:1.12;letter-spacing:.02em;color:#2b1e0f;
-  background:linear-gradient(180deg,rgba(251,246,234,.94),rgba(232,217,187,.90));
-  border:1px solid rgba(74,52,26,.58);
-  box-shadow:0 3px 9px rgba(16,10,4,.46),inset 0 1px 0 rgba(255,255,255,.6);
-  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
-  transition:transform .14s ease,box-shadow .14s ease,filter .14s ease;
-  -webkit-tap-highlight-color:transparent}
-#v-home .pano-hot::before{content:'';position:absolute;left:7px;top:50%;transform:translateY(-50%);
-  width:5px;height:5px;border-radius:1.5px;background:var(--seal,#8a3a24);opacity:.85}
-#v-home .pano-hot .ph-t{display:block}
-#v-home .pano-hot .ph-e{display:block;font-size:7px;letter-spacing:.15em;color:#7a5a2c;
-  font-weight:600;line-height:1.15;margin-top:1px}
-#v-home .pano-hot:active{transform:translate(-50%,-50%) scale(.94);filter:brightness(1.05)}
-@media (hover:hover){
-  #v-home .pano-hot:hover{box-shadow:0 5px 14px rgba(16,10,4,.55),inset 0 0 0 2px rgba(243,205,106,.55)}
-}
+  display:inline-flex;align-items:center;justify-content:center;
+  width:88px;height:34px;min-width:88px;max-width:88px;min-height:34px;max-height:34px;
+  margin:0;padding:0 4px;box-sizing:border-box;white-space:nowrap;
+  border:9px solid transparent;border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch;
+  border-radius:0;background:none;box-shadow:none;
+  font-family:"Noto Serif KR",serif;font-size:12px;font-weight:700;
+  line-height:1;letter-spacing:0;color:var(--ink2);text-shadow:none;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease,filter .12s ease}
+#v-home .pano-hot .ph-t{display:block;line-height:1;white-space:nowrap}
+#v-home .pano-hot .ph-e{display:none!important}
+#v-home .pano-hot:active{transform:translate(-50%,-50%) scale(.95);filter:brightness(.95)}
+@media (hover:hover){ #v-home .pano-hot:hover{filter:brightness(1.06)} }
 
 /* --- 스크롤 안내(한 번 움직이면 사라짐) + 얇은 위치 인디케이터 --- */
 #v-home .pano-hint{position:absolute;left:50%;bottom:88px;z-index:5;transform:translateX(-50%);
@@ -28612,7 +28655,8 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
     rank:  function(){ if(!click('btnRank')){ try{ rankBoardOpen(); }catch(e){} } },
     nb:    function(){ try{ nbOpen(); }catch(e){} },
     gear:  function(){ try{ openGear(); }catch(e){} },
-    store: function(){ try{ wsOpenStore(); }catch(e){} },
+    store: function(){ try{ wsOpenStore('raw'); }catch(e){} },
+    scrap: function(){ try{ wsOpenStore('scrap'); }catch(e){} },
     cut:   function(){ try{ wsOpenCutPick(); }catch(e){} },
     frame: function(){ try{ wsOpenPick(); }catch(e){} },
     polish:function(){ try{ openAlb(); }catch(e){} }
@@ -28633,6 +28677,172 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
   setTimeout(function(){ if(!userMoved) centerPano(); syncInd(); }, 700);
   setTimeout(hideHint, 6500);
 })();
+</script>
+<style id="pano_v131_css">
+/* =====================================================================
+   [v13.1] 파노라마 홈 버튼 통일 · HUD 등급 통일 · 보관함/짜투리 탭 ·
+           프로필 상단 정렬 + 감정·신뢰·공방 등급 안내 모달
+   ===================================================================== */
+
+/* ---------- 1) 하루 쉬기 : 전역 고정 → 파노라마 의자 등받이에 고정(스크롤과 함께 이동) ---------- */
+#v-home #panoTrack > #btnNextDayHome{
+  position:absolute!important;left:var(--px,40%)!important;top:var(--py,63%)!important;
+  right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+  z-index:4!important;opacity:1!important;margin:0!important;
+  width:88px!important;height:34px!important;min-width:88px!important;max-width:88px!important;
+  min-height:34px!important;max-height:34px!important;
+  padding:0 4px!important;box-sizing:border-box!important;white-space:nowrap;
+  border:9px solid transparent!important;
+  border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border-radius:0!important;background:none!important;box-shadow:none!important;
+  font-family:"Noto Serif KR",serif!important;font-size:12px!important;font-weight:700!important;
+  line-height:1!important;letter-spacing:0!important;color:var(--ink2)!important;
+  text-shadow:none!important;
+  transition:transform .12s ease,filter .12s ease}
+#v-home #panoTrack > #btnNextDayHome:active{transform:translate(-50%,-50%) scale(.95)!important;filter:brightness(.95)!important}
+#v-home #panoTrack > #btnNextDayHome.off{opacity:1!important;filter:grayscale(.55) brightness(.62)!important;color:#2b2013!important}
+
+/* ---------- 2) 상단 HUD : 감별 · 신뢰 · 공방 세 항목 글씨 크기·줄높이·정렬 통일 ---------- */
+.rankbar .rg,.rankbar .rg2,.rankbar .rg3{
+  display:inline-block;font-family:"Noto Serif KR",serif!important;
+  font-size:10px!important;font-weight:700!important;line-height:1.2!important;
+  letter-spacing:0!important;white-space:nowrap;vertical-align:middle}
+.rankbar .rg3{color:#f0d9a8!important}
+
+/* ---------- 3) 원석 보관함 · 짜투리 탭 ---------- */
+#v-store .st-tabs{flex:none;display:flex;gap:5px;margin:0 2px 4px}
+#v-store .st-tab{flex:1 1 0;min-width:0;height:32px;display:inline-flex;align-items:center;justify-content:center;
+  border:0;border-radius:3px;cursor:pointer;
+  font-family:"Noto Serif KR",serif;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1;
+  color:var(--ink-900);background:linear-gradient(180deg,rgba(252,247,236,.92),rgba(233,219,192,.90));
+  box-shadow:inset 0 0 0 1px var(--paper-line),0 2px 6px -4px rgba(40,28,14,.65);
+  -webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease}
+#v-store .st-tab.on{background:linear-gradient(180deg,rgba(74,52,26,.92),rgba(42,29,16,.96));
+  color:#f9eccd;box-shadow:inset 0 1px 0 rgba(255,226,160,.22),0 4px 10px -6px rgba(0,0,0,.9)}
+#v-store .st-tab:active{filter:brightness(.95)}
+#v-store[data-tab="raw"] #stSecScrap{display:none!important}
+#v-store[data-tab="scrap"] #stSecRaw,#v-store[data-tab="scrap"] #stSecCut{display:none!important}
+#v-store[data-tab="scrap"] #stSecScrap{flex:1 1 auto}
+
+/* ---------- 4) 프로필 : 상단 HUD 바로 아래 정렬 + 감정·신뢰·공방 카드(클릭) ---------- */
+#profDlg{align-items:flex-start!important;justify-content:center!important;
+  padding:max(12px,calc(var(--hdr,56px) + 2px)) 14px 14px!important}
+#profDlg .rkwrap{max-height:calc(100dvh - var(--hdr,56px) - 22px)!important}
+#profDlg .pf-lv3{gap:7px}
+#profDlg .pf-lv3 .rk-box.link{display:block;width:100%;min-width:0;text-align:left;
+  position:relative;padding:8px 18px 8px 10px;border-radius:11px!important;
+  font-family:inherit;font-size:inherit;line-height:1.25;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:transform .1s ease,filter .12s ease}
+#profDlg .pf-lv3 .rk-box.link span{display:block;font-size:9px;letter-spacing:.1em;color:#6b5334!important}
+#profDlg .pf-lv3 .rk-box.link b{display:block;font-family:"Noto Serif KR",serif;font-size:12px;line-height:1.25}
+#profDlg .pf-lv3 .rk-box.link i{display:block;font-style:normal;font-size:9.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#profDlg .pf-lv3 .rk-box.link::after{content:'›';position:absolute;right:7px;top:50%;transform:translateY(-50%);
+  font-family:"Noto Serif KR",serif;font-size:16px;font-weight:700;line-height:1;color:#8a5a2c!important;opacity:.7}
+#profDlg .pf-lv3 .rk-box.link:active{transform:scale(.97);filter:brightness(.96)}
+
+/* ---------- 5) 등급 안내 모달 (감정 · 신뢰 · 공방) ---------- */
+#lvgDlg{position:fixed;inset:0;z-index:140;background:rgba(4,3,2,.86);display:none;
+  align-items:flex-start;justify-content:center;
+  padding:max(12px,calc(var(--hdr,56px) + 14px)) 14px 14px}
+#lvgDlg.on{display:flex}
+#lvgDlg .rkwrap{width:100%;max-width:404px;
+  max-height:calc(100dvh - var(--hdr,56px) - 34px)!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#lvgDlg .rk-h button{min-width:32px;height:28px;padding:0 8px;font-size:12px;line-height:1}
+#lvgDlg .rk-top{gap:7px}
+#lvgDlg .rk-row em{color:#46613c!important}
+#lvgDlg .rk-row.lock em{color:#7a6a54!important}
+#lvgDlg .rk-txt{line-height:1.65}
+#lvgDlg .lvx{display:inline-block;font-style:normal;font-size:8.5px;font-weight:700;line-height:1.35;
+  color:#7a4a1d!important;background:rgba(120,86,44,.14);border-radius:2px;
+  padding:0 4px;margin-right:4px;vertical-align:1px;white-space:nowrap}
+#lvgDlg .lvf{font-size:9px;color:#6b5334!important;white-space:nowrap}
+#lvgDlg .lvg-rows .rk-row span{line-height:1.55}
+</style>
+<script id="pano_v131_js">
+/* [v13.1] 프로필 → 감정 · 신뢰 · 공방 등급별 안내 (실제 게임 데이터/규칙 그대로 정리) */
+function lvgOpen(kind){
+  var d=$('lvgDlg'); if(!d) return;
+  var t=$('lvgTitle'), b=$('lvgBody'); if(!t||!b) return;
+  var h='';
+  if(kind==='trust'){
+    var tr=Math.round(APPR.trust), band=trustBandName(), coef=trustCoef();
+    t.textContent='신뢰 등급 안내';
+    h+='<div class="rk-top"><div class="rk-box"><span>현재 신뢰</span><b>'+tr+'</b><i>'+band+'</i></div>'+
+       '<div class="rk-box"><span>구매자 지불</span><b>×'+coef.toFixed(2)+'</b><i>시세에 곱해집니다</i></div></div>';
+    h+='<div class="rk-sec">신뢰 구간 · 지불 배율</div><div class="rk-list">';
+    TRUST_BAND.forEach(function(tb){
+      var cur=(tr>=tb[0]&&tr<=tb[1]);
+      h+='<div class="rk-row'+(cur?' cur':'')+'"><b>'+tb[3]+'</b><span>신뢰 '+tb[0]+' ~ '+tb[1]+'</span>'+
+         '<em>지불 ×'+tb[2].toFixed(2)+(cur?' · 현재':'')+'</em></div>';
+    });
+    h+='</div>';
+    h+='<div class="rk-sec">신뢰 올리는 방법</div>';
+    h+='<div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가를 과하게 부르면 내려갑니다. 신뢰가 높으면 구매자가 시세보다 더 비싸게 삽니다.</div>';
+    h+='<div class="rk-list">'+
+       '<div class="rk-row"><b>+4</b><span>매대 판매 · 시세 그대로</span></div>'+
+       '<div class="rk-row"><b>+1</b><span>매대 판매 · 호가 110% 이내</span></div>'+
+       '<div class="rk-row"><b>−2</b><span>매대 판매 · 호가 110% 초과</span></div>'+
+       '<div class="rk-row"><b>−1</b><span>손님이 가격을 보고 돌아감</span></div>'+
+       '<div class="rk-row"><b>−15</b><span>가짜 감정서 적발 · 벌금(가치의 20%)</span></div>'+
+       '<div class="rk-row"><b>+3</b><span>의뢰(주문) 납품 완료</span></div>'+
+       '<div class="rk-row"><b>−2</b><span>만기 미이행 의뢰 1건당</span></div>'+
+       '<div class="rk-row"><b>−6</b><span>파산으로 자본 초기화</span></div>'+
+       '</div>';
+    h+='<div class="rk-sec">하루 쉬기 · 오늘 구입 수량별</div><div class="rk-list">'+
+       '<div class="rk-row"><b>−10</b><span>원석 10점 이상 구입</span></div>'+
+       '<div class="rk-row"><b>−30</b><span>5점 이상 구입</span></div>'+
+       '<div class="rk-row"><b>−50</b><span>3점 이상 구입</span></div>'+
+       '<div class="rk-row"><b>−70</b><span>1~2점 구입</span></div>'+
+       '<div class="rk-row"><b>−90</b><span>한 점도 구입하지 않음</span></div>'+
+       '</div>';
+  } else if(kind==='ws'){
+    var li=wsLvIdx(), L0=WLVS[li], nx=WLVS[li+1];
+    t.textContent='공방 등급 안내';
+    h+='<div class="rk-top"><div class="rk-box"><span>현재 공방</span><b>'+L0.n+'</b><i>XP '+WS.xp+'</i></div>'+
+       '<div class="rk-box"><span>'+(nx?'다음 등급':'최고 등급')+'</span><b>'+(nx?nx.n:'명인')+'</b><i>'+
+       (nx?('까지 '+(nx.xp-WS.xp)+' XP · 기준 '+nx.xp+' XP'):'모든 혜택 개방')+'</i></div></div>';
+    h+='<div class="rk-sec">등급별 기준 · 혜택</div><div class="rk-list lvg-rows">';
+    WLVS.forEach(function(L,i){
+      var cls=(i===li?'cur':(i>li?'lock':''));
+      h+='<div class="rk-row '+cls+'"><b>'+L.n+'</b><span><u class="lvx">XP '+L.xp+'</u>'+L.bn+
+         (L.cutMin?(' · 제작 −'+L.cutMin+'분'):'')+'</span>'+
+         '<em>'+(i===li?'현재':(i<li?'달성':''))+'</em></div>';
+    });
+    h+='</div>';
+    h+='<div class="rk-sec">공방 운영 규칙</div>';
+    h+='<div class="rk-txt">· 작품을 완성하면 XP +2 (제품 종류와 무관).<br>'+
+       '· 가공비는 모든 등급이 같습니다.<br>'+
+       '· 등급이 오르면 동시 형틀 수 · 제작 시간 단축 · 완성가 보너스가 올라갑니다.<br>'+
+       '· 형틀 개방 : 입문자 비즈·케보션 → 교육생 무사패 → 숙련자 평안구·여의 → 전문가 완두콩·나뭇잎 → 장인 포대화상 → 명인 뱅글.<br>'+
+       '· 형틀은 슬롯 수만큼 동시에 배치할 수 있고, 제단·연마를 마치면 완성됩니다.</div>';
+  } else {
+    var g=gradeOf(), n=gradeNextInfo();
+    t.textContent='감정 등급 안내';
+    h+='<div class="rk-top"><div class="rk-box"><span>현재 감정 등급</span><b>'+g+'급</b><i>XP '+APPR.xp+'</i></div>'+
+       '<div class="rk-box"><span>'+(n?'다음 등급':'최고 등급')+'</span><b>'+(n?(n.grade+'급'):'10급')+'</b><i>'+
+       (n?('까지 '+n.need+' XP · 기준 '+n.at+' XP'):'모든 혜택 개방')+'</i></div></div>';
+    h+='<div class="rk-sec">등급별 기준 · 혜택</div><div class="rk-list lvg-rows">';
+    GRADE_BENEFIT.forEach(function(txt,i){
+      var lv=i+1, cls=(lv===g?'cur':(lv>g?'lock':''));
+      var fee=APPRAISE_FEE[i]? (Number(APPRAISE_FEE[i]).toLocaleString('ko-KR')+'원') : '—';
+      h+='<div class="rk-row '+cls+'"><b>'+lv+'급</b><span><u class="lvx">XP '+GRADE_XP[i]+'</u>'+txt+
+         ' <small class="lvf">· 감정료 '+fee+'</small></span>'+
+         '<em>'+(lv===g?'현재':(lv<g?'달성':''))+'</em></div>';
+    });
+    h+='</div>';
+    h+='<div class="rk-sec">등급 올리는 방법</div>';
+    h+='<div class="rk-txt">원석 상세에서 개창 전 예측(종·색·크랙)을 고르고 감정서를 발급하면 자동으로 채점됩니다. 정답마다 종 3 · 색 2 · 크랙 3 XP, 하루 최대 12 XP.<br>'+
+       '· 4급부터 종·색·크랙을 모두 맞히면 보너스 +2 XP, 8급부터 +4 XP.<br>'+
+       '· 표피를 30% 이상 개창한 뒤 감정하면 XP ×1.25 (감정 크레딧).<br>'+
+       '· 감정서를 발급할 때마다 위 표의 감정료가 들어옵니다.<br>'+
+       '· 등급이 오르면 크랙 예측에서 「다」·「소」 보기가 지워지고, 투광 시간·시장가 정확도가 올라갑니다.</div>';
+  }
+  b.innerHTML=h;
+  d.classList.add('on');
+  try{ var w=d.querySelector('.rkwrap'); if(w) w.scrollTop=0; }catch(e){}
+}
+function lvgClose(){ var d=$('lvgDlg'); if(d) d.classList.remove('on'); }
 </script>
 </body>
 </html>
