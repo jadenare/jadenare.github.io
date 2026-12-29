@@ -5,13 +5,13 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261229-dev-v1318-hd-carve
+  BUILD: 20261229-dev-v1319-perf-qa
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>도석의 길</title>
-<link rel="preload" as="image" href="./assets/home_panorama_night.webp">
 <link rel="preload" as="image" href="./assets/opening/opening_poster.jpg?v=1310">
+<link rel="preload" as="image" href="./assets/home_panorama.webp">
 <link rel="apple-touch-icon" sizes="180x180" href="../doseok/assets/icon/icon180.png">
 <link rel="apple-touch-icon" sizes="192x192" href="../doseok/assets/icon/icon192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../doseok/assets/icon/icon32.png">
@@ -20,7 +20,6 @@
 <meta name="apple-mobile-web-app-title" content="도석의 길">
 <meta name="application-name" content="도석의 길">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap">
-<link rel="preload" as="image" href="../doseok/assets/img/atelier.jpg">
 <style>
 @keyframes jcBob{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(5px);opacity:.95}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -443,7 +442,7 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
 
 /* ---------- 시작 로딩 화면 ---------- */
 #splash{position:fixed;inset:0;z-index:99;overflow:hidden;
-  background:#08120e url("../doseok/assets/img/splash.jpg") 50% 40%/cover no-repeat;
+  background:#08120e url("./assets/opt/splash.webp") 50% 40%/cover no-repeat;
   color:#f8f2e2;display:flex;align-items:center;justify-content:center;
   transition:opacity .5s ease}
 #splash::before{content:'';position:absolute;inset:0;pointer-events:none;
@@ -982,8 +981,8 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 .gm2 button.cancel{border-radius:10px;padding:11px 0;font-size:12.5px;font-weight:700;background:var(--bg-2);border:1px solid #3d3120;color:#f2e7ce}
 
 :root{
-  --scN:url("../doseok/assets/img/scene_night.jpg");
-  --scD:url("../doseok/assets/img/scene_day.jpg");
+  --scN:url("./assets/opt/scene_night.webp");
+  --scD:url("./assets/opt/scene_day.webp");
   /* 3.31 : 씬 비율 고정 프레임 (아트 785:1503) */
   --stageW:min(100vw, calc(100dvh * 0.5222887));
   --stageH:calc(var(--stageW) * 1.9146493);
@@ -2058,7 +2057,7 @@ body.ws-mode:has(#v-ws.shelf-open) .sc-title{display:none!important}
   -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .jc-pl.on{display:flex}
 .jc-pl-in{display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 18px;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#efe2c9;
+  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#efe2c9;
   box-shadow:0 14px 30px -16px rgba(0,0,0,.7),inset 0 0 22px rgba(96,64,32,.22);
   border-radius:2px;max-width:86%}
 .jc-pl-ring{width:30px;height:30px;position:relative}
@@ -2375,10 +2374,10 @@ table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
 
 /* ===== [v8.0] 홈·공방 배경 : 아틀리에 일러스트 좌/우 절반 ===== */
 #v-home .sc-bleed,#v-home .sc-fill{display:none!important}
-#v-home .sc-art{background-image:url("../doseok/assets/img/atelier.jpg")!important;
+#v-home .sc-art{background-image:url("./assets/opt/atelier.webp")!important;
   background-size:auto 100%!important;background-position:5.21% center!important;
   background-repeat:no-repeat!important;opacity:1!important;background-color:#0b0a08!important}
-#v-ws .ws-bg,#v-alb .ws-bg{background-image:url("../doseok/assets/img/atelier.jpg")!important;
+#v-ws .ws-bg,#v-alb .ws-bg{background-image:url("./assets/opt/atelier.webp")!important;
   background-size:auto 100%!important;background-position:94.79% center!important;
   background-repeat:no-repeat!important;background-color:#0b0a08!important}
 #v-ws .ws-bg img,#v-alb .ws-bg img{display:none!important}
@@ -2399,7 +2398,7 @@ table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
 }
 /* 상단 아이콘 버튼 */
 .sic{border:0!important;border-radius:11px!important;
-  background:url("../doseok/assets/img/ui/frame_sq.png") center/100% 100% no-repeat!important;
+  background:url("./assets/opt/frame_sq.webp") center/100% 100% no-repeat!important;
   color:var(--ink)!important;box-shadow:none!important}
 .sic svg{stroke:var(--ink)!important}
 .sic.off{opacity:.52;filter:saturate(.5)}
@@ -2407,7 +2406,7 @@ table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
 .sic-q{color:var(--ink)!important}
 /* 머리글 옵션 버튼 */
 .optbtn{border:9px solid transparent!important;height:36px!important;
-  border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   background:none!important;color:var(--ink)!important;font-weight:700;
   text-shadow:none!important;box-shadow:none!important;border-radius:0!important;
   line-height:1!important;display:inline-flex;align-items:center;justify-content:center;
@@ -2419,7 +2418,7 @@ table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
   bottom:calc(env(safe-area-inset-bottom,0px) + 44px);z-index:59;
   grid-template-columns:repeat(3,1fr);gap:7px}
 #v-shop .mkttabs button{height:38px;border:0!important;border-radius:10px!important;
-  background:url("../doseok/assets/img/ui/frame_wide.png") center/100% 100% no-repeat!important;
+  background:url("./assets/opt/frame_wide.webp") center/100% 100% no-repeat!important;
   color:#4a3a24!important;font-weight:700;backdrop-filter:none!important}
 #v-shop .mkttabs button.on{color:#6b2f12!important;filter:saturate(1.15) brightness(1.02);
   box-shadow:0 3px 10px rgba(0,0,0,.4)!important}
@@ -2427,14 +2426,14 @@ table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
 /* 주요 액션 버튼(구매·취소·닫기) : 9-slice 화선지 테두리 */
 .sm-acts .btn,.gm2 .gbtns button,#smClose,.rk-h button,#smBuy,.gh .gx{
   border:10px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   background:none!important;color:var(--ink2)!important;font-weight:700!important;
   text-shadow:none!important;box-shadow:none!important;border-radius:0!important}
 .sm-acts .btn[disabled],.gm2 .gbtns button[disabled],#smBuy[disabled]{opacity:.62;filter:grayscale(.55)}
 .sm-acts .btn:active,.gm2 .gbtns button:active,#smClose:active,.rk-h button:active{transform:scale(.98);filter:brightness(.95)}
 /* 가공·앨범 하단 주요 액션(교체/제단 시작/소장/판매) */
 .cf-acts .cbtn,.alb-acts .cbtn{border:9px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   background:none!important;color:var(--ink2)!important;font-weight:700!important;
   text-shadow:none!important;box-shadow:none!important;border-radius:0!important;
   padding:2px 6px!important;min-height:38px;display:flex;align-items:center;justify-content:center;
@@ -2444,7 +2443,7 @@ table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
 .cf-acts .cbtn:active,.alb-acts .cbtn:active{filter:brightness(.95)}
 /* 홈 다음날 다시오기 */
 #btnNextDayHome{border:9px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   background:none!important;border-radius:0!important;box-shadow:none!important;
   color:var(--ink2)!important;font-weight:700!important;height:46px!important;
   text-shadow:none!important;padding:0 14px!important;line-height:1!important}
@@ -2452,7 +2451,7 @@ table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
   color:#2b2013!important;box-shadow:0 6px 16px rgba(0,0,0,.4)!important}
 /* [v8.7] 화면 이동 카드 버튼(공방으로 / 서재로) — 양쪽 높이·크기 동일 */
 .ink-nav{position:fixed;z-index:57;width:124px;height:64px;border:0;padding:0 6px 0 30px;
-  background:url("../doseok/assets/img/ui/nav_card.png") center/100% 100% no-repeat;
+  background:url("./assets/opt/nav_card.webp") center/100% 100% no-repeat;
   color:var(--ink);font-family:"Noto Serif KR",serif;font-size:16px;font-weight:700;
   letter-spacing:0;line-height:1;display:flex;align-items:center;justify-content:center;
   transform:translateY(-50%);cursor:pointer;text-shadow:none;-webkit-tap-highlight-color:transparent}
@@ -2476,7 +2475,7 @@ body:not(.ws-mode) #navHome{display:none}
 /* ===== [v8.7] 묵화 안내창 : 화선지 + 먹 테두리 ===== */
 .rkwrap,.askcard,.ratecard,.hm,.gm2,.km,.wg,.sh-box{
   border:13px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_sq.png") 25% fill stretch!important;
+  border-image:url("./assets/opt/frame_sq.webp") 25% fill stretch!important;
   background:none!important;background-color:transparent!important;
   border-radius:0!important;box-shadow:0 18px 46px rgba(0,0,0,.62)!important}
 .rkwrap,.rkwrap *,.askcard,.askcard *,.ratecard,.ratecard *,
@@ -2495,7 +2494,7 @@ body:not(.ws-mode) #navHome{display:none}
 .rk-h button,.hm-h button,.askno,.askyes,.dayopt,.hm-btns .btn,.wg-go,.wg-x,
 .pf-nick button,.sh-x,.sh-box button,.hm .btn,.rate-h button,
 .gm2 .gx,.km-h button{border:8px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_sq.png") 22% fill stretch!important;
+  border-image:url("./assets/opt/frame_sq.webp") 22% fill stretch!important;
   background:none!important;color:var(--ink2)!important;font-weight:700!important;
   border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
 .askno,.askyes,.sh-box button,.rate-h button{padding:4px 8px!important;line-height:1.1!important}
@@ -2509,7 +2508,7 @@ body:not(.ws-mode) #navHome{display:none}
 .ws-guide::after{background:#f3e8d0!important;border-color:rgba(61,44,26,.5)!important}
 /* 공방 가공·보관 시트도 화선지 패널 */
 .wsheet .sbx{border:13px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_sq.png") 22% fill stretch!important;
+  border-image:url("./assets/opt/frame_sq.webp") 22% fill stretch!important;
   background:none!important;border-radius:0!important;
   box-shadow:0 -8px 30px rgba(0,0,0,.62)!important}
 .wsheet .sbx,.wsheet .sbx *{color:#3d2c1a!important;text-shadow:none!important}
@@ -2530,7 +2529,7 @@ body:not(.ws-mode) #navHome{display:none}
   box-shadow:0 0 0 1px rgba(138,90,18,.5),0 0 10px rgba(138,90,18,.28)!important}
 .stcell .nm{color:#3d2c1a!important}
 .wsheet button:not(.stcell){border:8px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_sq.png") 22% fill stretch!important;
+  border-image:url("./assets/opt/frame_sq.webp") 22% fill stretch!important;
   background:none!important;color:var(--ink2)!important;font-weight:700!important;
   border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
 /* 상점·도구 카드 = 화선지 쪽지 */
@@ -2561,7 +2560,7 @@ body:not(.ws-mode) #navHome{display:none}
 .mn-arrow:active{transform:scale(.94)}
 .mn-arrow.dis{opacity:.35}
 .mn-plate{height:64px;border:0;padding:11px 14px 0;cursor:pointer;
-  background:url("../doseok/assets/img/ui2/plate_shop.png") center/100% 100% no-repeat;
+  background:url("./assets/opt/plate_shop.webp") center/100% 100% no-repeat;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   font-family:"Noto Serif KR",serif;font-weight:700;font-size:15px;letter-spacing:.02em;
   color:var(--ink-deep);text-shadow:0 1px 0 rgba(255,255,255,.35);
@@ -2576,11 +2575,11 @@ body:not(.ws-mode) #navHome{display:none}
 /* ===== [v8.8] 화선지 두루마리 안내창 ===== */
 .rkwrap,.gm2{background:none!important;border-radius:0!important;box-shadow:none!important;
   border:20px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui2/scroll_v.png") 7% 8% fill / 20px 20px stretch!important;
+  border-image:url("./assets/opt/scroll_v.webp") 7% 8% fill / 20px 20px stretch!important;
   padding:34px 36px 36px!important}
 .askcard,.ratecard,.hm,.km,.sh-box{background:none!important;border-radius:0!important;box-shadow:none!important;
   border:20px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui2/scroll_h.png") 7% 8% fill / 20px 20px stretch!important;
+  border-image:url("./assets/opt/scroll_h.webp") 7% 8% fill / 20px 20px stretch!important;
   padding:30px 34px 32px!important}
 /* 내부 사각 카드도 화선지 톤으로 */
 .rkwrap .rk-box,.rkwrap .rk-list,.askcard .askrow,.ratecard .rcin{background:rgba(120,86,44,.10)!important}
@@ -2597,7 +2596,7 @@ body:not(.ws-mode) #navHome{display:none}
 /* ===== [v8.9] 오브젝트 안내 말풍선 = 두루마리 ===== */
 .objcard,.ws-guide{
   background:none!important;border:15px solid transparent!important;border-radius:0!important;
-  border-image:url("../doseok/assets/img/ui2/scroll_balloon.png") 11% 13% fill / 15px 17px stretch!important;
+  border-image:url("./assets/opt/scroll_balloon.webp") 11% 13% fill / 15px 17px stretch!important;
   box-shadow:none!important;padding:12px 14px 12px!important;max-width:238px!important}
 .objcard .oc-k,.ws-guide .wg-k{color:#7a5a30!important;font-size:8px!important}
 .objcard .oc-t,.ws-guide .wg-t{color:#1d1409!important;text-shadow:none!important}
@@ -2615,7 +2614,7 @@ body:not(.ws-mode) #navHome{display:none}
    순위·확인창·시세표·기록 모달은 화선지(paper) 배경으로 통일한다. */
 .rkwrap,.gm2,.askcard,.ratecard,.hm,.km,.sh-box{
   border:0!important;border-image:none!important;border-radius:2px!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#efe2c9!important;
+  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#efe2c9!important;
   box-shadow:0 10px 26px -14px rgba(60,40,18,.78),inset 0 0 34px rgba(96,64,32,.22)!important;
   padding:12px 14px 14px!important}
 .rkwrap::before,.gm2::before,.askcard::before,.ratecard::before,.hm::before,.km::before,.sh-box::before{
@@ -2624,7 +2623,7 @@ body:not(.ws-mode) #navHome{display:none}
 
 /* ===== [v9.0] 전 패널 화선지 스킨 ===== */
 body.paper-page .card,body.paper-page .card.tight{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat, #efe2c9!important;
+  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat, #efe2c9!important;
   border:0!important;border-radius:2px!important;box-shadow:none!important;
   color:var(--ink-deep)!important;position:relative;isolation:isolate}
 body.paper-page .card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
@@ -2655,7 +2654,7 @@ body.paper-page .card .gtag{background:rgba(255,250,240,.9)!important;border:0!i
 .st-row .st-cap{margin-left:0}
 
 /* 2) 공방 레벨판 = 화선지 명패 */
-.ws-lvbox{background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f0e3ca!important;
+.ws-lvbox{background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#f0e3ca!important;
   border:0!important;border-radius:0!important;
   box-shadow:0 4px 12px -6px rgba(0,0,0,.75)!important;
   padding:6px 10px 7px!important}
@@ -2671,7 +2670,7 @@ body.paper-page .card .gtag{background:rgba(255,250,240,.9)!important;border:0!i
 
 /* 3) 원석 시장 = 묵화 명패 + 버튼별 단독 명패 */
 #v-shop .topRow .t{
-  background:url("../doseok/assets/img/ui2/ink_plaque.png") center/100% 100% no-repeat;
+  background:url("./assets/opt/ink_plaque.webp") center/100% 100% no-repeat;
   border:0!important;border-radius:0!important;
   color:#1f1409!important;font-family:"Noto Serif KR",serif;font-weight:700;
   font-size:13px!important;letter-spacing:.05em;line-height:1;
@@ -2679,7 +2678,7 @@ body.paper-page .card .gtag{background:rgba(255,250,240,.9)!important;border:0!i
   text-shadow:0 1px 0 rgba(255,255,255,.35)!important;margin-left:-2px}
 #v-shop .topRow .optrow{gap:3px}
 #v-shop .topRow .optbtn{
-  background:url("../doseok/assets/img/ui2/ink_tag.png") center/100% 100% no-repeat!important;
+  background:url("./assets/opt/ink_tag.webp") center/100% 100% no-repeat!important;
   border:0!important;border-radius:0!important;box-shadow:none!important;
   color:var(--ink-deep)!important;font-weight:700!important;font-size:8.6px!important;
   letter-spacing:-.01em!important;padding:7px 8px 6px!important;min-height:30px;
@@ -2728,7 +2727,7 @@ body.paper-page .card .gtag{background:rgba(255,250,240,.9)!important;border:0!i
   border:0!important;border-radius:50%!important;box-shadow:0 3px 8px -4px rgba(0,0,0,.6)!important}
 /* ===== [v9.1] 데이터 패널 = 전면 화선지 ===== */
 #v-gear,#v-hist,#v-coll{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#efe2c9!important;
+  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#efe2c9!important;
   box-shadow:inset 0 0 70px rgba(96,64,32,.30)!important;
   min-height:100dvh!important}
 #v-gear *, #v-hist *, #v-coll *{color:var(--ink-deep)!important}
@@ -2756,7 +2755,7 @@ body.paper-page .sc-bottom .sb-ver,body.paper-page .sc-bottom{color:#5b4630!impo
 /* ===== [v9.2] 시트·모달 = 화선지 통일 ===== */
 .wsheet{background:rgba(10,7,4,.72)!important}
 .wsheet .sbx{border:0!important;border-image:none!important;border-radius:0!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#efe2c9!important;
+  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#efe2c9!important;
   box-shadow:0 -10px 34px rgba(0,0,0,.42),inset 0 0 46px rgba(96,64,32,.26)!important}
 .wsheet button:not(.stcell){border:0!important;border-image:none!important;border-radius:3px!important;
   background:radial-gradient(120% 130% at 50% 0%,rgba(96,66,34,.20),rgba(96,66,34,.10) 60%,rgba(96,66,34,.16))!important;
@@ -2800,11 +2799,11 @@ body.paper-page #v-hist .hbox,body.paper-page #v-coll .cbox,
 /* 상단 HUD 영역까지 화선지가 이어지도록 바디 배경도 종이로 */
 body.paper-page{background:
   radial-gradient(130% 90% at 50% 38%,rgba(255,252,244,0) 52%,rgba(96,64,32,.20) 100%),
-  url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#efe2c9!important}
+  url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#efe2c9!important}
 body.paper-page .sc-top{background:linear-gradient(180deg,rgba(74,50,26,.26),rgba(74,50,26,.10) 58%,rgba(74,50,26,0))!important}
 /* 섹션이 상단 HUD 뒤까지 종이로 덮도록 */
 #v-gear,#v-hist,#v-coll{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#efe2c9!important;
+  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#efe2c9!important;
   box-shadow:inset 0 0 80px rgba(96,64,32,.22)!important;
   margin-top:calc(-1 * (var(--hdr,96px) + 4px))!important;
   padding-top:calc(var(--hdr,96px) + 10px)!important;
@@ -2818,7 +2817,7 @@ body.paper-page .sc-top .rankbar *{color:#4a3620!important}
 /* ===== [v10.4] 보관함 2단 · 시장 밴드 투명 · 투광 묵화 · 감정서 한 판 ===== */
 /* ---- 원석/절단 보관함 : 상하 2단, 칸당 두 줄 ---- */
 .ws-shelfwrap{top:15%!important;height:30.5%!important;min-height:150px;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") repeat left top/auto auto,#f1e5cd!important;
+  background:url("./assets/opt/paper_seam.webp") repeat left top/auto auto,#f1e5cd!important;
   border:0!important;border-radius:3px!important;
   box-shadow:0 12px 26px -14px rgba(0,0,0,.92),0 0 0 1px rgba(74,52,26,.18)!important;
   padding:6px 8px 7px!important;gap:4px}
@@ -2881,7 +2880,7 @@ body.paper-page .sc-top .rankbar *{color:#4a3620!important}
 #stoneModal .sm-tag{background:rgba(20,14,7,.42)!important;color:#f7edda!important;border:0!important;
   font-size:8.5px!important;padding:1px 6px!important;border-radius:2px!important;text-shadow:0 1px 2px rgba(0,0,0,.9)!important}
 #stoneModal .sm-light,#stoneModal .sm-pred,#stoneModal .sm-acts{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") repeat left top/auto auto,#efe3ca!important;
+  background:url("./assets/opt/paper_seam.webp") repeat left top/auto auto,#efe3ca!important;
   border:0!important;border-radius:3px!important;
   box-shadow:0 10px 24px -14px rgba(0,0,0,.92),0 0 0 1px rgba(74,52,26,.16)!important}
 #stoneModal .sm-light *,#stoneModal .sm-pred *,#stoneModal .sm-acts *{color:var(--ink-deep)!important;
@@ -2896,7 +2895,7 @@ body.paper-page .sc-top .rankbar *{color:#4a3620!important}
 #stoneModal .sm-batt,#stoneModal .sm-lv{background:rgba(120,86,44,.13)!important;border-radius:2px!important}
 /* ---- 감정서 : 묵화 한 판 ---- */
 body.paper-page #v-report .card,body.paper-page #v-report .card.tight{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") repeat left top/auto auto,#f3e8d2!important;
+  background:url("./assets/opt/paper_seam.webp") repeat left top/auto auto,#f3e8d2!important;
   color:var(--ink-deep)!important;border:0!important;border-radius:3px!important;
   box-shadow:0 14px 30px -16px rgba(0,0,0,.92),0 0 0 1px rgba(74,52,26,.16)!important}
 #v-report .rep-top{background:none!important;border:0!important;gap:11px!important;align-items:flex-start!important}
@@ -3015,11 +3014,11 @@ body.paper-page .card .gcard b,body.paper-page .card .gcard s{white-space:nowrap
 #stoneModal .sm-pred{padding:6px 8px!important}
 
 /* [v10.5] 감정서 페이지 전체 종이 배경 · 카드 폭 맞춤 */
-body.paper-page #v-report{background:url("../doseok/assets/img/ui2/paper_tile.png") repeat left top,#efe4cd!important}
+body.paper-page #v-report{background:url("./assets/opt/paper_tile.webp") repeat left top,#efe4cd!important}
 body.paper-page #v-report .card{width:auto!important;margin:0 10px!important}
 
 /* [v10.5b] 종이 페이지는 화면 전체가 화선지 */
-body.paper-page{background:url("../doseok/assets/img/ui2/paper_tile.png") repeat left top,#efe4cd!important}
+body.paper-page{background:url("./assets/opt/paper_tile.webp") repeat left top,#efe4cd!important}
 body.paper-page #v-report{min-height:100dvh}
 
 /* [v10.5c] 투광: 닫기 버튼은 살리고 이름줄만 감춘다 */
@@ -3038,7 +3037,7 @@ body.paper-page #v-report{min-height:100dvh}
   padding:0!important;margin:0!important;overflow:visible!important;position:static!important;display:block!important}
 #stoneModal .sm-h #smName{display:none!important}
 #stoneModal .sm-sheet{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") repeat left top/auto auto,#efe3ca!important;
+  background:url("./assets/opt/paper_seam.webp") repeat left top/auto auto,#efe3ca!important;
   border-radius:3px!important;padding:7px 9px 8px!important;
   box-shadow:0 14px 30px -16px rgba(0,0,0,.95),0 0 0 1px rgba(74,52,26,.18)!important;
   display:flex;flex-direction:column;gap:6px}
@@ -3076,7 +3075,7 @@ body.paper-page #v-report{min-height:100dvh}
   width:300px!important;max-width:78vw!important;margin:8px auto 0!important;
   aspect-ratio:1700/774;padding:17px 50px 20px 43px!important;box-sizing:border-box!important;
   min-height:0!important;border:0!important;border-image:none!important;
-  background:url("../doseok/assets/img/ui2/ink_banner_h.png") center/100% 100% no-repeat!important;
+  background:url("./assets/opt/ink_banner_h.webp") center/100% 100% no-repeat!important;
   box-shadow:0 10px 22px -14px rgba(0,0,0,.85)!important;gap:0!important}
 #stoneModal .sm-chips>.ln,#stoneModal .sm-chips>.ln *{
   background:transparent!important;box-shadow:none!important;padding:0!important;
@@ -3113,7 +3112,7 @@ body.paper-page #v-report{min-height:100dvh}
 #v-shop .mkt-info{
   position:relative;z-index:36;width:33.333vw;min-width:112px;max-width:180px;
   margin:4px auto 2px;aspect-ratio:1700/774;
-  background:url("../doseok/assets/img/ui2/ink_banner_h.png") center/100% 100% no-repeat;
+  background:url("./assets/opt/ink_banner_h.webp") center/100% 100% no-repeat;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:9% 11% 11%;box-sizing:border-box;pointer-events:none}
 #v-shop .mkt-info .mi-l{display:flex;align-items:baseline;justify-content:center;gap:3px;
@@ -3136,8 +3135,8 @@ body.paper-page #v-report{min-height:100dvh}
   filter:brightness(1.12) contrast(1.03)!important;font-size:0!important;line-height:0!important;
   color:transparent!important;text-shadow:none!important;padding:0!important;
   flex:none!important;height:36px!important;width:45px!important;min-width:0!important}
-.ws-guide .wg-go,.objcard .oc-go{background-image:url("../doseok/assets/img/ui2/btn_enter.png")!important}
-.ws-guide .wg-x,.objcard .oc-x{background-image:url("../doseok/assets/img/ui2/btn_close.png")!important}
+.ws-guide .wg-go,.objcard .oc-go{background-image:url("./assets/opt/btn_enter.webp")!important}
+.ws-guide .wg-x,.objcard .oc-x{background-image:url("./assets/opt/btn_close.webp")!important}
 /* ===== [v10.10] 투광 레이아웃 정돈 : 두루마리 = 시장메뉴 아래 고정, 원석 축소 ===== */
 .objcard .oc-b,.ws-guide .wg-b{justify-content:flex-end!important;gap:8px!important}
 #stoneModal{background:rgba(12,9,6,.62)!important;backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important}
@@ -3163,7 +3162,7 @@ body.ws-mode .ws-top{display:flex!important;position:fixed!important;top:84px!im
 #wsLvName{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   width:78px!important;height:46px!important;padding:10px 6px 0 6px!important;box-sizing:border-box!important;
-  background:url("../doseok/assets/img/ui2/grade_plate.png") center/100% 100% no-repeat!important;
+  background:url("./assets/opt/grade_plate.webp") center/100% 100% no-repeat!important;
   border:0!important;border-radius:0!important;
   font-family:"Noto Serif KR",serif!important;font-size:11px!important;line-height:1!important;
   font-weight:700!important;color:#2a1a08!important;text-shadow:none!important;letter-spacing:0!important}
@@ -3189,7 +3188,7 @@ body.ws-mode .ws-top{display:flex!important;position:fixed!important;top:84px!im
 /* ===== [v10.12] 공방 레벨 = 명찰만 · 등급 모달 게이지 · 홈 안내카드 최상단 ===== */
 /* 안내카드/보관함이 열리면 명찰은 잠시 물러난다 */
 body:has(.ws-guide.on) .ws-top,body:has(#v-ws.shelf-open) .ws-top{opacity:0!important;pointer-events:none!important;transition:opacity .12s ease!important}
-#objGo{background-image:url("../doseok/assets/img/ui2/btn_enter.png")!important;background-color:transparent!important;
+#objGo{background-image:url("./assets/opt/btn_enter.webp")!important;background-color:transparent!important;
   background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
 #wsLvBox{display:inline-flex!important;align-items:center!important;
   flex:none!important;width:auto!important;max-width:100%!important;
@@ -3260,7 +3259,7 @@ body.ws-mode .ws-top{top:144px!important}
 
 /* ===== [v10.15] 매대 판매·개창·다음날 일정 묵화 스킨 · 로딩 화선지 ===== */
 /* --- 1) 로딩/이동중 : 화선지 --- */
-#bootS,#busy{background:url("../doseok/assets/img/ui2/paper_seam.png") repeat left top/auto auto,#f6ecd8!important;
+#bootS,#busy{background:url("./assets/opt/paper_seam.webp") repeat left top/auto auto,#f6ecd8!important;
   color:var(--ink-deep)!important}
 #bootS .bt2 img,#busy .bt2 img{filter:drop-shadow(0 2px 5px rgba(60,40,16,.28))!important}
 #bootS .bb,#busy .bb{width:164px!important;height:4px!important;border-radius:0!important;
@@ -3282,7 +3281,7 @@ body.ws-mode .ws-top{top:144px!important}
 #bootS>*,#busy>*{position:relative;z-index:1}
 /* --- 2) 화선지 카드 프레임(큰 판) --- */
 #stallModal .stall,#dayDlg .askcard,#v-open .ocard{
-  border-image:url("../doseok/assets/img/ui/frame_sq.png") 25% fill stretch!important;
+  border-image:url("./assets/opt/frame_sq.webp") 25% fill stretch!important;
   background:none!important;background-color:transparent!important;
   border-radius:0!important;text-shadow:none!important}
 #stallModal .stall{border-width:15px!important;border-style:solid!important;border-color:transparent!important;
@@ -3326,7 +3325,7 @@ body.ws-mode .ws-top{top:144px!important}
   font-weight:700!important;padding:8px 10px!important}
 /* --- 6) 개창 --- */
 #v-open .ocard .ohead b{color:#1d1409!important;letter-spacing:.05em!important}
-#v-open .stage{background:url("../doseok/assets/img/ui2/paper_seam.png") repeat left top/auto auto,#fbf7ec!important;
+#v-open .stage{background:url("./assets/opt/paper_seam.webp") repeat left top/auto auto,#fbf7ec!important;
   border:1px solid rgba(61,44,26,.34)!important;border-radius:2px!important;
   box-shadow:0 6px 18px -8px rgba(0,0,0,.5)!important}
 #v-open .stage .hint{color:#8a7a5e!important}
@@ -3378,20 +3377,20 @@ body.ws-mode .ws-top{top:144px!important}
 #v-craft .cf-title,#v-alb .alb-title{font-family:"Noto Serif KR",serif;font-size:15px;color:#f6ecd6;letter-spacing:.05em}
 #v-craft .cf-title span,#v-alb .alb-title span{font-size:8.5px;color:#bda67f;letter-spacing:.2em}
 #v-craft .cf-back,#v-alb .ws-home,#v-cut .optbtn{
-  border:8px solid transparent!important;border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border:8px solid transparent!important;border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   background:none!important;color:var(--ink2)!important;font-family:"Noto Serif KR",serif;font-weight:700!important;
   font-size:11.5px!important;letter-spacing:.02em!important;text-shadow:none!important;box-shadow:none!important;
   border-radius:0!important;min-height:40px;padding:0 10px!important;display:inline-flex;align-items:center;justify-content:center}
 #v-craft .cf-back:active,#v-alb .ws-home:active,#v-cut .optbtn:active{transform:scale(.98);filter:brightness(.96)}
 #v-craft .cf-fee,#v-alb .alb-fee{
   flex:none;font-size:9.5px;color:#5b4a33!important;border:1px solid var(--pp-line)!important;border-radius:2px!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
   padding:4px 8px!important;letter-spacing:.02em;min-height:26px;display:inline-flex;align-items:center}
 #v-craft .cf-fee b{color:var(--danger)!important;font-size:11px}
 /* ── 2. 무대 : 먹그림 + 화선지 마운트(테두리) ─────────────── */
 #v-craft .cf-stg,#v-alb .alb-stage,#v-cut .cutstage{
   border:10px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_sq.png") 24% stretch!important;
+  border-image:url("./assets/opt/frame_sq.webp") 24% stretch!important;
   border-radius:0!important;background:radial-gradient(circle at 50% 42%,#18201c,#070a08 78%)!important;
   box-shadow:0 8px 22px rgba(0,0,0,.45)!important}
 #v-cut .cutstage{aspect-ratio:1/0.9;max-height:40dvh}
@@ -3399,7 +3398,7 @@ body.ws-mode .ws-top{top:144px!important}
 /* ── 3. 안내문/정보 : 쪽지 ────────────────────────────────── */
 #v-cut .cutnote,#v-alb .alb-hint,#v-craft .cf-sel,#v-craft .cf-cost,#v-cut .cutbar,
 #v-cut .cutgear,#v-alb .alb-foot{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
   border:1px solid var(--pp-line)!important;border-radius:2px!important;
   color:#3a2b1a!important;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 3px 10px rgba(0,0,0,.3)!important}
 #v-cut .cutnote{margin-top:8px;padding:7px 10px;font-size:10.5px}
@@ -3440,7 +3439,7 @@ body.ws-mode .ws-top{top:144px!important}
 #v-craft .cf-path .ps.act i{background:linear-gradient(90deg,#c49a45,var(--gold-bright))!important;box-shadow:0 0 8px rgba(255,205,120,.5)!important}
 /* 연마 도구 칩 */
 #v-craft .alb-tool,#v-alb .alb-tool{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f8f1e0,#eadcbe)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f8f1e0,#eadcbe)!important;
   border:1px solid rgba(43,32,19,.45)!important;border-radius:3px!important;
   box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 3px 8px rgba(0,0,0,.34)!important;
   padding:5px 2px 5px!important;gap:1px!important}
@@ -3451,14 +3450,14 @@ body.ws-mode .ws-top{top:144px!important}
 #v-craft .alb-tool .ph-track>i,#v-alb .alb-tool .ph-track>i{background:#8a6a2c!important}
 #v-craft .alb-tool.cur,#v-alb .alb-tool.cur{
   border-color:var(--pp-red)!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#fdf6e6,#f2e6ca)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#fdf6e6,#f2e6ca)!important;
   box-shadow:0 0 0 1px rgba(147,55,42,.28) inset,0 4px 12px rgba(0,0,0,.42)!important}
 #v-craft .alb-tool.cur b,#v-alb .alb-tool.cur b{color:var(--danger)!important}
 #v-craft .alb-tool.cur .ph-track>i,#v-alb .alb-tool.cur .ph-track>i{background:#93372a!important}
 #v-craft .alb-tool.done,#v-alb .alb-tool.done{opacity:.62!important;filter:grayscale(.55)}
 #v-craft .alb-tool.lock,#v-alb .alb-tool.lock{opacity:.72!important}
 #v-craft .ph-total,#v-alb .ph-total{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
   border:1px solid rgba(43,32,19,.45)!important;border-radius:2px!important;
   box-shadow:0 2px 8px rgba(0,0,0,.3)!important;padding:3px 9px!important}
 #v-craft .ph-total .ph-lb,#v-alb .ph-total .ph-lb{color:#5b4a33!important;font-size:8.5px!important}
@@ -3467,7 +3466,7 @@ body.ws-mode .ws-top{top:144px!important}
 #v-craft .ph-all>i,#v-alb .ph-all>i{background:linear-gradient(90deg,#8a6a2c,#c8a25a)!important}
 /* 형틀 템플릿 */
 #v-craft .jtpl{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
   border:1px solid rgba(43,32,19,.45)!important;border-radius:3px!important;color:#3a2b1a!important;
   box-shadow:0 2px 7px rgba(0,0,0,.3)!important;padding:7px 2px 6px!important}
 #v-craft .jtpl b{color:#2b2013!important;font-size:10px!important}
@@ -3476,7 +3475,7 @@ body.ws-mode .ws-top{top:144px!important}
 #v-craft .jtpl.sel b{color:var(--danger)!important}
 /* ── 5. 버튼 통일(크기 밸런스) ────────────────────────────── */
 #v-craft .cf-acts .cbtn,#v-alb .alb-acts .cbtn{
-  border:9px solid transparent!important;border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border:9px solid transparent!important;border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   background:none!important;border-radius:0!important;color:var(--ink2)!important;
   font-family:"Noto Serif KR",serif;font-size:13px!important;font-weight:700!important;
   min-height:48px;padding:2px 8px!important;letter-spacing:.02em;
@@ -3491,7 +3490,7 @@ body.ws-mode .ws-top{top:144px!important}
 /* 판/검/교체 등 소형 버튼 */
 #v-cut .jhbtns .jhb,.jhb{min-height:26px;font-size:9.5px!important}
 #v-alb .alb-snd{border:1px solid var(--pp-line)!important;border-radius:2px!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
   color:#4a3826!important;min-height:32px;padding:6px 10px!important;font-size:9.5px!important}
 #v-alb .alb-snd i{color:var(--danger)!important}
 /* ── 6. 절단 톱 · 라벨 ───────────────────────────────────── */
@@ -3501,8 +3500,8 @@ body.ws-mode .ws-top{top:144px!important}
 #v-cut .sawlab{font-size:10px;color:#c8b18a;letter-spacing:.03em}
 /* ── 7. 절단 결과(재감정) : 화선지 카드 ─────────────────── */
 #cutResult{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f8f1e0,#eadcbe)!important;
-  border:10px solid transparent!important;border-image:url("../doseok/assets/img/ui/frame_sq.png") 24% fill stretch!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f8f1e0,#eadcbe)!important;
+  border:10px solid transparent!important;border-image:url("./assets/opt/frame_sq.webp") 24% fill stretch!important;
   border-radius:0!important;color:#3a2b1a!important;box-shadow:0 14px 40px rgba(0,0,0,.6)!important;padding:6px 8px 10px!important}
 #cutResult .cr-title{color:#2b2013!important;font-size:13px!important}
 #cutResult .cr-title span{color:#8a7550!important}
@@ -3510,7 +3509,7 @@ body.ws-mode .ws-top{top:144px!important}
 #cutResult .cr-money span{color:#6b5842!important}
 #cutResult .cr-money b{color:var(--danger)!important}
 #cutResult .cr-acts .btn,#cutResult .cr-acts button{
-  border:9px solid transparent!important;border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border:9px solid transparent!important;border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   background:none!important;border-radius:0!important;color:var(--ink2)!important;font-size:12.5px!important;
   min-height:44px;font-family:"Noto Serif KR",serif;font-weight:700!important}
 /* ── 8. 토스트 : 하단으로(도구칩 가림 방지) + 종이 ───────── */
@@ -3518,7 +3517,7 @@ body.ws-mode .ws-top{top:144px!important}
   left:50%!important;right:auto!important;transform:translateX(-50%) translateY(6px)!important;
   top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 96px)!important;
   max-width:86vw!important;padding:8px 14px!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f8f1e0,#e9dab9)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f8f1e0,#e9dab9)!important;
   border:1px solid rgba(43,32,19,.55)!important;border-radius:2px!important;
   color:#2b2013!important;font-size:11px!important;letter-spacing:.02em;text-align:center;
   box-shadow:0 8px 22px rgba(0,0,0,.55)!important}
@@ -3617,7 +3616,7 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 /* 전체 연마 : 제품 위 종이 띠 */
 #v-alb .alb-total{position:static!important;left:auto!important;right:auto!important;top:auto!important;
   display:flex;align-items:center;gap:9px;margin:0 2px 8px!important;padding:8px 11px!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f8f1e0,#e9dabb)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f8f1e0,#e9dabb)!important;
   border:1px solid rgba(43,32,19,.45)!important;border-radius:2px!important;
   box-shadow:0 2px 7px rgba(0,0,0,.32)!important}
 #v-alb .alb-total .ph-lb{flex:0 0 auto;color:#4a3826!important;font-size:10px!important;font-weight:700}
@@ -3697,33 +3696,33 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 /* 연마 무대 : 먹 붓 테두리(구석까지 채움) */
 #v-alb .alb-stage{
   height:clamp(240px,42vh,380px)!important;max-width:none!important;border:13px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_sq.png") 22% stretch!important;border-radius:0!important;
+  border-image:url("./assets/opt/frame_sq.webp") 22% stretch!important;border-radius:0!important;
   background:radial-gradient(circle at 50% 45%,#20291f,#0a0d0a 76%)!important;
   box-shadow:0 6px 18px rgba(0,0,0,.45)!important;overflow:hidden}
 /* 제품 : 박스 안 70~80% */
 #v-alb #albCv{transform:scale(1.9);transform-origin:50% 50%}
 /* 전체 연마 띠 : 화선지 + 먹 헤어라인 */
 #v-alb .alb-total{border:0!important;border-radius:4px 12px 5px 11px!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#fbf4e2,#e8d9b9)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#fbf4e2,#e8d9b9)!important;
   box-shadow:inset 0 0 0 1px rgba(43,32,19,.42),0 2px 8px rgba(0,0,0,.3)!important}
 /* 사포 칩 : 종이 타일 + 손그림 테두리 */
 #v-alb .alb-tool{border:0!important;border-radius:5px 13px 6px 11px!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#fbf4e2,#e8d9b9)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#fbf4e2,#e8d9b9)!important;
   box-shadow:inset 0 0 0 1px rgba(43,32,19,.45),0 3px 9px rgba(0,0,0,.35)!important}
 #v-alb .alb-tool.cur{border:0!important;border-radius:6px 12px 7px 13px!important;
   box-shadow:inset 0 0 0 2px rgba(147,55,42,.72),0 3px 10px rgba(0,0,0,.4)!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#fff8e8,#eeddb9)!important}
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#fff8e8,#eeddb9)!important}
 #v-alb .alb-tool.done{opacity:.62!important}
 #v-alb .alb-tool.lock{opacity:.82!important}
 /* 정보 카드 : 화선지 낱장 */
 #v-alb .alb-foot{border:0!important;border-radius:5px 12px 6px 13px!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#fbf4e2,#e8d9b9)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#fbf4e2,#e8d9b9)!important;
   box-shadow:inset 0 0 0 1px rgba(43,32,19,.42),0 4px 12px rgba(0,0,0,.35)!important}
 /* 하단 버튼 : 붓테두리(먹 프레임) */
 #v-alb .alb-acts{background:linear-gradient(180deg,rgba(244,235,215,0),rgba(240,229,206,.97) 34%)!important;
   border-top:0!important;box-shadow:none!important;padding-top:14px!important}
 #v-alb .alb-acts .cbtn,#v-craft .cf-acts .cbtn{
-  border:13px solid transparent!important;border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% stretch!important;
+  border:13px solid transparent!important;border-image:url("./assets/opt/frame_wide.webp") 26% stretch!important;
   border-radius:0!important;background:linear-gradient(180deg,#fdf7e8,#e7d7b6)!important;
   color:var(--ink-deep)!important;min-height:52px!important;box-shadow:0 3px 10px rgba(16,10,4,.3)!important;
   font-size:13px!important}
@@ -3733,11 +3732,11 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 
 /* ===== [v10.30] 품팔이 : 붓테두리 프레임(검증본) ===== */
 #v-alb .alb-stage{border:18px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_sq.png") 26% stretch!important;
+  border-image:url("./assets/opt/frame_sq.webp") 26% stretch!important;
   height:clamp(210px,34vh,320px)!important;
   background:radial-gradient(circle at 50% 45%,#20291f,#0a0d0a 76%)!important}
 #v-alb .alb-acts .cbtn,#v-craft .cf-acts .cbtn{
-  border:12px solid transparent!important;border-image:url("../doseok/assets/img/ui/frame_wide.png") 40% fill stretch!important;
+  border:12px solid transparent!important;border-image:url("./assets/opt/frame_wide.webp") 40% fill stretch!important;
   background:linear-gradient(180deg,#fdf8ea,#e9dbba)!important;border-radius:0!important;
   min-height:52px!important;color:var(--ink-deep)!important;box-shadow:0 3px 9px rgba(16,10,4,.28)!important}
 #v-alb .alb-acts .cbtn.p{color:var(--danger)!important;background:linear-gradient(180deg,#fdf3e0,#eed6ac)!important}
@@ -3801,13 +3800,13 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 #v-alb .alb-note{margin-top:3px!important;line-height:1.45!important;font-size:9px!important}
 /* 이미지 배경 : CSS 둥근모서리 대신 먹 프레임 이미지를 그대로 사용 */
 #v-alb .alb-total,#v-alb .alb-foot{
-  border:12px solid transparent!important;border-image:url("../doseok/assets/img/ui/frame_wide.png") 30% fill stretch!important;
+  border:12px solid transparent!important;border-image:url("./assets/opt/frame_wide.webp") 30% fill stretch!important;
   border-radius:0!important;background:none!important;box-shadow:none!important}
 #v-alb .alb-total{padding:4px 10px 4px 10px!important;margin:0 0 6px!important}
 #v-alb .alb-foot{padding:6px 10px 8px!important;margin-top:6px!important}
-#v-alb .alb-tool{border:7px solid transparent!important;border-image:url("../doseok/assets/img/ui/frame_wide.png") 40% fill stretch!important;
+#v-alb .alb-tool{border:7px solid transparent!important;border-image:url("./assets/opt/frame_wide.webp") 40% fill stretch!important;
   border-radius:0!important;background:none!important;box-shadow:none!important;padding:4px 2px 5px!important}
-#v-alb .alb-tool.cur{border-image:url("../doseok/assets/img/ui/frame_wide.png") 40% fill stretch!important;
+#v-alb .alb-tool.cur{border-image:url("./assets/opt/frame_wide.webp") 40% fill stretch!important;
   box-shadow:0 0 0 2px rgba(147,55,42,.6) inset!important;filter:saturate(1.08)}
 #v-alb .alb-tool.done{opacity:.6!important}
 /* 종이 위 먹글씨 */
@@ -3839,16 +3838,16 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 
 /* ===== [v10.39] 알바 마감 다듬기 : 무대 테두리 얇게 · 안내문 가독 · 비활성 버튼 통일 ===== */
 #v-alb .alb-stage{border-width:10px!important;
-  border-image:url("../doseok/assets/img/ui/frame_sq.png") 24% stretch!important;
+  border-image:url("./assets/opt/frame_sq.webp") 24% stretch!important;
   background:radial-gradient(circle at 50% 46%,#1d2a20,#080c09 78%)!important}
 #v-alb .alb-hint{left:0!important;right:0!important;bottom:0!important;padding:4px 8px 5px!important;
   background:linear-gradient(180deg,rgba(6,9,7,0),rgba(6,9,7,.88) 42%)!important;
   color:#e7d9b6!important;font-size:9px!important;letter-spacing:.02em!important;line-height:1.4!important;
   text-shadow:0 1px 2px #000!important}
-#v-alb .alb-fee{background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#fbf4e2,#e8d9b9)!important;
+#v-alb .alb-fee{background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#fbf4e2,#e8d9b9)!important;
   color:#3b2c1a!important;border:0!important;border-radius:0!important;
   box-shadow:inset 0 0 0 1px rgba(43,32,19,.45)!important;padding:4px 8px!important;font-weight:600!important}
-#v-alb .alb-acts .cbtn.dis{border-image:url("../doseok/assets/img/ui/frame_wide.png") 40% fill stretch!important;
+#v-alb .alb-acts .cbtn.dis{border-image:url("./assets/opt/frame_wide.webp") 40% fill stretch!important;
   border-width:9px!important;background:none!important;color:#8a7a60!important;
   opacity:.72!important;box-shadow:none!important;filter:grayscale(.35)}
 #v-alb .alb-info{margin-bottom:2px!important}
@@ -3873,23 +3872,23 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 /* ===== [v10.42] 이미지 배경 전면 적용(먹 낱장/먹 액자) ===== */
 #v-alb .alb-total,#v-alb .alb-foot{
   border:0!important;border-image:none!important;border-radius:0!important;
-  background:url("../doseok/assets/img/ui2/ink_plaque.png") center/100% 100% no-repeat!important;
+  background:url("./assets/opt/ink_plaque.webp") center/100% 100% no-repeat!important;
   box-shadow:0 4px 12px rgba(0,0,0,.35)!important}
 #v-alb .alb-total{padding:8px 16px!important;margin:0 0 6px!important}
 #v-alb .alb-foot{padding:9px 16px 11px!important;margin-top:6px!important}
 #v-alb .alb-acts .cbtn{border:0!important;border-image:none!important;border-radius:0!important;
-  background:url("../doseok/assets/img/ui2/ink_plaque.png") center/100% 100% no-repeat!important;
+  background:url("./assets/opt/ink_plaque.webp") center/100% 100% no-repeat!important;
   box-shadow:0 5px 14px rgba(0,0,0,.4)!important;min-height:58px!important;font-size:13.5px!important}
 #v-alb .alb-acts .cbtn.g{min-height:44px!important;font-size:11.5px!important;
   box-shadow:0 3px 9px rgba(0,0,0,.35)!important}
 #v-alb .alb-acts .cbtn.dis{filter:grayscale(.45) brightness(1.06)!important;opacity:.66!important}
-#v-alb .alb-fee{border:0!important;background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover!important}
+#v-alb .alb-fee{border:0!important;background:url("./assets/opt/paper_seam.webp") center/cover!important}
 #v-alb .alb-tool{border:0!important;border-image:none!important;border-radius:0!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover!important;
   box-shadow:inset 0 0 0 1.5px rgba(43,32,19,.45),0 3px 8px rgba(0,0,0,.32)!important;
   padding:5px 3px 6px!important}
 #v-alb .alb-tool.cur{box-shadow:inset 0 0 0 2.5px rgba(147,55,42,.85),0 3px 10px rgba(0,0,0,.4)!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover!important}
+  background:url("./assets/opt/paper_seam.webp") center/cover!important}
 
 /* ===== [v10.43] 먹 낱장 내부 여백 확보(글씨가 먹테두리에 닿지 않게) ===== */
 #v-alb .alb-total{padding:0 24px!important;min-height:46px!important;align-items:center!important}
@@ -3909,8 +3908,8 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
   font-size:9px!important}
 
 /* ===== [v10.46] 납품 버튼 배경 복원(이전 규칙 background:none 덮어쓰기) ===== */
-#v-alb .alb-acts .cbtn.p{background:url("../doseok/assets/img/ui2/ink_plaque.png") center/100% 100% no-repeat!important}
-#v-alb .alb-acts .cbtn.p.dis{background:url("../doseok/assets/img/ui2/ink_plaque.png") center/100% 100% no-repeat!important}
+#v-alb .alb-acts .cbtn.p{background:url("./assets/opt/ink_plaque.webp") center/100% 100% no-repeat!important}
+#v-alb .alb-acts .cbtn.p.dis{background:url("./assets/opt/ink_plaque.webp") center/100% 100% no-repeat!important}
 
 /* ===== [v10.47] 먹 낱장 안쪽 여백 미세조정 ===== */
 #v-alb .alb-foot{padding:0 30px!important}
@@ -3929,7 +3928,7 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 /* ===== [v10.50] 연마 화면 = 원석시장 톤 + 도화지 무대 + 납품/취소 반반 ===== */
 /* 무대 : 밝은 도화지 + 얇은 붓 테두리 */
 #v-alb .alb-stage{border:0!important;border-image:none!important;border-radius:0!important;
-  background:url("../doseok/assets/img/ui2/stage_paper.png") center/100% 100% no-repeat!important;
+  background:url("./assets/opt/stage_paper.webp") center/100% 100% no-repeat!important;
   box-shadow:0 8px 22px rgba(0,0,0,.5)!important;overflow:hidden!important}
 #v-alb .alb-stage::after{content:'';position:absolute;inset:0;pointer-events:none;
   box-shadow:inset 0 0 26px rgba(88,70,44,.18)!important}
@@ -3938,14 +3937,14 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
   padding:6px 10px 7px!important;font-size:9px!important}
 /* 종이 판(상점 버튼과 동일 레시피) */
 #v-alb .alb-total,#v-alb .alb-foot,#v-alb .alb-acts .cbtn,#v-alb .alb-fee{
-  border:10px solid transparent!important;border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border:10px solid transparent!important;border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   background:none!important;border-radius:0!important;
   box-shadow:0 3px 9px rgba(0,0,0,.34)!important;color:var(--ink-deep)!important}
 #v-alb .alb-total{padding:0 22px!important;min-height:44px!important}
 #v-alb .alb-foot{padding:0 24px!important;min-height:92px!important;display:flex!important;
   flex-direction:column!important;justify-content:center!important;gap:2px!important}
 #v-alb .alb-tool{border:8px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   background:none!important;border-radius:0!important;box-shadow:0 3px 8px rgba(0,0,0,.3)!important;
   padding:3px 2px 4px!important}
 #v-alb .alb-tool.cur{filter:saturate(1.18) brightness(1.03)!important;
@@ -3961,13 +3960,13 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
   border-width:10px!important;padding:0 6px!important;letter-spacing:.06em!important;
   color:var(--ink-deep)!important;box-shadow:0 4px 11px rgba(0,0,0,.38)!important}
 #v-alb .alb-acts .cbtn.p{color:var(--ink-deep)!important;background:none!important;
-  border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important}
+  border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important}
 #v-alb .alb-acts .cbtn.g{color:var(--ink-deep)!important;background:none!important;
-  border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;border-width:10px!important;
+  border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;border-width:10px!important;
   min-height:60px!important;font-size:14px!important;width:auto!important}
 #v-alb .alb-acts .cbtn.dis{filter:grayscale(.55) brightness(1.04)!important;opacity:.62!important;
   color:#8a7a60!important;box-shadow:none!important;background:none!important;
-  border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;border-width:10px!important}
+  border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;border-width:10px!important}
 
 /* ===== [v10.51] 연마 화면 여백/크기 정리 ===== */
 #v-alb .alb-foot{min-height:104px!important;padding:8px 24px 10px!important}
@@ -3985,7 +3984,7 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 
 /* ===== [v10.52] 사포 칩 = 화선지 타일(작은 정사각에 프레임 fill은 먹이 덮음) ===== */
 #v-alb .alb-tool{border:0!important;border-image:none!important;border-radius:0!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover!important;
   box-shadow:inset 0 0 0 1.6px rgba(43,32,19,.52),0 3px 8px rgba(0,0,0,.32)!important;
   padding:4px 3px 5px!important}
 #v-alb .alb-tool.cur{box-shadow:inset 0 0 0 2.5px rgba(147,55,42,.85),0 4px 10px rgba(0,0,0,.38)!important;
@@ -4017,7 +4016,7 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
   background-image:
     linear-gradient(180deg,rgba(5,4,2,.82) 0%,rgba(5,4,2,.42) 12%,rgba(5,4,2,.10) 34%,
       rgba(5,4,2,.12) 60%,rgba(5,4,2,.55) 82%,rgba(5,4,2,.86) 100%),
-    url("../doseok/assets/img/atelier.jpg")!important;
+    url("./assets/opt/atelier.webp")!important;
   background-size:100% 100%,auto 100%!important;
   background-position:center,94.79% center!important;
   background-repeat:no-repeat,no-repeat!important;
@@ -4025,7 +4024,7 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 }
 /* 스테이지 = 화선지 매트 (감정 화면 #v-open .stage 와 동일 계열) */
 #v-cut .cutstage,#v-craft .cf-stg{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") repeat left top/auto auto,
+  background:url("./assets/opt/paper_seam.webp") repeat left top/auto auto,
     radial-gradient(120% 100% at 50% 36%,#fdfaf2 0%,#f5ecd8 55%,#e6d6b6 100%)!important;
   box-shadow:inset 0 0 24px rgba(96,74,44,.16),0 8px 22px rgba(0,0,0,.45)!important;
 }
@@ -4051,7 +4050,7 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 /* 절단 헤더 '뒤로' = 재단/보관함의 '← 공방' 과 동일한 화선지 버튼 */
 #v-cut .cuthead .optbtn{
   color:var(--ink2)!important;background:none!important;
-  border:8px solid transparent!important;border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border:8px solid transparent!important;border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   border-radius:0!important;box-shadow:none!important;
   min-height:40px!important;padding:0 10px!important;font-size:11.5px!important;font-weight:700!important;
   letter-spacing:.02em!important;font-family:"Noto Serif KR",serif!important;text-shadow:none!important;
@@ -4083,7 +4082,7 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 #v-coll .museum-head b{color:#231708!important}
 #v-coll .museum-head span{color:#6b5734!important}
 #v-coll .mcard2,#v-coll .m-card{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f4ead6!important;
+  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#f4ead6!important;
   border:1px solid rgba(74,52,26,.28)!important;border-radius:3px!important;
   box-shadow:inset 0 0 26px rgba(120,86,44,.14),0 3px 10px rgba(74,52,26,.12)!important;
   color:#2b2013!important}
@@ -4108,7 +4107,7 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
 .wsheet .nb-low,.wsheet .ci-range{color:#8a7a5a!important}
 
 /* ---- ⑤ 하루 쉬기 모달 ---- */
-#dayDlg .daycard{background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f4ead6!important;
+#dayDlg .daycard{background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#f4ead6!important;
   border:1px solid rgba(74,52,26,.3)!important;box-shadow:0 16px 40px rgba(0,0,0,.5),inset 0 0 34px rgba(120,86,44,.16)!important}
 #dayDlg .askt{color:#231708!important;text-shadow:none!important}
 /* 모달 버튼도 화선지 칩으로 통일 */
@@ -4116,7 +4115,7 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
   border-radius:2px!important;box-shadow:none!important;color:#2b2013!important;
   font-family:"Noto Serif KR",serif!important;font-weight:700!important}
 #dayDlg .askbtns button.dark,#dayDlg .askbtns button.pri,#dayDlg #dayRest{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f4e9d2,#e3d2ae)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f4e9d2,#e3d2ae)!important;
   color:#8a3a24!important;border:1px solid rgba(90,60,30,.45)!important}
 #dayDlg .dayrules div{border-bottom:1px dashed rgba(96,64,32,.20)!important}
 #dayDlg .askb{color:#5a4630!important}
@@ -4225,7 +4224,7 @@ body.sub-mode .ink-nav{display:none!important}
 #v-cut .cutstage{background:rgba(250,245,232,.10)!important;box-shadow:0 10px 26px rgba(0,0,0,.5)!important}
 
 /* ---- ⑪ 절단면 공개 = 감정서 인터페이스 ---- */
-#cutResult{background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f4ead6!important;
+#cutResult{background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#f4ead6!important;
   border:1px solid rgba(74,52,26,.3)!important;border-radius:3px!important;
   color:#2b2013!important;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 0 36px rgba(120,86,44,.16)!important}
 #cutResult .cr-title{color:#231708!important;border-bottom:1px solid rgba(96,64,32,.28)!important}
@@ -4271,7 +4270,7 @@ body.ws-mode #wsLvBox{z-index:89!important;opacity:1!important;filter:none!impor
 #v-craft .cf-toolwrap{margin:5px 0 0}
 #v-craft .cf-toolwrap .ph-tools{display:flex!important;margin:0!important;width:100%}
 #v-craft .cf-toolwrap .alb-tool{border:0!important;border-image:none!important;border-radius:0!important;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover!important;
   box-shadow:inset 0 0 0 1.6px rgba(43,32,19,.52),0 3px 8px rgba(0,0,0,.32)!important;
   padding:4px 3px 5px!important;flex:1 1 0!important}
 #v-craft .cf-toolwrap .alb-tool.cur{box-shadow:inset 0 0 0 2.5px rgba(147,55,42,.85),0 4px 10px rgba(0,0,0,.38)!important}
@@ -4283,7 +4282,7 @@ body.ws-mode #wsLvBox{z-index:89!important;opacity:1!important;filter:none!impor
 /* 연마 완료 : 형틀 4종 숨김 */
 #v-craft.craftdone .cf-tpl{display:none!important}
 #v-craft .cf-doneinfo{display:none;flex:none;margin:4px 0 0;padding:7px 9px 8px;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f7efdd,#e9dab9)!important;
   border:1px solid rgba(90,64,34,.34)!important;border-radius:2px!important;
   box-shadow:inset 0 0 22px rgba(120,86,44,.14),0 3px 10px rgba(0,0,0,.30)!important}
 #v-craft.craftdone .cf-doneinfo{display:block}
@@ -4462,7 +4461,7 @@ body::before{
   background:
     radial-gradient(64% 56% at 50% 44%, rgba(214,176,108,.13) 0%, rgba(0,0,0,0) 72%),
     linear-gradient(180deg, rgba(10,8,5,.66) 0%, rgba(4,3,2,.90) 100%),
-    url("../doseok/assets/img/atelier.jpg") center 38%/cover no-repeat;
+    url("./assets/opt/atelier.webp") center 38%/cover no-repeat;
   filter:saturate(.70);
 }
 
@@ -4498,7 +4497,7 @@ body.home-mode #app{background:#040706}
 body.paper-page #app{
   background:
     radial-gradient(130% 90% at 50% 38%, rgba(255,252,244,0) 52%, rgba(96,64,32,.20) 100%),
-    url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,
+    url("./assets/opt/paper_seam.webp") center/558px 324px repeat,
     #efe2c9 !important;
 }
 
@@ -4614,7 +4613,7 @@ body.paper-page .card,body.paper-page .card.tight{border-radius:var(--radius-ui)
   background:linear-gradient(180deg,var(--paper-card),var(--paper-card-2))!important;
   box-shadow:var(--shadow-soft)!important}
 #v-coll .mcard2,#v-coll .m-card{
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,var(--paper-card)!important;
+  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,var(--paper-card)!important;
   box-shadow:inset 0 0 26px rgba(120,86,44,.14),var(--shadow-soft)!important}
 #v-store .st-sec{
   background:rgba(255,252,244,.34)!important;
@@ -4808,7 +4807,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
   display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
   align-items:center!important;justify-content:center!important;gap:0!important;
   overflow:hidden!important;aspect-ratio:1700/774!important;
-  background:url("../doseok/assets/img/ui2/ink_banner_h.png") center/100% 100% no-repeat!important;
+  background:url("./assets/opt/ink_banner_h.webp") center/100% 100% no-repeat!important;
   border:0!important;border-image:none!important;
 }
 #stoneModal .sm-chips>.ln{
@@ -4882,7 +4881,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="op-vig" aria-hidden="true"></div>
     <div class="op-center">
       <div class="op-title-wrap">
-        <img class="op-title" src="../doseok/assets/img/ui2/logo_jaderoad.png" alt="도석의 길" draggable="false">
+        <img class="op-title" src="./assets/opt/logo_jaderoad.webp" alt="도석의 길" draggable="false">
         <span class="op-seal" aria-hidden="true">玉</span>
       </div>
       <div class="op-bar" aria-hidden="true"><i id="opBar"></i></div>
@@ -4898,7 +4897,6 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
   </div>
   <button type="button" class="op-tap" id="opTap">터치해서 입장</button>
 </div>
-<div id="asset_manifest" hidden aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"><img src="../doseok/atlas/damakan/damakan_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade21.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin21.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/slab01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/slab02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/slab03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/slab04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/slab05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/img/splash.jpg" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/img/logo.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/img/atelier.jpg" width="1" height="1" alt="" loading="lazy"><audio src="../doseok/assets/bgm.mp3" preload="metadata"></audio></div>
 
 <!-- [v13.0-pano] 공방으로 / 서재로 이동 버튼 제거 : 서재·공방을 하나의 파노라마 홈으로 통합 -->
 
@@ -4940,11 +4938,11 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       </div>
     </div>
     <div class="sc-title">
-      <div class="sct-box"><img class="sct-logo" src="../doseok/assets/img/ui2/logo_jaderoad.png" alt="도석의 길" draggable="false"></div>
+      <div class="sct-box"><img class="sct-logo" src="./assets/opt/logo_jaderoad.webp" alt="도석의 길" draggable="false" loading="lazy" decoding="async"></div>
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.18-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.19-개발판 · © 2026</span>
   </div>
 
 
@@ -4958,7 +4956,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <div class="pano-track" id="panoTrack">
         <img class="pano-img pano-day" id="panoImg" src="./assets/home_panorama.webp" alt="서재와 공방이 이어진 수채화 파노라마" draggable="false">
         <!-- [v13.3] 밤 파노라마 : 낮 이미지와 같은 좌표로 겹쳐 두고 opacity 로 부드럽게 전환(프리로드) -->
-        <img class="pano-img pano-night" id="panoImgNight" src="./assets/home_panorama_night.webp" alt="밤이 된 서재와 공방 파노라마" draggable="false">
+        <img class="pano-img pano-night" id="panoImgNight" data-src="./assets/home_panorama_night.webp" alt="밤이 된 서재와 공방 파노라마" draggable="false">
         <!-- [v13.5-npc] 창문 개구부(33.0% / 24.4% / 34.0% / 25.3%) 안에 서는 창밖 손님 + 주홍 느낌표 배지 -->
         <div class="npc-win" id="npcWin" aria-hidden="true">
           <div class="npc-actor" id="npcActor"><img id="npcImg" src="" alt="" draggable="false"></div>
@@ -5026,7 +5024,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261229-dev-v1318-hd-carve</span>
+      <span class="sh-bid">판본 20261229-dev-v1319-perf-qa</span>
     </div>
   </div>
 </div>
@@ -5043,14 +5041,14 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 <section id="v-ws" class="view wsview hub">
  <div id="wsHint">화면의 요소를 터치하세요</div>
  <div class="ws-stage">
-  <div class="ws-bg"><img id="wsBgImg" src="../doseok/assets/img/atelier.jpg" alt="공방 工房"></div>
+  <div class="ws-bg"><img id="wsBgImg" src="./assets/opt/atelier.webp" alt="공방 工房" loading="lazy" decoding="async"></div>
   <div class="ws-scrim"></div>
   <div class="ws-hub" id="wsHub">
-    <button type="button" class="ws-hot" data-k="gear" style="left:15.0%;top:36.0%;width:22%;height:12%"><span class="h-pill"><span class="h-t">도구</span><span class="h-e">도구</span></span><span class="wtap" style="--lx:50%;--ty:50%"><span class="wtap-bob" style="animation-delay:0.11s"><svg viewBox="-21 -3 42 30"><image href="../doseok/assets/img/ui/ink_chevron.png" xlink:href="../doseok/assets/img/ui/ink_chevron.png" x="-21" y="-2" width="42" height="28" preserveAspectRatio="xMidYMid meet"/></svg></span></span></button>
-    <button type="button" class="ws-hot" data-k="store" style="left:71.9%;top:18.5%;width:22%;height:12%"><span class="h-pill"><span class="h-t">원석 보관함</span><span class="h-e">보관함</span></span><span class="wtap" style="--lx:50%;--ty:50%"><span class="wtap-bob" style="animation-delay:0.00s"><svg viewBox="-21 -3 42 30"><image href="../doseok/assets/img/ui/ink_chevron.png" xlink:href="../doseok/assets/img/ui/ink_chevron.png" x="-21" y="-2" width="42" height="28" preserveAspectRatio="xMidYMid meet"/></svg></span></span></button>
-    <button type="button" class="ws-hot" data-k="cut" style="left:35.6%;top:43.0%;width:22%;height:12%"><span class="h-pill"><span class="h-t">절단</span><span class="h-e">절단</span></span><span class="wtap" style="--lx:50%;--ty:50%"><span class="wtap-bob" style="animation-delay:0.22s"><svg viewBox="-21 -3 42 30"><image href="../doseok/assets/img/ui/ink_chevron.png" xlink:href="../doseok/assets/img/ui/ink_chevron.png" x="-21" y="-2" width="42" height="28" preserveAspectRatio="xMidYMid meet"/></svg></span></span></button>
-    <button type="button" class="ws-hot" data-k="frame" style="left:52.1%;top:55.0%;width:20%;height:12%"><span class="h-pill"><span class="h-t">제단</span><span class="h-e">제단</span></span><span class="wtap" style="--lx:50%;--ty:50%"><span class="wtap-bob" style="animation-delay:0.44s"><svg viewBox="-21 -3 42 30"><image href="../doseok/assets/img/ui/ink_chevron.png" xlink:href="../doseok/assets/img/ui/ink_chevron.png" x="-21" y="-2" width="42" height="28" preserveAspectRatio="xMidYMid meet"/></svg></span></span></button>
-    <button type="button" class="ws-hot" data-k="polish" style="left:71.9%;top:65.0%;width:22%;height:12%"><span class="h-pill"><span class="h-t">연마</span><span class="h-e">연마</span></span><span class="wtap" style="--lx:50%;--ty:50%"><span class="wtap-bob" style="animation-delay:0.66s"><svg viewBox="-21 -3 42 30"><image href="../doseok/assets/img/ui/ink_chevron.png" xlink:href="../doseok/assets/img/ui/ink_chevron.png" x="-21" y="-2" width="42" height="28" preserveAspectRatio="xMidYMid meet"/></svg></span></span></button>
+    <button type="button" class="ws-hot" data-k="gear" style="left:15.0%;top:36.0%;width:22%;height:12%"><span class="h-pill"><span class="h-t">도구</span><span class="h-e">도구</span></span><span class="wtap" style="--lx:50%;--ty:50%"><span class="wtap-bob" style="animation-delay:0.11s"><svg viewBox="-21 -3 42 30"><image href="./assets/opt/ink_chevron.webp" xlink:href="./assets/opt/ink_chevron.webp" x="-21" y="-2" width="42" height="28" preserveAspectRatio="xMidYMid meet"/></svg></span></span></button>
+    <button type="button" class="ws-hot" data-k="store" style="left:71.9%;top:18.5%;width:22%;height:12%"><span class="h-pill"><span class="h-t">원석 보관함</span><span class="h-e">보관함</span></span><span class="wtap" style="--lx:50%;--ty:50%"><span class="wtap-bob" style="animation-delay:0.00s"><svg viewBox="-21 -3 42 30"><image href="./assets/opt/ink_chevron.webp" xlink:href="./assets/opt/ink_chevron.webp" x="-21" y="-2" width="42" height="28" preserveAspectRatio="xMidYMid meet"/></svg></span></span></button>
+    <button type="button" class="ws-hot" data-k="cut" style="left:35.6%;top:43.0%;width:22%;height:12%"><span class="h-pill"><span class="h-t">절단</span><span class="h-e">절단</span></span><span class="wtap" style="--lx:50%;--ty:50%"><span class="wtap-bob" style="animation-delay:0.22s"><svg viewBox="-21 -3 42 30"><image href="./assets/opt/ink_chevron.webp" xlink:href="./assets/opt/ink_chevron.webp" x="-21" y="-2" width="42" height="28" preserveAspectRatio="xMidYMid meet"/></svg></span></span></button>
+    <button type="button" class="ws-hot" data-k="frame" style="left:52.1%;top:55.0%;width:20%;height:12%"><span class="h-pill"><span class="h-t">제단</span><span class="h-e">제단</span></span><span class="wtap" style="--lx:50%;--ty:50%"><span class="wtap-bob" style="animation-delay:0.44s"><svg viewBox="-21 -3 42 30"><image href="./assets/opt/ink_chevron.webp" xlink:href="./assets/opt/ink_chevron.webp" x="-21" y="-2" width="42" height="28" preserveAspectRatio="xMidYMid meet"/></svg></span></span></button>
+    <button type="button" class="ws-hot" data-k="polish" style="left:71.9%;top:65.0%;width:22%;height:12%"><span class="h-pill"><span class="h-t">연마</span><span class="h-e">연마</span></span><span class="wtap" style="--lx:50%;--ty:50%"><span class="wtap-bob" style="animation-delay:0.66s"><svg viewBox="-21 -3 42 30"><image href="./assets/opt/ink_chevron.webp" xlink:href="./assets/opt/ink_chevron.webp" x="-21" y="-2" width="42" height="28" preserveAspectRatio="xMidYMid meet"/></svg></span></span></button>
     <button type="button" class="ws-hot" data-k="home" style="left:7.0%;top:78.0%;width:22%;height:12%"><span class="h-pill"><span class="h-t">홈으로</span><span class="h-e">홈으로</span></span></button>
     <div class="ws-hub-dim" id="wsHubDim"></div>
     <div class="ws-guide" id="wsGuide" role="dialog" aria-modal="true">
@@ -5318,10 +5316,10 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
   </div>
   <div class="cf-toolwrap">
     <div class="alb-tools cf-tools ph-tools on" id="jcTools">
-      <div class="alb-tool" data-t="0"><em class="ph-pct">0%</em><i class="pt-ic"><img src="../doseok/assets/img/ui2/pol_500.png" alt="" draggable="false"></i><b>500방</b><s>거친 연마</s><div class="ph-track"><i></i></div></div>
-      <div class="alb-tool" data-t="1"><em class="ph-pct">0%</em><i class="pt-ic"><img src="../doseok/assets/img/ui2/pol_1000.png" alt="" draggable="false"></i><b>1000방</b><s>중간 연마</s><div class="ph-track"><i></i></div></div>
-      <div class="alb-tool" data-t="2"><em class="ph-pct">0%</em><i class="pt-ic"><img src="../doseok/assets/img/ui2/pol_1500.png" alt="" draggable="false"></i><b>1500방</b><s>정밀 연마</s><div class="ph-track"><i></i></div></div>
-      <div class="alb-tool" data-t="3"><em class="ph-pct">0%</em><i class="pt-ic"><img src="../doseok/assets/img/ui2/pol_cloth.png" alt="" draggable="false"></i><b>마무리</b><s>광택 마감</s><div class="ph-track"><i></i></div></div>
+      <div class="alb-tool" data-t="0"><em class="ph-pct">0%</em><i class="pt-ic"><img src="./assets/opt/pol_500.webp" alt="" draggable="false" loading="lazy" decoding="async"></i><b>500방</b><s>거친 연마</s><div class="ph-track"><i></i></div></div>
+      <div class="alb-tool" data-t="1"><em class="ph-pct">0%</em><i class="pt-ic"><img src="./assets/opt/pol_1000.webp" alt="" draggable="false" loading="lazy" decoding="async"></i><b>1000방</b><s>중간 연마</s><div class="ph-track"><i></i></div></div>
+      <div class="alb-tool" data-t="2"><em class="ph-pct">0%</em><i class="pt-ic"><img src="./assets/opt/pol_1500.webp" alt="" draggable="false" loading="lazy" decoding="async"></i><b>1500방</b><s>정밀 연마</s><div class="ph-track"><i></i></div></div>
+      <div class="alb-tool" data-t="3"><em class="ph-pct">0%</em><i class="pt-ic"><img src="./assets/opt/pol_cloth.webp" alt="" draggable="false" loading="lazy" decoding="async"></i><b>마무리</b><s>광택 마감</s><div class="ph-track"><i></i></div></div>
     </div>
   </div>
   <div class="cf-doneinfo" id="jcDoneInfo"></div>
@@ -5344,7 +5342,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 
 <section id="v-alb" class="view albview">
   <div class="ws-stage albstage">
-    <div class="ws-bg"><img id="albBgImg" src="../doseok/assets/img/atelier.jpg" alt=" 공방 工房"></div>
+    <div class="ws-bg"><img id="albBgImg" src="./assets/opt/atelier.webp" alt=" 공방 工房" loading="lazy" decoding="async"></div>
     <div class="ws-scrim"></div>
   </div>
   <div class="albwrap">
@@ -5363,12 +5361,12 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <div class="alb-hint" id="albHint">사포를 골라 제품 위를 문질러 주세요</div>
     </div>
     <div class="alb-tools ph-tools" id="albTools">
-        <div class="alb-tool" data-t="0"><em class="ph-pct">0%</em><i class="pt-ic"><img src="../doseok/assets/img/ui2/pol_500.png" alt="" draggable="false"></i><b>500방</b><s>거친 연마</s><div class="ph-track"><i></i></div></div>
-        <div class="alb-tool" data-t="1"><em class="ph-pct">0%</em><i class="pt-ic"><img src="../doseok/assets/img/ui2/pol_1000.png" alt="" draggable="false"></i><b>1000방</b><s>중간 연마</s><div class="ph-track"><i></i></div></div>
-        <div class="alb-tool" data-t="2"><em class="ph-pct">0%</em><i class="pt-ic"><img src="../doseok/assets/img/ui2/pol_1500.png" alt="" draggable="false"></i><b>1500방</b><s>정밀 연마</s><div class="ph-track"><i></i></div></div>
-        <div class="alb-tool" data-t="3"><em class="ph-pct">0%</em><i class="pt-ic"><img src="../doseok/assets/img/ui2/pol_cloth.png" alt="" draggable="false"></i><b>마무리</b><s>광택 마감</s><div class="ph-track"><i></i></div></div>
+        <div class="alb-tool" data-t="0"><em class="ph-pct">0%</em><i class="pt-ic"><img src="./assets/opt/pol_500.webp" alt="" draggable="false" loading="lazy" decoding="async"></i><b>500방</b><s>거친 연마</s><div class="ph-track"><i></i></div></div>
+        <div class="alb-tool" data-t="1"><em class="ph-pct">0%</em><i class="pt-ic"><img src="./assets/opt/pol_1000.webp" alt="" draggable="false" loading="lazy" decoding="async"></i><b>1000방</b><s>중간 연마</s><div class="ph-track"><i></i></div></div>
+        <div class="alb-tool" data-t="2"><em class="ph-pct">0%</em><i class="pt-ic"><img src="./assets/opt/pol_1500.webp" alt="" draggable="false" loading="lazy" decoding="async"></i><b>1500방</b><s>정밀 연마</s><div class="ph-track"><i></i></div></div>
+        <div class="alb-tool" data-t="3"><em class="ph-pct">0%</em><i class="pt-ic"><img src="./assets/opt/pol_cloth.webp" alt="" draggable="false" loading="lazy" decoding="async"></i><b>마무리</b><s>광택 마감</s><div class="ph-track"><i></i></div></div>
       </div>
-    <div class="alb-fx" id="albFx" aria-hidden="true"><img id="albFxImg" src="../doseok/assets/img/ui2/pol_500.png" alt="" draggable="false"></div>
+    <div class="alb-fx" id="albFx" aria-hidden="true"><img id="albFxImg" src="./assets/opt/pol_500.webp" alt="" draggable="false" loading="lazy" decoding="async"></div>
     <div class="alb-foot">
       <div class="alb-info"><b id="albName">—</b><span id="albSub">—</span></div>
       <div class="alb-g2"><span class="gl">손목 피로</span><div class="alb-gauge"><i id="albFill3" class="g3"></i></div><b class="gv" id="albPct3">0%</b></div>
@@ -5403,9 +5401,9 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
   </div>
   <div id="shopList"></div>
   <div class="mkt-nav" id="mktNav">
-    <button type="button" class="mn-arrow" id="mktPrev" aria-label="이전 상점"><img src="../doseok/assets/img/ui2/arrow_l.png" alt=""></button>
+    <button type="button" class="mn-arrow" id="mktPrev" aria-label="이전 상점"><img src="./assets/opt/arrow_l.webp" alt="" loading="lazy" decoding="async"></button>
     <button type="button" class="mn-plate" id="mktName"><span id="mktNameT">소형 원석</span></button>
-    <button type="button" class="mn-arrow" id="mktNext" aria-label="다음 상점"><img src="../doseok/assets/img/ui2/arrow_r.png" alt=""></button>
+    <button type="button" class="mn-arrow" id="mktNext" aria-label="다음 상점"><img src="./assets/opt/arrow_r.webp" alt="" loading="lazy" decoding="async"></button>
   </div>
 </section>
 
@@ -5547,7 +5545,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 </div>
 
 <div id="busy">
-  <div class="bt2"><img src="../doseok/assets/img/ui2/logo_jaderoad.png" alt="도석의 길" draggable="false"></div>
+  <div class="bt2"><img src="./assets/opt/logo_jaderoad.webp" alt="도석의 길" draggable="false"></div>
   <div class="bb"><i id="busyBar"></i></div>
   <div class="bl2" id="busyTxt">[이동중]</div>
 </div>
@@ -5579,7 +5577,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="optrow"><button class="optbtn" id="btnCutBack">뒤로</button></div>
   </div>
   <div class="cutbg" id="cutBg" aria-hidden="true">
-    <img src="../doseok/assets/img/ui2/cut_bg_ink.webp" alt="" draggable="false">
+    <img src="../doseok/assets/img/ui2/cut_bg_ink.webp" alt="" draggable="false" loading="lazy" decoding="async">
   </div>
   <div class="cutstage" id="cutStage">
     <canvas id="cutCv" width="192" height="192"></canvas>
@@ -5592,7 +5590,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <span>절단 <b id="cutPct">0%</b></span>
   </div>
   <div class="sawwrap" id="sawWrap">
-    <button class="saw" id="btnDoCut" aria-label="절단"><img id="sawImg" src="../doseok/assets/img/gear/blade.png" alt="톱날" draggable="false"></button>
+    <button class="saw" id="btnDoCut" aria-label="절단"><img id="sawImg" src="./assets/opt/blade.webp" alt="톱날" draggable="false" loading="lazy" decoding="async"></button>
     <div class="sawlab">절단 切割 · 누르고 있으면 진행</div>
   </div>
   <button class="cutgear" id="cutGear">도구 상태 —</button>
@@ -5664,7 +5662,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 <!-- ===== [3.14] 접속 화면 · 계정 칩 ===== -->
 <div id="loginView">
   <div class="lg-card">
-    <div class="lg-t"><img src="../doseok/assets/img/ui2/logo_jaderoad.png" alt="도석의 길" draggable="false"></div>
+    <div class="lg-t"><img src="./assets/opt/logo_jaderoad.webp" alt="도석의 길" draggable="false"></div>
     <div class="lg-s">JADENARE · 원격 저장</div>
     <input class="lg-in" id="lgMail" type="email" inputmode="email" autocomplete="username" placeholder="이메일">
     <input class="lg-in" id="lgPass" type="password" autocomplete="current-password" placeholder="비밀번호 (6자 이상)">
@@ -5821,7 +5819,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 </div>
 
 </main>
-<audio id="bgm" loop playsinline preload="auto" webkit-playsinline autoplay muted></audio>
+<audio id="bgm" loop playsinline preload="none" webkit-playsinline autoplay muted></audio>
 <div class="toast" id="toast"></div>
 
 
@@ -6780,33 +6778,33 @@ var SAW_TIERS=[
 function sawTier(){ var lv=Math.min(3,Math.max(0,GEAR.saw||0)); return SAW_TIERS[lv]; }
 var BLADE_MAX=10, BATT_PACK=120;   /* 전지 1개 = 120초(2분) */
 var GEAR_ITEMS=[
-  {id:'batt',short:'전지 1개',name:'전지 1개',price:30000,icon:'../doseok/assets/img/gear/batt.png',kind:'batt',
+  {id:'batt',short:'전지 1개',name:'전지 1개',price:30000,icon:'./assets/opt/batt.webp',kind:'batt',
    desc:'소모품 · 1개당 120초(2분) · 켜진 시간만큼 차감',
    note:'기본 손전등과 등급 손전등 공용입니다. 투광을 켜둔 시간만큼 초 단위로 차감되고 <b>1개=2분(120초)</b>입니다. 여러 개를 예비로 쌓아둘 수 있습니다.',ih:52},
-  {id:'blade',short:'톱날 1장',name:'톱날 1장',price:50000,icon:'../doseok/assets/img/gear/blade.png',kind:'blade',
+  {id:'blade',short:'톱날 1장',name:'톱날 1장',price:50000,icon:'./assets/opt/blade.webp',kind:'blade',
    desc:'소모품 · 1장당 10회',
    note:'수동·전동 절단기 공용입니다. 1장당 <b>10회 절단</b> 가능하며, 잔여 내구가 0이 되면 예비 톱날이 자동 장착됩니다. 톱날이 없으면 절단이 불가능합니다.',ih:58},
-  {id:'lamp1',short:'손전등 · 입문자용',name:'손전등 · 입문자용',price:500000,icon:'../doseok/assets/img/gear/lamp1.png',kind:'lamp',lv:1,
+  {id:'lamp1',short:'손전등 · 입문자용',name:'손전등 · 입문자용',price:500000,icon:'./assets/opt/lamp1.webp',kind:'lamp',lv:1,
    spec:'범위 0.65배',questBy:'도구 장인 의뢰',
    desc:'의뢰 보상 · 범위 0.65배',
    note:'기본 손전등(0.50배)보다 넓은 <b>0.65배</b> 관찰 범위. <b>도구 장인</b>의 의뢰 보상으로 받으며 입문자용→숙련자용→전문가용 순서로 받습니다.',ih:64},
-  {id:'lamp2',short:'손전등 · 숙련자용',name:'손전등 · 숙련자용',price:1000000,icon:'../doseok/assets/img/gear/lamp2.png',kind:'lamp',lv:2,
+  {id:'lamp2',short:'손전등 · 숙련자용',name:'손전등 · 숙련자용',price:1000000,icon:'./assets/opt/lamp2.webp',kind:'lamp',lv:2,
    spec:'범위 0.80배',questBy:'도구 장인 의뢰',
    desc:'의뢰 보상 · 범위 0.80배',
    note:'관찰 범위 <b>0.80배</b>. 빛이 닿는 면적이 넓어져, 켜둔 10초 동안 더 넓은 단면을 직접 확인할 수 있습니다.',ih:70},
-  {id:'lamp3',short:'손전등 · 전문가용',name:'손전등 · 전문가용',price:10000000,icon:'../doseok/assets/img/gear/lamp3.png',kind:'lamp',lv:3,
+  {id:'lamp3',short:'손전등 · 전문가용',name:'손전등 · 전문가용',price:10000000,icon:'./assets/opt/lamp3.webp',kind:'lamp',lv:3,
    spec:'범위 1.00배',questBy:'도구 장인 의뢰',
    desc:'의뢰 보상 · 범위 1.00배',
    note:'최대 관찰 범위 <b>1.00배</b>. 4색 광원·이중 조사로 미세한 색층과 수선(水線)까지 확인합니다.',ih:74},
-  {id:'saw1',short:'절단기 · 하급',name:'전동 절단기 하급 · 느림·거침',price:2500000,icon:'../doseok/assets/img/gear/saw1.png',kind:'saw',lv:1,
+  {id:'saw1',short:'절단기 · 하급',name:'전동 절단기 하급 · 느림·거침',price:2500000,icon:'./assets/opt/saw1.webp',kind:'saw',lv:1,
    spec:'느림 · 거침',questBy:'광산 석공 의뢰',
    desc:'의뢰 보상 · 느림 · 거침',
    note:'절단 속도가 느리고 단면이 거칩니다. 단면 감가 <b>×0.88</b>. <b>광산 석공</b>의 의뢰 보상으로 받습니다.',ih:58},
-  {id:'saw2',short:'절단기 · 중급',name:'전동 절단기 중급 · 보통·중간',price:7000000,icon:'../doseok/assets/img/gear/saw2.png',kind:'saw',lv:2,
+  {id:'saw2',short:'절단기 · 중급',name:'전동 절단기 중급 · 보통·중간',price:7000000,icon:'./assets/opt/saw2.webp',kind:'saw',lv:2,
    spec:'보통 · 중간',questBy:'광산 석공 의뢰',
    desc:'의뢰 보상 · 보통 · 중간',
    note:'절단 속도와 단면이 보통입니다. 단면 감가 <b>×0.95</b>.',ih:54},
-  {id:'saw3',short:'절단기 · 상급',name:'전동 절단기 상급 · 빠름·매끈',price:20000000,icon:'../doseok/assets/img/gear/saw3.png',kind:'saw',lv:3,
+  {id:'saw3',short:'절단기 · 상급',name:'전동 절단기 상급 · 빠름·매끈',price:20000000,icon:'./assets/opt/saw3.webp',kind:'saw',lv:3,
    spec:'빠름 · 매끈',questBy:'광산 석공 의뢰',
    desc:'의뢰 보상 · 빠름 · 매끈',
    note:'절단이 빠르고 단면이 매끈해 <b>절단 감가가 없습니다</b>.',ih:60}
@@ -8741,21 +8739,39 @@ var ATLAS_MIRROR={damakan:0,nanqi:0,mowanji:1,muna:1,moxisha:1,hpakan:1,huika:1,
 var ATLAS_N=20, ATLAS_IMGS={}, ATLAS_ON=true;
 /* [처음부터 재작업] 표피는 아틀라스 원본(256×256)만 사용. webp 하이브리드·절차적 표피로 폴백하지 않는다. */
 var ATLAS_ONLY=true;
+/* [v13.19-perf-qa] 아틀라스 160장 지연 로딩 —
+   부팅 때 전부 받지 않고, 지금 시장 진열에 실제로 쓰이는 그림부터 요청한 뒤
+   나머지는 오프닝·첫 화면 뒤 유휴 시간에 소량 배치로 채운다. */
 (function(){
   for(var k in ATLAS_MAP){
     var d=ATLAS_MAP[k], arr=[];
-    for(var i=1;i<=ATLAS_N;i++){
-      var im=mkImg(ASSET('../doseok/atlas/'+d+'/'+d+'_'+(i<10?'0'+i:i)+'.webp')); arr.push(im);
-      /* [v13.18-hd-carve] 로딩 완료 즉시 고화질 자동 리렌더 (임시 TW=56/평면 표피 → 512 HD 표피) */
-      try{ im.addEventListener('load', atlasImgArrived); }catch(eAL){}
-    }
+    for(var i=0;i<ATLAS_N;i++) arr.push(null);
     ATLAS_IMGS[d]=arr;
   }
 })();
+function atlasDirOf(st){ return (st&&st.chang&&ATLAS_MAP[st.chang.key])||null; }
+function atlasIdxOf(st){ return ((((st.seed|0)>>>3)%ATLAS_N)+ATLAS_N)%ATLAS_N; }
+function atlasKeyOf(st){ var d=atlasDirOf(st); return d?(d+':'+atlasIdxOf(st)):null; }
+function atlasImgFor(st){
+  var d=atlasDirOf(st); if(!d) return null;
+  var arr=ATLAS_IMGS[d]; if(!arr) return null;
+  var im=arr[atlasIdxOf(st)];
+  return (im&&im.complete&&im.naturalWidth>0)?im:null;
+}
+function atlasRequest(d, idx){
+  var arr=ATLAS_IMGS[d]; if(!arr) return null;
+  if(arr[idx]) return arr[idx];
+  var n=idx+1;
+  var im=mkImg(ASSET('../doseok/atlas/'+d+'/'+d+'_'+(n<10?'0'+n:n)+'.webp'));
+  arr[idx]=im;
+  /* [v13.18-hd-carve] 로딩 완료 즉시 고화질 자동 리렌더 (임시 TW=56/평면 표피 → 512 HD 표피) */
+  try{ im.addEventListener('load', atlasImgArrived); }catch(eAL){}
+  return im;
+}
 var _atlasArriveT=null;
 function atlasImgArrived(){
   if(_atlasArriveT) return;
-  _atlasArriveT=setTimeout(function(){ _atlasArriveT=null; try{ atlasRefreshNow(); }catch(e){} }, 40);
+  _atlasArriveT=setTimeout(function(){ _atlasArriveT=null; try{ atlasRefreshNow(); }catch(e){}; try{ if(typeof prepWake==='function') prepWake(); }catch(e2){} }, 40);
 }
 /* 아틀라스 도착·지연 로드 시 한 번에 정렬·갱신 (500ms 루프와 onload 가 같이 쓴다).
    - 미개시 개창(G.revN===0) · 투광(미리보기) · 시장 썸네일을 즉시 맞춘다. */
@@ -8791,18 +8807,121 @@ function atlasRefreshNow(){
   }catch(e){}
   return changed;
 }
-/* 아틀라스 지연 로드 대응 : 로드가 늦게 끝난 원석의 옥면/표피 실루엣을 순차 정렬하고,
-   열려 있는 상점·투광·미개시 개창 화면만 갱신한다. */
-(function(){
-  var tries=0;
-  var tm=setInterval(function(){
-    tries++;
-    try{ atlasRefreshNow(); }catch(e){}
-    if(tries>=40) clearInterval(tm);
-  },500);
-})();
+/* [v13.19-perf-qa] 500ms×40 폴링 제거 — 아틀라스 onload(atlasImgArrived)가 도착 시점마다
+   atlasRefreshNow()를 깨우고, 시장 진열 준비 빌드는 prepTick()이 맡는다. */
 function atlasArr(stone){ var d=ATLAS_MAP[stone.chang&&stone.chang.key]; return d&&ATLAS_IMGS[d]?ATLAS_IMGS[d]:null; }
 function atlasReady(arr){ return !!(arr&&arr.length&&arr[0]&&arr[0].complete&&arr[0].naturalWidth>0); }
+
+/* =========================================================
+   [v13.19-perf-qa] 시장 진열 준비(경량 껍데기) 스케줄러
+   · 우선순위 : 소형(기본 탭) → 대형 → 밀봉 → 나머지 아틀라스 160장 전체
+   · 조각당 9ms 예산(가능하면 requestIdleCallback)으로 잘게 나눠 메인 스레드를 붙잡지 않는다.
+   ========================================================= */
+var _PREP={on:false, ready:[], wait:{}, idle:0, t:0, rest:[], restOn:false, builtN:0, lists:[], phase:-1};
+function prepEnqueue(st){
+  if(!st||st._prepDone||st._prepQueued||st._built) return;
+  st._prepQueued=true;
+  var d=atlasDirOf(st);
+  if(!d){ _PREP.ready.push(st); return; }
+  atlasRequest(d, atlasIdxOf(st));
+  if(atlasImgFor(st)) _PREP.ready.push(st);
+  else { var k=d+':'+atlasIdxOf(st); (_PREP.wait[k]=_PREP.wait[k]||[]).push(st); }
+}
+/* 단계별 큐 : 0)소형(기본 탭) → 1)대형 → 2)밀봉 → 3)나머지 아틀라스 160장 전체 */
+function prepWarmSecond(){
+  if(_PREP.warm2) return; _PREP.warm2=true;
+  /* 소형 탭 아틀라스 요청을 먼저 내보낸 뒤 — 옥면 텍스처·야경·레거시 자투리 */
+  try{ if(window.JadeTex && JadeTex.preload) JadeTex.preload(); }catch(e){}
+  try{ _loadTexGroup('jade'); }catch(e){}
+}
+function prepPhaseNext(){
+  while(_PREP.phase+1 < _PREP.lists.length){
+    _PREP.phase++;
+    if(_PREP.phase>=1) prepWarmSecond();
+    var arr=_PREP.lists[_PREP.phase], any=false;
+    for(var i=0;i<arr.length;i++){ var st=arr[i]; if(st && !st._prepDone && !st._built){ prepEnqueue(st); any=true; } }
+    if(any) break;
+  }
+  if(_PREP.phase+1 >= _PREP.lists.length && !_PREP.ready.length && !Object.keys(_PREP.wait).length) prepStartRest();
+  prepWake();
+}
+function prepBuildList(){
+  _PREP.lists=[state.pool||[], state.pool3||[], state.blindPool||[]];
+  _PREP.phase=-1;
+  prepPhaseNext();
+}
+function prepWake(){
+  if(!_PREP.on) return;
+  var keys=Object.keys(_PREP.wait);
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i], arr=_PREP.wait[k], moved=false;
+    for(var j=0;j<arr.length;j++){ if(atlasChosenReady(arr[j])){ _PREP.ready.push(arr[j]); moved=true; } }
+    if(moved) delete _PREP.wait[k];
+  }
+  if(!_PREP.ready.length && !Object.keys(_PREP.wait).length && _PREP.phase+1 < _PREP.lists.length) prepPhaseNext();
+  prepSchedule();
+}
+function prepSchedule(){
+  if(_PREP.t||_PREP.idle) return;
+  if(window.requestIdleCallback){ _PREP.idle=requestIdleCallback(function(dl){ _PREP.idle=0; prepTick(dl); }, {timeout:140}); }
+  else _PREP.t=setTimeout(function(){ _PREP.t=0; prepTick(null); }, 16);
+}
+function prepTick(dl){
+  if(!_PREP.on) return;
+  var t0=performance.now(), made=[];
+  while(_PREP.ready.length){
+    var st=_PREP.ready[0];
+    if(st._prepDone || st._built){ _PREP.ready.shift(); continue; }
+    if(!(ATLAS_ON && atlasChosenReady(st))){ _PREP.ready.shift(); st._prepQueued=false; prepEnqueue(st); break; }
+    _PREP.ready.shift();
+    try{ buildStoneShell(st); }catch(e){}
+    if(st._shellBuilt){ st._prepDone=true; st._prepQueued=false; made.push(st); }
+    else { st._prepQueued=false; prepEnqueue(st); break; }
+    if(performance.now()-t0>9 || (dl && dl.timeRemaining && dl.timeRemaining()<4)) break;
+  }
+  if(made.length){
+    _PREP.builtN+=made.length;
+    try{
+      if(typeof state!=='undefined'&&state.view==='shop'&&window.STALL3&&STALL3.S&&STALL3.S.ents){
+        var Sx=STALL3.S;
+        for(var i=0;i<Sx.ents.length;i++){ var e=Sx.ents[i]; if(e&&e.st&&made.indexOf(e.st)>=0){ try{ e.sprite=STALL3.spriteOf(e.st); }catch(eSp){} } }
+      }
+    }catch(eS){}
+  }
+  if(_PREP.ready.length){ prepSchedule(); return; }
+  if(!Object.keys(_PREP.wait).length){
+    if(_PREP.phase+1 < _PREP.lists.length) prepPhaseNext();
+    else if(!_PREP.restOn) prepStartRest();
+  }
+}
+function prepRunWarmers(){
+  try{ ensureNightPano(); }catch(eNP){}
+  try{ var q=window.__idleWarmers||[]; window.__idleWarmers=[]; for(var i=0;i<q.length;i++){ try{ q[i](); }catch(eW){} } }catch(e){}
+}
+function prepStartRest(){
+  if(_PREP.restOn) return; _PREP.restOn=true;
+  _loadTexGroup('skin'); _loadTexGroup('slab');
+  for(var k in ATLAS_MAP){ var d=ATLAS_MAP[k]; for(var i=0;i<ATLAS_N;i++){ var arr=ATLAS_IMGS[d]; if(arr && !arr[i]) _PREP.rest.push([d,i]); } }
+  prepRestStep();
+}
+var _restWarmDone=false;
+function prepRestStep(){
+  if(!_PREP.rest.length){ if(!_restWarmDone){ _restWarmDone=true; prepRunWarmers(); } return; }
+  if(!window.__openingDone){ setTimeout(prepRestStep, 900); return; }
+  if(!_restWarmDone){ _restWarmDone=true; prepRunWarmers(); }
+  var n=0;
+  while(_PREP.rest.length && n<4){ var it=_PREP.rest.shift(); atlasRequest(it[0],it[1]); n++; }
+  if(_PREP.rest.length){
+    if(window.requestIdleCallback) requestIdleCallback(function(dl){ setTimeout(prepRestStep, 0); }, {timeout:900});
+    else setTimeout(prepRestStep, 260);
+  }
+}
+function prepStart(){
+  if(_PREP.on) return; _PREP.on=true;
+  try{ prepBuildList(); }catch(e){}
+  prepWake();
+}
+try{ window.__PREP=_PREP; }catch(e){}
 
 /* 松花·蟒帶 색필터 레이어 : 스프손전등에 그리지 않고 위에 얹는 반투명 필드 */
 function songhuaField(stone, w){
@@ -8882,10 +9001,7 @@ function atlasAlphaBox(img){
   }catch(e){ return null; }
 }
 function paintShellAtlas(shape, stone, w){
-  var arr=atlasArr(stone); if(!atlasReady(arr)) return null;
-  var idx=(((stone.seed>>>3)%ATLAS_N)+ATLAS_N)%ATLAS_N;
-  var img=arr[idx];
-  if(!(img&&img.complete&&img.naturalWidth>0)) return null;
+  var img=atlasImgFor(stone); if(!img) return null;
   var cv=makeCanvas(w), ctx=cv.getContext('2d');
   var x0=w,y0=w,x1=-1,y1=-1,i,x,y;
   for(i=0;i<w*w;i++){ if(shape.mask[i]){ x=i%w; y=(i/w)|0; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
@@ -8979,7 +9095,11 @@ function paintShellFlat(shape, w){
 function ensureShellCv(st){
   if(!st) return null;
   if(st.shellCv && st.shellCv._atlas) return st.shellCv;
-  if(!(ATLAS_ON && atlasReady(atlasArr(st)))) return null;
+  if(!ATLAS_ON) return null;
+  if(!atlasChosenReady(st)){
+    var d0=atlasDirOf(st); if(d0) atlasRequest(d0, atlasIdxOf(st));
+    return null;
+  }
   try{
     if(!st.shape) st.shape=buildShape(st.seed,W,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd);
     var cv=paintShellAtlas(st.shape,st,W);
@@ -8992,9 +9112,7 @@ function ensureShellCv(st){
    · 투광 · 개창 · 미리보기 · 확대 뷰는 이 512 캔버스를 확대 표시에 쓴다 (192→확대 폐기)
    · 변환(alpha bbox contain · 좌우 mirror · 1.02 여유)을 ×(512/192) 로 그대로 적용 → 192 좌표와 1:1 비례 매핑 */
 function paintShellAtlasHD(shape, stone){
-  var arr=atlasArr(stone); if(!atlasReady(arr)) return null;
-  var idx=(((stone.seed>>>3)%ATLAS_N)+ATLAS_N)%ATLAS_N;
-  var img=arr[idx]; if(!(img&&img.complete&&img.naturalWidth>0)) return null;
+  var img=atlasImgFor(stone); if(!img) return null;
   var w=W, S=HD_SHELL, k=S/w;
   var cv=makeCanvas(S), ctx=cv.getContext('2d');
   var x0=w,y0=w,x1=-1,y1=-1,i,x,y;
@@ -9051,24 +9169,38 @@ function ensureShellCvHD(st){
 /* 이 원석이 선택한 아틀라스 이미지가 실제로 로드 완료됐는지 */
 function atlasChosenReady(st){
   if(!ATLAS_ON||!st||!st.chang) return false;
-  var arr=atlasArr(st); if(!arr||!arr.length) return false;
-  var idx=(((st.seed>>>3)%ATLAS_N)+ATLAS_N)%ATLAS_N;
-  var im=arr[idx];
-  return !!(im&&im.complete&&im.naturalWidth>0);
+  return !!atlasImgFor(st);
 }
 /* 아틀라스가 옥면 생성 이후에 늦게 로드되어 표피 실루엣과 옥면이 어긋나는 경우,
    구매 전이거나 아직 깎지 않은 상태라면 같은 시드로 옥면·마스크·표피를 재생성해 맞춘다.
    이미 깎기 시작한 원석은 진행 손실을 막기 위해 교체하지 않는다. */
 function reconcileStoneAtlas(st){
-  if(!st||st._jadeAtlasAligned||st._reconciling) return false;
+  if(!st||st._reconciling) return false;
+  if(st._built){
+    if(st._jadeAtlasAligned) return false;
+    if(!atlasChosenReady(st)) return false;
+    if(typeof G!=='undefined'&&G&&G.stone===st&&G.revN>0) return false;
+    st._reconciling=true;
+    try{
+      st.shellCv=null; st.shellCvHD=null; st.blindCv=null; st.blindBase=null;
+      st._jadeBacklit=null; st._backlitCv=null; st._jadeNoSand=null;
+      st.shape=null;
+      buildStoneData(st);
+      st._jadeAtlasAligned=true;
+    }catch(e){ st._reconciling=false; return false; }
+    st._reconciling=false;
+    return true;
+  }
+  /* [v13.19-perf-qa] 껍데기(실루엣+표피/밀봉)만 만든 시장 원석 — 가벼운 재정렬만 */
+  if(!st.shape && !st.shellCv && !st.blindCv) return false;
+  var lightOk = (st.blind&&!st.revealed) ? !!(st.blindCv && st._shellAtlasAligned) : !!(st.shellCv && st.shellCv._atlas && st._shellAtlasAligned);
+  if(lightOk) return false;
   if(!atlasChosenReady(st)) return false;
-  if(typeof G!=='undefined'&&G&&G.stone===st&&G.revN>0) return false;
   st._reconciling=true;
   try{
-    st.shellCv=null; st.shellCvHD=null; st.blindCv=null; st.blindBase=null;
-    st._jadeBacklit=null; st._backlitCv=null; st._jadeNoSand=null;
-    buildStoneData(st);
-    st._jadeAtlasAligned=true;
+    st.shellCv=null; st.shellCvHD=null; st.blindCv=null; st._blindAligned=false;
+    st.shape=null;
+    buildStoneShell(st);
   }catch(e){ st._reconciling=false; return false; }
   st._reconciling=false;
   return true;
@@ -9845,7 +9977,7 @@ var JadeTex=(function(){
     return oo.__kind==='glow' ? glowOverlay(oo.__w,oo.__h,oo) : paint(oo.__w,oo.__h,oo);
   }
 
-  preload();
+  /* [v13.19-perf-qa] preload()는 prepStart(오프닝 2단계 시작)에서 호출한다 */
   return {paint:paint, glowOverlay:glowOverlay, replay:replay, xformOf:xformOf, specOf:specOf, tintOf:tintOf,
     ready:ready, preload:preload, dbg:DBG, last:LAST, SPECIES:SPECIES, FILES:FILES,
     PRESETS:JADE_TEX_PRESETS, ORDER:ORDER, GYRO_GAIN:GYRO_GAIN,
@@ -10162,11 +10294,14 @@ function paintJade(shape, stone, w, masks, opt){
 
 /* ===== HYBRID : AI 텍스처 합성 ===== */
 var SKIN_IMGS=[], JADE_IMGS=[], SLAB_IMGS=[];
-(function(){
-  for(var i=0;i<SKIN_SRC.length;i++){ SKIN_IMGS.push(mkImg(SKIN_SRC[i])); }
-  for(var j=0;j<JADE_SRC.length;j++){ JADE_IMGS.push(mkImg(JADE_SRC[j])); }
-  for(var s2=0;s2<SLAB_SRC.length;s2++){ SLAB_IMGS.push(mkImg(SLAB_SRC[s2])); }
-})();
+/* [v13.19-perf-qa] 레거시 텍스처 47장은 화면이 실제로 필요할 때 그룹별로 로드한다 */
+var _texLoaded={skin:false,jade:false,slab:false};
+function _loadTexGroup(g){
+  if(_texLoaded[g]) return; _texLoaded[g]=true;
+  if(g==='skin'){ for(var i=0;i<SKIN_SRC.length;i++){ SKIN_IMGS.push(mkImg(SKIN_SRC[i])); } }
+  else if(g==='jade'){ for(var j=0;j<JADE_SRC.length;j++){ JADE_IMGS.push(mkImg(JADE_SRC[j])); } }
+  else if(g==='slab'){ for(var s2=0;s2<SLAB_SRC.length;s2++){ SLAB_IMGS.push(mkImg(SLAB_SRC[s2])); } }
+}
 
 /* =========================================================
    [v13.7-opening] 수묵 모션 로딩 → 역재생 공방 진입 → 메인 화면 등장
@@ -10215,7 +10350,7 @@ var OPENING=(function(){
 
   function setMsg(t){ if(msg) msg.textContent=t; }
   function paint(){
-    var p=total?Math.min(1,loaded/total):1;
+    var p=total?Math.min(1,loaded/total):Math.min(1,(Date.now()-t0)/MIN1);
     if(bar) bar.style.width=Math.round(p*100)+'%';
     setMsg(p>=1 ? '공방 문을 여는 중…' : ('원석 준비 중… '+Math.round(p*100)+'%'));
     return p;
@@ -10226,7 +10361,8 @@ var OPENING=(function(){
     var imgs=[];
     try{
       var a=document.getElementById('panoImg'), b=document.getElementById('panoImgNight');
-      if(a) imgs.push(a); if(b) imgs.push(b);
+      /* [v13.19-perf-qa] 야경 파노라마는 src를 오프닝 뒤에 붙이므로(data-src) 여기선 낮 파노라마만 기다린다 */
+      if(a) imgs.push(a); if(b && b.getAttribute('src')) imgs.push(b);
     }catch(e){}
     if(!imgs.length){ homeReady=true; return; }
     var left=imgs.length;
@@ -10380,6 +10516,7 @@ var OPENING=(function(){
     seq.classList.remove('st2pre');
     seq.classList.add('st2');
     startStallWatch();
+    try{ if(typeof prepStart==='function') prepStart(); }catch(ePS){}
   }
   /* 재생 중 정지 감시 : 마지막 전진 시점부터 10초 동안 멈춰 있으면 폴백 */
   function startStallWatch(){
@@ -10397,6 +10534,7 @@ var OPENING=(function(){
     if(closed) return;
     closed=true;
     hideTap();
+    try{ if(typeof prepStart==='function') prepStart(); }catch(ePS2){}
     try{ window.__openingRevealAt=Date.now(); }catch(e){}
     clearTimeout(bufTimer);
     try{ clearInterval(stallTimer); }catch(e){}
@@ -10454,21 +10592,9 @@ var OPENING=(function(){
       bufTimer=setTimeout(function(){ if(!confirmed && !waitTap) toMain(); }, 14000);
     });
   }
-  /* 1단계 : 실제 원석 아틀라스·텍스처 프리로드 진행률을 진행바에 반영 (구 BOOT 과 동일한 이미지 목록) */
-  try{
-    var imgs=[];
-    Object.keys(ATLAS_IMGS).forEach(function(k){ imgs=imgs.concat(ATLAS_IMGS[k]); });
-    imgs=imgs.concat(SKIN_IMGS,JADE_IMGS);
-    total=imgs.length;
-    var bump=function(){ loaded++; paint(); };
-    imgs.forEach(function(im){
-      if(im.complete){ if(im.naturalWidth>0) loaded++; return; }
-      im.addEventListener('load', bump, {once:true});
-      im.addEventListener('error', bump, {once:true});
-    });
-    loaded=Math.max(loaded, imgs.filter(function(im){ return im.complete && im.naturalWidth>0; }).length);
-  }catch(e){ total=0; loaded=0; }
-  paint();
+  /* [v13.19-perf-qa] 1단계 진행바 — 아틀라스 160장 전체를 기다리지 않는다.
+     최소 호흡(MIN1)에 맞춰 시간 기준으로만 채운다(첫 진입 45초 → 8초대). */
+  total=0; loaded=0; paint();
 
   /* [v13.9] 1단계 유지 조건 :
      · 문서 파싱·스크립트 실행 완료(readyState 'interactive' 이상 — 글꼴 시트 같은 느린 외부 자원에 멈추지 않는다)
@@ -10483,7 +10609,7 @@ var OPENING=(function(){
     if(document.readyState==='loading') return;
     if(!docReadyAt){ docReadyAt=Date.now(); try{ window.__openingDocReadyAt=docReadyAt; }catch(e){} }
     var now=Date.now(), el=now-t0, sinceDoc=now-docReadyAt;
-    var imgsOK=(loaded>=total) || sinceDoc>=IMG_CAP || el>=MIN1+IMG_CAP;
+    var imgsOK=true;   /* [v13.19-perf-qa] 아틀라스 전체 대기 제거 — 필요한 그림은 prepStart가 우선순위로 따로 받는다 */
     var vRS=4, vErr=false;
     try{ if(vid){ vRS=vid.readyState||0; vErr=!!vid.error; } }catch(e){}
     var videoOK=(!vid) || vRS>=3 || vErr || sinceDoc>=VIDEO_CAP;
@@ -11494,7 +11620,9 @@ function makeStone(forceCheap, forceSeed, forceTier, blind){
     shellT: Math.max(0.18, Math.min(0.98, (SHELL_T[ck.key]||0.50) + (rng()-0.5)*0.16))
   };
 
-  buildStoneData(stone);
+  /* [v13.19-perf-qa] 여기서 buildStoneData(무거움: 실루엣·옥면·마스크·통계)를 바로 돌리지 않는다.
+     시장 진열은 buildStoneShell(가벼움)만, 실제로 다룰 때 ensureStoneBuilt()가 전체를 만든다. */
+  stone._built = false;
 
   /* ---- 시장가 : 감춰진 種·색을 모르는 상태의 기대값 ---- */
   var prem = 1;
@@ -11685,6 +11813,52 @@ function buildStoneData(stone){
   /* 이번 생성에서 아틀라스 실루엣까지 반영됐는지 기록. 늦게 로드된 아틀라스는
      reconcileStoneAtlas()가 옥면/마스크를 다시 그려 정렬한다. */
   stone._jadeAtlasAligned = atlasAligned;
+  stone._built = true; stone._shellBuilt = true;
+  stone._shellAtlasAligned = atlasAligned;
+  if(stone.blind && !stone.revealed) stone._blindAligned = atlasAligned;
+}
+
+/* [v13.19-perf-qa] 원석 렌더 데이터 지연 생성 —
+   시장 진열에는 가벼운 껍데기(buildStoneShell: 실루엣 + 표피/밀봉)만 만들고,
+   투광 모달·구매·가공처럼 실제로 다룰 때만 ensureStoneBuilt()로 옥면·마스크·통계를 만든다. */
+function ensureStoneBuilt(st){
+  if(!st) return st;
+  if(st._built && st.shape && st.masks && st.jade && st.stats) return st;
+  if(st._reconciling) return st;
+  st._reconciling=true;
+  try{
+    st.shellCv=null; st.shellCvHD=null; st.blindCv=null; st.blindBase=null;
+    st._jadeBacklit=null; st._backlitCv=null; st._jadeNoSand=null;
+    st.shape=null;
+    buildStoneData(st);
+  }catch(e){}
+  st._reconciling=false;
+  return st;
+}
+function buildStoneShell(st){
+  if(!st) return false;
+  if(st._built) return true;
+  if(!st.shape){
+    try{ st.shape=buildShape(st.seed,W,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd); }catch(e){ return false; }
+  }
+  var aligned=false;
+  if(ATLAS_ON && atlasChosenReady(st)){
+    if(!(st.shellCv && st.shellCv._atlas)){ try{ ensureShellCv(st); }catch(e){} }
+    if(st.shellCv && st.shellCv._atlas) aligned=true;
+  }
+  if(st.blind && !st.revealed){
+    if(!st.blindCv || (aligned && !st._blindAligned)){
+      st.blindCv=null;
+      try{ st.blindCv=paintBlind(st.shape, st, W); }catch(e){}
+      if(aligned) st._blindAligned=true;
+    }
+    st._shellAtlasAligned = aligned;
+    st._shellBuilt = !!st.blindCv && aligned;
+    return st._shellBuilt;
+  }
+  st._shellAtlasAligned = aligned;
+  st._shellBuilt = !!(st.shellCv && st.shellCv._atlas);
+  return st._shellBuilt;
 }
 
 /* 판매자 시세 추정 (皮殼에서 보이는 것만) */
@@ -11731,6 +11905,7 @@ function concOf(st, concLock){
   return (CONC_PCT[st.depth&&st.depth.mult]||70);
 }
 function evalStone(st, s, revLock, concLock){
+  if(st && !st._built){ try{ ensureStoneBuilt(st); }catch(eSB4){} }
   var tier = st.tier===undefined?1:st.tier;
   var base = st.baseV || Math.round((st.weight||0)*BASE_PER_G);   /* 기본가 = 중량 × 고정단가 */
   /* === 새 배율 모델 : 種 × 색 × 농도 × 노출도 === */
@@ -12431,7 +12606,7 @@ function updateHud(){
   if(hd) hd.textContent=Math.max(1,Math.round(state.day||1))+'일차';
   try{ syncRankBar(); }catch(e){}
   try{ updateTodUi(); }catch(e){}
-  try{ renderGear(); }catch(e){}
+  if(state.view==='gear'){ try{ renderGear(); }catch(e){} }   /* [v13.19-perf-qa] 장비 화면일 때만 렌더(장비 이미지 지연 로드) */
   try{ syncNextDayBtn(); }catch(e){}
 }
 var toastT=null;
@@ -12555,6 +12730,8 @@ function rollShop3(){
   }
   out.sort(function(a,b){ return a.price-b.price; });
   state.pool3=out;
+  /* [v13.19-perf-qa] 새 원석 배치 → 배경 준비 큐 갱신 */
+  try{ if(_PREP.on){ prepBuildList(); prepWake(); } }catch(eP){}
 }
 
 /* [v13.9-merchants] 시세뉴스 박스 제거 — 시세 수치는 감정가·판매가에만 조용히 반영된다. */
@@ -12593,9 +12770,9 @@ var STALL3=(function(){
   var VIEW={tilt:42,Z0:1283,PW:520,PD:900,FAR_Y:0.47,FARW:0.62,G:1,cx:0,cy:0,sinT:0,cosT:0,yMax:600};
   /* 탭별 가판대 배경 : 소형=청년 점원 / 대형=할아버지 공방 / 밀봉=여성 점원 노점 */
   var BGS={
-    small:{url:'../doseok/assets/img/market_stall.jpg', ix:1043, iy:2260, farY:0.535, farL:0.235, farR:0.825},
-    large:{url:'../doseok/assets/img/stall_large.jpg',  ix:1043, iy:2260, farY:0.495, farL:0.228, farR:0.780},
-    blind:{url:'../doseok/assets/img/stall_blind.jpg',  ix:1043, iy:2260, farY:0.500, farL:0.248, farR:0.745}
+    small:{url:'./assets/opt/market_stall.webp', ix:1043, iy:2260, farY:0.535, farL:0.235, farR:0.825},
+    large:{url:'./assets/opt/stall_large.webp',  ix:1043, iy:2260, farY:0.495, farL:0.228, farR:0.780},
+    blind:{url:'./assets/opt/stall_blind.webp',  ix:1043, iy:2260, farY:0.500, farL:0.248, farR:0.745}
   };
   var COUNTER=BGS.small;
   var BGKEY='small';
@@ -13053,7 +13230,7 @@ var STALL3=(function(){
     ensureLoop();
   }
 
-  return {mount:mount,resize:resize,VIEW:VIEW,S:S,sp:sp,unsp:unsp,pick:pick,geom:function(){ return S.geom||null; }};
+  return {mount:mount,resize:resize,VIEW:VIEW,S:S,sp:sp,unsp:unsp,pick:pick,spriteOf:spriteOf,geom:function(){ return S.geom||null; }};
 })();
 
 function stall3Markup(){
@@ -13118,6 +13295,8 @@ function buy(st){
   st=firstDealEnsure(st)||st;   /* [4.2] 첫 거래는 소액 수익 보장 */
   pay=buyPriceOf(st);
   if(pay>state.cap){ errSound(); toast('자본이 부족합니다'); return; }
+  /* [v13.19-perf-qa] 구매 시점에 옥면·마스크·통계까지 전체 생성 (시장 진열은 껍데기만) */
+  try{ ensureStoneBuilt(st); }catch(eGB){}
   /* 아틀라스가 늦게 로드됐으면 구매 직전 옥면/표피 실루엣을 같은 마스크로 재정렬 */
   try{ reconcileStoneAtlas(st); }catch(e){}
   var arr = (srcKey==='pool3') ? (state.pool3||[]) : (srcKey==='blind' ? state.blindPool : state.pool);
@@ -14166,6 +14345,7 @@ function buildSong(){
 })();
 
 function openGrind(st){
+  try{ ensureStoneBuilt(st); }catch(eGB2){}
   /* 송화·망대·탈사 폐기 : 개창 진입 시점에 구세이브·객체형 signs까지 배열로 정규화해 제거 */
   try{ st.signs=filterSigns(st.signs); if(!Array.isArray(st.signs)) st.signs=[]; }catch(e){ st.signs=[]; }
   sNoise(0.2,0.045,700,0,'bandpass');
@@ -14545,6 +14725,7 @@ function statsNow(){
 
 /* 100% 개창(전개) 기준 통계 : 표피를 다 벗겼을 때 보이는 전부 */
 function statsFull(st){
+  if(st && !st.stats){ try{ ensureStoneBuilt(st); }catch(eSB3){} }
   var stt=st.stats||{}, frac={}, spx=stt.surfPx||{}, visFull={};
   Object.keys(spx).forEach(function(k){ frac[k]=(spx[k]||0)/Math.max(1,stt.total||1); visFull[k]=1; });
   var seen=(stt.crackStrandPx||[]).slice(0);
@@ -16782,6 +16963,7 @@ function wsPeelImg(rec){
     for(var pass=0;pass<2;pass++){
       var st;
       try{ st=makeStone(pass===1, seed, rec.tier, blind); }catch(e){ st=null; }
+      if(st && !st._built){ try{ ensureStoneBuilt(st); }catch(eSB2){} }
       if(!st||!st.jade) continue;
       if(vgName && String(st.variety.name)!==vgName) continue;
       if(rec.colorKey && st.color && st.color.key!==rec.colorKey) continue;
@@ -16826,6 +17008,7 @@ function wsCutStone(rec){
     for(var pass=0;pass<2;pass++){
       var st;
       try{ st=makeStone(pass===1, seed, rec.tier, blind); }catch(e){ st=null; }
+      if(st && !st._built){ try{ ensureStoneBuilt(st); }catch(eSB2){} }
       if(!st||!st.jade) continue;
       if(vgName && String(st.variety.name)!==vgName) continue;
       if(rec.colorKey && st.color && st.color.key!==rec.colorKey) continue;
@@ -17060,7 +17243,7 @@ function wsCutStageEnsure(){
   var st=document.createElement('style');
   st.textContent=
    '#wsCutStage{position:fixed;inset:0;z-index:220;display:none;flex-direction:column;overflow:hidden;'+
-   'background:radial-gradient(120% 95% at 50% 24%,rgba(255,252,244,.82) 0%,rgba(236,225,202,.96) 72%),url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f2e9d6;'+
+   'background:radial-gradient(120% 95% at 50% 24%,rgba(255,252,244,.82) 0%,rgba(236,225,202,.96) 72%),url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#f2e9d6;'+
    'padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);box-sizing:border-box}'+
    '#wsCutStage.on{display:flex}'+
    '.wcs-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#2b2013;font-weight:700;font-size:13.5px;letter-spacing:.05em;padding:2px 4px 6px}'+
@@ -17074,7 +17257,7 @@ function wsCutStageEnsure(){
    '.wcs-wrap.done canvas{transform:none}'+
    '#wsCutStage.res .wcs-main{justify-content:flex-start;gap:0}'+
    '#wsCutStage.res .wcs-wrap{flex:1 1 0;min-height:126px;width:100%}'+
-   '.wcs-bottom{display:none;flex:0 1 auto;min-height:0;width:min(94%,480px);margin:6px auto 0;background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f4ead6;border:1px solid rgba(43,32,19,.28);border-radius:16px;padding:9px 12px 10px;box-sizing:border-box;box-shadow:0 8px 24px rgba(42,28,14,.18)}'+
+   '.wcs-bottom{display:none;flex:0 1 auto;min-height:0;width:min(94%,480px);margin:6px auto 0;background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#f4ead6;border:1px solid rgba(43,32,19,.28);border-radius:16px;padding:9px 12px 10px;box-sizing:border-box;box-shadow:0 8px 24px rgba(42,28,14,.18)}'+
    '.wcs-bottom.on{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}'+
    '.wcs-btns{display:flex;gap:8px}'+
    '.wcs-btns .btn{flex:1;padding:10px 8px;font-size:13.5px;line-height:1.15}'+
@@ -18223,21 +18406,21 @@ window.WS_PEEL=wsPeel;
      ═══════════════════════════════════════════════════════════════════════════ */
   var RASTER = {
     buddha: { ko: '포대화상', cn: '布袋像', aw: 1.00, ah: 0.85, img: {
-      mask:  '../doseok/assets/img/ui2/rs_buddha_mask.png',
-      shade: '../doseok/assets/img/ui2/rs_buddha_shade.png',
-      gloss: '../doseok/assets/img/ui2/rs_buddha_gloss.png' } },
+      mask:  './assets/opt/rs_buddha_mask.webp',
+      shade: './assets/opt/rs_buddha_shade.webp',
+      gloss: './assets/opt/rs_buddha_gloss.webp' } },
     ruyi: { ko: '여의', cn: '如意', aw: 1.00, ah: 0.74, img: {
-      mask:  '../doseok/assets/img/ui2/rs_ruyi_mask.png',
-      shade: '../doseok/assets/img/ui2/rs_ruyi_shade.png',
-      gloss: '../doseok/assets/img/ui2/rs_ruyi_gloss.png' } },
+      mask:  './assets/opt/rs_ruyi_mask.webp',
+      shade: './assets/opt/rs_ruyi_shade.webp',
+      gloss: './assets/opt/rs_ruyi_gloss.webp' } },
     pea: { ko: '완두콩', cn: '福豆', aw: 0.45, ah: 1.00, img: {
-      mask:  '../doseok/assets/img/ui2/rs_pea_mask.png',
-      shade: '../doseok/assets/img/ui2/rs_pea_shade.png',
-      gloss: '../doseok/assets/img/ui2/rs_pea_gloss.png' } },
+      mask:  './assets/opt/rs_pea_mask.webp',
+      shade: './assets/opt/rs_pea_shade.webp',
+      gloss: './assets/opt/rs_pea_gloss.webp' } },
     leaf: { ko: '나뭇잎', cn: '玉葉', aw: 0.59, ah: 1.00, img: {
-      mask:  '../doseok/assets/img/ui2/rs_leaf_mask.png',
-      shade: '../doseok/assets/img/ui2/rs_leaf_shade.png',
-      gloss: '../doseok/assets/img/ui2/rs_leaf_gloss.png' } }
+      mask:  './assets/opt/rs_leaf_mask.webp',
+      shade: './assets/opt/rs_leaf_shade.webp',
+      gloss: './assets/opt/rs_leaf_gloss.webp' } }
   };
 
   /* 벡터 외곽 테두리·실루엣 클립 경로. sw/sh = 시트 크롭 원본 크기, path = 정규 512 좌표 */
@@ -18295,7 +18478,8 @@ window.WS_PEEL=wsPeel;
       });
     } catch (e) {}
   }
-  if (typeof setTimeout === 'function') setTimeout(function(){ if(window.__openingDefer) window.__openingDefer(rasterPreload); else rasterPreload(); }, 900); else { if(window.__openingDefer) window.__openingDefer(rasterPreload); else rasterPreload(); }
+  /* [v13.19-perf-qa] 오프닝 직후가 아니라 준비 큐가 끝난 유휴 시간에 받는다 */
+  (window.__idleWarmers=window.__idleWarmers||[]).push(rasterPreload);
   Workshop.RASTER = RASTER;
   Workshop.MOLD_PATHS = MOLD_PATHS;
 
@@ -21751,7 +21935,8 @@ var ALB_TILE_CACHE={};
 (function(){ /* [4.8] 제작 레이어가 즉시 쓸 수 있도록 광택 시트 타일 선로딩 */
   var ks=['cab','pingan','wushi','bangle'], t0=setTimeout(function(){
     var go=function(){ for(var i=0;i<ks.length;i++) for(var j=0;j<5;j++) albTileURL(ks[i],j); };
-    if(window.__openingDefer) window.__openingDefer(go); else go();
+    /* [v13.19-perf-qa] 오프닝 직후가 아니라 준비 큐가 끝난 유휴 시간에 받는다 */
+    (window.__idleWarmers=window.__idleWarmers||[]).push(go);
   },600); if(t0&&t0.unref) t0.unref();
 })();
 function albTileURL(kind,st){
@@ -22234,7 +22419,7 @@ function buildTplBtns(){
       /* [v10.56] 형틀 아이콘 — 연마 산출물 형태를 그대로 축소 표시 */
       var _ic=({cab:'jt_cab',wushi:'jt_wushi',pingan:'jt_pingan',bangle:'jt_bangle',
                  bead:'jt_bead',buddha:'rs_buddha_shade',ruyi:'rs_ruyi_shade',pea:'rs_pea_shade',leaf:'rs_leaf_shade'})[k]||'jt_cab';
-      b.innerHTML='<i class="jt-ic"><img src="../doseok/assets/img/ui2/'+_ic+'.png" alt=""></i>'+
+      b.innerHTML='<i class="jt-ic"><img src="./assets/opt/'+_ic+'.webp" alt=""></i>'+
                   '<b>'+t.name+'</b><span>'+t.cn+'</span>';
     }else{
       b.innerHTML='<b>🔒 '+t.name+'</b><span>'+(gd?gd.n:'교육생')+' 개방</span>';
@@ -24055,7 +24240,7 @@ function albFxSync(){
   var st=document.getElementById('albStageBox');
   if(!fx||!fi||!st) return;
   var srcs=['pol_500','pol_1000','pol_1500','pol_cloth'];
-  var u=ASSET('../doseok/assets/img/ui2/'+srcs[Math.max(0,Math.min(3,ALB.stage))]+'.png');
+  var u=ASSET('./assets/opt/'+srcs[Math.max(0,Math.min(3,ALB.stage))]+'.webp');
   if(fi.getAttribute('src')!==u) fi.setAttribute('src',u);
   var chips=document.querySelectorAll('#albTools .alb-tool');
   var chip=chips[Math.max(0,Math.min(chips.length-1,ALB.stage))];
@@ -25868,7 +26053,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261229-dev-v1318-hd-carve';
+var DOSE_BUILD='20261229-dev-v1319-perf-qa';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -25883,7 +26068,7 @@ var DOSE_BUILD='20261229-dev-v1318-hd-carve';
 /* [v6.3] 진입 자동 전체화면 삭제 : 기본 배율로 시작, 상단 아이콘으로만 전환 */
 (function(){
   try{
-    document.documentElement.style.setProperty('--homebg','url("../doseok/assets/img/atelier.jpg")');
+    document.documentElement.style.setProperty('--homebg','url("./assets/opt/atelier.webp")');
     document.body.classList.add('home-mode');
   }catch(e){}
 })();
@@ -25902,17 +26087,21 @@ try{ profBind(); }catch(e){}
 updateAudioUI();
 updateHaptUI();
 if(!haptOK && $('scHapt')) $('scHapt').style.display='none';
-initBgm();
-if(bgmOn){
-  bgmEl.volume=0.5;
-  startBgm();
-  /* 로딩 진입 즉시 재생 : 소리가 막히면 우선 무음으로 곡을 흘려보냄 */
-  [30,120,350,800,1600,2600].forEach(function(ms){
-    setTimeout(function(){ if(bgmOn && bgmEl && bgmEl.paused) startBgmMuted(); }, ms);
-  });
-}else{
-  try{ bgmEl.pause(); }catch(e){}
+/* [v13.19-perf-qa] bgm.mp3(0.8MB)은 오프닝이 끝난 뒤에 시작한다(오프닝 영상·우선 아틀라스와 대역폭 경쟁 방지) */
+function __bgmBootV1319(){
+  initBgm();
+  if(bgmOn){
+    bgmEl.volume=0.5;
+    startBgm();
+    /* 로딩 진입 즉시 재생 : 소리가 막히면 우선 무음으로 곡을 흘려보냄 */
+    [30,120,350,800,1600,2600].forEach(function(ms){
+      setTimeout(function(){ if(bgmOn && bgmEl && bgmEl.paused) startBgmMuted(); }, ms);
+    });
+  }else{
+    try{ bgmEl.pause(); }catch(e){}
+  }
 }
+if(window.__openingDefer) window.__openingDefer(__bgmBootV1319); else __bgmBootV1319();
 syncHdr();
 fitStage();
 /* 칩이 줄바꿈되거나 하자/표면 칩이 추가돼 상단 카드 높이가 변하면 스테이지를 다시 맞춘다 */
@@ -26579,6 +26768,7 @@ function mktInfoSet(st){
 function openStone(st){
   uiClick();
   clearTips();
+  ensureStoneBuilt(st);
   SM.st=st;
   stopLightSession();
   SM.lampLv=Math.max(0,Math.min(3,GEAR.lamp||0));
@@ -27843,8 +28033,8 @@ $('crSell').addEventListener('click',function(){
       tri.setAttribute('x','-21'); tri.setAttribute('y','-2');
       tri.setAttribute('width','42'); tri.setAttribute('height','28');
       tri.setAttribute('preserveAspectRatio','xMidYMid meet');
-      tri.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href','../doseok/assets/img/ui/ink_chevron.png');
-      tri.setAttribute('href','../doseok/assets/img/ui/ink_chevron.png');
+      tri.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href','./assets/opt/ink_chevron.webp');
+      tri.setAttribute('href','./assets/opt/ink_chevron.webp');
       bob.appendChild(tri); outer.appendChild(bob); layer.appendChild(outer);
     });
     svg.appendChild(layer);
@@ -28257,7 +28447,7 @@ function firstDealEnsure(st){
   for(var i=0;i<(arr||[]).length;i++){
     var c=arr[i]; if(!c) continue;
     if(c.price!==st.price) continue;   /* [v6.1] 결제 금액 = 표시 금액 : 다른 가격 원석으로 바꾸지 않는다 */
-    try{ var v=evalStone(c,statsFull(c),0.30); if(v.gross>=c.price*1.15) return c; }catch(e){}
+    try{ ensureStoneBuilt(c); var v=evalStone(c,statsFull(c),0.30); if(v.gross>=c.price*1.15) return c; }catch(e){}
   }
   return st;
 }
@@ -30416,8 +30606,8 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
 <script>
 /* [v10.16] 연마 도구를 손에 든 채로 화면을 문지르는 연출 */
 (function(){
-  var IMG=['../doseok/assets/img/ui2/pol_500.png','../doseok/assets/img/ui2/pol_1000.png',
-           '../doseok/assets/img/ui2/pol_1500.png','../doseok/assets/img/ui2/pol_cloth.png'];
+  var IMG=['./assets/opt/pol_500.webp','./assets/opt/pol_1000.webp',
+           './assets/opt/pol_1500.webp','./assets/opt/pol_cloth.webp'];
   var el=null,img=null,cur=-1,raf=0,on=false;
   var tx=0,ty=0,px=0,py=0,rot=0;
   function mk(){
@@ -30500,7 +30690,7 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
   display:inline-flex;align-items:center;justify-content:center;
   width:88px;height:34px;min-width:88px;max-width:88px;min-height:34px;max-height:34px;
   margin:0;padding:0 4px;box-sizing:border-box;white-space:nowrap;
-  border:9px solid transparent;border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch;
+  border:9px solid transparent;border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch;
   border-radius:0;background:none;box-shadow:none;
   font-family:"Noto Serif KR",serif;font-size:12px;font-weight:700;
   line-height:1;letter-spacing:0;color:var(--ink2);text-shadow:none;
@@ -30705,7 +30895,7 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
   min-height:34px!important;max-height:34px!important;
   padding:0 4px!important;box-sizing:border-box!important;white-space:nowrap;
   border:9px solid transparent!important;
-  border-image:url("../doseok/assets/img/ui/frame_wide.png") 26% fill stretch!important;
+  border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch!important;
   border-radius:0!important;background:none!important;box-shadow:none!important;
   font-family:"Noto Serif KR",serif!important;font-size:12px!important;font-weight:700!important;
   line-height:1!important;letter-spacing:0!important;color:var(--ink2)!important;
@@ -30915,7 +31105,7 @@ body.paper-page .sc-top .tod-chip{color:#4a3620!important;background:rgba(255,25
 #questDlg.on{display:flex}
 #questDlg .qcard{position:relative;width:100%;max-width:372px;box-sizing:border-box;
   padding:17px 16px 15px;border-radius:3px;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#efe2c9;
+  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#efe2c9;
   box-shadow:0 16px 44px rgba(0,0,0,.6),inset 0 0 46px rgba(96,64,32,.22),0 0 0 1px rgba(74,52,26,.36);
   font-family:"Noto Serif KR",serif;color:#2b2013;text-align:left}
 #questDlg .qx{position:absolute;right:5px;top:5px;width:32px;height:32px;padding:0;border:0;
@@ -30967,8 +31157,13 @@ function todIsNight(){ return (state.timeOfDay||'day')==='night'; }
 function isDayTime(){ return !todIsNight(); }
 /* 의뢰 발생 조건 : 낮 && 신뢰도 70 이상 */
 function canSpawnQuest(){ return isDayTime() && Math.round(APPR.trust||0)>=70; }
+/* [v13.19-perf-qa] 야경 파노라마는 밤으로 바뀌거나 오프닝 뒤 유휴 시간에만 붙인다 */
+function ensureNightPano(){
+  try{ var pn=document.getElementById('panoImgNight'); if(pn && !pn.getAttribute('src') && pn.getAttribute('data-src')) pn.setAttribute('src', pn.getAttribute('data-src')); }catch(e){}
+}
 function updateTodUi(){
   var night=todIsNight();
+  if(night) ensureNightPano();
   var chip=document.getElementById('hTod');
   if(chip){ chip.textContent=night?'밤':'낮'; chip.setAttribute('data-tod', night?'night':'day'); }
   var tr=document.getElementById('panoTrack'); if(tr) tr.classList.toggle('night', night);
@@ -31131,7 +31326,7 @@ try{ updateTodUi(); }catch(e){}
 #timeDlg.on{display:flex}
 #timeDlg .tcard{position:relative;width:100%;max-width:372px;box-sizing:border-box;
   padding:17px 16px 15px;border-radius:3px;
-  background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#efe2c9;
+  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#efe2c9;
   box-shadow:0 16px 44px rgba(0,0,0,.6),inset 0 0 46px rgba(96,64,32,.22),0 0 0 1px rgba(74,52,26,.36);
   font-family:"Noto Serif KR",serif;color:#2b2013;text-align:left}
 #timeDlg .tx{position:absolute;right:5px;top:5px;width:32px;height:32px;padding:0;border:0;
@@ -31414,7 +31609,7 @@ try{ updateTodUi(); }catch(e){}
 .vn-layer .vn-quest-slip{
   position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));
   width:min(352px,92vw);min-height:0;
-  background:url("../doseok/assets/img/ui2/ink_tag.png") center/100% 100% no-repeat;
+  background:url("./assets/opt/ink_tag.webp") center/100% 100% no-repeat;
   border:0;border-radius:0;box-shadow:none;
   filter:drop-shadow(0 6px 14px rgba(12,8,5,.34));
   padding:15px 24px 15px 24px;
@@ -31483,7 +31678,7 @@ try{ updateTodUi(); }catch(e){}
   margin-left:34px;margin-bottom:-16px;
   position:relative;z-index:5;
   padding:7px 18px 8px 18px;
-  background:url("../doseok/assets/img/ui2/ink_tag.png") center/100% 100% no-repeat;
+  background:url("./assets/opt/ink_tag.webp") center/100% 100% no-repeat;
   border:0;border-radius:0;box-shadow:none;
   color:#221a12;
   transform:rotate(-1.2deg);
@@ -31501,7 +31696,7 @@ try{ updateTodUi(); }catch(e){}
 .vn-layer .vn-nameplate .tg.clue{border-color:rgba(158,47,32,.65);color:#8c2719}
 .vn-layer .vn-scroll{
   position:relative;width:100%;
-  background:url("../doseok/assets/img/ui2/scroll_h.png") center/100% 100% no-repeat;
+  background:url("./assets/opt/scroll_h.webp") center/100% 100% no-repeat;
   border:0;border-radius:0;outline:none;box-shadow:none;
   filter:drop-shadow(0 12px 24px rgba(10,6,4,.5));
   padding:32px 13% 28px 13%;
@@ -31525,7 +31720,7 @@ try{ updateTodUi(); }catch(e){}
 }
 .vn-layer .vn-btn{
   flex:0 1 auto;min-width:74px;min-height:38px;padding:0 14px;
-  background:url("../doseok/assets/img/ui2/ink_tag.png") center/100% 100% no-repeat;
+  background:url("./assets/opt/ink_tag.webp") center/100% 100% no-repeat;
   border:0;border-radius:0;box-shadow:none;
   font-family:"Noto Serif KR",serif;
   font-size:13px;font-weight:800;color:#241b13;
