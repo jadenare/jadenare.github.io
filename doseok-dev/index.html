@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261229-dev-v1310-mobilefix
+  BUILD: 20261229-dev-v1311-balance
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -861,6 +861,8 @@ body.home-mode{background-color:#0a0705;background-attachment:fixed;background-s
 .sm-batt-txt{font-size:10px;color:var(--gold-bright);min-width:40px;text-align:right;letter-spacing:0}
 .sm-lv{border:1px solid #8a6f2e;background:linear-gradient(180deg,#3a3320,#221f14);color:#f4e6bd;border-radius:999px;font-size:10px;padding:3px 9px;cursor:pointer;white-space:nowrap;line-height:1.3}
 .sm-lv:active{transform:translateY(1px)}
+.sm-lv-fixed{cursor:default!important;pointer-events:none}
+.sm-lv-fixed:active{transform:none}
 .sm-dim{position:absolute;left:8px;top:8px;z-index:6;width:30px;height:30px;border-radius:9px;border:1px solid #3d3120;background:rgba(20,32,24,.86);color:#d7bd7c;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .sm-dim.on{background:#3a3320;border-color:#8a6f2e;color:#ffe9b0;box-shadow:0 0 10px rgba(255,214,140,.35)}
 #smDimLayer{position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -4878,8 +4880,8 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="op-stage op-st2" id="opStage2">
-    <video id="opVideo" class="op-video" preload="auto" muted playsinline webkit-playsinline poster="./assets/opening/opening_poster.jpg?v=1310" disablepictureinpicture aria-hidden="true" tabindex="-1">
-      <source src="./assets/opening/opening_rev.mp4?v=1310" type="video/mp4">
+    <video id="opVideo" class="op-video" preload="auto" muted playsinline webkit-playsinline src="./assets/opening/opening_rev.mp4?v=1311" poster="./assets/opening/opening_poster.jpg?v=1310" disablepictureinpicture aria-hidden="true" tabindex="-1">
+      <source src="./assets/opening/opening_rev.mp4?v=1311" type="video/mp4">
     </video>
     <div class="op-vig2" aria-hidden="true"></div>
     <button type="button" class="op-skip" id="opSkip">건너뛰기</button>
@@ -4932,7 +4934,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.10-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.11-개발판 · © 2026</span>
   </div>
 
 
@@ -5014,7 +5016,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261229-dev-v1310-mobilefix</span>
+      <span class="sh-bid">판본 20261229-dev-v1311-balance</span>
     </div>
   </div>
 </div>
@@ -5412,7 +5414,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
   <div class="card tight">
     <div class="gtitle">판매 품목</div>
     <div id="gearGrid" class="ggrid"></div>
-    <div class="gtip">기본 손전등(0.50배)은 처음부터 지급되고 <b>전지</b>가 필요합니다. 손전등 입문자용·숙련자용·전문가용은 <b>도구 장인</b>의 의뢰 보상으로 받으며 범위가 1.00 → 1.45 → 1.90배로 넓어집니다. 투광은 원석을 누르면 <b>10초간</b> 켜지고 횟수 제한이 없으며, 켜진 시간만큼 전지가 차감됩니다(<b>1개 = 120초</b>).<br>전동 절단기는 <b>하급(중앙 고정·느림·거침) → 중급(좌우 이동·중간) → 상급(좌우 이동·정상 속도·매끈)</b>이며 <b>광산 석공</b>의 의뢰 보상으로 받습니다. <b>수동 절단기를 포함한 모든 절단에는 톱날(1장 = 내구 10회)</b>이 필요하고, 톱날이 없으면 절단할 수 없습니다.<br>도구에서는 소모품인 <b>전지</b>와 <b>톱날</b>만 구입합니다. 항목을 누르면 설명과 함께 <b>구매 / 취소</b> 창이 열립니다.</div>
+    <div class="gtip">기본 손전등(0.50배)은 처음부터 지급되고 <b>전지</b>가 필요합니다. 손전등 입문자용·숙련자용·전문가용은 <b>도구 장인</b>의 의뢰 보상으로 받으며 범위가 0.50 → 0.65 → 0.80 → 1.00배로 넓어집니다. 투광에는 보유한 가장 높은 단계의 손전등이 자동으로 적용됩니다. 투광은 원석을 누르면 <b>10초간</b> 켜지고 횟수 제한이 없으며, 켜진 시간만큼 전지가 차감됩니다(<b>1개 = 120초</b>).<br>전동 절단기는 <b>하급(중앙 고정·느림·거침) → 중급(좌우 이동·중간) → 상급(좌우 이동·정상 속도·매끈)</b>이며 <b>광산 석공</b>의 의뢰 보상으로 받습니다. <b>수동 절단기를 포함한 모든 절단에는 톱날(1장 = 내구 10회)</b>이 필요하고, 톱날이 없으면 절단할 수 없습니다.<br>도구에서는 소모품인 <b>전지</b>와 <b>톱날</b>만 구입합니다. 항목을 누르면 설명과 함께 <b>구매 / 취소</b> 창이 열립니다.</div>
   </div>
 </section>
 
@@ -5627,7 +5629,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
         <span class="sm-hud">
           <span class="sm-batt" id="smBatt"><i id="smBattFill"></i></span>
           <span class="sm-batt-txt" id="smLights">—</span>
-          <button type="button" class="sm-lv" id="smLv">Lv0</button>
+          <span class="sm-lv sm-lv-fixed" id="smLvBadge">기본 · 0.50배</span>
         </span>
       </div>
       <p class="sm-lhint" id="smLightHint">원석을 누르면 10초간 빛이 켜집니다. 켜진 시간만큼 전지가 차감됩니다.</p>
@@ -5784,8 +5786,8 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
     <div class="st-price">
       <div class="st-pl"><span>판매 호가</span><b id="stPct">100%</b></div>
-      <input type="range" id="stRange" min="100" max="140" value="100">
-      <div class="st-tip">시세보다 높게만 부를 수 있습니다 · 높일수록 거절 위험이 커집니다</div>
+      <input type="range" id="stRange" min="100" max="125" value="100">
+      <div class="st-tip">시세보다 높게만 부를 수 있습니다 · 최대 125% · 110% 이하 무조건 구매, 110% 초과 시 이탈 확률</div>
       <b class="st-ask" id="stAsk">—</b>
     </div>
     <label class="st-forge"><input type="checkbox" id="stForge"> 가짜 감정서 제작 · 주장 가치 +18% (적발 시 신뢰도 −15 · 벌금)</label>
@@ -6747,8 +6749,8 @@ var LIGHT_MAX = 3;
 var GEARKEY='doseok_gear_v1';
 /* lamp: 0=기본 지급 손전등(범위 0.50배) / 1~3=전문가용 손전등 단계(영구 해금) */
 var GEAR={lamp:0,batt:120,saw:0,blade:1,bladeDur:0,v:3};
-var LAMP_BASE=0.50;                  /* 기본 손전등 = 전문가용 Lv1(1.00배)보다 50% 좁음 */
-var LAMP_RANGE=[0,1.00,1.45,1.90];
+var LAMP_BASE=0.50;                  /* [v13.11] 4단계 광량 배율 0.50 / 0.65 / 0.80 / 1.00 */
+var LAMP_RANGE=[0,0.65,0.80,1.00];
 var LAMP_PEN=[0.55,0.70,0.85,1.00]; /* 단계별 표피 관통력(튜닝용) */
 /* 절단기 단계 : 0=수동(무료) 1=거침·중앙고정·느림 2=약간거침·좌우·중간 3=매끈·좌우·정상 */
 var SAW_TIERS=[
@@ -6767,14 +6769,14 @@ var GEAR_ITEMS=[
    desc:'소모품 · 1장당 10회',
    note:'수동·전동 절단기 공용입니다. 1장당 <b>10회 절단</b> 가능하며, 잔여 내구가 0이 되면 예비 톱날이 자동 장착됩니다. 톱날이 없으면 절단이 불가능합니다.',ih:58},
   {id:'lamp1',short:'손전등 · 입문자용',name:'손전등 · 입문자용',price:500000,icon:'../doseok/assets/img/gear/lamp1.png',kind:'lamp',lv:1,
-   desc:'의뢰 보상 · 범위 1.00배',
-   note:'기본 손전등(0.50배)의 <b>두 배</b> 관찰 범위. <b>도구 장인</b>의 의뢰 보상으로 받으며 입문자용→숙련자용→전문가용 순서로 받습니다.',ih:64},
+   desc:'의뢰 보상 · 범위 0.65배',
+   note:'기본 손전등(0.50배)보다 넓은 <b>0.65배</b> 관찰 범위. <b>도구 장인</b>의 의뢰 보상으로 받으며 입문자용→숙련자용→전문가용 순서로 받습니다.',ih:64},
   {id:'lamp2',short:'손전등 · 숙련자용',name:'손전등 · 숙련자용',price:1000000,icon:'../doseok/assets/img/gear/lamp2.png',kind:'lamp',lv:2,
-   desc:'의뢰 보상 · 범위 1.45배',
-   note:'관찰 범위 <b>1.45배</b>. 빛이 닿는 면적이 넓어져, 켜둔 10초 동안 더 넓은 단면을 직접 확인할 수 있습니다.',ih:70},
+   desc:'의뢰 보상 · 범위 0.80배',
+   note:'관찰 범위 <b>0.80배</b>. 빛이 닿는 면적이 넓어져, 켜둔 10초 동안 더 넓은 단면을 직접 확인할 수 있습니다.',ih:70},
   {id:'lamp3',short:'손전등 · 전문가용',name:'손전등 · 전문가용',price:10000000,icon:'../doseok/assets/img/gear/lamp3.png',kind:'lamp',lv:3,
-   desc:'의뢰 보상 · 범위 1.90배',
-   note:'최대 관찰 범위 <b>1.90배</b>. 4색 광원·이중 조사로 미세한 색층과 수선(水線)까지 확인합니다.',ih:74},
+   desc:'의뢰 보상 · 범위 1.00배',
+   note:'최대 관찰 범위 <b>1.00배</b>. 4색 광원·이중 조사로 미세한 색층과 수선(水線)까지 확인합니다.',ih:74},
   {id:'saw1',short:'절단기 · 하급',name:'전동 절단기 하급 · 거침',price:2500000,icon:'../doseok/assets/img/gear/saw1.png',kind:'saw',lv:1,
    desc:'의뢰 보상 · 중앙 고정 · 2배 느림',
    note:'원석이 <b>중앙에 고정</b>되어 좌우 이동이 없습니다. 절단 속도는 수동의 절반 수준이며 단면 감가 <b>×0.88</b>. <b>광산 석공</b>의 의뢰 보상으로 받습니다.',ih:58},
@@ -9338,11 +9340,11 @@ var OPENING=(function(){
   if(!seq){ try{ document.body.classList.remove('is-opening'); }catch(e){} return null; }
   var bar=document.getElementById('opBar'), msg=document.getElementById('opMsg');
   var vid=document.getElementById('opVideo'), skip=document.getElementById('opSkip'), tap=document.getElementById('opTap');
-  var REDUCED=false;
-  try{ REDUCED=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
-  var MIN1=REDUCED?400:1200;                 /* 1단계 최소 호흡 */
-  var IMG_CAP=REDUCED?600:2800;              /* 준비(CSS·DOM) 완료 후 아틀라스 이미지 추가 대기 상한 */
-  var VIDEO_CAP=REDUCED?800:3600;            /* 영상 버퍼(canplaythrough) 대기 상한 */
+  /* [v13.11] prefers-reduced-motion(배터리 절약·애니메이션 최소화)에서도 오프닝 영상은 항상 재생한다.
+     REDUCED는 CSS의 미세 모션(호흡·안개)에만 적용하고, 영상 재생·스킵 판단에는 쓰지 않는다. */
+  var MIN1=1200;                             /* 1단계 최소 호흡 */
+  var IMG_CAP=2800;                          /* 준비(CSS·DOM) 완료 후 아틀라스 이미지 추가 대기 상한 */
+  var VIDEO_CAP=3600;                        /* 영상 버퍼(canplaythrough) 대기 상한 */
   var t0=Date.now(), stage=1, confirmed=false, closed=false, total=0, loaded=0, poll=0, confirmRaf=0, stallTimer=0, bufTimer=0, quietTimer=0;
   var docReadyAt=0, homeReady=false, restarts=0, playAt=0, waitTap=false;
   try{ window.__openingT0=t0; }catch(e){}
@@ -9406,7 +9408,6 @@ var OPENING=(function(){
   /* [v13.9] 재생 직전 · 메인 스레드가 잠잠해진 뒤(3프레임 연속 안정 + 300ms)에 영상 시작 */
   function waitQuiet(cb){
     if(quietTimer){ clearTimeout(quietTimer); quietTimer=0; }
-    if(REDUCED){ quietTimer=setTimeout(cb, 60); return; }
     var need=3, ok=0, last=0, start=performance.now();
     function onFrame(ts){
       if(closed) return;
@@ -9429,7 +9430,6 @@ var OPENING=(function(){
     if(stage!==1||closed) return;
     stage=2;
     try{ window.__openingBufferingAt=Date.now(); }catch(e){}
-    if(REDUCED){ toMain(); return; }
     if(!vid){ toMain(); return; }
     try{ if(vid.error || (vid.networkState===3 && vid.readyState===0)){ toMain(); return; } }catch(e){}
     seq.classList.add('st2pre');       /* 영상 레이어 opacity 1 (1단계 뒤) — 1단계는 그대로 */
@@ -9446,6 +9446,8 @@ var OPENING=(function(){
     var src=vid.querySelector('source');
     if(src) src.addEventListener('error', onEnded, {once:true});
     try{ vid.muted=true; vid.playsInline=true; }catch(e){}
+    /* [v13.11] Android WebView에서 readyState 0으로 멈춘 경우를 위해 명시적 load() */
+    try{ if((vid.readyState||0)===0){ vid.load(); } }catch(e){}
     /* [v13.9] 영상은 언제나 첫 프레임(0초)에서 시작 — 먼저 0초로 되감고 나서 재생한다 */
     try{ vid.pause(); }catch(e){}
     try{ if(vid.currentTime && vid.currentTime>0.02) vid.currentTime=0; }catch(e){}
@@ -9518,7 +9520,8 @@ var OPENING=(function(){
           return;
         }
       }
-      if(rs>=2 && ct>0.03 && ct<=0.6 && !paused){
+      /* [v13.11] 상한(0.6초) 제거 — 실기기에서 첫 확인 시점이 0.6초를 넘어도 1단계가 걷히도록 */
+      if(rs>=2 && ct>0.02 && !paused){
         try{ window.__openingFirstAdvanceCt=ct; }catch(e){}
         revealStage2(); return;
       }
@@ -9561,7 +9564,7 @@ var OPENING=(function(){
     try{ clearInterval(poll); }catch(e){}
     try{ clearTimeout(quietTimer); }catch(e){}
     try{ if(vid && !vid.paused) vid.pause(); }catch(e){}
-    seq.classList.add('fade'); if(REDUCED) seq.classList.add('fast');
+    seq.classList.add('fade');
     /* is-opening 해제 → HUD·파노라마 버튼·창밖 손님이 차례대로 스르륵 (op-reveal) */
     try{
       document.body.classList.remove('is-opening');
@@ -9583,12 +9586,12 @@ var OPENING=(function(){
         try{ cloudBoot(); }catch(e){}
         try{ runDeferred(); }catch(e){}
       }, 60);
-    }, REDUCED?420:1250);
+    }, 1250);
     /* 파노라마 정렬 · 좌우 안내 · 전체화면 힌트 */
     setTimeout(function(){
       try{ if(window.panoOnShow) window.panoOnShow(); }catch(e){}
       try{ if(window.__panoHintStart) window.__panoHintStart(); }catch(e){}
-    }, REDUCED?150:420);
+    }, 420);
   }
   if(skip){
     skip.addEventListener('click', function(e){
@@ -9603,7 +9606,6 @@ var OPENING=(function(){
       if(closed||stage!==2||!waitTap) return;
       hideTap();
       try{ if(window.__enterFullscreen) window.__enterFullscreen(true); }catch(err){}
-      if(REDUCED){ toMain(); return; }
       try{ if(vid.error){ toMain(); return; } }catch(err){}
       restarts=0;
       try{ window.__openingTapResumedAt=Date.now(); }catch(err){}
@@ -23875,22 +23877,38 @@ function openProductStall(ci){
 }
 function closeStall(){ var m=$('stallModal'); if(m) m.classList.remove('on'); }
 function claimedValueOf(){ return STALL.rec.value*(STALL.forge?1.18:1); }
-function askPctSafe(){ return Math.max(100, Math.min(140, Math.round(STALL.askPct||100))); }
+function askPctSafe(){ return Math.max(100, Math.min(125, Math.round(STALL.askPct||100))); }
 function askMoneyOf(){
   var mult=askPctSafe()/100*(STALL.forge?1.18:1);
   var raw=Math.round(STALL.mkt*mult/1000)*1000;      /* 1000원 단위 반올림 */
   return Math.max(raw, Math.round(STALL.mkt));       /* 시세 아래로는 절대 못 내려감 */
 }
-function acceptProbOf(){
-  var ratio=askMoneyOf()/Math.max(1,STALL.mkt);
+/* [v13.11] 호가 비율(의도한 %) — 반올림 오차 없이 110% / 125% 경계를 정확히 지킨다 */
+function stallRatio(){
+  return askPctSafe()/100*(STALL.forge?1.18:1);
+}
+/* [v13.11] 110% 이하 무조건 구매(100%) · 111~125% 완만한 하락(111%도 충분히 가능, 125% 근처는 리스크) */
+function acceptProbOf(ratioArg){
+  var ratio=(typeof ratioArg==='number')?ratioArg:stallRatio();
+  if(ratio<=1.10+1e-9) return 1;
+  var t=Math.max(0,Math.min(1,(ratio-1.10)/0.15));   /* 0=110% · 1=125% */
   var bonus=(gradeOf()>=10?0.05:0);
-  return clampNum(0.96-(ratio-1)*1.35+(APPR.trust-50)*0.002+bonus,0.08,0.97);
+  return clampNum(0.85-0.50*t+(APPR.trust-50)*0.002+bonus,0.10,0.92);
+}
+/* [v13.11] 호가 구간별 매대 판매 신뢰 변화 (하루 상한 없음) */
+function stallTrustDelta(ratioArg){
+  var ratio=(typeof ratioArg==='number')?ratioArg:stallRatio();
+  return ratio<=1 ? 6 : (ratio<=1.10+1e-9 ? 3 : -1);
 }
 function refreshStall(){
+  var ratio=stallRatio(), p=acceptProbOf(ratio), dT=stallTrustDelta(ratio);
+  var guar=ratio<=1.10+1e-9;
   $('stAsk').textContent=won(askMoneyOf())+(STALL.forge?' · 가짜 감정서':'');
   $('stPct').textContent=STALL.askPct+'%';
-  $('stProb').textContent='고객 수용 확률 '+Math.round(acceptProbOf()*100)+'%'
-    +' · 신뢰 지불 ×'+trustCoef().toFixed(2)+' ('+trustBandName()+')';
+  $('stProb').textContent='고객 수용 확률 '+Math.round(p*100)+'% · '
+    +(guar?('110% 이하 무조건 구매 · 판매 시 신뢰 +'+dT)
+          :('110% 초과 호가 시 이탈 확률 · 이탈/판매 시 신뢰 '+dT))
+    + ' · 신뢰 지불 ×'+trustCoef().toFixed(2)+' ('+trustBandName()+')';
 }
 function doStallSell(){
   var rec=STALL.rec; if(!rec) return;
@@ -23908,24 +23926,18 @@ function doStallSell(){
       refreshStall(); return;
     }
   }
-  if(Math.random()>acceptProbOf()){
+  var ratio=stallRatio();
+  if(ratio>1.10+1e-9 && Math.random()>acceptProbOf(ratio)){
     APPR.trust=Math.max(0,APPR.trust-1); apprSave(); syncRankBar();
     STALL.tries=(STALL.tries||0)+1;
-    var msg='손님이 가격을 보고 돌아갔다 · 신뢰 −1';
+    var msg='110% 초과 호가 · 손님이 가격을 보고 돌아갔다 · 신뢰 −1';
     toast(msg);
     refreshStall(); return;
   }
   var coef=trustCoef(), money=Math.round(askMoneyOf()*coef/1000)*1000;
-  var ratio=askMoneyOf()/Math.max(1,STALL.mkt);
-  var dT=(ratio<=1)?4:(ratio<=1.1?1:-2);
-  var dTapp=dT;
-  if(dT>0){
-    /* [v13.8] 매대 정직 판매 신뢰 상승은 하루 최대 +8 (어뷰징 방지) */
-    var _allow=Math.max(0, 8-(Number(state.trustGainToday)||0));
-    dTapp=Math.min(dT,_allow);
-    state.trustGainToday=(Number(state.trustGainToday)||0)+dTapp;
-  }
-  if(dTapp) APPR.trust=Math.min(100,APPR.trust+dTapp);
+  /* [v13.11] 매대 판매 신뢰 : 100% 이하 +6 · 101~110% +3 · 111~125% −1 (하루 상한 없음) */
+  var dT=stallTrustDelta(ratio);
+  if(dT) APPR.trust=clampNum((APPR.trust||0)+dT,0,100);
   saleDone();
   if(STALL.kind!=='prod') rec.act='판매';
   rec.saleMoney=money; rec.trustAt=Math.round(APPR.trust);
@@ -23941,10 +23953,10 @@ function doStallSell(){
       if(at<0 && prodCi>=0 && COLL[prodCi]===rec) at=prodCi;
       if(at>=0){ COLL.splice(at,1); saveCOLL(); }
       renderColl();
-      toast('작품 협상 판매 +'+won(money)+' · 신뢰 '+(dTapp>0?'+':'')+dTapp+(dTapp<dT?' (일일 상한)':''));
+      toast('작품 협상 판매 +'+won(money)+' · 신뢰 '+(dT>0?'+':'')+dT);
     }else{
       saveDEX();
-      toast('판매 +'+won(money)+' · 신뢰 '+(dTapp>0?'+':'')+dTapp+(dTapp<dT?' (일일 상한)':''));
+      toast('판매 +'+won(money)+' · 신뢰 '+(dT>0?'+':'')+dT);
       afterDeal();
     }
   })();
@@ -23957,7 +23969,7 @@ function bindStall(){
   if(m) m.addEventListener('click',function(e){ if(e.target===m) closeStall(); });
   var r=$('stRange');
   if(r) r.addEventListener('input',function(){
-    STALL.askPct=Math.max(100,Math.min(140,Number(r.value)||100));
+    STALL.askPct=Math.max(100,Math.min(125,Number(r.value)||100));
     if(Number(r.value)!==STALL.askPct) r.value=STALL.askPct;
     refreshStall();
   });
@@ -24624,7 +24636,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261229-dev-v1310-mobilefix';
+var DOSE_BUILD='20261229-dev-v1311-balance';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -25162,10 +25174,11 @@ function updateSmBatt(){
     fill.style.width=(pct*100).toFixed(1)+'%';
     if(box) box.classList.toggle('low', b<BATT_PACK*0.2);
   }
-  var lvBtn=$('smLv');
-  if(lvBtn&&SM.st){
-    var lv=SM.lampLv||0;
-    lvBtn.textContent=(['기본','입문자용','숙련자용','전문가용'][lv]||'기본')+' · '+gearLampRangeLv(lv).toFixed(2)+'배';
+  var lvBadge=$('smLvBadge');
+  if(lvBadge&&SM.st){
+    /* [v13.11] 투광은 보유한 가장 높은 단계의 손전등으로 고정 */
+    var lv=Math.max(0,Math.min(3,GEAR.lamp||0));
+    lvBadge.textContent=(['기본','입문자용','숙련자용','전문가용'][lv]||'기본')+' · '+gearLampRangeLv(lv).toFixed(2)+'배';
   }
   var hint=$('smLightHint');
   if(hint&&SM.st){
@@ -25218,7 +25231,9 @@ function lightFrame(now){
   var ctx=gl.getContext('2d');
   var _gk=(gl.width||W)/W;
   ctx.setTransform(_gk,0,0,_gk,0,0);
-  var lv=SM.lampLv||0;
+  /* [v13.11] 투광은 항상 보유 최고 단계 손전등으로 고정 */
+  var lv=Math.max(0,Math.min(3,GEAR.lamp||0));
+  SM.lampLv=lv;
   var range=gearLampRangeLv(lv);
   var tr=shellTransmission(st,lv);
   var maxD=Math.max(10,Math.min(Math.round(W*0.58),Math.round((10+Math.pow(Math.min(1.25,tr),0.78)*84)*range)));
@@ -25283,7 +25298,7 @@ function lightFrame(now){
 
 function smRefresh(){
   var st=SM.st; if(!st) return;
-  if(SM.lampLv==null) SM.lampLv=GEAR.lamp||0;
+  SM.lampLv=Math.max(0,Math.min(3,GEAR.lamp||0));   /* [v13.11] 최종 획득 손전등으로 고정 */
   $('smName').innerHTML = st.blind ? ('밀봉 원석 <em>盲包料</em>') : (st.chang.name+' <em>'+st.chang.cn+'</em>');
   var _so=$('smOrigin'), _ss=$('smSize');
   if(_so) _so.textContent = st.blind ? '산지 미상 產地未詳'
@@ -25334,7 +25349,7 @@ function openStone(st){
   clearTips();
   SM.st=st;
   stopLightSession();
-  SM.lampLv=GEAR.lamp||0;
+  SM.lampLv=Math.max(0,Math.min(3,GEAR.lamp||0));
   SM.lx=W/2; SM.ly=W/2;
   var _tp=$('smTip'); if(_tp){ _tp.style.display='none'; _tp.innerHTML=''; }
   /* 투광 화면 진입 전 아틀라스 지연 로드로 인한 표피/옥면 어긋남을 정렬 */
@@ -26317,16 +26332,7 @@ $('smCv').addEventListener('pointermove',function(e){
   SM.lx=p.x; SM.ly=p.y;
 });
 (function(){
-  var lvBtn=$('smLv');
-  if(lvBtn) lvBtn.addEventListener('click',function(){
-    var owned=GEAR.lamp||0;
-    if(owned<=0){ errSound(); toast('손전등을 의뢰로 받으면 등급을 바꿀 수 있습니다'); return; }
-    var next=(SM.lampLv||0)+1;
-    if(next>owned) next=0;
-    SM.lampLv=next;
-    try{ uiClick(); }catch(e){}
-    updateSmBatt();
-  });
+  /* [v13.11] 손전등 변경 버튼 제거 — 투광은 보유 최고 단계 손전등으로 자동 고정 */
   var dimBtn=$('smDim');
   if(dimBtn) dimBtn.addEventListener('click',function(){
     SM.dim=!SM.dim;
@@ -29409,21 +29415,19 @@ function lvgOpen(kind){
     });
     h+='</div>';
     h+='<div class="rk-sec">신뢰 올리는 방법</div>';
-    h+='<div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가를 과하게 부르면 내려갑니다. 신뢰가 높으면 구매자가 시세보다 더 비싸게 삽니다.</div>';
+    h+='<div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가가 110%를 넘으면 오히려 내려갑니다. 매대 판매의 신뢰 상승에는 <b>하루 상한이 없습니다(상한 없음)</b>. 매대 호가는 100~125%까지 부를 수 있고, <b>110% 이하에서는 손님이 무조건 구매</b>하며, <b>110% 초과 시 호가가 높을수록 이탈 확률</b>이 커집니다.</div>';
     h+='<div class="rk-list">'+
-       '<div class="rk-row"><b>+4</b><span>매대 판매 · 시세 그대로</span></div>'+
-       '<div class="rk-row"><b>+1</b><span>매대 판매 · 호가 110% 이내</span></div>'+
-       '<div class="rk-row"><b>−2</b><span>매대 판매 · 호가 110% 초과</span></div>'+
-       '<div class="rk-row"><b>−1</b><span>손님이 가격을 보고 돌아감</span></div>'+
+       '<div class="rk-row"><b>+6</b><span>매대 판매 · 호가 100% 이하 (상한 없음)</span></div>'+
+       '<div class="rk-row"><b>+3</b><span>매대 판매 · 호가 101~110% (110% 이하 무조건 구매 · 상한 없음)</span></div>'+
+       '<div class="rk-row"><b>−1</b><span>매대 판매 · 호가 111~125% (110% 초과 시 이탈 확률 · 이탈 시에도 −1)</span></div>'+
        '<div class="rk-row"><b>−15</b><span>가짜 감정서 적발 · 벌금(가치의 20%)</span></div>'+
        '<div class="rk-row"><b>+3</b><span>의뢰(주문) 납품 완료</span></div>'+
        '<div class="rk-row"><b>−2</b><span>만기 미이행 의뢰 1건당</span></div>'+
        '<div class="rk-row"><b>−6</b><span>파산으로 자본 초기화</span></div>'+
        '</div>';
-    h+='<div class="rk-sec">시간 떼우기 · 오늘 구입 수량별</div><div class="rk-list">'+
-       '<div class="rk-row"><b>0</b><span>원석 3점 이상 구입</span></div>'+
-       '<div class="rk-row"><b>−5</b><span>1~2점 구입</span></div>'+
-       '<div class="rk-row"><b>−10</b><span>0점 · 한 점도 구입하지 않음</span></div>'+
+    h+='<div class="rk-sec">시간 떼우기 · 하루 정산</div><div class="rk-list">'+
+       '<div class="rk-row"><b>0</b><span>오늘 구입 · 판매 · 가공 중 1건 이상 활동</span></div>'+
+       '<div class="rk-row"><b>−5</b><span>오늘 활동이 전혀 없는 날</span></div>'+
        '</div>';
   } else if(kind==='ws'){
     var li=wsLvIdx(), L0=WLVS[li], nx=WLVS[li+1];
@@ -30924,12 +30928,11 @@ window.lvgOpen=function(kind){
     h+='<div class="rk-sec">신뢰도 70 · 손님이 찾아오는 선</div>';
     h+='<div class="rk-txt">낮이고 신뢰도가 <b>70 이상</b>이면 창밖에 손님이 찾아와 <b>의뢰수첩</b>이 열립니다. 의뢰를 마치면 의뢰마다 정해진 만큼 신뢰가 오릅니다(신뢰 +2 ~ +20).</div>';
     h+='<div class="rk-sec">신뢰 올리는 방법</div>';
-    h+='<div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가를 과하게 부르면 내려갑니다. 매대 판매의 신뢰 상승은 하루 합계 <b>최대 +8</b>까지 누적됩니다(어뷰징 방지).</div>';
+    h+='<div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가가 110%를 넘으면 오히려 내려갑니다. 매대 판매의 신뢰 상승에는 <b>하루 상한이 없습니다(상한 없음)</b>. 매대 호가는 100~125%까지 부를 수 있고, <b>110% 이하에서는 손님이 무조건 구매</b>하며, <b>110% 초과 시 호가가 높을수록 이탈 확률</b>이 커집니다.</div>';
     h+='<div class="rk-list">'+
-       '<div class="rk-row"><b>+4</b><span>매대 판매 · 시세 그대로 (하루 합계 최대 +8)</span></div>'+
-       '<div class="rk-row"><b>+1</b><span>매대 판매 · 호가 110% 이내 (하루 합계 최대 +8)</span></div>'+
-       '<div class="rk-row"><b>−2</b><span>매대 판매 · 호가 110% 초과</span></div>'+
-       '<div class="rk-row"><b>−1</b><span>손님이 가격을 보고 돌아감</span></div>'+
+       '<div class="rk-row"><b>+6</b><span>매대 판매 · 호가 100% 이하 (상한 없음)</span></div>'+
+       '<div class="rk-row"><b>+3</b><span>매대 판매 · 호가 101~110% (110% 이하 무조건 구매 · 상한 없음)</span></div>'+
+       '<div class="rk-row"><b>−1</b><span>매대 판매 · 호가 111~125% (110% 초과 시 이탈 확률 · 이탈 시에도 −1)</span></div>'+
        '<div class="rk-row"><b>+2~20</b><span>의뢰수첩 의뢰 완료 (의뢰마다 다름)</span></div>'+
        '<div class="rk-row"><b>+3~5</b><span>박물관 소장 목표 달성</span></div>'+
        '<div class="rk-row"><b>+3</b><span>의뢰 게시판 주문 납품</span></div>'+
