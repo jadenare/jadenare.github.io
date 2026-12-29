@@ -13266,7 +13266,7 @@ function buildSong(){
  }
  window.__buildInkCrackCanvas = buildInkCrackCanvas;
  /* [v13.15-jadetex] 개창 玉肉 — 공용 JadeTex(확정 텍스처 5종·검은 바탕·뒷조명·색근·균열)
-    이전 면(棉) 수묵 오버레이(InkCotton)는 제거. 실루엣(rev∩mask) 안쪽에만 그린다. */
+    이전 면(棉) 수묵 오버레이 모듈은 제거. 실루엣(rev∩mask) 안쪽에만 그린다. */
  var INK={seed:-1,stone:null,revSeen:-1};
  function inkPrepare(stone){ if(!stone) return; INK.stone=stone; INK.seed=stone.seed; }
  var NOINK=(typeof location!=='undefined'&&location.search.indexOf('noink')>=0);
