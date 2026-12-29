@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261229-dev-v1315-jadetex
+  BUILD: 20261229-dev-v1316-tune
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -3523,6 +3523,8 @@ body.ws-mode .ws-top{top:144px!important}
   color:#2b2013!important;font-size:11px!important;letter-spacing:.02em;text-align:center;
   box-shadow:0 8px 22px rgba(0,0,0,.55)!important}
 .toast.on,.toast.top.on,.jtoast.on{transform:translateX(-50%) translateY(0)!important}
+/* [v13.16-tune] 완성품(done) 화면 안내(짜투리 보관) — 판매가·버튼을 가리지 않게 형틀줄(하단 180~247px) 위로 */
+.jtoast.doneup{bottom:calc(env(safe-area-inset-bottom,0px) + 186px)!important}
 
 /* ===== [v10.18] 머리글 버튼 밸런스 + 화선지 페이지 버튼 통일 ===== */
 /* 1) 상점/장부/소장품 머리글 : 좁은 화면에서 버튼이 잘리지 않게 두 줄 허용 */
@@ -4942,7 +4944,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.15-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.16-개발판 · © 2026</span>
   </div>
 
 
@@ -5024,7 +5026,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261229-dev-v1315-jadetex</span>
+      <span class="sh-bid">판본 20261229-dev-v1316-tune</span>
     </div>
   </div>
 </div>
@@ -8841,17 +8843,23 @@ function jpRoots(w,seed){
 }
 
 /* =========================================================
-   [v13.15-jadetex] 공용 옥면 텍스처 모듈 JadeTex · 자이로 JadeGyro
-   - 확정 텍스처 5종(assets/jade_tex/*.webp) → 8종 매핑(alpha·dark·lightLeak)
-   - 시드 기반 결정론 확대 크롭(1.6~2.2×) + 오프셋 + 회전 → 같은 원석은
+   [v13.15-jadetex → v13.16-tune] 공용 옥면 텍스처 모듈 JadeTex · 자이로 JadeGyro
+   - 확정 텍스처 5종(assets/jade_tex/*.webp) → 게임 8종 매핑(두종·나종·세나종·나화종·나빙종·정빙종·고빙종·유리종)
+   - [v13.16-tune] 확정 JADE_TEX_PRESETS 8종 공통 1:1 적용
+     (bright 0.99 · contrast 1.30 · alpha 1.00 · leak 1.40 · lightRad 0.30 · lightPwr 1.80 · zoom 1.00)
+     담록 회백 42% 선틴트 제거 → alpha_v3 WebP 자체의 투명도·발흑 차이를 그대로 합성(튜너 drawStone 순서).
+   - 시드 기반 결정론 8방향 짝대칭(회전 0/90/180/270 × 좌우 반전) → 같은 원석은
      개창 → 절단면 → 형틀 → 연마 전 화면에서 같은 결이 이어진다.
-   - 검은 뒷배경 + 뒷조명 투과 광채 + RGBA 텍스처 + 색근(색맥) + 균열 + 불순물
+   - 검은 뒷배경 + 뒷조명 광채 + RGBA 텍스처 + 투과 광채(screen) + 색근(색맥) + 균열 + 불순물
      은 실루엣(mask) 안쪽에만 합성한다(destination-in) — 바깥 빛 샘 0.
-   - JadeGyro: 전역 싱글턴 자이로(1회 등록) · iOS requestPermission ·
-     미지원 시 미세 자동 위치 폴백 · 광원은 마스크 안쪽으로 엄격 클램핑.
+   - JadeGyro: GYRO_GAIN=2.0 (이동 폭·감도 2배) · 전역 싱글턴 자이로(1회 등록) · iOS requestPermission ·
+     미지원 시 미세 자동 위치 폴백 · 광원은 마스크 안쪽(safeAt)으로 엄격 클램핑.
    ========================================================= */
+/* [v13.16-tune] 자이로 감도 2.0배 — 사용자 확정 GYRO_GAIN = 2.0 (기존 amp 0.34 → 0.68) */
+var GYRO_GAIN=2.0;
 var JadeGyro=(function(){
   'use strict';
+  var BASE_AMP=0.34;
   var attached=false, started=false, hasData=false, lastAt=0, asked=false, granted=true;
   var tx=0, ty=0, cur={x:0,y:0}, lastT=0;
   var isSupp=(typeof window!=='undefined') && ('DeviceOrientationEvent' in window);
@@ -8901,7 +8909,9 @@ var JadeGyro=(function(){
   return {
     attach:attach,
     offset:function(now){ return tick(now); },
-    amp:0.34,
+    amp:BASE_AMP*GYRO_GAIN,
+    baseAmp:BASE_AMP,
+    gain:GYRO_GAIN,
     /* 테스트·수동 주입용 */
     _set:function(beta,gamma,instant){ hasData=true; lastAt=nowMs(); apply(beta,gamma); if(instant){ cur.x=tx; cur.y=ty; } },
     _state:function(){ return {supp:isSupp,hasData:hasData,granted:granted,target:{x:tx,y:ty},cur:{x:cur.x,y:cur.y}}; }
@@ -8912,20 +8922,28 @@ var JadeTex=(function(){
   'use strict';
   var BASE='assets/jade_tex/';
   var FILES={duo:'01_douzhong.webp',nuo:'02_nuozhong.webp',nuobing:'03_nuobingzhong.webp',bing:'04_bingzhong.webp',boli:'05_bolizhong.webp'};
-  var BASE_ALPHA={duo:0.98,nuo:0.87,nuobing:0.68,bing:0.47,boli:0.30};
-  /* 텍스처별 휘도 분포 보정 — 원본 수채화 결(면·물번짐 대비)이 화면에서 또렷하도록 대비·게인 */
-  var TEXSTAT={duo:{m:0.88,c:1.85,g:1.02}, nuo:{m:0.70,c:1.55,g:1.02}, nuobing:{m:0.50,c:1.40,g:0.92}, bing:{m:0.26,c:1.50,g:0.88}, boli:{m:0.20,c:1.70,g:0.78}};
+  /* [v13.16-tune] 확정 JADE_TEX_PRESETS — 사용자 튜너(backlight_jade_proto/index.html)에서 확정한 값 1:1.
+     5종 공통: bright 0.99 · contrast 1.30 · alpha 1.00 · leak 1.40 · lightRad 0.30 · lightPwr 1.80 · zoom 1.00
+     → 게임의 8종(SPECIES) 전부에 동일 수치로 적용한다. (종별 alpha·dark·lightLeak 덮어쓰기 없음) */
+  var JADE_TEX_PRESETS={
+    duo:    {bright:0.99,contrast:1.30,alpha:1.00,leak:1.40,lightRad:0.30,lightPwr:1.80,zoom:1.00},
+    nuo:    {bright:0.99,contrast:1.30,alpha:1.00,leak:1.40,lightRad:0.30,lightPwr:1.80,zoom:1.00},
+    nuobing:{bright:0.99,contrast:1.30,alpha:1.00,leak:1.40,lightRad:0.30,lightPwr:1.80,zoom:1.00},
+    bing:   {bright:0.99,contrast:1.30,alpha:1.00,leak:1.40,lightRad:0.30,lightPwr:1.80,zoom:1.00},
+    boli:   {bright:0.99,contrast:1.30,alpha:1.00,leak:1.40,lightRad:0.30,lightPwr:1.80,zoom:1.00}
+  };
   var IMG={}, LOADED=false;
-  /* 종별 매핑 — 5텍스처 + 8종 세밀 파라미터(alpha·dark·lightLeak) */
+  /* 종별 매핑 — 게임의 8종 전부(두종·나종·세나종·나화종·나빙종·정빙종·고빙종·유리종) → 5텍스처.
+     종별 수치 차이는 두지 않고 8종 모두 확정 JADE_TEX_PRESETS(동일 수치)를 그대로 쓴다. */
   var SPECIES={
-    '두종':  {tex:'duo',     alpha:0.98, dark:0.92, lightLeak:0.16, glow:0.55},
-    '나종':  {tex:'nuo',     alpha:0.95, dark:0.82, lightLeak:0.30, glow:0.72},
-    '세나종':{tex:'nuo',     alpha:0.88, dark:0.76, lightLeak:0.42, glow:0.86},
-    '나화종':{tex:'nuobing', alpha:0.84, dark:0.68, lightLeak:0.56, glow:1.00},
-    '나빙종':{tex:'nuobing', alpha:0.76, dark:0.62, lightLeak:0.68, glow:1.08},
-    '정빙종':{tex:'bing',    alpha:0.66, dark:0.54, lightLeak:0.82, glow:1.18},
-    '고빙종':{tex:'bing',    alpha:0.58, dark:0.48, lightLeak:0.92, glow:1.26},
-    '유리종':{tex:'boli',    alpha:0.50, dark:0.40, lightLeak:1.05, glow:1.36}
+    '두종':  {tex:'duo'},
+    '나종':  {tex:'nuo'},
+    '세나종':{tex:'nuo'},
+    '나화종':{tex:'nuobing'},
+    '나빙종':{tex:'nuobing'},
+    '정빙종':{tex:'bing'},
+    '고빙종':{tex:'bing'},
+    '유리종':{tex:'boli'}
   };
   var ORDER=['두종','나종','세나종','나화종','나빙종','정빙종','고빙종','유리종'];
   var DBG={}, LAST={}, AUDIT=false, OPTS={};
@@ -8956,66 +8974,87 @@ var JadeTex=(function(){
 
   function specOf(stone){
     var name=stone&&stone.variety&&stone.variety.name;
-    if(name && SPECIES[name]){ var s=SPECIES[name]; return {name:name,tex:s.tex,alpha:s.alpha,dark:s.dark,lightLeak:s.lightLeak,glow:s.glow}; }
-    var mult=(stone&&stone.variety&&stone.variety.mult)||1;
-    var nm= mult<=1?'두종':(mult<=10?'나종':(mult<=60?'나빙종':(mult<=240?'고빙종':'유리종')));
-    var s2=SPECIES[nm];
-    return {name:nm,tex:s2.tex,alpha:s2.alpha,dark:s2.dark,lightLeak:s2.lightLeak,glow:s2.glow};
+    if(!(name && SPECIES[name])){
+      var mult=(stone&&stone.variety&&stone.variety.mult)||1;
+      name = mult<=1?'두종':(mult<=10?'나종':(mult<=60?'나빙종':(mult<=240?'고빙종':'유리종')));
+    }
+    var s=SPECIES[name], p=JADE_TEX_PRESETS[s.tex];
+    return {name:name,tex:s.tex,preset:p,
+      bright:p.bright,contrast:p.contrast,alpha:p.alpha,leak:p.leak,lightRad:p.lightRad,lightPwr:p.lightPwr,zoom:p.zoom};
   }
-  /* 시드 결정론 확대 크롭(1.6~2.2×) + 오프셋 + 회전 */
+  /* [v13.16-tune] 시드 결정론 변주 — 확정 zoom 1.00 을 그대로 지키기 위해 확대 크롭 대신
+     8방향 짝대칭(회전 0/90/180/270 × 좌우 반전): 빈틈 없이 같은 돌=같은 결 · 다른 돌=다른 무늬. */
   function xformOf(seed){
     var r=rng32((((seed|0)^0x51f15e)>>>0)||1);
-    var zoom=1.6+r()*0.6;
-    var rot=(r()-0.5)*1.5;
-    var cx=0.30+r()*0.40, cy=0.30+r()*0.40;
-    return {zoom:zoom,rot:rot,cx:cx,cy:cy};
+    var q=(r()*4)|0, flip=r()<0.5;
+    return {zoom:1.00,rot:q*Math.PI/2,flip:flip};
   }
+  /* [v13.16-tune] 담록 회백 42% 선틴트 제거 — 원본 alpha_v3 텍스처의 휘도·알파를 그대로 쓰고,
+     옥색은 튜너의 '옥색 테스트'와 같은 source-atop 52% 오버레이(bodyFor)로만 입힌다. */
   function tintOf(stone){
-    var base=[184,206,190];   /* 무색 無色 : 옅은 담록 회백 */
     var c=stone&&stone.color;
-    if(c && c.key && c.key!=='none' && c.stops && c.stops.length){
-      /* 바탕은 담록 회백에 옥색을 42%만 섞는다 — 실제 색은 기존 색근(색맥) 마스크가 그린다 */
+    if(c && c.stops && c.stops.length){
       var hi=rch(c.stops[Math.min(c.stops.length-1,2)]), lo=rch(c.stops[Math.min(c.stops.length-1,1)]);
-      var cm=[hi[0]*0.60+lo[0]*0.40, hi[1]*0.60+lo[1]*0.40, hi[2]*0.60+lo[2]*0.40];
-      return [Math.round(base[0]*0.58+cm[0]*0.42), Math.round(base[1]*0.58+cm[1]*0.42), Math.round(base[2]*0.58+cm[2]*0.42)];
+      return [Math.round(hi[0]*0.60+lo[0]*0.40), Math.round(hi[1]*0.60+lo[1]*0.40), Math.round(hi[2]*0.60+lo[2]*0.40)];
     }
-    return base;
+    return [222,231,226];   /* 무색 기본 — 튜너 무색(#eef2ef) 계열 */
+  }
+  /* 뒷조명 색 — 튜너 COLORS.glow 처럼 옥색을 흰빛 쪽으로 밝힌 색 */
+  function glowOf(tint){
+    return [Math.min(255,Math.round(tint[0]*0.45+150)),Math.min(255,Math.round(tint[1]*0.45+150)),Math.min(255,Math.round(tint[2]*0.45+144))];
   }
 
   var BODY_CACHE={}, BODY_KEYS=[];
-  function bodyFor(seed,tex,tint){
-    var key=seed+'|'+tex+'|'+tint.join(',');
+  /* [v13.16-tune] 옥면 본체 = 튜너 drawStone 의 텍스처 단계 그대로 (순수 캔버스 레이어 합성, getImageData 없음)
+     ① alpha_v3 RGBA 텍스처를 확정 zoom(1.00)으로 ② bright ③ contrast multiply ④ 옥색 source-atop 52% */
+  function bodyFor(seed,tex,tint,preset){
+    var P=preset||JADE_TEX_PRESETS[tex]||JADE_TEX_PRESETS.duo;
+    var key=seed+'|'+tex+'|'+tint.join(',')+'|'+P.bright+'|'+P.contrast+'|'+P.zoom;
     if(BODY_CACHE[key]) return BODY_CACHE[key];
     var img=IMG[tex];
     if(!img||!img.complete||!img.naturalWidth) return null;
     var T=512, cv=mk(T,T), tx=cv.getContext('2d');
-    var xf=xformOf(seed), TW=img.naturalWidth, TH=img.naturalHeight;
-    var s=(T*xf.zoom)/TW;
-    tx.save();
-    tx.translate(T/2,T/2); tx.rotate(xf.rot); tx.scale(s,s);
-    tx.translate(-xf.cx*TW, -xf.cy*TH);
-    /* 변환된 캔버스 네 모서리의 텍스처 좌표 bbox → pattern 반복으로 빈틈 없이 채움 */
-    var cosR=Math.cos(-xf.rot), sinR=Math.sin(-xf.rot), corners=[[0,0],[T,0],[T,T],[0,T]], minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
-    for(var ci=0;ci<4;ci++){
-      var dx=(corners[ci][0]-T/2)/s, dy=(corners[ci][1]-T/2)/s;
-      var ux=dx*cosR - dy*sinR + xf.cx*TW, uy=dx*sinR + dy*cosR + xf.cy*TH;
-      if(ux<minX)minX=ux; if(ux>maxX)maxX=ux; if(uy<minY)minY=uy; if(uy>maxY)maxY=uy;
+    var xf=xformOf(seed), dw=T*(P.zoom||1);
+    function drawTex(){
+      tx.save();
+      tx.translate(T/2,T/2); tx.rotate(xf.rot); if(xf.flip) tx.scale(-1,1);
+      tx.drawImage(img,-dw/2,-dw/2,dw,dw);
+      tx.restore();
     }
-    tx.fillStyle=tx.createPattern(img,'repeat');
-    tx.fillRect(Math.floor(minX), Math.floor(minY), Math.ceil(maxX-minX)+2, Math.ceil(maxY-minY)+2);
-    tx.restore();
-    /* 색 입히기 — 텍스처 휘도 × 옥색 (알파 유지) */
-    try{
-      var ts=TEXSTAT[tex]||{m:0.6,c:1.2,g:1};
-      var id=tx.getImageData(0,0,T,T), d=id.data;
-      for(var i=0,n=T*T;i<n;i++){
-        var o=i*4, a=d[o+3]; if(!a) continue;
-        var l0=(d[o]*0.299+d[o+1]*0.587+d[o+2]*0.114)/255;
-        var l=Math.max(0,Math.min(1.15, (l0-ts.m)*ts.c+ts.m))*ts.g;
-        d[o]=Math.min(255,l*tint[0]); d[o+1]=Math.min(255,l*tint[1]); d[o+2]=Math.min(255,l*tint[2]);
-      }
-      tx.putImageData(id,0,0);
-    }catch(e){}
+    tx.imageSmoothingEnabled=true; tx.imageSmoothingQuality='high';
+    drawTex();
+    /* 명암(밝기) — 튜너와 동일: |bright-1|≤0.02 는 무조작 (확정 0.99) */
+    var br=P.bright, ct=P.contrast;
+    if(Math.abs(br-1)>0.02){
+      tx.save();
+      tx.globalCompositeOperation=(br<1)?'source-atop':'lighter';
+      if(br<1) tx.fillStyle='rgba(0,0,0,'+Math.min(0.92,(1-br)*0.95).toFixed(3)+')';
+      else tx.fillStyle='rgba(255,255,255,'+Math.min(0.65,(br-1)*0.9).toFixed(3)+')';
+      tx.fillRect(0,0,T,T);
+      tx.restore();
+    }
+    /* 대비 — 순수 캔버스 multiply 오버레이 (확정 1.30 → globalAlpha 0.255) */
+    if(ct>1.04){
+      tx.save();
+      tx.globalCompositeOperation='multiply';
+      tx.globalAlpha=Math.min(0.85,(ct-1)*0.85);
+      drawTex();
+      tx.restore();
+    } else if(ct<0.96){
+      tx.save();
+      tx.globalCompositeOperation='source-atop';
+      tx.fillStyle='rgba(242,245,243,'+Math.min(0.62,(1-ct)*0.95).toFixed(3)+')';
+      tx.fillRect(0,0,T,T);
+      tx.restore();
+    }
+    /* 옥색 입히기 — 튜너 '옥색 테스트'와 같은 source-atop 52% (source-atop 은 알파 보존) */
+    if(tint){
+      tx.save();
+      tx.globalCompositeOperation='source-atop';
+      tx.fillStyle='rgba('+Math.round(255*0.25+tint[0]*0.75)+','+Math.round(255*0.25+tint[1]*0.75)+','+Math.round(255*0.25+tint[2]*0.75)+',0.52)';
+      tx.fillRect(0,0,T,T);
+      tx.restore();
+    }
     BODY_CACHE[key]=cv; BODY_KEYS.push(key);
     if(BODY_KEYS.length>36){ var old=BODY_KEYS.shift(); delete BODY_CACHE[old]; }
     return cv;
@@ -9161,36 +9200,43 @@ var JadeTex=(function(){
     }
     var L=clampLight(arr,aw,ah,info,tx,ty);
     var lxn=L[0]/aw, lyn=L[1]/ah, lx=lxn*w, ly=lyn*h;
-    /* 3) 합성 */
+    /* 3) 합성 — [v13.16-tune] 튜너(backlight_jade_proto) drawStone 순서 그대로:
+       검은 바탕 → 뒷조명 광채(아래) → RGBA 텍스처(확정 프리셋) → 투과 광채(screen) → 색근·균열·불순물 → 마스크. */
     var cv=mk(w,h), x=cv.getContext('2d');
-    var bg=x.createRadialGradient(w*0.5,h*0.46,w*0.02,w*0.5,h*0.5,Math.max(w,h)*0.72);
-    bg.addColorStop(0,'#0a1014'); bg.addColorStop(0.55,'#040607'); bg.addColorStop(1,'#010203');
-    x.fillStyle=bg; x.fillRect(0,0,w,h);
-    var tint=tintOf(stone);
-    var body=bodyFor(seed,spec.tex,tint);
+    var P=spec.preset;
+    x.fillStyle='#050608'; x.fillRect(0,0,w,h);
+    x.fillStyle='#07090c'; x.fillRect(0,0,w,h);
+    var tint=tintOf(stone), gc=glowOf(tint);
+    var lightOn=!o.noLight, gmA=(o.glowMul!=null?o.glowMul:1);
+    var mwh=Math.max(w,h), r0=Math.max(0.6,mwh*0.008);
+    /* 3-1) 뒷조명 광채 — 텍스처 아래 (lightRad 0.30 · lightPwr 1.80) */
+    if(lightOn && gmA>0 && P.lightPwr>0.01){
+      var lr=mwh*P.lightRad;
+      var lg=x.createRadialGradient(lx,ly,r0,lx,ly,Math.max(r0+0.5,lr));
+      var a0=Math.min(1,P.lightPwr*0.95*gmA), a1=Math.min(1,P.lightPwr*0.62*gmA);
+      lg.addColorStop(0,'rgba(255,253,240,'+a0.toFixed(3)+')');
+      lg.addColorStop(0.28,'rgba('+gc[0]+','+gc[1]+','+gc[2]+','+a1.toFixed(3)+')');
+      lg.addColorStop(1,'rgba(0,0,0,0)');
+      x.fillStyle=lg; x.fillRect(0,0,w,h);
+    }
+    /* 3-2) 확정 RGBA 텍스처 (alpha 1.00 · bright 0.99 · contrast 1.30 · zoom 1.00) */
+    var body=bodyFor(seed,spec.tex,tint,P);
     if(body){
       x.save();
-      x.globalAlpha=Math.max(0,Math.min(1.1, (spec.alpha/BASE_ALPHA[spec.tex])||1));
+      x.globalAlpha=Math.min(1,Math.max(0.05,P.alpha));
       x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
       x.drawImage(body,0,0,w,h);
       x.restore();
-      /* 발흑(發黑) 깊이 — 종이 좋을수록 어둡게 가라앉힌다 */
-      x.save(); x.globalCompositeOperation='source-atop';
-      x.fillStyle='rgba(2,5,6,'+(spec.dark*0.14).toFixed(3)+')'; x.fillRect(0,0,w,h); x.restore();
     }
-    /* 뒷조명 투과 광채 */
-    var leak=spec.lightLeak*(o.glowMul!=null?o.glowMul:1);
-    if(leak>0.001){
-      /* 종이 좋을수록 광채 반경은 좁고 알갱이는 진해진다 — 주변은 깊게 가라앉는 발흑(發黑) */
-      var lk=Math.min(1.15,leak);
-      var R=Math.max(w,h)*(0.30-0.12*lk);
-      var gc=[Math.min(255,Math.round(tint[0]*0.45+150)),Math.min(255,Math.round(tint[1]*0.45+150)),Math.min(255,Math.round(tint[2]*0.45+144))];
-      var gl=x.createRadialGradient(lx,ly,Math.max(0.6,w*0.006),lx,ly,R);
-      gl.addColorStop(0,'rgba(255,253,240,'+Math.min(1,0.95*leak).toFixed(3)+')');
-      gl.addColorStop(0.22,'rgba(255,246,214,'+Math.min(1,0.58*leak).toFixed(3)+')');
-      gl.addColorStop(0.58,'rgba('+gc[0]+','+gc[1]+','+gc[2]+','+Math.min(1,0.24*leak).toFixed(3)+')');
-      gl.addColorStop(1,'rgba(0,0,0,0)');
-      x.save(); x.globalCompositeOperation='lighter'; x.fillStyle=gl; x.fillRect(0,0,w,h); x.restore();
+    /* 3-3) 투과 광채(screen) — 테두리 안쪽에만 (leak 1.40 · lightRad 0.30 · lightPwr 1.80) */
+    if(lightOn && gmA>0 && P.leak>0.01 && P.lightPwr>0.01){
+      var rr=mwh*(P.lightRad*1.15);
+      var core=Math.min(1,P.leak*P.lightPwr*0.72*gmA);
+      var sg=x.createRadialGradient(lx,ly,r0,lx,ly,Math.max(r0+0.5,rr));
+      sg.addColorStop(0,'rgba(255,255,248,'+core.toFixed(3)+')');
+      sg.addColorStop(0.32,'rgba('+gc[0]+','+gc[1]+','+gc[2]+','+(core*0.70).toFixed(3)+')');
+      sg.addColorStop(1,'rgba(0,0,0,0)');
+      x.save(); x.globalCompositeOperation='screen'; x.fillStyle=sg; x.fillRect(0,0,w,h); x.restore();
     }
     /* 기존 색근(색맥)·균열·불순물 레이어 — 위치·규칙 그대로 */
     if(stone && stone.masks && stone.color && stone.color.key!=='none' && !o.noVein){
@@ -9208,7 +9254,9 @@ var JadeTex=(function(){
     /* 실루엣 안쪽에만 — 바깥 픽셀 빛 샘 0 */
     x.save(); x.globalCompositeOperation='destination-in'; x.drawImage(maskCv,0,0,w,h); x.restore();
     x.globalCompositeOperation='source-over';
-    var dbg={surface:surface,w:w,h:h,seed:seed,species:spec.name,tex:spec.tex,alpha:spec.alpha,dark:spec.dark,lightLeak:spec.lightLeak,
+    var dbg={surface:surface,w:w,h:h,seed:seed,species:spec.name,tex:spec.tex,
+      bright:P.bright,contrast:P.contrast,alpha:P.alpha,leak:P.leak,lightRad:P.lightRad,lightPwr:P.lightPwr,zoom:P.zoom,
+      noLight:!!o.noLight, gain:GYRO_GAIN, gyroAmp:JadeGyro.amp,
       lx:+lx.toFixed(2),ly:+ly.toFixed(2),lxn:+lxn.toFixed(4),lyn:+lyn.toFixed(4),
       gyro:{x:+g.x.toFixed(3),y:+g.y.toFixed(3)},
       lightInside:!!safeAt(arr,aw,ah,L[0],L[1],info.margin),
@@ -9218,15 +9266,16 @@ var JadeTex=(function(){
     DBG[surface]=dbg; LAST[surface]=cv;
     OPTS[surface]={__kind:'paint',__w:w,__h:h,stone:o.stone||null,seed:o.seed,masks:o.masks||null,maskCv:o.maskCv||null,
       maskData:o.maskData||null,maskW:o.maskW,rev:o.rev||null,surface:surface,noCrack:!!o.noCrack,noSand:!!o.noSand,noVein:!!o.noVein,
-      glowMul:o.glowMul,lightBias:o.lightBias||null,noGyro:!!o.noGyro,stampKey:o.stampKey||null,forceLight:o.forceLight||null};
+      noLight:!!o.noLight, glowMul:o.glowMul,lightBias:o.lightBias||null,noGyro:!!o.noGyro,stampKey:o.stampKey||null,forceLight:o.forceLight||null};
     return {cv:cv,dbg:dbg,maskCv:maskCv};
   }
 
-  /* 연마 화면용 실시간 뒷조명 광채 레이어(같은 마스크·같은 클램프) */
+  /* [v13.16-tune] 연마·완성 화면 실시간 뒷조명 레이어 — paint 의 투과 광채(screen)와 같은 식(확정 leak·lightRad·lightPwr).
+     본체는 noLight 로 구워 두고, 이 레이어만 자이로에 따라 갱신해 호출부가 'screen' 합성으로 얹는다. */
   function glowOverlay(w,h,o){
     o=o||{};
     var stone=o.stone||null, seed=(o.seed!=null?o.seed:((stone&&stone.seed)||1))>>>0;
-    var spec=specOf(stone), surface=o.surface||'glow';
+    var spec=specOf(stone), P=spec.preset, surface=o.surface||'glow';
     if(!o.maskCv) return null;
     var maskCv=resizeTo(o.maskCv,w,h), arr=arrFromCanvas(maskCv,w,h);
     var info=maskInfo(maskCv,arr,w,h,o.stampKey||null); if(!info) return null;
@@ -9237,19 +9286,19 @@ var JadeTex=(function(){
     var L=clampLight(arr,w,h,info,tx,ty);
     var lx=L[0], ly=L[1];
     var cv=mk(w,h), x=cv.getContext('2d');
-    var leak=spec.lightLeak*(o.glowMul!=null?o.glowMul:0.8);
-    var tint=tintOf(stone);
-    var lk=Math.min(1.15,leak);
-    var R=Math.max(w,h)*(0.30-0.12*lk);
-    var gc=[Math.min(255,Math.round(tint[0]*0.45+150)),Math.min(255,Math.round(tint[1]*0.45+150)),Math.min(255,Math.round(tint[2]*0.45+144))];
-    var gl=x.createRadialGradient(lx,ly,Math.max(0.6,w*0.006),lx,ly,R);
-    gl.addColorStop(0,'rgba(255,253,240,'+Math.min(1,0.55*leak).toFixed(3)+')');
-    gl.addColorStop(0.24,'rgba(255,246,214,'+Math.min(1,0.34*leak).toFixed(3)+')');
-    gl.addColorStop(0.60,'rgba('+gc[0]+','+gc[1]+','+gc[2]+','+Math.min(1,0.16*leak).toFixed(3)+')');
+    var tint=tintOf(stone), gc=glowOf(tint);
+    var gmA=(o.glowMul!=null?o.glowMul:1);
+    var mwh=Math.max(w,h), r0=Math.max(0.6,mwh*0.008);
+    var rr=mwh*(P.lightRad*1.15), core=Math.min(1,P.leak*P.lightPwr*0.72*gmA);
+    var gl=x.createRadialGradient(lx,ly,r0,lx,ly,Math.max(r0+0.5,rr));
+    gl.addColorStop(0,'rgba(255,255,248,'+core.toFixed(3)+')');
+    gl.addColorStop(0.32,'rgba('+gc[0]+','+gc[1]+','+gc[2]+','+(core*0.70).toFixed(3)+')');
     gl.addColorStop(1,'rgba(0,0,0,0)');
     x.fillStyle=gl; x.fillRect(0,0,w,h);
     x.globalCompositeOperation='destination-in'; x.drawImage(maskCv,0,0,w,h); x.globalCompositeOperation='source-over';
-    var dbg={surface:surface,w:w,h:h,seed:seed,species:spec.name,tex:spec.tex,alpha:spec.alpha,dark:spec.dark,lightLeak:spec.lightLeak,
+    var dbg={surface:surface,w:w,h:h,seed:seed,species:spec.name,tex:spec.tex,
+      bright:P.bright,contrast:P.contrast,alpha:P.alpha,leak:P.leak,lightRad:P.lightRad,lightPwr:P.lightPwr,zoom:P.zoom,
+      gain:GYRO_GAIN, gyroAmp:JadeGyro.amp,
       lx:+lx.toFixed(2),ly:+ly.toFixed(2),lxn:+(lx/w).toFixed(4),lyn:+(ly/h).toFixed(4),gyro:{x:+g.x.toFixed(3),y:+g.y.toFixed(3)},
       lightInside:!!safeAt(arr,w,h,L[0],L[1],info.margin), lightClamped:!L[2], maskCount:info.count, hasTex:true,
       bbox:{x0:info.x0,y0:info.y0,x1:info.x1,y1:info.y1}};
@@ -9271,6 +9320,7 @@ var JadeTex=(function(){
   preload();
   return {paint:paint, glowOverlay:glowOverlay, replay:replay, xformOf:xformOf, specOf:specOf, tintOf:tintOf,
     ready:ready, preload:preload, dbg:DBG, last:LAST, SPECIES:SPECIES, FILES:FILES,
+    PRESETS:JADE_TEX_PRESETS, ORDER:ORDER, GYRO_GAIN:GYRO_GAIN,
     setAudit:function(v){ AUDIT=!!v; }, _audit:function(){ return AUDIT; },
     _clampLight:clampLight, _arrFromCanvas:arrFromCanvas, _bodyFor:bodyFor};
 })();
@@ -13054,7 +13104,7 @@ function buildSong(){
     pm=gclamp(pm,.62,1.30);
     cc=[cc[0]*pm,cc[1]*pm,cc[2]*pm];
    }
-   if(win && EDG[i]){cc=[cc[0]*.82,cc[1]*.82,cc[2]*.82];}
+   if(win && EDG[i]){cc=[cc[0]*.66,cc[1]*.66,cc[2]*.66];}   /* [v13.16-tune] 개창 깊이감 EDG — main 원본 0.66 복구 */
    px[o]=cc[0];px[o+1]=cc[1];px[o+2]=cc[2];px[o+3]=255;
    if(STEP>1){
     for(let by=0;by<STEP;by++)for(let bx=0;bx<STEP;bx++){
@@ -18593,11 +18643,15 @@ window.WS_PEEL=wsPeel;
       this._jgl = this._jgl || {};
       if (this._jgl.k !== key || !this._jgl.cv) {
         var r = global.JadeTex.glowOverlay(PL, PL, { stone: ji.stone, seed: ji.seed, maskCv: pl.shapeCv,
-          surface: (surface || 'polish') + 'Glow', now: now, glowMul: 0.8, lightBias: ji.bias || null });
+          surface: (surface || 'polish') + 'Glow', now: now, lightBias: ji.bias || null });
         this._jgl.k = key; this._jgl.cv = r ? r.cv : null;
       }
       if (!this._jgl.cv) return;
+      /* [v13.16-tune] 확정 투과 광채 — 본체(noLight) 위에 screen 으로 얹는다 */
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
       ctx.drawImage(this._jgl.cv, this._PO.x, this._PO.y, this._PO.side, this._PO.side);
+      ctx.restore();
     } catch (e) {}
   };
 
@@ -19060,7 +19114,7 @@ window.WS_PEEL=wsPeel;
       if (global.JadeTex && this.jadeInfo) {
         var _ji = this.jadeInfo;
         var _jr = global.JadeTex.paint(PL, PL, { stone: _ji.stone, seed: _ji.seed, masks: _ji.masks, maskCv: pol.shapeCv,
-          surface: 'polish', glowMul: 0.55, lightBias: _ji.bias || null });
+          surface: 'polish', noLight: true, lightBias: _ji.bias || null });
         if (_jr && _jr.dbg && _jr.dbg.hasTex) { bx.drawImage(_jr.cv, 0, 0); _jtBody = true; }
       }
     }catch(eJT){ _jtBody = false; }
@@ -20605,7 +20659,13 @@ function won(n){ return Math.round(n||0).toLocaleString('ko-KR')+'원'; }
 function toast2(m){
   var t=ID('Toast'); if(!t) return;
   t.textContent=m; t.classList.add('on');
-  clearTimeout(toast2._t); toast2._t=setTimeout(function(){ t.classList.remove('on'); },2100);
+  /* [v13.16-tune] 완성품(done) 화면이면 판매가·버튼 위가 아니라 형틀줄 자리로 올려 겹침 0 */
+  var _up=false;
+  try{ var _vc=document.getElementById('v-craft');
+    _up=!!(_vc && _vc.classList.contains('on') && window.WSNEW && WSNEW.W && WSNEW.W() && WSNEW.W().mode==='done');
+  }catch(e){}
+  t.classList.toggle('doneup', _up);
+  clearTimeout(toast2._t); toast2._t=setTimeout(function(){ t.classList.remove('on'); t.classList.remove('doneup'); },2100);
 }
 
 var drag=null;
@@ -24950,7 +25010,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261229-dev-v1315-jadetex';
+var DOSE_BUILD='20261229-dev-v1316-tune';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
