@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261229-dev-v1313-revertcut
+  BUILD: 20261229-dev-v1314-blade30cm
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4942,7 +4942,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.13-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.14-개발판 · © 2026</span>
   </div>
 
 
@@ -5024,7 +5024,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261229-dev-v1313-revertcut</span>
+      <span class="sh-bid">판본 20261229-dev-v1314-blade30cm</span>
     </div>
   </div>
 </div>
@@ -16474,8 +16474,11 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
     var sceneCX=0.5+cutFit*(0.5-pbcx);
     var sceneCY=0.5+cutFit*(0.5-pbcy);
     try{ window.__CUTDBG={pf:pf,pfh:pfh,fitFinal:cutFit,sceneCX:sceneCX,sceneCY:sceneCY,cwCss:cwCss,refW:refW}; }catch(eD){}
+    /* [v13.14] 원석 가로 실치수(mm) — sizeTxt '39×38×29mm · 141.83g' 첫 값(L) */
+    var stoneMm=(function(){ var m=/([\d.]+)\s*(?:mm)?\s*[×x]\s*([\d.]+)/.exec((rec&&rec.sizeTxt)||''); return m?parseFloat(m[1]):40; })();
     mot=window.__CUT_PORT.CutMotion.create({
       size:S, cut:plan, stage:4, sound:true, fit:cutFit, sceneCX:sceneCX, sceneCY:sceneCY,
+      stoneMm:stoneMm,
       under:function(c){ wsCutCover(c,img,S); },
       onReveal:function(){ wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasColor); }
     });
@@ -24664,7 +24667,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261229-dev-v1313-revertcut';
+var DOSE_BUILD='20261229-dev-v1314-blade30cm';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -28359,8 +28362,10 @@ root.Vein = {
      darkIn 320 / darkHold 260 / revealIn 460
      fit    0.86   원석 표시 배율 (아래쪽에 톱 자리를 남긴다)
      sceneCY 0.385 원석 중심 y (화면 비율)
-     bladeR 0.335  톱날 반지름 (화면 비율)
-     bladeDrop 0.10 톱날 중심을 원석 아래로 내리는 정도 (bladeR 배수)
+     stoneMm 40    원석 가로 실치수(mm) — 30cm(300mm) 톱날 반지름 150mm×pxPerMm 자동 계산
+     bladeR (px)   톱날 반지름 직접 지정 (없으면 stoneMm 로 계산 후 440~1800px 제한)
+     bladeArcY(px) 하단 원호가 지나는 캔버스 y — 기본 원석 높이의 92% 지점(원석을 끝까지 통과, 중심은 화면 위 바깥)
+     bladeArcFrac  0.92  bladeArcY 를 원석 높이 비율로 직접 지정
      sound  true / vol 0.55
 
    [의존] 10_cut/cut_plane.js (+ 그 의존 모듈)
@@ -28520,7 +28525,11 @@ root.Vein = {
      톱날 — 안쪽 면은 막힌 원판(구멍 없음)
      ═════════════════════════════════════════════════════════════════ */
   function drawBlade(c, px, py, R, ang, a, S) {
-    var bodyR = R * 0.90, n = Math.max(48, Math.round(R * 0.16)), step = 6.2832 / n;
+    /* [v13.14] 30cm 톱날 실비례 — 톱니(다이아몬드 세그먼트) 깊이는 약 4mm×pxPerMm(=R×0.027)를
+       12~34px 로 제한해 R 이 440~1800px 로 커져도 거대한 상어 이빨이 되지 않게 한다.
+       톱니 수 n 은 원주를 따라 늘어나 피치(2πR/n ≈ 39px)가 R 과 무관하게 일정하다. */
+    var toothDepth = Math.max(12, Math.min(34, R * 0.027));
+    var bodyR = R - toothDepth, n = Math.max(48, Math.round(R * 0.16)), step = 6.2832 / n;
     c.save();
     c.globalAlpha = a == null ? 1 : a;
 
@@ -28711,10 +28720,24 @@ root.Vein = {
     })();
     var outL = toX(bounds.l), outR = toX(bounds.r), outBot = toY(bounds.bot), outTop = toY(bounds.top);
 
-    /* [v13.13] 톱날 배치 v13.11 원복 — 중심은 화면 최상단, 반지름 0.50S,
-       원석 위로 덮이며 좌→우로 통과(travel 0.10S). */
-    var bladeR = S * (o.bladeR == null ? 0.50 : o.bladeR);
-    var bladeY = S * (o.bladeCY == null ? 0.00 : o.bladeCY);
+    /* [v13.14] 톱날 30cm 실비율 — 직경 300mm(반지름 150mm)를 화면 픽셀 비율로 환산.
+       - 원석 실치수(stoneMm, 가로 mm=sizeTxt 첫 값)와 출력 캔버스 위 실루엣 폭(outR-outL)으로
+         pxPerMm = (outR-outL) / stoneMm → rawR = 150mm × pxPerMm
+       - bladeR 은 440~1800px 로 제한(초소형 원석은 상한, 대형은 실비율 그대로)
+       - 톱 중심(보스)은 화면 위 바깥: 하단 원호가 원석 아래쪽(높이 92%, 끝까지 파고드는 깊이)에
+         닿도록 bladeY = arcY - bladeR
+         (bladeY ≤ -0.165·R 보장 → 보스 외곽 0.155R + 테두리까지 화면에 0px 노출)
+       - 좌→우 통과 범위(travel 0.10S)·회전(SPIN 30)은 v13.13 그대로. */
+    var outSpan = Math.max(1, outR - outL);
+    var stoneMm = (o.stoneMm != null && o.stoneMm > 4) ? o.stoneMm : 40;
+    var pxPerMm = outSpan / stoneMm;
+    var rawBladeR = 150 * pxPerMm;
+    var bladeR = (o.bladeR != null) ? o.bladeR : Math.max(440, Math.min(1800, rawBladeR));
+    var arcFrac = (o.bladeArcFrac != null) ? o.bladeArcFrac : 0.92;
+    var arcY = (o.bladeArcY != null) ? o.bladeArcY : (outTop + (outBot - outTop) * arcFrac);
+    var bladeY = arcY - bladeR;
+    var bossSafeY = -bladeR * 0.165;
+    if (bladeY > bossSafeY) bladeY = bossSafeY;
     var travel = S * (o.travel == null ? 0.10 : o.travel);
     var x0 = outL - travel;
     var x1 = outR + travel;
@@ -28738,16 +28761,22 @@ root.Vein = {
       return [photoData[i], photoData[i + 1], photoData[i + 2], photoData[i + 3] < 24 ? 0 : 1];
     }
 
-    /* 톱날 원과 원석 테두리가 만나는 지점 (앞쪽 접점) — 512 좌표 */
+    /* 톱날 원과 원석 테두리가 만나는 지점 (앞쪽 접점) — 512 좌표
+       [v13.14] 반지름 440~1800px 로 커진 날은 원 전체를 128등분하면 표본 간격이 67px 라
+       접점을 놓친다. 중심이 화면 위 바깥이므로 하단 원호 y = cy + sqrt(R²-(x-cx)²) 만
+       2px 간격으로 x 방향으로 훑어 실루엣 경계 통과점을 찾는다. */
     function bladeContacts(bx) {
       var cx5 = toSx(bx), cy5 = toSy(bladeY), R5 = bladeR / fit;
-      var pts = [], prev = null, N = 128;
-      for (var a = 0; a <= N; a++) {
-        var th = a / N * 6.2832;
-        var X = cx5 + Math.cos(th) * R5;
-        var Y = cy5 + Math.sin(th) * R5;
-        var ins = insideStone512(X, Y);
-        if (prev !== null && ins !== prev) pts.push([X, Y]);
+      var pts = [], prev = null, step = 2;
+      var xa = Math.max(0, Math.floor((cx5 - R5) / step) * step);
+      var xb = Math.min(S, cx5 + R5);
+      for (var x5 = xa; x5 <= xb + 0.01; x5 += step) {
+        var dx = x5 - cx5, d2 = R5 * R5 - dx * dx;
+        if (d2 < 0) { prev = null; continue; }
+        var y5 = cy5 + Math.sqrt(d2);
+        if (y5 < 0 || y5 > S) { prev = null; continue; }
+        var ins = insideStone512(x5, y5);
+        if (prev !== null && ins !== prev) pts.push([x5, y5]);
         prev = ins;
       }
       return pts;
@@ -29026,10 +29055,12 @@ root.Vein = {
       /* 6) 소리·파편 */
       if (cutOn) {
         var ct = cut.contactAt(toSx(bx));
-        var y0 = Math.max(ct[0], toSy(bladeY) - bladeR / fit);
-        var y1 = Math.min(ct[1], toSy(bladeY) + bladeR / fit);
+        /* [v13.14] 30cm 날은 하단 원호가 절단선을 지나는 높이까지 파고든다 —
+           절단선(ct[0]~ct[1]) 위에서 날이 덮은 비율을 소리·파편 강도로 쓴다. */
+        var arc5 = toSy(bladeY) + bladeR / fit;
+        var y0 = ct[0], y1 = Math.min(ct[1], arc5);
         var ov = 0;
-        if (y1 > y0) ov = Math.min(1, (y1 - y0) / (2 * bladeR / fit));
+        if (y1 > y0) ov = Math.min(1, (y1 - y0) / Math.max(1, ct[1] - ct[0]));
         ov = Math.min(1, ov * 1.6);
         if (cps.length) ov = Math.max(ov, 0.45);
         Snd.idle(true);
@@ -29082,6 +29113,7 @@ root.Vein = {
 
     var mot = {
       cv: cv, ctx: ctx, st: st, bounds: bounds, bladeR: bladeR, bladeY: bladeY,
+      pxPerMm: pxPerMm, stoneMm: stoneMm, rawBladeR: rawBladeR, arcY: arcY,
       total: total, dur: dur, fit: fit, stage: stage,
       x0: x0, x1: x1, ox: ox, oy: oy, sceneCX: sceneCX, sceneCY: sceneCY,
       start: function (done) {
