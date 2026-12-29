@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261229-dev-v1317-features
+  BUILD: 20261229-dev-v1318-hd-carve
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4944,7 +4944,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.17-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.18-개발판 · © 2026</span>
   </div>
 
 
@@ -5026,7 +5026,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261229-dev-v1317-features</span>
+      <span class="sh-bid">판본 20261229-dev-v1318-hd-carve</span>
     </div>
   </div>
 </div>
@@ -7168,6 +7168,20 @@ var CRACKC = ['#050604','#151109','#2a2016'].map(hex2rgb);
    2. 게임 상태
    ========================================================= */
 var W = 192, TW = 56;
+/* [v13.18-hd-carve] 사용자 최종 확정 (2026-12-29 20:16 carve_depth_fixed.js) — 개창 깊이·두께·빛 방향 1:1 이식값.
+   ※ 돌튀김(파편)은 기존 게임 코드(fxSpawn/fxTick/chipPalette) 그대로 유지 — 변경 금지. */
+var CARVE_ROUGH_DEPTH = {
+  crustBand: 0.44,
+  roughness: 1.00,
+  outerShadow: 0.28,
+  innerRimShade: 0.94,
+  rimStepPx: 4,
+  carveRate: 0.22,
+  lightAngle: 90,
+  wallHighlight: 1.60
+};
+/* [v13.18-hd-carve] 투광·개창·미리보기·확대 뷰 전용 표피 고화질 해상도(아틀라스 원본 512×512) */
+var HD_SHELL = 512;
 var HYB=true;
 var SKIN_SRC=['../doseok/assets/tex/skin01.webp','../doseok/assets/tex/skin02.webp','../doseok/assets/tex/skin03.webp','../doseok/assets/tex/skin04.webp','../doseok/assets/tex/skin05.webp','../doseok/assets/tex/skin06.webp','../doseok/assets/tex/skin07.webp','../doseok/assets/tex/skin08.webp','../doseok/assets/tex/skin09.webp','../doseok/assets/tex/skin10.webp','../doseok/assets/tex/skin11.webp','../doseok/assets/tex/skin12.webp','../doseok/assets/tex/skin13.webp','../doseok/assets/tex/skin14.webp','../doseok/assets/tex/skin15.webp','../doseok/assets/tex/skin16.webp','../doseok/assets/tex/skin17.webp','../doseok/assets/tex/skin18.webp','../doseok/assets/tex/skin19.webp','../doseok/assets/tex/skin20.webp','../doseok/assets/tex/skin21.webp'];
 var SLAB_SRC=['../doseok/assets/tex/slab01.webp','../doseok/assets/tex/slab02.webp','../doseok/assets/tex/slab03.webp','../doseok/assets/tex/slab04.webp','../doseok/assets/tex/slab05.webp'];
@@ -8732,37 +8746,58 @@ var ATLAS_ONLY=true;
     var d=ATLAS_MAP[k], arr=[];
     for(var i=1;i<=ATLAS_N;i++){
       var im=mkImg(ASSET('../doseok/atlas/'+d+'/'+d+'_'+(i<10?'0'+i:i)+'.webp')); arr.push(im);
+      /* [v13.18-hd-carve] 로딩 완료 즉시 고화질 자동 리렌더 (임시 TW=56/평면 표피 → 512 HD 표피) */
+      try{ im.addEventListener('load', atlasImgArrived); }catch(eAL){}
     }
     ATLAS_IMGS[d]=arr;
   }
 })();
+var _atlasArriveT=null;
+function atlasImgArrived(){
+  if(_atlasArriveT) return;
+  _atlasArriveT=setTimeout(function(){ _atlasArriveT=null; try{ atlasRefreshNow(); }catch(e){} }, 40);
+}
+/* 아틀라스 도착·지연 로드 시 한 번에 정렬·갱신 (500ms 루프와 onload 가 같이 쓴다).
+   - 미개시 개창(G.revN===0) · 투광(미리보기) · 시장 썸네일을 즉시 맞춘다. */
+function atlasRefreshNow(){
+  var changed=false;
+  try{
+    var pools=[];
+    if(typeof state!=='undefined'&&state){ pools=(state.pool||[]).concat(state.blindPool||[]).concat(state.pool3||[]); }
+    for(var i=0;i<pools.length;i++){
+      if(pools[i]&&reconcileStoneAtlas(pools[i])) changed=true;
+    }
+    if(typeof SM!=='undefined'&&SM&&SM.st){
+      var reS=false; try{ reS=reconcileStoneAtlas(SM.st); }catch(eRS){}
+      var curW=(SM.draw&&SM.draw.width)||0;
+      if(reS || (SM.st&&!SM.st.blind && curW!==HD_SHELL)){
+        if(SM.lightOn){
+          /* 투광 중이면 모달을 닫지 않고 표피만 고화질로 교체 */
+          try{ if(typeof refreshSmDraw==='function') refreshSmDraw(SM.st); }catch(eRD){}
+        } else if(reS){ try{ openStone(SM.st); }catch(eOS){ try{ if(typeof refreshSmDraw==='function') refreshSmDraw(SM.st); }catch(eRD2){} } }
+        else { try{ if(typeof refreshSmDraw==='function') refreshSmDraw(SM.st); }catch(eRD3){} }
+      }
+    }
+    if(typeof G!=='undefined'&&G&&G.stone){
+      if(G.revN===0 || !G.e320){
+        if(reconcileStoneAtlas(G.stone)){ try{ openGrind(G.stone); }catch(eOG){} }
+      }
+    }
+    if(changed&&typeof state!=='undefined'&&state.view==='shop'){
+      var sl=document.getElementById('shopList'), sy=sl?sl.scrollTop:0, wy=window.scrollY;
+      try{ renderShop(); }catch(e){}
+      if(sl) sl.scrollTop=sy; window.scrollTo(0,wy);
+    }
+  }catch(e){}
+  return changed;
+}
 /* 아틀라스 지연 로드 대응 : 로드가 늦게 끝난 원석의 옥면/표피 실루엣을 순차 정렬하고,
    열려 있는 상점·투광·미개시 개창 화면만 갱신한다. */
 (function(){
   var tries=0;
   var tm=setInterval(function(){
     tries++;
-    var changed=false;
-    try{
-      var pools=[];
-      if(typeof state!=='undefined'&&state){
-        pools=(state.pool||[]).concat(state.blindPool||[]);
-      }
-      for(var i=0;i<pools.length;i++){
-        if(pools[i]&&reconcileStoneAtlas(pools[i])) changed=true;
-      }
-      if(typeof SM!=='undefined'&&SM&&SM.st&&!SM.lightOn){
-        if(reconcileStoneAtlas(SM.st)){ try{ openStone(SM.st); }catch(e){} }
-      }
-      if(typeof G!=='undefined'&&G&&G.stone&&G.revN===0){
-        if(reconcileStoneAtlas(G.stone)){ try{ openGrind(G.stone); }catch(e){} }
-      }
-      if(changed&&typeof state!=='undefined'&&state.view==='shop'){
-        var sl=document.getElementById('shopList'), sy=sl?sl.scrollTop:0, wy=window.scrollY;
-        try{ renderShop(); }catch(e){}
-        if(sl) sl.scrollTop=sy; window.scrollTo(0,wy);
-      }
-    }catch(e){}
+    try{ atlasRefreshNow(); }catch(e){}
     if(tries>=40) clearInterval(tm);
   },500);
 })();
@@ -8952,6 +8987,67 @@ function ensureShellCv(st){
   }catch(e){}
   return null;
 }
+/* [v13.18-hd-carve] 표피 고화질(512) — 아틀라스 원본(512×512 RGBA)을 192 정본과 같은 변환으로 직접 그린다.
+   · 192 정본(shellCv)은 썸네일(86)·마스크·개창 판정 기준으로 그대로 유지
+   · 투광 · 개창 · 미리보기 · 확대 뷰는 이 512 캔버스를 확대 표시에 쓴다 (192→확대 폐기)
+   · 변환(alpha bbox contain · 좌우 mirror · 1.02 여유)을 ×(512/192) 로 그대로 적용 → 192 좌표와 1:1 비례 매핑 */
+function paintShellAtlasHD(shape, stone){
+  var arr=atlasArr(stone); if(!atlasReady(arr)) return null;
+  var idx=(((stone.seed>>>3)%ATLAS_N)+ATLAS_N)%ATLAS_N;
+  var img=arr[idx]; if(!(img&&img.complete&&img.naturalWidth>0)) return null;
+  var w=W, S=HD_SHELL, k=S/w;
+  var cv=makeCanvas(S), ctx=cv.getContext('2d');
+  var x0=w,y0=w,x1=-1,y1=-1,i,x,y;
+  for(i=0;i<w*w;i++){ if(shape.mask[i]){ x=i%w; y=(i/w)|0; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<x0) return null;
+  var bw=Math.max(6,x1-x0+1)*k, bh=Math.max(6,y1-y0+1)*k, cxx=((x0+x1+1)/2)*k, cyy=((y0+y1+1)/2)*k;
+  var mirror=!!(ATLAS_MIRROR[stone.chang.key]&&(((stone.seed>>>18)&1)===1));
+  var ab=atlasAlphaBox(img)||{x0:0,y0:0,w:img.naturalWidth,h:img.naturalHeight};
+  var sc=Math.min(bw/Math.max(1,ab.w), bh/Math.max(1,ab.h))*1.02;
+  var dw=img.naturalWidth*sc, dh=img.naturalHeight*sc;
+  var axC=(ab.x0+ab.w/2)*sc, ayC=(ab.y0+ab.h/2)*sc;
+  ctx.save();
+  /* 아틀라스 원본(512) → 512 캔버스 : 축소(≈0.9×)는 고품질 보간, 원본 픽셀을 그대로 살린다 */
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+  ctx.translate(cxx,cyy); if(mirror) ctx.scale(-1,1);
+  ctx.drawImage(img,-axC,-ayC,dw,dh);
+  ctx.restore();
+  /* 松花·蟒帶 색필터 레이어 (폐기된 단서지만 구 세이브 호환 — 192 레이어를 확대 합성) */
+  try{
+    var sgCv=songhuaField(stone,w);
+    if(sgCv){ ctx.save(); ctx.globalCompositeOperation='source-atop';
+      ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+      ctx.drawImage(sgCv,0,0,S,S); ctx.restore(); }
+  }catch(eSG){}
+  /* 皮殼 균열 : 192 지오메트리를 512 로 확대 합성 (투광·개창 균열 위치 1:1) */
+  try{
+    var hasInner=!!(stone.crack&&stone.crack.mult<1), hasSkin=!!(stone.skinDef&&stone.skinDef.type==='裂');
+    if(hasInner||hasSkin){
+      var tcv=makeCanvas(w), tctx=tcv.getContext('2d');
+      drawCracks(shape, stone, tctx, null, w, true, null, hasInner?null:'skin');
+      ctx.save(); ctx.globalCompositeOperation='source-atop';
+      ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+      ctx.drawImage(tcv,0,0,S,S); ctx.restore();
+      cv._skinCrack=true;
+    }
+  }catch(eCR){}
+  /* 외곽선 추가 없음 — 아틀라스 원본(512)에 이미 새겨진 가는 먹윤곽을 그대로 살린다(192 마스크 링을
+     ×2.67 확대하면 계단진 굵은 테두리가 생기므로 그리지 않는다). */
+  cv._atlas=true; cv._hd=true; cv._hdSrc={nw:img.naturalWidth, nh:img.naturalHeight, sw:dw, sh:dh};
+  return cv;
+}
+/* 고화질 표피 캐시(원석별 1개). 192 정본(ensureShellCv)이 먼저 있어야 마스크가 확정된다. */
+function ensureShellCvHD(st){
+  if(!st) return null;
+  if(st.shellCvHD && st.shellCvHD._atlas && st.shellCvHD._hd && st.shellCvHD._seed===st.seed) return st.shellCvHD;
+  if(!st.shape) st.shape=buildShape(st.seed,W,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd);
+  if(!ensureShellCv(st)) return null;
+  try{
+    var cv=paintShellAtlasHD(st.shape, st);
+    if(cv){ cv._seed=st.seed; st.shellCvHD=cv; return cv; }
+  }catch(e){}
+  return null;
+}
 /* 이 원석이 선택한 아틀라스 이미지가 실제로 로드 완료됐는지 */
 function atlasChosenReady(st){
   if(!ATLAS_ON||!st||!st.chang) return false;
@@ -8969,7 +9065,7 @@ function reconcileStoneAtlas(st){
   if(typeof G!=='undefined'&&G&&G.stone===st&&G.revN>0) return false;
   st._reconciling=true;
   try{
-    st.shellCv=null; st.blindCv=null; st.blindBase=null;
+    st.shellCv=null; st.shellCvHD=null; st.blindCv=null; st.blindBase=null;
     st._jadeBacklit=null; st._backlitCv=null; st._jadeNoSand=null;
     buildStoneData(st);
     st._jadeAtlasAligned=true;
@@ -13771,11 +13867,13 @@ function buildSong(){
   if(NOINK) return;
   if(!g||!g.stone||!g.e320||!g.stone.shape) return;
   try{
-   var res=JadeTex.paint(GW,GW,{stone:g.stone, maskData:g.stone.shape.mask, maskW:W, rev:g.rev,
+   /* [v13.18-hd-carve] 개창 옥면은 512 HD 표피 레이어와 같은 해상도(512)로 렌더 */
+   var _hw=(typeof HD_SHELL==='number'?HD_SHELL:GW);
+   var res=JadeTex.paint(_hw,_hw,{stone:g.stone, maskData:g.stone.shape.mask, maskW:W, rev:g.rev,
      surface:'open', stampKey:'open|'+g.stone.seed+'|'+g.revN});
    if(!res || !res.dbg || !res.dbg.hasTex) return;   /* 텍스처 로드 실패 → 엔진 옥면 폴백 유지 */
    var ctx=g.ctx||$('cv').getContext('2d');
-   var _ik=((ctx.canvas&&ctx.canvas.width)||GW)/GW;
+   var _ik=((ctx.canvas&&ctx.canvas.width)||_hw)/_hw;
    ctx.save(); ctx.setTransform(_ik,0,0,_ik,0,0);
    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
    ctx.drawImage(res.cv,0,0);
@@ -13803,6 +13901,222 @@ function buildSong(){
   ctx.clearRect(0,0,res,res);
   ctx.drawImage(ENGCV,0,0,GW,GW,0,0,res,res);
  }
+ /* ===== [v13.18-hd-carve] 고화질 표피(512) · 누적 깊이장(DHD) · 단면층/그림자/빛 512 레이어 =====
+    · 아틀라스 원본(512×512)을 직접 그린 HD 표피(st.shellCvHD)를 512 깊이장과 함께 한 장의 레이어로 합성해
+      표시 캔버스(#cv, 표시 해상도) 위에 얹는다. 320 엔진은 판정·옥면·기본 음영 담당(base)으로 그대로 둔다.
+    · 누적 깊이장 DHD(512)는 문지른 횟수만큼 CARVE_ROUGH_DEPTH.carveRate·roughness 로 깊어진다(프로토와 동일 식).
+      effD < 0.55 : 표피 + 표피 두께 단면층(crustBand) + 바깥 구덩이 방향성 그림자(outerShadow)
+      effD ≥ 0.55 : 무너진 자리 → 레이어 투명(JadeTex 가 보임) + 안쪽 턱 그림자/빛(innerRimShade · wallHighlight)
+    · 192 rev(개창 판정·감정·통계)는 기존 로직 그대로 — DHD 는 rev 안쪽에서만 시각적으로 쓴다. */
+ var HDN=512, HDM=14;
+ var hdV={ on:false, stamp:0, seed:-1, natW:0, src:'',
+   shCv:null, shImg:null, mask:null,
+   D:null, DEP:null, GN:null, NZ:null, tmp:null,
+   cv:null, ctx:null, img:null,
+   dirty:false, depDirty:false, bx0:HDN, by0:HDN, bx1:-1, by1:-1,
+   lastT:0, timer:0, force:false };
+ function hdHash(x,y,sd){ var h=Math.imul(x*374761393 + y*668265263 + sd*2147483647, 1274126177); return ((h ^ (h>>>13))>>>0)/4294967296; }
+ function hdVN(x,y,sc,sd){
+   var fx=x/sc, fy=y/sc, xi=Math.floor(fx), yi=Math.floor(fy), tx=fx-xi, ty=fy-yi;
+   tx=tx*tx*(3-2*tx); ty=ty*ty*(3-2*ty);
+   var a=hdHash(xi,yi,sd), b=hdHash(xi+1,yi,sd), c=hdHash(xi,yi+1,sd), d=hdHash(xi+1,yi+1,sd);
+   return (a*(1-tx)+b*tx)*(1-ty)+(c*(1-tx)+d*tx)*ty;
+ }
+ function hdAlloc(){
+   if(hdV.D) return;
+   var N=HDN, NN=N*N, i=0;
+   hdV.D=new Float32Array(NN); hdV.DEP=new Float32Array(NN); hdV.tmp=new Float32Array(NN);
+   hdV.GN=new Float32Array(NN); hdV.NZ=new Float32Array(NN);
+   for(var y=0;y<N;y++){ for(var x=0;x<N;x++){ i=y*N+x;
+     hdV.NZ[i]=hdVN(x,y,7,11)*0.55 + hdVN(x,y,2.8,29)*0.30 + hdHash(x,y,47)*0.15;   /* 프로토 NZ(석질 거친 결) */
+     hdV.GN[i]=hdHash(x,y,91);                                                      /* 프로토 GN(입자 노이즈) */
+   } }
+   hdV.cv=document.createElement('canvas'); hdV.cv.width=hdV.cv.height=N;
+   hdV.ctx=hdV.cv.getContext('2d');
+   hdV.img=hdV.ctx.createImageData(N,N);
+   hdV.mask=new Uint8Array(NN);
+ }
+ function hdInit(stone){
+   if(!stone||!stone.shape) return;
+   hdAlloc();
+   var N=HDN, st=stone.shape, k=N/W;
+   hdV.D.fill(0); hdV.DEP.fill(0);
+   hdV.seed=stone.seed; hdV.shape=st;
+   /* HD 표피(아틀라스 원본 512 직접 렌더) — 준비 안 됐으면 HD 비활성(기존 320 경로 유지) */
+   var sh=null; try{ sh=ensureShellCvHD(stone); }catch(e){ sh=null; }
+   hdV.shCv=sh||null; hdV.shImg=null; hdV.on=false; hdV.natW=0; hdV.src='';
+   if(sh){
+     try{
+       hdV.shImg=sh.getContext('2d').getImageData(0,0,N,N);
+       var arr=atlasArr(stone), idx=(((stone.seed>>>3)%ATLAS_N)+ATLAS_N)%ATLAS_N, im=arr?arr[idx]:null;
+       if(im){ hdV.natW=im.naturalWidth||0; hdV.src=im.currentSrc||im.src||''; }
+       hdV.on=true;
+     }catch(e2){ hdV.shImg=null; }
+   }
+   /* 192 mask → 512 실루엣(깎기 게이트) */
+   var mk=hdV.mask; mk.fill(0);
+   for(var y=0;y<N;y++){ var my=Math.min(W-1,(y/k)|0)*W;
+     for(var x=0;x<N;x++){ if(st.mask[my+Math.min(W-1,(x/k)|0)]) mk[y*N+x]=1; } }
+   if(hdV.on){ hdV.img.data.set(hdV.shImg.data); hdV.ctx.putImageData(hdV.img,0,0); }
+   else { hdV.ctx.clearRect(0,0,N,N); }
+   hdV.dirty=false; hdV.depDirty=false; hdV.bx0=N; hdV.by0=N; hdV.bx1=-1; hdV.by1=-1;
+   hdV.lastT=0; hdV.force=false;
+   if(hdV.timer){ clearTimeout(hdV.timer); hdV.timer=0; }
+ }
+ /* 누적 깊이장(512) — 프로토 carveAtGrid 와 같은 식:
+    dd = dist/r + (NZ-0.5)*roughness*0.55 ; dd<1 이면 D += carveRate * min(1,(1-dd)*1.45) (상한 1) */
+ function hdCarve(cx,cy,r){
+   if(!hdV.on||!hdV.D) return;
+   var N=HDN, C=CARVE_ROUGH_DEPTH, rr=Math.max(2,r), rate=C.carveRate, rough=C.roughness;
+   var y0=Math.max(0,Math.floor(cy-rr-2)), y1=Math.min(N-1,Math.ceil(cy+rr+2));
+   var x0=Math.max(0,Math.floor(cx-rr-2)), x1=Math.min(N-1,Math.ceil(cx+rr+2));
+   var kx=W/N, rv=(typeof G!=='undefined'&&G&&G.rev)?G.rev:null, mk=hdV.mask, D=hdV.D, NZ=hdV.NZ;
+   var ch=false, nx0=N, ny0=N, nx1=-1, ny1=-1;
+   for(var yy=y0;yy<=y1;yy++){
+     var row=yy*N, mrow=Math.min(W-1,(yy*kx)|0)*W;
+     var dy=yy+0.5-cy;
+     for(var xx=x0;xx<=x1;xx++){
+       var i=row+xx;
+       if(!mk[i]) continue;
+       if(rv && !rv[mrow+Math.min(W-1,(xx*kx)|0)]) continue;
+       var dx=xx+0.5-cx;
+       var dd=Math.sqrt(dx*dx+dy*dy)/rr + (NZ[i]-0.5)*rough*0.55;
+       if(dd>=1) continue;
+       var nv=D[i] + rate*Math.min(1,(1-dd)*1.45);
+       if(nv>1) nv=1;
+       if(nv>D[i]){ D[i]=nv; ch=true; if(xx<nx0)nx0=xx; if(xx>nx1)nx1=xx; if(yy<ny0)ny0=yy; if(yy>ny1)ny1=yy; }
+     }
+   }
+   if(ch){
+     hdV.dirty=true; hdV.depDirty=true;
+     hdV.bx0=Math.min(hdV.bx0, nx0-HDM); hdV.by0=Math.min(hdV.by0, ny0-HDM);
+     hdV.bx1=Math.max(hdV.bx1, nx1+HDM); hdV.by1=Math.max(hdV.by1, ny1+HDM);
+   }
+ }
+ /* 외곽 구덩이 그림자용 블러(DEP) — 프로토 rebuildPit(256 rad4 ≈ 1.56%) 과 같은 비율의 박스 블러(r=8) */
+ function hdBlur(){
+   var N=HDN, a=hdV.D, b=hdV.tmp, o=hdV.DEP, r=8, x, y, sm, cn;
+   for(y=0;y<N;y++){ var off=y*N; sm=0; cn=0;
+     for(x=0;x<=r;x++){ sm+=a[off+x]; cn++; }
+     for(x=0;x<N;x++){ b[off+x]=sm/cn;
+       var ar=x+r+1, al=x-r;
+       if(ar<N){ sm+=a[off+ar]; cn++; }
+       if(al>=0){ sm-=a[off+al]; cn--; }
+     }
+   }
+   for(x=0;x<N;x++){ sm=0; cn=0;
+     for(y=0;y<=r;y++){ sm+=b[y*N+x]; cn++; }
+     for(y=0;y<N;y++){ o[y*N+x]=sm/cn;
+       var ab=y+r+1, au=y-r;
+       if(ab<N){ sm+=b[ab*N+x]; cn++; }
+       if(au>=0){ sm-=b[au*N+x]; cn--; }
+     }
+   }
+ }
+ /* dirty rect 만 다시 계산 — 레이어 = HD 표피 + (단면층/바깥 그림자/턱 그림자·빛), 무너진 자리는 투명 */
+ function hdBuild(){
+   if(!hdV.on||!hdV.shImg) return false;
+   var N=HDN;
+   hdV.dirty=false;
+   if(hdV.depDirty){ hdBlur(); hdV.depDirty=false; }
+   var x0=Math.max(0,Math.floor(hdV.bx0)), y0=Math.max(0,Math.floor(hdV.by0)),
+       x1=Math.min(N-1,Math.ceil(hdV.bx1)), y1=Math.min(N-1,Math.ceil(hdV.by1));
+   hdV.bx0=N; hdV.by0=N; hdV.bx1=-1; hdV.by1=-1;
+   if(x1<x0||y1<y0) return false;
+   var out=hdV.img.data, src=hdV.shImg.data;
+   for(var yy=y0;yy<=y1;yy++){ var ra=(yy*N+x0)*4, rb=(yy*N+x1+1)*4; out.set(src.subarray(ra,rb), ra); }
+   var D=hdV.D, DEP=hdV.DEP, GN=hdV.GN, C=CARVE_ROUGH_DEPTH, thr=0.55;
+   var crustStart=Math.max(0.04, thr-C.crustBand);
+   var lRad=C.lightAngle*Math.PI/180, lvx=Math.cos(lRad), lvy=Math.sin(lRad), hiAmt=C.wallHighlight;
+   var sp=Math.max(1,Math.round(C.rimStepPx));
+   var rough=C.roughness, innerSh=C.innerRimShade, outerSh=C.outerShadow;
+   for(var y=y0;y<=y1;y++){
+     var row=y*N;
+     for(var x=x0;x<=x1;x++){
+       var i=row+x, d=D[i];
+       if(d<=0 && DEP[i]<=0.03) continue;
+       var effD=d + (GN[i]-0.5)*0.08*rough;
+       var iL=x>0?i-1:i, iR=x<N-1?i+1:i, iU=y>0?i-N:i, iD=y<N-1?i+N:i;
+       var gx=D[iR]-D[iL], gy=D[iD]-D[iU];
+       var gl=Math.sqrt(gx*gx+gy*gy);
+       var ndotl=gl>0.004 ? ((-gx*lvx-gy*lvy)/gl) : 0;
+       var o=i*4;
+       if(effD<thr){
+         /* 표피 쪽 : 표피 두께 단면층(crustBand) → 바깥 구덩이 방향성 그림자(outerShadow) */
+         if(effD>=crustStart){
+           var t=(effD-crustStart)/Math.max(0.01, thr-crustStart);
+           var grain=(GN[i]-0.5)*28*(0.4+rough);
+           var rC=198+grain, gC=180+grain, bC=152+grain;
+           if(ndotl>0){
+             var lit=ndotl*hiAmt*(0.45+0.55*t);
+             rC+=(255-rC)*Math.min(1,lit*0.92); gC+=(252-gC)*Math.min(1,lit*0.90); bC+=(242-bC)*Math.min(1,lit*0.86);
+           } else {
+             var dark=Math.min(0.92, (-ndotl)*(0.55+innerSh*0.65)*(0.35+0.65*t));
+             rC*=1-dark; gC*=1-dark; bC*=1-dark;
+           }
+           rC=rC<0?0:(rC>255?255:rC); gC=gC<0?0:(gC>255?255:gC); bC=bC<0?0:(bC>255?255:bC);
+           var sa=out[o+3]/255, ca=Math.min(1,(0.42+t*0.58)), oa=ca+sa*(1-ca);
+           if(oa>0){
+             out[o]  =Math.round((rC*ca + out[o]  *sa*(1-ca))/oa);
+             out[o+1]=Math.round((gC*ca + out[o+1]*sa*(1-ca))/oa);
+             out[o+2]=Math.round((bC*ca + out[o+2]*sa*(1-ca))/oa);
+             out[o+3]=Math.round(oa*255);
+           }
+         } else if(DEP[i]>0.03 && outerSh>0.01){
+           var shDir=Math.max(0.15, 0.55-ndotl*0.55);
+           var oa2=Math.min(0.85, DEP[i]*outerSh*1.15*shDir);
+           var sa2=out[o+3]/255, oa3=oa2+sa2*(1-oa2);
+           if(oa3>0){
+             out[o]  =Math.round((16*oa2 + out[o]  *sa2*(1-oa2))/oa3);
+             out[o+1]=Math.round((12*oa2 + out[o+1]*sa2*(1-oa2))/oa3);
+             out[o+2]=Math.round((9*oa2  + out[o+2]*sa2*(1-oa2))/oa3);
+             out[o+3]=Math.round(oa3*255);
+           }
+         }
+       } else {
+         /* 무너진 자리(effD≥0.55) : 옥면(JadeTex)이 보이도록 투명 — 안쪽 턱 그림자/빛만 얹는다 */
+         var iL2=x-sp>0?i-sp:i, iR2=x+sp<N?i+sp:i, iU2=y-sp>0?i-sp*N:i, iD2=y+sp<N?i+sp*N:i;
+         var m=(((D[iL2]<thr)?1:0)+((D[iR2]<thr)?1:0)+((D[iU2]<thr)?1:0)+((D[iD2]<thr)?1:0))/4;
+         var edg=((x>0&&D[i-1]<thr)||(x<N-1&&D[i+1]<thr)||(y>0&&D[i-N]<thr)||(y<N-1&&D[i+N]<thr));
+         if(m>0||edg){
+           if(ndotl>0.22 && hiAmt>0.05){
+             var hA=Math.min(0.88,(edg?0.55:m*0.35)*ndotl*hiAmt);
+             out[o]=252; out[o+1]=250; out[o+2]=244; out[o+3]=Math.round(hA*255);
+           } else {
+             var sDir=Math.max(0.25,0.72-ndotl*0.55);
+             var shadeA=(m*innerSh+(edg?0.36:0))*sDir;
+             out[o]=6; out[o+1]=8; out[o+2]=10; out[o+3]=Math.round(Math.min(0.92,shadeA)*255);
+           }
+         } else { out[o]=out[o+1]=out[o+2]=out[o+3]=0; }
+       }
+     }
+   }
+   hdV.ctx.putImageData(hdV.img, 0, 0, x0, y0, x1-x0+1, y1-y0+1);
+   hdV.stamp++;
+   return true;
+ }
+ /* 개창 표시 캔버스(#cv, 표시 해상도) 위에 512 HD 레이어를 합성 (320 엔진·JadeTex 위에) */
+ function hdComposite(){
+   if(!hdV.on) return;
+   if(hdV.dirty){
+     var now=performance.now();
+     if(hdV.force || now-hdV.lastT>=45){ hdV.lastT=now; hdV.force=false; hdBuild(); }
+     else if(!hdV.timer){
+       hdV.timer=setTimeout(function(){
+         hdV.timer=0;
+         try{ if(hdV.dirty && typeof G!=='undefined' && G && G.e320 && (!state||state.view==='open')){ hdV.force=true; GCX.render(); } }catch(e){}
+       }, 60);
+     }
+   }
+   var cv=$('cv'); if(!cv) return;
+   var res=cv.width||GW, ctx=cv.getContext('2d');
+   ctx.save();
+   ctx.setTransform(1,0,0,1,0,0);
+   ctx.globalCompositeOperation='source-over';
+   ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+   ctx.drawImage(hdV.cv,0,0,HDN,HDN,0,0,res,res);
+   ctx.restore();
+ }
  window.GCX={ W:GW,
   /* 원석을 320 엔진에 올린다(캐시: 같은 seed면 재빌드 생략) */
   load:function(stone){
@@ -13813,6 +14127,7 @@ function buildSong(){
    e.buildImg(spr,toEngineStone(stone),{m:stone.shape.mask,w:W});
    CACHE.seed=stone.seed; CACHE.sh=stone.shape;
    INK.seed=-1; inkPrepare(stone);
+   try{ hdInit(stone); }catch(eH){}
    return e;
   },
   carve:function(cx,cy,r){ if(CVS) CVS.carve(cx,cy,r); },
@@ -13831,8 +14146,20 @@ function buildSong(){
     }
    }
   },
-  render:function(ts){ if(!CVS) return; CVS.render(ts||performance.now()); try{ blitOpenEngine(); }catch(eB){} try{ if(G&&G.e320&&G.revN!==INK.revSeen&&INK.seed===G.stone.seed){ INK.revSeen=G.revN; } inkApply(G); }catch(eI){} },
-  blit:function(){ try{ blitOpenEngine(); }catch(e){} },
+  render:function(ts){ if(!CVS) return; CVS.render(ts||performance.now()); try{ blitOpenEngine(); }catch(eB){} try{ if(G&&G.e320&&G.revN!==INK.revSeen&&INK.seed===G.stone.seed){ INK.revSeen=G.revN; } inkApply(G); }catch(eI){} try{ hdComposite(); }catch(eH){} },
+  blit:function(){ try{ blitOpenEngine(); }catch(e){} try{ hdComposite(); }catch(eH){} },
+  /* [v13.18-hd-carve] 누적 깊이장(512) 문지기 */
+  hdCarve:function(cx,cy,r){ try{ hdCarve(cx,cy,r); }catch(e){} },
+  /* QA·검증용 HD 상태 */
+  hd:function(){ var D=hdV.D, mx=0, n=0, nn=0, crust=0, jade=0;
+    if(D){ for(var i=0;i<D.length;i++){ var v=D[i]; if(v>mx) mx=v; if(v>0) n++; if(v>=0.55) jade++; else if(v>=0.11) crust++; } nn=D.length; }
+    return { on:hdV.on, w:HDN, seed:hdV.seed, dirty:hdV.dirty, stamp:hdV.stamp,
+      shellW:(hdV.shCv&&hdV.shCv.width)||0, natW:hdV.natW, src:hdV.src,
+      dMax:+mx.toFixed(4), carvedPx:n, jadePx:jade, crustPx:crust, layerW:hdV.cv?hdV.cv.width:0,
+      bx0:hdV.bx0, by0:hdV.by0, bx1:hdV.bx1, by1:hdV.by1 }; },
+  hdBuildNow:function(){ try{ hdV.force=true; if(hdV.dirty) hdBuild(); return true; }catch(e){ return false; } },
+  _dAt:function(x,y){ try{ var D=hdV.D; if(!D) return 0; var i=(y|0)*HDN+(x|0); return D[i]||0; }catch(e){ return 0; } },
+  depth:CARVE_ROUGH_DEPTH,
   ratio:function(){ return CVS?CVS.ratio():0; },
   ready:function(){ return !!CVS; }
  };
@@ -13991,6 +14318,10 @@ function carve(cx,cy,r,noDraw){
   if(g.e320 && g.revN>revPrev){
     var sy0=Math.max(0,cy-r-2), sy1=Math.min(W-1,cy+r+2), sx0=Math.max(0,cx-r-2), sx1=Math.min(W-1,cx+r+2);
     GCX.sync(g.rev, sx0, sy0, sx1, sy1);
+  }
+  /* [v13.18-hd-carve] 문지른 횟수만큼 512 누적 깊이장(DHD)을 깊게 — 192 rev(판정)는 위에서 그대로 확정됨 */
+  if(g.e320 && window.GCX && GCX.hdCarve){
+    try{ var _hk=HD_SHELL/W; GCX.hdCarve((cx+0.5)*_hk, (cy+0.5)*_hk, r*_hk); }catch(eHd){}
   }
   if(!noDraw){
     var gained=g.revN-revPrev;
@@ -25537,7 +25868,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261229-dev-v1317-features';
+var DOSE_BUILD='20261229-dev-v1318-hd-carve';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -26256,13 +26587,14 @@ function openStone(st){
   /* 투광 화면 진입 전 아틀라스 지연 로드로 인한 표피/옥면 어긋남을 정렬 */
   try{ reconcileStoneAtlas(st); }catch(e){}
   var sh=st.shape||buildShape(st.seed,W,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd);
-  /* 구매(투광) 화면은 생성 시점 정본 표피를 그대로 재사용해 썸네일·개창과 동일하게 만든다 */
-  var smShell=st.blind?null:ensureShellCv(st);
+  /* 구매(투광·미리보기) 화면은 [v13.18] 아틀라스 원본 512 HD 표피를 그대로 쓴다 (192 확대 폐기) */
+  var smShell=st.blind?null:(ensureShellCvHD(st)||ensureShellCv(st));
   var smDraw;
   if(st.blind){ if(!st.blindCv) st.blindCv=paintBlind(sh,st,W); smDraw=st.blindCv; }
   else smDraw=smShell||paintShell(sh,st,W);
-  /* [v13.8] 투광 캔버스는 썸네일(86)과 분리된 전용 버퍼 — 표시 크기 × DPR 로 1:1 렌더(보간·변색 없음) */
+  /* [v13.8] 투광 캔버스는 썸네일(86)과 분리된 전용 버퍼 — 표시 크기 × 스마트폰 DPR 로 1:1 렌더 */
   SM.draw=smDraw;
+  SM.hd=!!(!st.blind && smShell && ((smShell.width||W)>=HD_SHELL));
   SM._res=0;
   renderSmAt(384, true);
   $('smBadge').style.display=st.blind?'block':'none';
@@ -26293,8 +26625,10 @@ function renderSmAt(res, force){
       ctx.clearRect(0,0,res,res);
       if(SM.draw){
         ctx.save();
-        ctx.scale(res/W,res/W);
-        ctx.drawImage(SM.draw,0,0,W,W);
+        var _dw=SM.draw.width||W, _dh=SM.draw.height||W;
+        if(SM.hd){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; }
+        else { ctx.imageSmoothingEnabled=false; }
+        ctx.drawImage(SM.draw,0,0,_dw,_dh,0,0,res,res);
         ctx.restore();
       }
     }
@@ -26308,6 +26642,21 @@ function renderSmAt(res, force){
     }
   }
   SM._res=res;
+}
+/* [v13.18-hd-carve] 아틀라스가 늦게 도착했을 때 투광 모달을 닫지 않고 표피만 고화질로 교체 */
+function refreshSmDraw(st){
+  if(!st||typeof SM==='undefined'||!SM) return;
+  var sh=st.shape||buildShape(st.seed,W,st.sizeK,st.chang&&st.chang.ang,st.chang&&st.chang.rnd);
+  if(st.blind){
+    if(!st.blindCv) st.blindCv=paintBlind(sh,st,W);
+    SM.draw=st.blindCv; SM.hd=false;
+  } else {
+    var hd=null; try{ hd=ensureShellCvHD(st); }catch(e){}
+    if(hd){ SM.draw=hd; SM.hd=true; }
+    else { var s1=ensureShellCv(st)||paintShell(sh,st,W); SM.draw=s1; SM.hd=false; }
+  }
+  try{ renderSmAt(SM._res||384, true); }catch(eR){}
+  try{ fitSmStage(); }catch(eF){}
 }
 /* 투광/확인 모달 정규화: #smCv와 #smGlow를 동일 rect로 맞춘다. */
 function fitSmStage(){
