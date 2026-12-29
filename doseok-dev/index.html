@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261229-dev-v1314-blade30cm
+  BUILD: 20261229-dev-v1315-jadetex
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4942,7 +4942,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.14-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.15-개발판 · © 2026</span>
   </div>
 
 
@@ -5024,7 +5024,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261229-dev-v1314-blade30cm</span>
+      <span class="sh-bid">판본 20261229-dev-v1315-jadetex</span>
     </div>
   </div>
 </div>
@@ -7128,7 +7128,6 @@ VARS.forEach(function(v){ v.mat = v.mat.map(hex2rgb); });
 COLORS.forEach(function(c){ c.stops = c.stops.map(hex2rgb); });
 NOCOLOR.stops = NOCOLOR.stops.map(hex2rgb);
 var CRACKC = ['#050604','#151109','#2a2016'].map(hex2rgb);
-var COTTONC = ['#e9eee6','#ffffff'].map(hex2rgb);
 
 /* =========================================================
    2. 게임 상태
@@ -8842,197 +8841,459 @@ function jpRoots(w,seed){
 }
 
 /* =========================================================
-   거친 화선지 수묵 물번짐(棉) — 개창 玉肉 표시 레이어
-   (사용자 제공 doseok_ink_cotton_ref.js 구조 이식:
-    ① 내실 바탕 → ② 색근 → ③ 물번짐 0~18장(장당 15%)
-    → ④ 상단 색근 → ⑤ 거친 화선지 오버레이)
-   ※ 본 게임의 ① 은 기존 玉肉(종수·색·Vein 베이크) 캔버스로 대체하고,
-     레이어는 source-atop 으로 실루엣 안쪽에만 얹는다(표피·경제·아틀라스 무변경).
+   [v13.15-jadetex] 공용 옥면 텍스처 모듈 JadeTex · 자이로 JadeGyro
+   - 확정 텍스처 5종(assets/jade_tex/*.webp) → 8종 매핑(alpha·dark·lightLeak)
+   - 시드 기반 결정론 확대 크롭(1.6~2.2×) + 오프셋 + 회전 → 같은 원석은
+     개창 → 절단면 → 형틀 → 연마 전 화면에서 같은 결이 이어진다.
+   - 검은 뒷배경 + 뒷조명 투과 광채 + RGBA 텍스처 + 색근(색맥) + 균열 + 불순물
+     은 실루엣(mask) 안쪽에만 합성한다(destination-in) — 바깥 빛 샘 0.
+   - JadeGyro: 전역 싱글턴 자이로(1회 등록) · iOS requestPermission ·
+     미지원 시 미세 자동 위치 폴백 · 광원은 마스크 안쪽으로 엄격 클램핑.
    ========================================================= */
-var InkCotton=(function(){
+var JadeGyro=(function(){
   'use strict';
-  var ALPHA=0.15, TSIZE=280, HANJI_SIZE=320;
-  var GRADES={
-    glass:{name:'유리종',layers:0}, gobing:{name:'고빙종',layers:2}, bing:{name:'빙종',layers:4},
-    nabing:{name:'나빙종',layers:6}, nahwa:{name:'나화종',layers:9}, sena:{name:'세나종',layers:12},
-    na:{name:'나종',layers:15}, duo:{name:'두종',layers:18}
+  var attached=false, started=false, hasData=false, lastAt=0, asked=false, granted=true;
+  var tx=0, ty=0, cur={x:0,y:0}, lastT=0;
+  var isSupp=(typeof window!=='undefined') && ('DeviceOrientationEvent' in window);
+  function nowMs(){ return (typeof performance!=='undefined'&&performance.now)?performance.now():Date.now(); }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function apply(beta,gamma){
+    tx=clamp((gamma||0)/40,-1,1);
+    ty=clamp(((beta==null?45:beta)-45)/40,-1,1);
+  }
+  function onOrient(e){
+    if(!e || (e.beta==null && e.gamma==null)) return;
+    hasData=true; lastAt=nowMs();
+    apply(e.beta,e.gamma);
+  }
+  function startListen(){
+    if(started || !isSupp) return; started=true;
+    try{ window.addEventListener('deviceorientation', onOrient, true); }catch(e){}
+  }
+  function requestPermission(){
+    try{
+      if(asked || typeof DeviceOrientationEvent==='undefined' || typeof DeviceOrientationEvent.requestPermission!=='function') return;
+      asked=true;
+      var pr=DeviceOrientationEvent.requestPermission();
+      if(pr && pr.then){ pr.then(function(r){ granted=(r==='granted'); if(granted) startListen(); }).catch(function(){ granted=false; }); }
+    }catch(e){ granted=false; }
+  }
+  function attach(){
+    if(attached) return; attached=true;
+    /* 첫 터치(사용자 제스처)에서 iOS 자이로 권한 요청 — 미지원·거부는 조용히 폴백 */
+    try{
+      window.addEventListener('pointerdown', function(){ requestPermission(); startListen(); }, {once:true, capture:true, passive:true});
+    }catch(e){}
+    startListen();
+  }
+  function tick(now){
+    now = now || nowMs();
+    if(!lastT) lastT=now;
+    var dt=Math.min(0.12, Math.max(0,(now-lastT)/1000)); lastT=now;
+    var auto = !(hasData && granted && (now-lastAt)<1800);
+    var gx, gy;
+    if(auto){ var a=now/3000; gx=0.34*Math.sin(a); gy=0.24*Math.cos(a*0.73); }
+    else { gx=tx; gy=ty; }
+    var k=1-Math.exp(-dt/0.22);
+    cur.x+=(gx-cur.x)*k; cur.y+=(gy-cur.y)*k;
+    return cur;
+  }
+  return {
+    attach:attach,
+    offset:function(now){ return tick(now); },
+    amp:0.34,
+    /* 테스트·수동 주입용 */
+    _set:function(beta,gamma,instant){ hasData=true; lastAt=nowMs(); apply(beta,gamma); if(instant){ cur.x=tx; cur.y=ty; } },
+    _state:function(){ return {supp:isSupp,hasData:hasData,granted:granted,target:{x:tx,y:ty},cur:{x:cur.x,y:cur.y}}; }
   };
-  function specForLayers(layers){
-    var t=Math.max(0,Math.min(1,layers/18));
-    return {paperRough:+(0.50+0.50*t).toFixed(2), edgePool:+(0.80+0.20*t).toFixed(2)};
+})();
+
+var JadeTex=(function(){
+  'use strict';
+  var BASE='assets/jade_tex/';
+  var FILES={duo:'01_douzhong.webp',nuo:'02_nuozhong.webp',nuobing:'03_nuobingzhong.webp',bing:'04_bingzhong.webp',boli:'05_bolizhong.webp'};
+  var BASE_ALPHA={duo:0.98,nuo:0.87,nuobing:0.68,bing:0.47,boli:0.30};
+  /* 텍스처별 휘도 분포 보정 — 원본 수채화 결(면·물번짐 대비)이 화면에서 또렷하도록 대비·게인 */
+  var TEXSTAT={duo:{m:0.88,c:1.85,g:1.02}, nuo:{m:0.70,c:1.55,g:1.02}, nuobing:{m:0.50,c:1.40,g:0.92}, bing:{m:0.26,c:1.50,g:0.88}, boli:{m:0.20,c:1.70,g:0.78}};
+  var IMG={}, LOADED=false;
+  /* 종별 매핑 — 5텍스처 + 8종 세밀 파라미터(alpha·dark·lightLeak) */
+  var SPECIES={
+    '두종':  {tex:'duo',     alpha:0.98, dark:0.92, lightLeak:0.16, glow:0.55},
+    '나종':  {tex:'nuo',     alpha:0.95, dark:0.82, lightLeak:0.30, glow:0.72},
+    '세나종':{tex:'nuo',     alpha:0.88, dark:0.76, lightLeak:0.42, glow:0.86},
+    '나화종':{tex:'nuobing', alpha:0.84, dark:0.68, lightLeak:0.56, glow:1.00},
+    '나빙종':{tex:'nuobing', alpha:0.76, dark:0.62, lightLeak:0.68, glow:1.08},
+    '정빙종':{tex:'bing',    alpha:0.66, dark:0.54, lightLeak:0.82, glow:1.18},
+    '고빙종':{tex:'bing',    alpha:0.58, dark:0.48, lightLeak:0.92, glow:1.26},
+    '유리종':{tex:'boli',    alpha:0.50, dark:0.40, lightLeak:1.05, glow:1.36}
+  };
+  var ORDER=['두종','나종','세나종','나화종','나빙종','정빙종','고빙종','유리종'];
+  var DBG={}, LAST={}, AUDIT=false, OPTS={};
+
+  function mk(w,h){ var c=document.createElement('canvas'); c.width=w; c.height=h||w; return c; }
+  function rng32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  function rch(c){ if(!c) return [190,200,195];
+    if(typeof c==='string'){ if(c.charAt(0)==='#'){ return [parseInt(c.slice(1,3),16)|0,parseInt(c.slice(3,5),16)|0,parseInt(c.slice(5,7),16)|0]; }
+      var m=c.match(/\d+/g); return m?[+m[0],+m[1],+m[2]]:[190,200,195]; }
+    return [c[0]|0,c[1]|0,c[2]|0]; }
+
+  function preload(){
+    if(LOADED) return; LOADED=true;
+    for(var k in FILES){ if(!FILES.hasOwnProperty(k)) continue;
+      (function(k2){
+        try{
+          var im=new Image();
+          im.onload=function(){ var d=DBG[k2]; };
+          im.onerror=function(){ im._jtFail=true; };
+          im.src=BASE+FILES[k2];
+          IMG[k2]=im;
+        }catch(e){}
+      })(k);
+    }
   }
-  function mulberry32(a){
-    return function(){
-      var t=(a+=0x6D2B79F5);
-      t=Math.imul(t^(t>>>15), t|1);
-      t^=t+Math.imul(t^(t>>>7), t|61);
-      return ((t^(t>>>14))>>>0)/4294967296;
-    };
+  function ready(key){ var im=key?IMG[key]:null; if(key) return !!(im&&im.complete&&im.naturalWidth>0);
+    for(var k in IMG){ if(IMG[k]&&IMG[k].complete&&IMG[k].naturalWidth>0) return true; } return false; }
+
+  function specOf(stone){
+    var name=stone&&stone.variety&&stone.variety.name;
+    if(name && SPECIES[name]){ var s=SPECIES[name]; return {name:name,tex:s.tex,alpha:s.alpha,dark:s.dark,lightLeak:s.lightLeak,glow:s.glow}; }
+    var mult=(stone&&stone.variety&&stone.variety.mult)||1;
+    var nm= mult<=1?'두종':(mult<=10?'나종':(mult<=60?'나빙종':(mult<=240?'고빙종':'유리종')));
+    var s2=SPECIES[nm];
+    return {name:nm,tex:s2.tex,alpha:s2.alpha,dark:s2.dark,lightLeak:s2.lightLeak,glow:s2.glow};
   }
-  function makeGridNoise(seed,gridN){
-    var rng=mulberry32(seed), g=new Float32Array(gridN*gridN);
-    for(var i=0;i<g.length;i++) g[i]=rng();
-    return {g:g,n:gridN};
+  /* 시드 결정론 확대 크롭(1.6~2.2×) + 오프셋 + 회전 */
+  function xformOf(seed){
+    var r=rng32((((seed|0)^0x51f15e)>>>0)||1);
+    var zoom=1.6+r()*0.6;
+    var rot=(r()-0.5)*1.5;
+    var cx=0.30+r()*0.40, cy=0.30+r()*0.40;
+    return {zoom:zoom,rot:rot,cx:cx,cy:cy};
   }
-  function sampleNoise(obj,x,y){
-    var n=obj.n, fx=((x%n)+n)%n, fy=((y%n)+n)%n;
-    var ix=Math.floor(fx), iy=Math.floor(fy), ux=fx-ix, uy=fy-iy;
-    var sx=ux*ux*(3-2*ux), sy=uy*uy*(3-2*uy);
-    var ix1=(ix+1)%n, iy1=(iy+1)%n;
-    var a=obj.g[iy*n+ix], b=obj.g[iy*n+ix1], c=obj.g[iy1*n+ix], d=obj.g[iy1*n+ix1];
-    return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy;
+  function tintOf(stone){
+    var base=[184,206,190];   /* 무색 無色 : 옅은 담록 회백 */
+    var c=stone&&stone.color;
+    if(c && c.key && c.key!=='none' && c.stops && c.stops.length){
+      /* 바탕은 담록 회백에 옥색을 42%만 섞는다 — 실제 색은 기존 색근(색맥) 마스크가 그린다 */
+      var hi=rch(c.stops[Math.min(c.stops.length-1,2)]), lo=rch(c.stops[Math.min(c.stops.length-1,1)]);
+      var cm=[hi[0]*0.60+lo[0]*0.40, hi[1]*0.60+lo[1]*0.40, hi[2]*0.60+lo[2]*0.40];
+      return [Math.round(base[0]*0.58+cm[0]*0.42), Math.round(base[1]*0.58+cm[1]*0.42), Math.round(base[2]*0.58+cm[2]*0.42)];
+    }
+    return base;
   }
-  var cachedHanji=null;
-  function getHanjiGrain(){
-    if(cachedHanji) return cachedHanji;
-    var S=HANJI_SIZE, cv=document.createElement('canvas'); cv.width=S; cv.height=S;
-    var ctx=cv.getContext('2d'), img=ctx.createImageData(S,S), d=img.data;
-    var n1=makeGridNoise(9911,20), n2=makeGridNoise(4477,56), n3=makeGridNoise(8821,112);
-    for(var y=0;y<S;y++){
-      var fy=y/S;
-      for(var x=0;x<S;x++){
-        var fx=x/S;
-        var v=sampleNoise(n1,fx*n1.n,fy*n1.n)*0.42+sampleNoise(n2,fx*n2.n,fy*n2.n)*0.34+sampleNoise(n3,fx*n3.n,fy*n3.n)*0.24;
-        var idx=(y*S+x)*4, bright=v>0.5;
-        d[idx]=bright?244:20; d[idx+1]=bright?238:17; d[idx+2]=bright?226:14;
-        d[idx+3]=Math.round(Math.pow(Math.abs(v-0.5)*2,0.85)*112);
+
+  var BODY_CACHE={}, BODY_KEYS=[];
+  function bodyFor(seed,tex,tint){
+    var key=seed+'|'+tex+'|'+tint.join(',');
+    if(BODY_CACHE[key]) return BODY_CACHE[key];
+    var img=IMG[tex];
+    if(!img||!img.complete||!img.naturalWidth) return null;
+    var T=512, cv=mk(T,T), tx=cv.getContext('2d');
+    var xf=xformOf(seed), TW=img.naturalWidth, TH=img.naturalHeight;
+    var s=(T*xf.zoom)/TW;
+    tx.save();
+    tx.translate(T/2,T/2); tx.rotate(xf.rot); tx.scale(s,s);
+    tx.translate(-xf.cx*TW, -xf.cy*TH);
+    /* 변환된 캔버스 네 모서리의 텍스처 좌표 bbox → pattern 반복으로 빈틈 없이 채움 */
+    var cosR=Math.cos(-xf.rot), sinR=Math.sin(-xf.rot), corners=[[0,0],[T,0],[T,T],[0,T]], minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+    for(var ci=0;ci<4;ci++){
+      var dx=(corners[ci][0]-T/2)/s, dy=(corners[ci][1]-T/2)/s;
+      var ux=dx*cosR - dy*sinR + xf.cx*TW, uy=dx*sinR + dy*cosR + xf.cy*TH;
+      if(ux<minX)minX=ux; if(ux>maxX)maxX=ux; if(uy<minY)minY=uy; if(uy>maxY)maxY=uy;
+    }
+    tx.fillStyle=tx.createPattern(img,'repeat');
+    tx.fillRect(Math.floor(minX), Math.floor(minY), Math.ceil(maxX-minX)+2, Math.ceil(maxY-minY)+2);
+    tx.restore();
+    /* 색 입히기 — 텍스처 휘도 × 옥색 (알파 유지) */
+    try{
+      var ts=TEXSTAT[tex]||{m:0.6,c:1.2,g:1};
+      var id=tx.getImageData(0,0,T,T), d=id.data;
+      for(var i=0,n=T*T;i<n;i++){
+        var o=i*4, a=d[o+3]; if(!a) continue;
+        var l0=(d[o]*0.299+d[o+1]*0.587+d[o+2]*0.114)/255;
+        var l=Math.max(0,Math.min(1.15, (l0-ts.m)*ts.c+ts.m))*ts.g;
+        d[o]=Math.min(255,l*tint[0]); d[o+1]=Math.min(255,l*tint[1]); d[o+2]=Math.min(255,l*tint[2]);
       }
-    }
-    ctx.putImageData(img,0,0);
-    var rng=mulberry32(20261227);
-    ctx.lineCap='round';
-    for(var i=0;i<240;i++){
-      var sx=rng()*S, sy=rng()*S, len=8+rng()*28, ang=rng()*Math.PI*2, curve=(rng()-0.5)*14;
-      var mx=sx+Math.cos(ang)*len*0.5-Math.sin(ang)*curve, my=sy+Math.sin(ang)*len*0.5+Math.cos(ang)*curve;
-      var ex=sx+Math.cos(ang)*len, ey=sy+Math.sin(ang)*len;
-      var isLight=rng()>0.45;
-      ctx.strokeStyle=isLight?('rgba(240,234,218,'+(0.08+rng()*0.16).toFixed(2)+')'):('rgba(24,20,15,'+(0.08+rng()*0.18).toFixed(2)+')');
-      ctx.lineWidth=0.55+rng()*1.15;
-      ctx.beginPath(); ctx.moveTo(sx,sy); ctx.quadraticCurveTo(mx,my,ex,ey); ctx.stroke();
-    }
-    for(var j=0;j<95;j++){
-      ctx.fillStyle='rgba(34,26,18,'+(0.12+rng()*0.22).toFixed(2)+')';
-      ctx.fillRect(rng()*S,rng()*S,1+rng()*1.5,1+rng()*1.5);
-    }
-    cachedHanji=cv; return cv;
-  }
-  function buildInkBloomSheet(seed,edgePool){
-    var cv=document.createElement('canvas'); cv.width=TSIZE; cv.height=TSIZE;
-    var ctx=cv.getContext('2d'), img=ctx.createImageData(TSIZE,TSIZE), d=img.data;
-    var nw=makeGridNoise(seed+17,5), nw2=makeGridNoise(seed+53,11), nw3=makeGridNoise(seed+89,32);
-    var n1=makeGridNoise(seed,7), n2=makeGridNoise(seed+131,16), n3=makeGridNoise(seed+257,36);
-    var nTooth=makeGridNoise(seed+399,72);
-    var fbmArr=new Float32Array(TSIZE*TSIZE);
-    for(var y=0;y<TSIZE;y++){
-      var fy=y/TSIZE;
-      for(var x=0;x<TSIZE;x++){
-        var fx=x/TSIZE;
-        var wx=(sampleNoise(nw,fx*nw.n,fy*nw.n)-0.5)*0.16+(sampleNoise(nw3,fx*nw3.n,fy*nw3.n)-0.5)*0.032;
-        var wy=(sampleNoise(nw2,fx*nw2.n,fy*nw2.n)-0.5)*0.16+(sampleNoise(nw3,(fx+0.3)*nw3.n,(fy+0.2)*nw3.n)-0.5)*0.032;
-        var u=fx+wx, v=fy+wy;
-        fbmArr[y*TSIZE+x]=sampleNoise(n1,u*n1.n,v*n1.n)*0.48+sampleNoise(n2,u*n2.n,v*n2.n)*0.30+sampleNoise(n3,u*n3.n,v*n3.n)*0.22;
-      }
-    }
-    for(var y2=0;y2<TSIZE;y2++){
-      var fy2=y2/TSIZE;
-      for(var x2=0;x2<TSIZE;x2++){
-        var fx2=x2/TSIZE, idx2=y2*TSIZE+x2;
-        var tooth=sampleNoise(nTooth,fx2*nTooth.n,fy2*nTooth.n);
-        var wash=Math.max(0,Math.min(1,(fbmArr[idx2]-0.25)/0.58));
-        wash=wash*wash*(3-2*wash);
-        var gran=0.78+tooth*0.44;
-        var rimBand=Math.exp(-Math.pow((wash-0.32)/0.13,2));
-        var alpha=Math.max(0,Math.min(1,(wash*0.86+rimBand*0.62*edgePool)*gran));
-        var coolMix=rimBand*edgePool*0.50;
-        var o=idx2*4;
-        d[o]=Math.round(235*(1-coolMix)+190*coolMix);
-        d[o+1]=Math.round(234*(1-coolMix)+198*coolMix);
-        d[o+2]=Math.round(224*(1-coolMix)+194*coolMix);
-        d[o+3]=Math.round(alpha*255);
-      }
-    }
-    ctx.putImageData(img,0,0);
+      tx.putImageData(id,0,0);
+    }catch(e){}
+    BODY_CACHE[key]=cv; BODY_KEYS.push(key);
+    if(BODY_KEYS.length>36){ var old=BODY_KEYS.shift(); delete BODY_CACHE[old]; }
     return cv;
   }
-  var BLOOM_CACHE={};
-  function getBloomSheets(edgePool){
-    var q=Math.round(edgePool*20)/20;
-    if(BLOOM_CACHE[q]) return BLOOM_CACHE[q];
-    BLOOM_CACHE[q]=[buildInkBloomSheet(505,q),buildInkBloomSheet(606,q),buildInkBloomSheet(707,q)];
-    return BLOOM_CACHE[q];
+
+  /* ---- 마스크 · 광원 클램핑 ---- */
+  function gridToCanvas(gd,mw,mh,w,h){
+    var mc=mk(mw,mh), mx=mc.getContext('2d'), im=mx.createImageData(mw,mh), d=im.data;
+    for(var i=0,n=mw*mh;i<n;i++){ if(gd[i]){ d[i*4]=255; d[i*4+1]=255; d[i*4+2]=255; d[i*4+3]=255; } }
+    mx.putImageData(im,0,0);
+    if(w===mw&&h===mh) return mc;
+    var oc=mk(w,h), ox=oc.getContext('2d'); ox.imageSmoothingEnabled=true; ox.imageSmoothingQuality='high'; ox.drawImage(mc,0,0,w,h); return oc;
   }
-  var LAYER_OFFSETS=[], offRng=mulberry32(777888);
-  for(var oi=0;oi<24;oi++){
-    LAYER_OFFSETS.push({ox:(offRng()-0.5)*150, oy:(offRng()-0.5)*150,
-      rot:(offRng()-0.5)*Math.PI*2, scale:0.90+offRng()*0.42, pick:oi%3});
+  function resizeTo(src,w,h){ if(src.width===w&&src.height===h) return src;
+    var oc=mk(w,h), ox=oc.getContext('2d'); ox.imageSmoothingEnabled=true; ox.imageSmoothingQuality='high'; ox.drawImage(src,0,0,w,h); return oc; }
+  function arrFromCanvas(cv,w,h){ var d=cv.getContext('2d').getImageData(0,0,w,h).data, a=new Uint8Array(w*h);
+    for(var i=0,n=w*h;i<n;i++) a[i]=d[i*4+3]>100?1:0; return a; }
+
+  var INFO_WEAK=(typeof WeakMap!=='undefined')?new WeakMap():null, INFO_STR={}, INFO_STR_KEYS=[];
+  function safeAt(arr,w,h,x,y,m){
+    x=Math.round(x); y=Math.round(y);
+    if(x-m<0||y-m<0||x+m>=w||y+m>=h) return false;
+    var i=y*w+x;
+    return !!(arr[i]&&arr[i-m]&&arr[i+m]&&arr[i-m*w]&&arr[i+m*w]&&arr[i-m*w-m]&&arr[i-m*w+m]&&arr[i+m*w-m]&&arr[i+m*w+m]);
   }
-  /* opts.skipBase=true : ① 내실 바탕을 칠하지 않고 기존 玉肉 위에 얹는다 */
-  function render(ctx,w,h,opts){
-    opts=opts||{};
-    var layers=Math.max(0,Math.min(18,opts.layers!=null?opts.layers:0));
-    var alpha=opts.alpha!=null?opts.alpha:ALPHA;
-    var auto=specForLayers(layers);
-    var edgeVal=opts.edgePool!=null?opts.edgePool:auto.edgePool;
-    var paperVal=opts.paperRough!=null?opts.paperRough:auto.paperRough;
-    var drawVein=typeof opts.drawVein==='function'?opts.drawVein:null;
-    var sheets=getBloomSheets(edgeVal), hanji=getHanjiGrain();
-    var savOp=ctx.globalCompositeOperation, savA=ctx.globalAlpha;
-    if(opts.clipAtop) ctx.globalCompositeOperation='source-atop';
-    if(!opts.skipBase){
-      var bg=ctx.createRadialGradient(w*0.46,h*0.42,w*0.06,w*0.5,h*0.5,Math.max(w,h)*0.68);
-      bg.addColorStop(0,'#121d1a'); bg.addColorStop(0.55,'#0c1512'); bg.addColorStop(1,'#080f0d');
-      ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+  function buildInfo(arr,w,h,m){
+    var x0=w,y0=h,x1=-1,y1=-1,sx=0,sy=0,cnt=0;
+    for(var y=0;y<h;y++) for(var x=0;x<w;x++){ if(!arr[y*w+x]) continue; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; sx+=x; sy+=y; cnt++; }
+    if(!cnt) return null;
+    var cx=sx/cnt, cy=sy/cnt, ax=-1, ay=-1, best=1e18;
+    for(var y2=y0;y2<=y1;y2++) for(var x2=x0;x2<=x1;x2++){
+      if(!arr[y2*w+x2]) continue;
+      if(!safeAt(arr,w,h,x2,y2,m)) continue;
+      var d=(x2-cx)*(x2-cx)+(y2-cy)*(y2-cy);
+      if(d<best){ best=d; ax=x2; ay=y2; }
     }
-    if(drawVein){ ctx.save(); ctx.globalAlpha=1.0; drawVein(ctx,w,h); ctx.restore(); }
-    var baseDim=Math.max(w,h)*1.15;
-    for(var i=0;i<layers;i++){
-      var cfg=LAYER_OFFSETS[i%LAYER_OFFSETS.length];
-      var drawDim=baseDim*cfg.scale;
-      ctx.save();
-      ctx.globalAlpha=alpha;
-      ctx.translate(w*0.5+(cfg.ox/280)*w, h*0.5+(cfg.oy/280)*h);
-      ctx.rotate(cfg.rot);
-      ctx.drawImage(sheets[cfg.pick],-drawDim/2,-drawDim/2,drawDim,drawDim);
-      ctx.restore();
+    if(ax<0) return null;
+    return {w:w,h:h,margin:m,x0:x0,y0:y0,x1:x1,y1:y1,bx0:x0,by0:y0,bw:Math.max(1,x1-x0),bh:Math.max(1,y1-y0),cx:cx,cy:cy,ax:ax,ay:ay,count:cnt};
+  }
+  function maskInfo(maskCv,arr,w,h,stampKey){
+    var info=null;
+    if(stampKey && INFO_STR[stampKey]) return INFO_STR[stampKey];
+    if(!stampKey && INFO_WEAK){ info=INFO_WEAK.get(maskCv); if(info) return info; }
+    var m=Math.max(2,Math.round(Math.min(w,h)*0.025));
+    info=buildInfo(arr,w,h,m);
+    if(info){
+      if(stampKey){ INFO_STR[stampKey]=info; INFO_STR_KEYS.push(stampKey); if(INFO_STR_KEYS.length>64){ delete INFO_STR[INFO_STR_KEYS.shift()]; } }
+      else if(INFO_WEAK && maskCv) INFO_WEAK.set(maskCv,info);
     }
-    if(drawVein){ ctx.save(); ctx.globalAlpha=1.0; drawVein(ctx,w,h); ctx.restore(); }
-    /* ⑤ 거친 화선지 : clipAtop 중에도 overlay 섬유 대비가 살아 있도록 오프스크린에서 합성 후 클립 */
-    if(opts.clipAtop){
-      var hc=document.createElement('canvas'); hc.width=w; hc.height=h;
-      var hx=hc.getContext('2d');
-      hx.globalAlpha=paperVal*0.72;
-      hx.drawImage(hanji,0,0,w,h);
-      if(!opts.noOverlayBlend){
-        hx.globalAlpha=paperVal*0.34;
-        hx.globalCompositeOperation='overlay';
-        hx.drawImage(hanji,0,0,w,h);
+    return info;
+  }
+  function clampLight(arr,w,h,info,tx,ty){
+    var m=info.margin;
+    if(tx<info.x0) tx=info.x0; if(tx>info.x1) tx=info.x1;
+    if(ty<info.y0) ty=info.y0; if(ty>info.y1) ty=info.y1;
+    if(safeAt(arr,w,h,tx,ty,m)) return [tx,ty,true];
+    var ax=info.ax, ay=info.ay, lo=0, hi=1;
+    for(var it=0;it<16;it++){
+      var mid=(lo+hi)/2, px=ax+(tx-ax)*mid, py=ay+(ty-ay)*mid;
+      if(safeAt(arr,w,h,px,py,m)) lo=mid; else hi=mid;
+    }
+    return [ax+(tx-ax)*lo, ay+(ty-ay)*lo, false];
+  }
+
+  /* ---- 기존 마스크 레이어(색근·균열·불순물) 캐시 ---- */
+  var LAYER_WEAK=(typeof WeakMap!=='undefined')?new WeakMap():null;
+  function layerStub(stone,masks){
+    if(!masks || masks===stone.masks) return stone;
+    return {seed:stone.seed, shape:stone.shape, masks:masks, crack:stone.crack, color:stone.color};
+  }
+  function buildSandLayer(stone,masks,w){
+    var m=masks&&masks.sand; if(!m) return null;
+    var seed=(stone&&stone.seed)||1, any=false;
+    var cv=mk(w,w), x=cv.getContext('2d'), im=x.createImageData(w,w), d=im.data;
+    for(var i=0,n=w*w;i<n;i++){
+      var v=m[i]||0; if(v<0.12) continue;
+      var gx=i%w, gy=(i/w)|0;
+      var h=hash2(gx,gy,seed+1777), h2=hash2(gx,gy,seed+1779);
+      var a=Math.min(0.9, 0.22+v*1.35)*(0.6+0.4*h);
+      var sg=(h2>0.92?168:(14+Math.round(h*36)));
+      var o=i*4; d[o]=sg; d[o+1]=sg+2; d[o+2]=sg-2; d[o+3]=Math.round(a*255); any=true;
+    }
+    if(!any) return null;
+    x.putImageData(im,0,0); return cv;
+  }
+  function layer(kind,stone,masks,w){
+    var key=masks||(stone&&stone.masks); if(!key) return null;
+    var rec=null;
+    if(LAYER_WEAK){ rec=LAYER_WEAK.get(key); if(!rec){ rec={}; LAYER_WEAK.set(key,rec); } }
+    else { rec=stone._jtexL||(stone._jtexL={}); }
+    if(rec[kind]!==undefined) return rec[kind];
+    var out=null;
+    try{
+      if(!stone||!stone.shape){ out=null; }
+      else if(kind==='vein') out=window.__buildInkVeinCanvas?window.__buildInkVeinCanvas(layerStub(stone,masks),192):null;
+      else if(kind==='crack') out=window.__buildInkCrackCanvas?window.__buildInkCrackCanvas(layerStub(stone,masks),192):null;
+      else if(kind==='sand') out=buildSandLayer(stone,masks,192);
+    }catch(e){ out=null; }
+    rec[kind]=out; return out;
+  }
+
+  function auditOutside(cv,maskCv,w,h){
+    try{
+      var d=cv.getContext('2d').getImageData(0,0,w,h).data;
+      var md=maskCv.getContext('2d').getImageData(0,0,w,h).data;
+      var cnt=0, maxA=0;
+      for(var i=0,n=w*h;i<n;i++){
+        if(md[i*4+3]===0 && d[i*4+3]>0){ cnt++; if(d[i*4+3]>maxA) maxA=d[i*4+3]; }
       }
-      ctx.save();
-      ctx.globalCompositeOperation='source-atop';
-      ctx.globalAlpha=1.0;
-      ctx.drawImage(hc,0,0,w,h);
-      ctx.restore();
-    } else {
-      ctx.save();
-      ctx.globalAlpha=paperVal*0.72;
-      ctx.drawImage(hanji,0,0,w,h);
-      if(!opts.noOverlayBlend){
-        ctx.globalAlpha=paperVal*0.34;
-        ctx.globalCompositeOperation='overlay';
-        ctx.drawImage(hanji,0,0,w,h);
-      }
-      ctx.restore();
-    }
-    ctx.globalCompositeOperation=savOp; ctx.globalAlpha=savA;
+      return {outsidePx:cnt,outsideMaxAlpha:maxA};
+    }catch(e){ return {outsidePx:-1,outsideMaxAlpha:-1}; }
   }
-  return {ALPHA:ALPHA, GRADES:GRADES, specForLayers:specForLayers, getHanjiGrain:getHanjiGrain, getBloomSheets:getBloomSheets, render:render,
-          _layersForMult:function(mult){
-            var arr=[[1,18],[5,15],[10,12],[30,9],[60,6],[140,4],[240,2],[500,0]];
-            var best=18;
-            for(var i=0;i<arr.length;i++){ if(mult>=arr[i][0]) best=arr[i][1]; }
-            return best;
-          }};
+
+  /* ---- 공용 렌더: 실루엣 안쪽에만 검은 바탕+뒷조명+텍스처+색근+균열 ---- */
+  function paint(w,h,o){
+    o=o||{};
+    var stone=o.stone||null;
+    var seed=(o.seed!=null?o.seed:((stone&&stone.seed)||1))>>>0;
+    var spec=specOf(stone), surface=o.surface||'jade';
+    /* 1) 실루엣 마스크(w×h) + 클램프용 배열 */
+    var maskCv=null, arr=null, aw=w, ah=h, stampKey=o.stampKey||null;
+    if(o.maskCv){ maskCv=resizeTo(o.maskCv,w,h); }
+    else if(o.maskData){
+      var gd=o.maskData, gw=o.maskW||W, gh=o.maskH||gw, gg=new Uint8Array(gw*gh), rev=o.rev||null;
+      for(var i=0,n=gw*gh;i<n;i++){ gg[i]=(gd[i]&&(!rev||rev[i]))?1:0; }
+      if(rev){ var g2=new Uint8Array(gw*gh);
+        for(var y=1;y<gh-1;y++) for(var x=1;x<gw-1;x++){ var ii=y*gw+x; if(gg[ii]&&gg[ii-1]&&gg[ii+1]&&gg[ii-gw]&&gg[ii+gw]) g2[ii]=1; }
+        gg=g2; }
+      maskCv=gridToCanvas(gg,gw,gh,w,h);
+      arr=gg; aw=gw; ah=gh;
+    } else return null;
+    if(!arr){ arr=arrFromCanvas(maskCv,w,h); aw=w; ah=h; }
+    var info=maskInfo(maskCv,arr,aw,ah,stampKey);
+    if(!info) return null;
+    /* 2) 광원 : 기본 위치 + 자이로(감쇠 LERP) → 마스크 안쪽 클램프 */
+    var g=o.noGyro?{x:0,y:0}:JadeGyro.offset(o.now);
+    var bias=o.lightBias||{x:-0.06,y:-0.10};
+    var tx, ty;
+    if(o.forceLight){ tx=o.forceLight.x*aw; ty=o.forceLight.y*ah; }
+    else {
+      tx=info.bx0+info.bw*(0.5+bias.x)+g.x*info.bw*JadeGyro.amp;
+      ty=info.by0+info.bh*(0.5+bias.y)+g.y*info.bh*JadeGyro.amp;
+    }
+    var L=clampLight(arr,aw,ah,info,tx,ty);
+    var lxn=L[0]/aw, lyn=L[1]/ah, lx=lxn*w, ly=lyn*h;
+    /* 3) 합성 */
+    var cv=mk(w,h), x=cv.getContext('2d');
+    var bg=x.createRadialGradient(w*0.5,h*0.46,w*0.02,w*0.5,h*0.5,Math.max(w,h)*0.72);
+    bg.addColorStop(0,'#0a1014'); bg.addColorStop(0.55,'#040607'); bg.addColorStop(1,'#010203');
+    x.fillStyle=bg; x.fillRect(0,0,w,h);
+    var tint=tintOf(stone);
+    var body=bodyFor(seed,spec.tex,tint);
+    if(body){
+      x.save();
+      x.globalAlpha=Math.max(0,Math.min(1.1, (spec.alpha/BASE_ALPHA[spec.tex])||1));
+      x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+      x.drawImage(body,0,0,w,h);
+      x.restore();
+      /* 발흑(發黑) 깊이 — 종이 좋을수록 어둡게 가라앉힌다 */
+      x.save(); x.globalCompositeOperation='source-atop';
+      x.fillStyle='rgba(2,5,6,'+(spec.dark*0.14).toFixed(3)+')'; x.fillRect(0,0,w,h); x.restore();
+    }
+    /* 뒷조명 투과 광채 */
+    var leak=spec.lightLeak*(o.glowMul!=null?o.glowMul:1);
+    if(leak>0.001){
+      /* 종이 좋을수록 광채 반경은 좁고 알갱이는 진해진다 — 주변은 깊게 가라앉는 발흑(發黑) */
+      var lk=Math.min(1.15,leak);
+      var R=Math.max(w,h)*(0.30-0.12*lk);
+      var gc=[Math.min(255,Math.round(tint[0]*0.45+150)),Math.min(255,Math.round(tint[1]*0.45+150)),Math.min(255,Math.round(tint[2]*0.45+144))];
+      var gl=x.createRadialGradient(lx,ly,Math.max(0.6,w*0.006),lx,ly,R);
+      gl.addColorStop(0,'rgba(255,253,240,'+Math.min(1,0.95*leak).toFixed(3)+')');
+      gl.addColorStop(0.22,'rgba(255,246,214,'+Math.min(1,0.58*leak).toFixed(3)+')');
+      gl.addColorStop(0.58,'rgba('+gc[0]+','+gc[1]+','+gc[2]+','+Math.min(1,0.24*leak).toFixed(3)+')');
+      gl.addColorStop(1,'rgba(0,0,0,0)');
+      x.save(); x.globalCompositeOperation='lighter'; x.fillStyle=gl; x.fillRect(0,0,w,h); x.restore();
+    }
+    /* 기존 색근(색맥)·균열·불순물 레이어 — 위치·규칙 그대로 */
+    if(stone && stone.masks && stone.color && stone.color.key!=='none' && !o.noVein){
+      var vein=layer('vein',stone,o.masks,w);
+      if(vein){ x.save(); x.globalAlpha=0.86; x.drawImage(vein,0,0,w,h); x.restore(); }
+    }
+    if(stone && stone.masks && !o.noCrack){
+      var crack=layer('crack',stone,o.masks,w);
+      if(crack){ x.save(); x.globalAlpha=0.86; x.drawImage(crack,0,0,w,h); x.restore(); }
+    }
+    if(stone && stone.masks && !o.noSand){
+      var sand=layer('sand',stone,o.masks,w);
+      if(sand){ x.save(); x.globalAlpha=0.9; x.drawImage(sand,0,0,w,h); x.restore(); }
+    }
+    /* 실루엣 안쪽에만 — 바깥 픽셀 빛 샘 0 */
+    x.save(); x.globalCompositeOperation='destination-in'; x.drawImage(maskCv,0,0,w,h); x.restore();
+    x.globalCompositeOperation='source-over';
+    var dbg={surface:surface,w:w,h:h,seed:seed,species:spec.name,tex:spec.tex,alpha:spec.alpha,dark:spec.dark,lightLeak:spec.lightLeak,
+      lx:+lx.toFixed(2),ly:+ly.toFixed(2),lxn:+lxn.toFixed(4),lyn:+lyn.toFixed(4),
+      gyro:{x:+g.x.toFixed(3),y:+g.y.toFixed(3)},
+      lightInside:!!safeAt(arr,aw,ah,L[0],L[1],info.margin),
+      lightClamped:!L[2], maskCount:info.count, hasTex:!!body,
+      bbox:{x0:info.x0,y0:info.y0,x1:info.x1,y1:info.y1}};
+    if(AUDIT){ var au=auditOutside(cv,maskCv,w,h); dbg.outsidePx=au.outsidePx; dbg.outsideMaxAlpha=au.outsideMaxAlpha; }
+    DBG[surface]=dbg; LAST[surface]=cv;
+    OPTS[surface]={__kind:'paint',__w:w,__h:h,stone:o.stone||null,seed:o.seed,masks:o.masks||null,maskCv:o.maskCv||null,
+      maskData:o.maskData||null,maskW:o.maskW,rev:o.rev||null,surface:surface,noCrack:!!o.noCrack,noSand:!!o.noSand,noVein:!!o.noVein,
+      glowMul:o.glowMul,lightBias:o.lightBias||null,noGyro:!!o.noGyro,stampKey:o.stampKey||null,forceLight:o.forceLight||null};
+    return {cv:cv,dbg:dbg,maskCv:maskCv};
+  }
+
+  /* 연마 화면용 실시간 뒷조명 광채 레이어(같은 마스크·같은 클램프) */
+  function glowOverlay(w,h,o){
+    o=o||{};
+    var stone=o.stone||null, seed=(o.seed!=null?o.seed:((stone&&stone.seed)||1))>>>0;
+    var spec=specOf(stone), surface=o.surface||'glow';
+    if(!o.maskCv) return null;
+    var maskCv=resizeTo(o.maskCv,w,h), arr=arrFromCanvas(maskCv,w,h);
+    var info=maskInfo(maskCv,arr,w,h,o.stampKey||null); if(!info) return null;
+    var g=o.noGyro?{x:0,y:0}:JadeGyro.offset(o.now);
+    var bias=o.lightBias||{x:-0.06,y:-0.10};
+    var tx=info.bx0+info.bw*(0.5+bias.x)+g.x*info.bw*JadeGyro.amp;
+    var ty=info.by0+info.bh*(0.5+bias.y)+g.y*info.bh*JadeGyro.amp;
+    var L=clampLight(arr,w,h,info,tx,ty);
+    var lx=L[0], ly=L[1];
+    var cv=mk(w,h), x=cv.getContext('2d');
+    var leak=spec.lightLeak*(o.glowMul!=null?o.glowMul:0.8);
+    var tint=tintOf(stone);
+    var lk=Math.min(1.15,leak);
+    var R=Math.max(w,h)*(0.30-0.12*lk);
+    var gc=[Math.min(255,Math.round(tint[0]*0.45+150)),Math.min(255,Math.round(tint[1]*0.45+150)),Math.min(255,Math.round(tint[2]*0.45+144))];
+    var gl=x.createRadialGradient(lx,ly,Math.max(0.6,w*0.006),lx,ly,R);
+    gl.addColorStop(0,'rgba(255,253,240,'+Math.min(1,0.55*leak).toFixed(3)+')');
+    gl.addColorStop(0.24,'rgba(255,246,214,'+Math.min(1,0.34*leak).toFixed(3)+')');
+    gl.addColorStop(0.60,'rgba('+gc[0]+','+gc[1]+','+gc[2]+','+Math.min(1,0.16*leak).toFixed(3)+')');
+    gl.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=gl; x.fillRect(0,0,w,h);
+    x.globalCompositeOperation='destination-in'; x.drawImage(maskCv,0,0,w,h); x.globalCompositeOperation='source-over';
+    var dbg={surface:surface,w:w,h:h,seed:seed,species:spec.name,tex:spec.tex,alpha:spec.alpha,dark:spec.dark,lightLeak:spec.lightLeak,
+      lx:+lx.toFixed(2),ly:+ly.toFixed(2),lxn:+(lx/w).toFixed(4),lyn:+(ly/h).toFixed(4),gyro:{x:+g.x.toFixed(3),y:+g.y.toFixed(3)},
+      lightInside:!!safeAt(arr,w,h,L[0],L[1],info.margin), lightClamped:!L[2], maskCount:info.count, hasTex:true,
+      bbox:{x0:info.x0,y0:info.y0,x1:info.x1,y1:info.y1}};
+    if(AUDIT){ var au=auditOutside(cv,maskCv,w,h); dbg.outsidePx=au.outsidePx; dbg.outsideMaxAlpha=au.outsideMaxAlpha; }
+    DBG[surface]=dbg; LAST[surface]=cv;
+    OPTS[surface]={__kind:'glow',__w:w,__h:h,stone:o.stone||null,seed:o.seed,masks:o.masks||null,maskCv:o.maskCv||null,
+      surface:surface,glowMul:o.glowMul,lightBias:o.lightBias||null,noGyro:!!o.noGyro,forceLight:o.forceLight||null};
+    return {cv:cv,dbg:dbg};
+  }
+
+  /* QA·검증용 : 마지막 렌더 옵션으로 다시 그린다(광원 극단값 주입 등) */
+  function replay(surface,ov){
+    var o=OPTS[surface]; if(!o) return null;
+    var oo={}; for(var k in o){ if(o.hasOwnProperty(k)) oo[k]=o[k]; }
+    if(ov){ for(var k2 in ov){ if(ov.hasOwnProperty(k2)) oo[k2]=ov[k2]; } }
+    return oo.__kind==='glow' ? glowOverlay(oo.__w,oo.__h,oo) : paint(oo.__w,oo.__h,oo);
+  }
+
+  preload();
+  return {paint:paint, glowOverlay:glowOverlay, replay:replay, xformOf:xformOf, specOf:specOf, tintOf:tintOf,
+    ready:ready, preload:preload, dbg:DBG, last:LAST, SPECIES:SPECIES, FILES:FILES,
+    setAudit:function(v){ AUDIT=!!v; }, _audit:function(){ return AUDIT; },
+    _clampLight:clampLight, _arrFromCanvas:arrFromCanvas, _bodyFor:bodyFor};
 })();
+try{ JadeGyro.attach(); }catch(e){}
+/* 개창(#v-open) 동안 자이로 광원이 움직이면 ~7fps로 다시 그린다(다른 화면은 각자 렌더 루프가 처리) */
+(function(){
+  if(typeof requestAnimationFrame!=='function') return;
+  var last=0, lastX=0, lastY=0;
+  function loop(now){
+    try{
+      if(typeof state!=='undefined' && state && state.view==='open' && typeof G!=='undefined' && G && G.e320 &&
+         window.GCX && GCX.ready && GCX.ready()){
+        var gy=JadeGyro.offset(now);
+        var mv=Math.abs(gy.x-lastX)+Math.abs(gy.y-lastY);
+        if(now-last>140 && mv>0.0035){ last=now; lastX=gy.x; lastY=gy.y; try{ GCX.render(now); }catch(eG){} }
+      }
+    }catch(e){}
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+
 function paintJadeProc(shape, stone, w, masks, opt){
   var cv=makeCanvas(w), ctx=cv.getContext('2d');
   var img=ctx.createImageData(w,w), d=img.data;
@@ -9112,14 +9373,6 @@ function paintJadeProc(shape, stone, w, masks, opt){
             c=[c[0]*(1-la)+lcol[0]*la, c[1]*(1-la)+lcol[1]*la, c[2]*(1-la)+lcol[2]*la];
           }
         }
-      }
-      /* ---- 棉 ---- */
-      var qw=masks.cotton?masks.cotton[i]:0;
-      if(qw>0.05){
-        var ct=ramp(COTTONC,0.60+hash2(x,y,seed+55)*0.40);
-        var ctt=vnoise(x,y,seed+611,w*0.045)*0.62+hash2(x,y,seed+613)*0.38;
-        var aa=Math.min(1,qw*1.35)*(0.16+0.46*ctt)*(stone.cotton.style==='snow'?1.05:1.15);
-        c=[c[0]*(1-aa)+ct[0]*aa, c[1]*(1-aa)+ct[1]*aa, c[2]*(1-aa)+ct[2]*aa];
       }
       /* ---- 불순물 ---- */
       var sdn=masks.sand?masks.sand[i]:0;
@@ -9245,14 +9498,6 @@ function paintJade(shape, stone, w, masks, opt){
       var hsp=hash2(x,y,seed+301);
       if(hsp>0.982){ c=[c[0]+26,c[1]+26,c[2]+24]; }
       else if(hsp<0.018){ c=[c[0]*0.90,c[1]*0.90,c[2]*0.90]; }
-      /* 棉 */
-      var qw=masks.cotton[i];
-      if(qw>0.05){
-        var ct=ramp(COTTONC,0.60+hash2(x,y,seed+55)*0.40);
-        var ctt=vnoise(x,y,seed+611,w*0.045)*0.62+hash2(x,y,seed+613)*0.38;
-        var aa=Math.min(1,qw*1.35)*(0.16+0.46*ctt)*(stone.cotton.style==='snow'?1.05:1.15);
-        c=[c[0]*(1-aa)+ct[0]*aa, c[1]*(1-aa)+ct[1]*aa, c[2]*(1-aa)+ct[2]*aa];
-      }
       /* 불순물 */
       if(masks.sand[i]>0.08){
         /* 불순물 : 검은 알갱이 + 드문 밝은 반점 — 감가 */
@@ -10054,17 +10299,10 @@ function paintJadeSprite(shape, stone, w, masks){
     ctx.fillRect(0,y,w,1);
   }
   ctx.globalCompositeOperation='source-over';
-  /* 棉 */
+  /* [v13.15-jadetex] 棉 렌더 제거 — 표면 입자·불순물만 유지 */
   var cd=ctx.getImageData(0,0,w,w), dd2=cd.data;
   for(var i2=0;i2<w*w;i2++){
     if(!shape.mask[i2]) { dd2[i2*4+3]=0; continue; }
-    var qw=masks.cotton?masks.cotton[i2]:0;
-    if(qw>0.06){
-      var a2=Math.min(0.72,qw*1.5)*(stone.cotton.style==='snow'?0.85:0.75)*(1.12-0.55*(stone.variety.ti||0));
-      dd2[i2*4]  =dd2[i2*4]*(1-a2)+238*a2;
-      dd2[i2*4+1]=dd2[i2*4+1]*(1-a2)+246*a2;
-      dd2[i2*4+2]=dd2[i2*4+2]*(1-a2)+238*a2;
-    }
     var sd=masks.sand?masks.sand[i2]:0;
     if(sd>0.08){
       var spk=hash2(i2%w,(i2/w)|0,stone.seed+1777);
@@ -13027,67 +13265,25 @@ function buildSong(){
   }catch(eCK){ return null; }
  }
  window.__buildInkCrackCanvas = buildInkCrackCanvas;
- /* [v12.5-fix] 개창 玉肉 수묵(棉) 오버레이 — 발흑 바탕 + 하단 색근 + 棉 물번짐 + 상단 색근 + 거친 화선지(overlay) + 내부 균열 */
- var INK={seed:-1,layers:0,ov:null,tmp:null,clip:null,clipRev:-1,stone:null,revSeen:-1};
- function inkPrepare(stone){
-  if(!stone||!stone.shape) return;
-  if(INK.seed===stone.seed && INK.stone===stone) return;
-  INK.seed=stone.seed; INK.stone=stone;
-  INK.layers=InkCotton._layersForMult((stone.variety&&stone.variety.mult)||1);
-  var veinCv=buildInkVeinCanvas(stone,GW);
-  var crackCv=buildInkCrackCanvas(stone,GW);
-  var ov=document.createElement('canvas'); ov.width=ov.height=GW;
-  var ovx=ov.getContext('2d');
-  InkCotton.render(ovx,GW,GW,{
-   layers:INK.layers,
-   skipBase:false,
-   drawVein:veinCv ? function(c,w,h){ c.drawImage(veinCv,0,0,w,h); } : null
-  });
-  if(crackCv){ ovx.save(); ovx.globalAlpha=0.88; ovx.drawImage(crackCv,0,0,GW,GW); ovx.restore(); }
-  INK.ov=ov;
-  INK.tmp=document.createElement('canvas'); INK.tmp.width=INK.tmp.height=GW;
-  INK.clip=document.createElement('canvas'); INK.clip.width=INK.clip.height=W;
-  INK.clipRev=-1;
-  try{ window.__INKDBG={seed:INK.seed,layers:INK.layers,hasVein:!!veinCv,hasCrack:!!crackCv,mult:(stone.variety&&stone.variety.mult)||0}; }catch(eD2){}
- }
- /* 개창 테두리(1px 안쪽 침식)를 보존해 엔진의 림 음영·입체감이 살아 있도록 클립 생성 */
- function inkClipBuild(g){
-  var rev=g.rev, sh=g.stone.shape, m=sh.mask;
-  var c=INK.clip.getContext('2d');
-  var im=c.createImageData(W,W), d=im.data;
-  for(var y=0;y<W;y++){
-   for(var x=0;x<W;x++){
-    var i=y*W+x;
-    if(!(m[i]&&rev[i])) continue;
-    var interior=(x>0&&x<W-1&&y>0&&y<W-1)
-      ? (m[i-1]&&rev[i-1]&&m[i+1]&&rev[i+1]&&m[i-W]&&rev[i-W]&&m[i+W]&&rev[i+W])
-      : 0;
-    if(interior){ d[i*4]=255; d[i*4+1]=255; d[i*4+2]=255; d[i*4+3]=255; }
-   }
-  }
-  c.putImageData(im,0,0);
-  INK.clipRev=g.revN;
- }
+ /* [v13.15-jadetex] 개창 玉肉 — 공용 JadeTex(확정 텍스처 5종·검은 바탕·뒷조명·색근·균열)
+    이전 면(棉) 수묵 오버레이(InkCotton)는 제거. 실루엣(rev∩mask) 안쪽에만 그린다. */
+ var INK={seed:-1,stone:null,revSeen:-1};
+ function inkPrepare(stone){ if(!stone) return; INK.stone=stone; INK.seed=stone.seed; }
  var NOINK=(typeof location!=='undefined'&&location.search.indexOf('noink')>=0);
  function inkApply(g){
   if(NOINK) return;
-  if(!g||!g.stone||!g.e320) return;
-  inkPrepare(g.stone);
-  if(!INK.ov) return;
-  if(INK.clipRev!==g.revN) inkClipBuild(g);
-  var t=INK.tmp.getContext('2d');
-  t.globalCompositeOperation='source-over';
-  t.clearRect(0,0,GW,GW);
-  t.drawImage(INK.ov,0,0);
-  t.globalCompositeOperation='destination-in';
-  t.drawImage(INK.clip,0,0,W,W,0,0,GW,GW);
-  t.globalCompositeOperation='source-over';
-  var ctx=g.ctx||$('cv').getContext('2d');
-  var _ik=((ctx.canvas&&ctx.canvas.width)||GW)/GW;
-  ctx.save(); ctx.setTransform(_ik,0,0,_ik,0,0);
-  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
-  ctx.drawImage(INK.tmp,0,0);
-  ctx.restore();
+  if(!g||!g.stone||!g.e320||!g.stone.shape) return;
+  try{
+   var res=JadeTex.paint(GW,GW,{stone:g.stone, maskData:g.stone.shape.mask, maskW:W, rev:g.rev,
+     surface:'open', stampKey:'open|'+g.stone.seed+'|'+g.revN});
+   if(!res || !res.dbg || !res.dbg.hasTex) return;   /* 텍스처 로드 실패 → 엔진 옥면 폴백 유지 */
+   var ctx=g.ctx||$('cv').getContext('2d');
+   var _ik=((ctx.canvas&&ctx.canvas.width)||GW)/GW;
+   ctx.save(); ctx.setTransform(_ik,0,0,_ik,0,0);
+   ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+   ctx.drawImage(res.cv,0,0);
+   ctx.restore();
+  }catch(e){}
  }
  function engineFor(){
   /* [v13.8] 개창 엔진은 320 오프스크린 버퍼에 그린다 — 표시 캔버스(#cv)는 별도 고해상 버퍼로 확대 */
@@ -13349,37 +13545,18 @@ function unveilBlind(g){
   buzz(30);
 }
 
-/* [v12.5-fix] 썸네일·비엔진 玉肉 표시용 수묵 시트 — 개창 엔진(inkPrepare)과 동일한 5단 합성 사용 */
+/* [v13.15-jadetex] 썸네일·비엔진 玉肉 표시 — 공용 JadeTex 렌더(검은 바탕·뒷조명·색근·균열) */
 function ensureInkJade(stone){
   try{
     var src=stone&&stone.jade;
-    if(!src) return null;
-    if(stone._inkJade && stone._inkJadeSrc===src) return stone._inkJade;
-    var w=src.width, h=src.height;
-    if(!w||!h) return src;
-    var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
-    var ctx=cv.getContext('2d');
-    var layers=0;
-    try{ layers=InkCotton._layersForMult((stone.variety&&stone.variety.mult)||1); }catch(eL){ layers=9; }
-    var veinCv=null;
-    try{ veinCv=window.__buildInkVeinCanvas?window.__buildInkVeinCanvas(stone,w):null; }catch(eVC){}
-    InkCotton.render(ctx,w,h,{
-      layers:layers,
-      skipBase:false,
-      drawVein:veinCv ? function(c,cw,ch){ c.drawImage(veinCv,0,0,cw,ch); } : null
-    });
-    try{
-      var crackCv=window.__buildInkCrackCanvas?window.__buildInkCrackCanvas(stone,w):null;
-      if(crackCv){ ctx.save(); ctx.globalAlpha=0.88; ctx.drawImage(crackCv,0,0,w,h); ctx.restore(); }
-    }catch(eCK2){}
-    /* 원본 jade 실루엣 알파로 깔끔하게 마스킹 */
-    ctx.save();
-    ctx.globalCompositeOperation='destination-in';
-    ctx.drawImage(src,0,0,w,h);
-    ctx.restore();
-    stone._inkJade=cv; stone._inkJadeSrc=src; stone._inkLayers=layers;
-    return cv;
-  }catch(e){ return stone.jade; }
+    if(!stone||!stone.shape) return src||null;
+    if(stone._jtJade && stone._jtJadeSeed===stone.seed) return stone._jtJade;
+    var w=(src&&src.width)||W;
+    var res=JadeTex.paint(w,w,{stone:stone, maskData:stone.shape.mask, maskW:W, surface:'thumb', noGyro:true});
+    if(!res || !res.dbg || !res.dbg.hasTex) return src;   /* 텍스처 로드 실패 → 기존 옥면 폴백 */
+    stone._jtJade=res.cv; stone._jtJadeSeed=stone.seed;
+    return res.cv;
+  }catch(e){ return stone&&stone.jade; }
 }
 /* 皮殼 → 개창면(玉肉) → 개창 테두리 음영 (기록 썸네일에도 공용) */
 function drawLayers(ctx, stone, rev, shell, w, shadow, rim){
@@ -16198,7 +16375,7 @@ function wsAutoCut(i){
     }
   }
   var cutCtx={
-    stone:stone, openRev:openRev, colorPx:colorPx, conc:cutConc,
+    stone:stone, openRev:openRev, colorPx:colorPx, conc:cutConc, jmasks:jmasks,
     strandSeen:strandSeen,
     colorRoots:inhColor?inhColor.total:0, colorKept:inhColor?inhColor.kept:0,
     colorAvgF:inhColor?inhColor.avgF:1, crackAvgF:crackAvgW
@@ -16284,6 +16461,8 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
     var _sandM=(cutCtx&&cutCtx.stone&&cutCtx.stone.masks&&cutCtx.stone.masks.sand)||null;
     plan=window.__CUT_PORT.CutPlane.create(planeSrc,{
       size:S, field:field, seed:rec.seed, depth:0.50,
+      /* [v13.15-jadetex] 절단면 옥면 = 공용 JadeTex (개창 색근 50% 계승 마스크·형틀 실루엣 하한 유지) */
+      jadeStone:(cutCtx&&cutCtx.stone)||null, jadeMasks:(cutCtx&&cutCtx.jmasks)||null,
       crackImg:crackCv,                 /* 개창 균열 줄기(확률 생존) */
       noGenCrack:(crackMode==='baked'||crackMode==='clean'),  /* 구워진 균열/균열없음이면 생성 균열 생략 */
       /* 실제 색은 옥면 베이스(개창 색맥 50% 계승)로 렌더하므로,
@@ -18375,6 +18554,53 @@ window.WS_PEEL=wsPeel;
     ctx.drawImage(cv, 0, 0, S, S);   /* 256 논리 좌표에 맞춰 목적 크기 고정 */
   };
 
+  /* [v13.15-jadetex] 형틀 실루엣 안쪽에 공용 JadeTex 렌더(검은 바탕·뒷조명·색근·균열).
+     실패하면 false → 호출부가 기존 comp 그리기로 폴백. */
+  P.drawJadeTex = function (ctx, f, size, surface) {
+    try {
+      if (!global.JadeTex) return false;
+      var ji = this.jadeInfo; if (!ji) return false;
+      var def = shapeDef(f), path = pathOf(def);
+      var key = f.shape + '|' + f.s + '|' + (f.sx == null ? 1 : f.sx) + '|' + (f.sy == null ? 1 : f.sy) + '|' + Math.round(f.cx * 10) + '|' + Math.round(f.cy * 10) + '|' + (ji.seed || 0);
+      this._jtm = this._jtm || {};
+      var mc = this._jtm[key];
+      if (!mc) {
+        mc = this.mk(size, size); var mx = mc.getContext('2d');
+        mx.fillStyle = '#fff'; mx.fill(path, 'evenodd');
+        this._jtm[key] = mc;
+      }
+      var now = (global.performance ? performance.now() : Date.now());
+      this._jtc = this._jtc || {}; this._jtl = this._jtl || {};
+      var c = this._jtc[key];
+      if (!c || (now - (this._jtl[key] || 0)) > 90) {
+        var r = global.JadeTex.paint(size, size, { stone: ji.stone, seed: ji.seed, masks: ji.masks, maskCv: mc,
+          surface: surface || 'frame', now: now, lightBias: ji.bias || null });
+        if (!r || !r.dbg || !r.dbg.hasTex) return false;   /* 텍스처 로드 실패 → 기존 comp 폴백 */
+        c = r.cv; this._jtc[key] = c; this._jtl[key] = now;
+      }
+      if (!c) return false;
+      ctx.drawImage(c, 0, 0, size, size);
+      return true;
+    } catch (e) { return false; }
+  };
+
+  /* [v13.15-jadetex] 연마·완성 화면 실시간 뒷조명 광채 레이어(같은 마스크·같은 클램프) */
+  P.drawJadeGlow = function (ctx, surface, now) {
+    try {
+      if (!global.JadeTex || !this.jadeInfo || !this.pol || !this.pol.shapeCv) return;
+      var ji = this.jadeInfo, pl = this.pol;
+      var key = Math.round((now || 0) / 90) + '|' + (pl.shapeCv ? pl.shapeCv.width : 0) + '|' + (ji.seed || 0);
+      this._jgl = this._jgl || {};
+      if (this._jgl.k !== key || !this._jgl.cv) {
+        var r = global.JadeTex.glowOverlay(PL, PL, { stone: ji.stone, seed: ji.seed, maskCv: pl.shapeCv,
+          surface: (surface || 'polish') + 'Glow', now: now, glowMul: 0.8, lightBias: ji.bias || null });
+        this._jgl.k = key; this._jgl.cv = r ? r.cv : null;
+      }
+      if (!this._jgl.cv) return;
+      ctx.drawImage(this._jgl.cv, this._PO.x, this._PO.y, this._PO.side, this._PO.side);
+    } catch (e) {}
+  };
+
   /* 형틀 안쪽만 남긴 미리보기(연마 전) */
   P.previewOf = function (job) {
     if (job._prev) return job._prev;
@@ -18827,14 +19053,26 @@ window.WS_PEEL=wsPeel;
        문지름·커버리지·셀 게이트·단계 진행·완료 처리는 기존과 동일하게 유지한다.
        body는 실제 옥면(compCv) 크롭, mask는 형틀 실루엣, geo는 현재 형틀 비율. */
     var bodyPL = this.mk(PL, PL), bx = bodyPL.getContext('2d');
-    /* [v11.6] 옥면 body 크롭을 512 네이티브 원본에서 뜬다(256 캔버스 업스케일 흐림 제거) */
+    /* [v13.15-jadetex] 연마 옥면 = 공용 JadeTex (형틀 실루엣 maskCv=pol.shapeCv).
+       실패 시 기존 크롭(v11.6 512 네이티브) 폴백. */
+    var _jtBody = false;
     try{
-      var stC = this.stone, stHi = stC && stC.hiSkin, kH = (stC && stC.hiK) || 1;
-      bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = 'high';
-      if (stHi) bx.drawImage(stHi, po.x * kH, po.y * kH, po.side * kH, po.side * kH, 0, 0, PL, PL);
-      else bx.drawImage(this.stone.compCv, po.x, po.y, po.side, po.side, 0, 0, PL, PL);
-    }catch(eBody){
-      bx.drawImage(this.stone.compCv, po.x, po.y, po.side, po.side, 0, 0, PL, PL);
+      if (global.JadeTex && this.jadeInfo) {
+        var _ji = this.jadeInfo;
+        var _jr = global.JadeTex.paint(PL, PL, { stone: _ji.stone, seed: _ji.seed, masks: _ji.masks, maskCv: pol.shapeCv,
+          surface: 'polish', glowMul: 0.55, lightBias: _ji.bias || null });
+        if (_jr && _jr.dbg && _jr.dbg.hasTex) { bx.drawImage(_jr.cv, 0, 0); _jtBody = true; }
+      }
+    }catch(eJT){ _jtBody = false; }
+    if (!_jtBody) {
+      try{
+        var stC = this.stone, stHi = stC && stC.hiSkin, kH = (stC && stC.hiK) || 1;
+        bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = 'high';
+        if (stHi) bx.drawImage(stHi, po.x * kH, po.y * kH, po.side * kH, po.side * kH, 0, 0, PL, PL);
+        else bx.drawImage(this.stone.compCv, po.x, po.y, po.side, po.side, 0, 0, PL, PL);
+      }catch(eBody){
+        bx.drawImage(this.stone.compCv, po.x, po.y, po.side, po.side, 0, 0, PL, PL);
+      }
     }
 
     var engMap = { musa: 'slab', kabo: 'cabochon', anhk: 'donut', bang: 'ring', bead: 'cabochon' };
@@ -18897,6 +19135,26 @@ window.WS_PEEL=wsPeel;
         sgx.drawImage((rst === P_STAGE && bodyM) ? bodyM : bodyPL, 0, 0);
         sgx.globalAlpha = 1; sgx.globalCompositeOperation = 'source-over';
         pol.img.push(stg);
+      }
+    } else if (_jtBody) {
+      /* [v13.15-jadetex] 연마 = JadeTex 본체(검은 바탕·뒷조명·텍스처·색근) + 기존 돔 광택 엔진의
+         '광택 성분만'(검은 body로 bake → spec·fresnel·env·haze)을 screen 합성.
+         기존 'color' 블렌드는 luminance를 베이크 값으로 갈아 끼워 JadeTex 발흑을 지우므로 사용하지 않는다. */
+      var blackBody = this.mk(PL, PL), bbx = blackBody.getContext('2d');
+      bbx.fillStyle = '#000'; bbx.fillRect(0, 0, PL, PL);
+      for (var stN = 0; stN <= P_STAGE; stN++) {
+        var gloss = window.JadePolish.bakeStage(blackBody, pol.shapeCv, engShape, stN, {
+          quality: 7, seed: seed, geo: geo, hazeMul: POL_HAZE
+        });
+        var outCv = this.mk(PL, PL), ocx = outCv.getContext('2d');
+        ocx.drawImage(bodyPL, 0, 0);
+        if (gloss && gloss.cv) {
+          ocx.globalCompositeOperation = 'screen';
+          ocx.globalAlpha = 0.70;
+          ocx.drawImage(gloss.cv, 0, 0);
+          ocx.globalAlpha = 1; ocx.globalCompositeOperation = 'source-over';
+        }
+        pol.img.push(outCv);
       }
     } else {
       for (var stN = 0; stN <= P_STAGE; stN++) {
@@ -19217,6 +19475,7 @@ window.WS_PEEL=wsPeel;
       if(doneHi){
         if(this.pol) this.pol.box=null;
         ctx.drawImage(this.polComposite(), this._PO.x, this._PO.y, this._PO.side, this._PO.side);
+        this.drawJadeGlow(ctx, 'polish', now);
       } else if (this.mode === 'done' && job && job.pieceCv) {
         ctx.drawImage(job.pieceCv, 0, 0);
       } else {
@@ -19280,6 +19539,7 @@ window.WS_PEEL=wsPeel;
       ctx.save();
       ctx.clip(path, 'evenodd');
       ctx.drawImage(this.polComposite(), this._PO.x, this._PO.y, this._PO.side, this._PO.side);
+      this.drawJadeGlow(ctx, 'polish', now);
       ctx.restore();
       this.drawParts(ctx);
       ctx.restore();
@@ -19327,11 +19587,11 @@ window.WS_PEEL=wsPeel;
       this.refreshWarn();
       ctx.save(); ctx.fillStyle = 'rgba(5,6,8,.72)'; ctx.fillRect(0, 0, S, S); ctx.restore();
 
-      /* 각 형틀 안쪽은 원석 그대로 복원 */
+      /* 각 형틀 안쪽 = 공용 JadeTex (실패 시 기존 원석 comp 폴백) */
       for (i = 0; i < this.frames.length; i++) {
         def = shapeDef(this.frames[i]); path = pathOf(def);
         ctx.save(); ctx.clip(path, 'evenodd');
-        this.drawStone(ctx, 'comp');
+        if (!this.drawJadeTex(ctx, this.frames[i], S, 'frame')) this.drawStone(ctx, 'comp');
         ctx.restore();
       }
       /* 금속 밴드 */
@@ -22119,6 +22379,28 @@ function open(cfgIn,cb){
   }catch(e0){}
   var img=null;
   try{ img=(cfg.stone&&cfg.stone.imgCv)||JC.bridge.jadeCv(); }catch(e1){ img=null; }
+  /* [v13.15-jadetex] 공용 JadeTex용 원석 정보(종·색·시드·색근/균열 마스크) — 절단면과 같은 계승 마스크 */
+  var jtInfo=null;
+  try{
+    var recC=(cfgIn&&cfgIn.rec)||(cfg&&cfg.rec)||null;
+    var seedC=(((cfgIn&&cfgIn.stone&&cfgIn.stone.seed)||(cfg&&cfg.stone&&cfg.stone.seed)||(recC&&recC.seed)||7)>>>0);
+    var vnameC=(cfgIn&&cfgIn.stone&&cfgIn.stone.variety&&cfgIn.stone.variety.name)||'';
+    var stC=null;
+    try{ stC=recC?wsCutStone(recC):null; }catch(eJ1){ stC=null; }
+    var jmasksC=null;
+    if(stC){
+      try{ var inhC=wsCutInheritColor(stC, seedC); jmasksC=(inhC&&inhC.masks)?inhC.masks:stC.masks; }catch(eJ2){ jmasksC=stC.masks; }
+    }
+    var pseudoC=null, colC=(cfgIn&&cfgIn.stone&&cfgIn.stone.color)||(cfg&&cfg.stone&&cfg.stone.color)||null;
+    if(stC){
+      pseudoC={seed:seedC, shape:stC.shape, masks:jmasksC, crack:stC.crack,
+        variety:{name:vnameC||(stC.variety&&stC.variety.name)||'', mult:(stC.variety&&stC.variety.mult)||1},
+        color:(colC&&colC.key)?colC:stC.color};
+    } else if(cfgIn&&cfgIn.stone){
+      pseudoC={seed:seedC, variety:cfgIn.stone.variety, color:cfgIn.stone.color, masks:null};
+    }
+    if(pseudoC) jtInfo={stone:pseudoC, seed:seedC, masks:jmasksC, bias:{x:-0.05,y:-0.12}};
+  }catch(eJT0){ jtInfo=null; }
   W=new Workshop({ canvas:el.base, hooks:{
     onMode:function(m){ onMode(m); },
     onHint:function(t){ setHint(t); },
@@ -22182,6 +22464,7 @@ function open(cfgIn,cb){
   try{
     W.loadStone(img,{seed:(cfg.rec&&cfg.rec.seed)||7,
       fromCut:!!(cfg.stone&&cfg.stone.imgCv)});
+    try{ W.jadeInfo=jtInfo; }catch(eJ3){}
     try{
       /* 옥면 : 절단면 이미지가 있으면 그 실제 색·색맥·균열을 그대로 쓴다(평탄 틴트로 덮어쓰지 않음).
          이미지가 없는 절차적 기본 옥면일 때만 게임 원석의 種·色을 입힌다. */
@@ -24667,7 +24950,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261229-dev-v1314-blade30cm';
+var DOSE_BUILD='20261229-dev-v1315-jadetex';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -28194,7 +28477,17 @@ root.Vein = {
        예전엔 JadeFace 프리셋(brightness 1.09·saturate 1.14·hue-rotate -6°·blur 0.4px)
        + tint + vig(0.16, 중심 반경 154px)가 덮여 절단·제단·연마 색이 달라지고
        옥면 안쪽에 원래 없던 둥근 테두리(비네트 고리)가 보였다. */
-    var inner = root.JadeFace.create(img, { size: S, mask: mask, raw: true }).cv;
+    /* [v13.15-jadetex] 절단면 옥면 — 공용 JadeTex(5종 텍스처·발흑·뒷조명·색근)로 렌더.
+       텍스처 로드 실패·원석 정보 없음 → 기존 JadeFace 폴백 (감정 수치·레이아웃 무변경). */
+    var inner = null;
+    try{
+      if (o.jadeStone && root.JadeTex) {
+        var _jt = root.JadeTex.paint(S, S, { stone: o.jadeStone, masks: o.jadeMasks || null, maskCv: mask,
+          surface: 'cut', noCrack: true, noSand: true, lightBias: o.lightBias || null });
+        if (_jt && _jt.dbg && _jt.dbg.hasTex) inner = _jt.cv;
+      }
+    }catch(eJT){ inner = null; }
+    if (!inner) inner = root.JadeFace.create(img, { size: S, mask: mask, raw: true }).cv;
     /* [v13.13] v13.12의 512→128→512 저대역 블러 제거 — 절단면 옥면 안쪽의 투명도·면(棉) 결이
        흐려지지 않도록 옥면(inner)을 그대로 그린다. (단일 윤곽선·둥근 불순물 점은 유지) */
     x.drawImage(inner, 0, 0);
