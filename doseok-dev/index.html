@@ -8906,15 +8906,19 @@ function prepStartRest(){
 }
 var _restWarmDone=false;
 function prepRestStep(){
-  if(!_PREP.rest.length){ if(!_restWarmDone){ _restWarmDone=true; prepRunWarmers(); } return; }
-  if(!window.__openingDone){ setTimeout(prepRestStep, 900); return; }
-  if(!_restWarmDone){ _restWarmDone=true; prepRunWarmers(); }
-  var n=0;
-  while(_PREP.rest.length && n<4){ var it=_PREP.rest.shift(); atlasRequest(it[0],it[1]); n++; }
-  if(_PREP.rest.length){
-    if(window.requestIdleCallback) requestIdleCallback(function(dl){ setTimeout(prepRestStep, 0); }, {timeout:900});
-    else setTimeout(prepRestStep, 260);
+  if(!_PREP.rest.length){
+    if(!_restWarmDone){ _restWarmDone=true; prepRunWarmers(); }
+    return;
   }
+  if(!window.__openingDone){ setTimeout(prepRestStep, 900); return; }
+  /* 사용자가 시장·공방 등 다른 화면에 있으면 프리로드를 멈춘다(그 화면 자원이 먼저) */
+  try{ if(typeof state!=='undefined' && state.view!=='home'){ setTimeout(prepRestStep, 1400); return; } }catch(eV){}
+  var n=0;
+  while(_PREP.rest.length && n<3){ var it=_PREP.rest.shift(); atlasRequest(it[0],it[1]); n++; }
+  if(_PREP.rest.length){
+    if(window.requestIdleCallback) requestIdleCallback(function(dl){ setTimeout(prepRestStep, 0); }, {timeout:950});
+    else setTimeout(prepRestStep, 320);
+  } else if(!_restWarmDone){ _restWarmDone=true; prepRunWarmers(); }
 }
 function prepStart(){
   if(_PREP.on) return; _PREP.on=true;
@@ -10516,7 +10520,14 @@ var OPENING=(function(){
     seq.classList.remove('st2pre');
     seq.classList.add('st2');
     startStallWatch();
-    try{ if(typeof prepStart==='function') prepStart(); }catch(ePS){}
+    /* [v13.19-perf-qa] 배경 준비(아틀라스 우선 요청·경량 빌드)는 영상이 1.2초 이상 실제로 흐른 뒤 시작 —
+       느린 회선에서 영상 다운로드와 대역폭을 다투지 않게 */
+    try{
+      vid.addEventListener('timeupdate', function(){
+        if(closed) return;
+        try{ if(vid.currentTime>1.2 && typeof prepStart==='function') prepStart(); }catch(ePS0){}
+      });
+    }catch(ePS){}
   }
   /* 재생 중 정지 감시 : 마지막 전진 시점부터 10초 동안 멈춰 있으면 폴백 */
   function startStallWatch(){
@@ -10534,6 +10545,7 @@ var OPENING=(function(){
     if(closed) return;
     closed=true;
     hideTap();
+    /* 영상이 짧게 끝났거나 건너뛴 경우에도 준비는 여기서 시작 (idempotent) */
     try{ if(typeof prepStart==='function') prepStart(); }catch(ePS2){}
     try{ window.__openingRevealAt=Date.now(); }catch(e){}
     clearTimeout(bufTimer);
