@@ -5,13 +5,13 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261229-dev-v139-merchants
+  BUILD: 20261229-dev-v1310-mobilefix
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>도석의 길</title>
 <link rel="preload" as="image" href="./assets/home_panorama_night.webp">
-<link rel="preload" as="image" href="./assets/opening/opening_poster.jpg">
+<link rel="preload" as="image" href="./assets/opening/opening_poster.jpg?v=1310">
 <link rel="apple-touch-icon" sizes="180x180" href="../doseok/assets/icon/icon180.png">
 <link rel="apple-touch-icon" sizes="192x192" href="../doseok/assets/icon/icon192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../doseok/assets/icon/icon32.png">
@@ -1086,15 +1086,8 @@ body.home-mode{padding-bottom:0;background:#040706}
 .sic svg{width:52%;height:52%;display:block}
 .sic:active{background:rgba(74,54,32,.85)}
 .sic.off{color:var(--text-2);border-color:var(--line);background:rgba(12,9,7,.66)}
-/* 전체화면 유도 말풍선 : 토글 아래, 화살표가 토글을 가리킴 */
+/* [v13.10] 전체화면 안내 말풍선(#fsTip) 삭제 — 시작·첫 터치 자동 전체화면으로 대체 */
 #scFull{position:relative}
-.fs-tip{position:absolute;top:calc(100% + 9px);right:-8px;z-index:160;white-space:nowrap;
-  background:#2a2114;border:1px solid #c79a4e;color:var(--gold-bright);font-size:11px;font-weight:700;
-  padding:7px 11px;border-radius:9px;box-shadow:0 10px 24px rgba(0,0,0,.55);
-  opacity:0;transform:translateY(-5px);pointer-events:none;transition:opacity .25s,transform .25s}
-.fs-tip.on{opacity:1;transform:translateY(0)}
-.fs-tip::before{content:"";position:absolute;top:-6px;right:15px;width:10px;height:10px;
-  background:#2a2114;border-left:1px solid #c79a4e;border-top:1px solid #c79a4e;transform:rotate(45deg)}
 .st-title{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:0;
   padding:5px 10px 4px;border-radius:10px;cursor:pointer;
   border:1px solid rgba(220,174,100,.45);background:rgba(26,19,13,.72);
@@ -1446,8 +1439,8 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 .stall3Scene canvas{position:absolute;inset:0;display:block;touch-action:none}
 .stall3Scene:after{content:'';position:absolute;left:0;right:0;bottom:0;height:58px;pointer-events:none;
   background:linear-gradient(180deg,rgba(10,8,6,0) 0%,rgba(10,8,6,.78) 70%,rgba(10,8,6,.92) 100%)}
-.stall3Tip{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;font-size:10.5px;color:#efe2c6;
-  text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8);pointer-events:none;opacity:.92;z-index:58}
+.stall3Tip{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 50px);text-align:center;font-size:10.5px;color:#efe2c6;
+  text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8);pointer-events:none;opacity:.92;z-index:57}
 /* [v7.0] 원석 시장 : 머리글 투명·테두리 없음, 일러스트는 화면 하단까지 풀블리드 */
 #v-shop .shophead{background:transparent;border-bottom:0;box-shadow:none;
   backdrop-filter:none;-webkit-backdrop-filter:none;position:relative;top:0!important;z-index:3;padding:2px 12px 0;margin:0 -15px 0}
@@ -2573,9 +2566,9 @@ body:not(.ws-mode) #navHome{display:none}
   -webkit-tap-highlight-color:transparent}
 .mn-plate b{font-size:9px;font-weight:700;color:#7a4a1d;margin-left:5px;letter-spacing:0}
 .mn-plate:active{transform:scale(.985)}
-/* 사용 안내 문구 = 가판대(테이블) 위 가장 가까운 쪽 */
-.stall3Tip{bottom:auto!important;top:auto;transform:translateY(10.9375vw);position:absolute!important;
-  left:0;right:0;bottom:20.5%!important;text-align:center;font-size:11px;
+/* [v13.10] 사용 안내 문구 = 원석 스왑 내비(← [소형 원석] →) 아래 · 판본 푸터 위 */
+.stall3Tip{position:fixed!important;left:0;right:0;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 50px)!important;
+  transform:none!important;text-align:center;font-size:10.5px;z-index:57;
   color:rgba(255,244,220,.92)!important;
   text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7)!important}
 /* ===== [v8.8] 화선지 두루마리 안내창 ===== */
@@ -4510,7 +4503,7 @@ body.paper-page #app{
   margin-left:calc(var(--vw) * -15.625)!important;
   margin-top:calc(var(--vw) * 15.625)!important}
 .mkt-nav{bottom:calc(env(safe-area-inset-bottom,0px) + 34px + var(--vw) * 15.625)!important}
-.stall3Tip{transform:translateY(calc(var(--vw) * 10.9375))!important}
+.stall3Tip{transform:none!important;bottom:calc(env(safe-area-inset-bottom,0px) + 50px)!important}
 .toast{max-width:min(66%, 300px)!important}
 .jtoast{max-width:min(80%, 320px)!important}
 /* 절단 모션 무대(body에 직접 붙는 오버레이)도 프레임 안에 가둔다 */
@@ -4530,20 +4523,6 @@ body.paper-page #v-gear,body.paper-page #v-hist,body.paper-page #v-coll,
 .sc-top{width:var(--appW)!important}
 body:not(.home-mode) .sc-top{left:0!important;width:100%!important;transform:none!important}
 .sc-bottom{width:var(--appW)!important}
-/* 전체화면 안내 말풍선 → 하단 플로팅 알약 (제목 로고 가림 해소) */
-.fs-tip{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
-  bottom:calc(env(safe-area-inset-bottom,0px) + 52px)!important;
-  transform:translateX(-50%) translateY(6px)!important;
-  max-width:calc(100% - 28px);white-space:nowrap;
-  background:linear-gradient(180deg,#2c2213,#17110a)!important;
-  border:1px solid rgba(214,176,108,.55)!important;border-radius:999px!important;
-  padding:6px 14px!important;font-size:11px!important;font-weight:700;
-  font-family:"Noto Serif KR",serif;letter-spacing:.04em;
-  color:var(--gold-br)!important;box-shadow:0 8px 20px rgba(0,0,0,.6)!important}
-.fs-tip::before{display:none!important}
-.fs-tip.on{transform:translateX(-50%) translateY(0)!important;opacity:1}
-.fs-tip{transition:opacity .25s,transform .25s}
-
 /* ---------- 5. 일러스트 위 안내문 가독 보정 ---------- */
 @keyframes objHintPulse12{0%,100%{transform:translate(-50%,-50%) scale(.985);opacity:.80}
   50%{transform:translate(-50%,-50%) scale(1.04);opacity:1}}
@@ -4679,7 +4658,7 @@ body.is-opening #app > *:not(#openingSeq){visibility:hidden!important}
 #openingSeq .op-stage{position:absolute;inset:0;overflow:hidden}
 
 /* ---------- 1단계 · 수묵 모션 로딩 ---------- */
-#openingSeq .op-st1{background:#141210 url("./assets/opening/opening_poster.jpg") center 56%/cover no-repeat;transition:opacity .45s ease;z-index:2}
+#openingSeq .op-st1{background:#141210 url("./assets/opening/opening_poster.jpg?v=1310") center 56%/cover no-repeat;transition:opacity .45s ease;z-index:2}
 #openingSeq.st2pre .op-st2{opacity:1;pointer-events:none}
 #openingSeq.st2 .op-st1{opacity:0;pointer-events:none}
 #opStage1 .op-poster{position:absolute;left:-4%;top:-4%;width:108%;height:108%;
@@ -4746,13 +4725,26 @@ body.is-opening #app > *:not(#openingSeq){visibility:hidden!important}
   transition:opacity .45s ease .18s,transform .45s ease .18s,background .15s}
 #openingSeq.st2 #opStage2 .op-skip{opacity:1;transform:none;pointer-events:auto}
 #opStage2 .op-skip:active{background:rgba(54,40,24,.82)}
+/* [v13.10] 자동재생이 막힌 브라우저용 — 한 번 터치로 전체화면 + 영상 재생 */
+#openingSeq .op-tap{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 48px);z-index:6;
+  margin:0;padding:12px 24px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(243,205,106,.76);background:rgba(14,10,7,.74);color:#f8ead0;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font-family:"Noto Serif KR",serif;font-size:14px;font-weight:700;letter-spacing:.08em;
+  box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,236,196,.2);
+  opacity:0;transform:translate(-50%,8px);pointer-events:none;
+  transition:opacity .35s ease,transform .35s ease,background .15s}
+#openingSeq.tap .op-tap{opacity:1;transform:translate(-50%,0);pointer-events:auto;
+  animation:opTapPulse 1.75s ease-in-out infinite}
+#openingSeq.tap .op-tap:active{background:rgba(58,42,24,.9)}
+@keyframes opTapPulse{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 0 rgba(243,205,106,.42),inset 0 1px 0 rgba(255,236,196,.2)}
+  60%{box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 12px rgba(243,205,106,0),inset 0 1px 0 rgba(255,236,196,.2)}}
 
 /* ---------- 오프닝 재생 중 : HUD · 파노라마 버튼 · 창밖 손님 · 전체화면 안내 숨김 ---------- */
 body.is-opening .sc-top,
 body.is-opening .sc-top *,
 body.is-opening .sc-bottom,
 body.is-opening #cloudChip,
-body.is-opening #fsTip,
 body.is-opening #v-home #panoTrack > .pano-hot,
 body.is-opening #v-home #panoTrack > .pano-zone,
 body.is-opening #v-home #panoTrack > #btnNextDayHome,
@@ -4764,7 +4756,6 @@ body.is-opening #v-home .pano-ind{pointer-events:none!important}
 body.is-opening .sc-top,
 body.is-opening .sc-bottom,
 body.is-opening #cloudChip,
-body.is-opening #fsTip,
 body.is-opening #v-home #panoTrack > .pano-hot,
 body.is-opening #v-home #panoTrack > #btnNextDayHome,
 body.is-opening #v-home #panoTrack > .npc-win,
@@ -4874,7 +4865,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 <!-- [v13.7-opening] 수묵 모션 로딩 → 역재생 공방 진입 → 메인 화면 등장 (구 #bootS · #splash 대체) -->
 <div id="openingSeq" role="status" aria-label="도석의 길 오프닝" style="position:absolute;inset:0;z-index:9999;background:#141210">
   <div class="op-stage op-st1" id="opStage1">
-    <img class="op-poster" src="./assets/opening/opening_poster.jpg" alt="" draggable="false">
+    <img class="op-poster" src="./assets/opening/opening_poster.jpg?v=1310" alt="" draggable="false">
     <div class="op-mist" aria-hidden="true"></div>
     <div class="op-vig" aria-hidden="true"></div>
     <div class="op-center">
@@ -4887,12 +4878,13 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="op-stage op-st2" id="opStage2">
-    <video id="opVideo" class="op-video" preload="auto" muted playsinline webkit-playsinline poster="./assets/opening/opening_poster.jpg" disablepictureinpicture aria-hidden="true" tabindex="-1">
-      <source src="./assets/opening/opening_rev.mp4" type="video/mp4">
+    <video id="opVideo" class="op-video" preload="auto" muted playsinline webkit-playsinline poster="./assets/opening/opening_poster.jpg?v=1310" disablepictureinpicture aria-hidden="true" tabindex="-1">
+      <source src="./assets/opening/opening_rev.mp4?v=1310" type="video/mp4">
     </video>
     <div class="op-vig2" aria-hidden="true"></div>
     <button type="button" class="op-skip" id="opSkip">건너뛰기</button>
   </div>
+  <button type="button" class="op-tap" id="opTap">터치해서 입장</button>
 </div>
 <div id="asset_manifest" hidden aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"><img src="../doseok/atlas/damakan/damakan_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/damakan/damakan_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/pagan/pagan_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/moxisha/moxisha_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/muna/muna_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/huika/huika_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/houjiang/houjiang_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/mowanji/mowanji_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/atlas/nanqi/nanqi_20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/jade21.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin06.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin07.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin08.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin09.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin10.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin11.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin12.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin13.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin14.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin15.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin16.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin17.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin18.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin19.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin20.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/skin21.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/slab01.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/slab02.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/slab03.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/slab04.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/tex/slab05.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/img/splash.jpg" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/img/logo.webp" width="1" height="1" alt="" loading="lazy"><img src="../doseok/assets/img/atelier.jpg" width="1" height="1" alt="" loading="lazy"><audio src="../doseok/assets/bgm.mp3" preload="metadata"></audio></div>
 
@@ -4929,7 +4921,6 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M7.4 3.4H3.4v4.2M12.6 3.4h4v4.2M16.6 12.4v4.2h-4M3.4 12.4v4.2h4"/>
           </svg>
-          <span class="fs-tip" id="fsTip">전체화면을 켜주세요</span>
         </button>
         <button class="sic help" id="scHelp" aria-label="게임 설명서" title="게임 설명서">
           <span class="sic-q">?</span>
@@ -4941,7 +4932,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.9-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.10-개발판 · © 2026</span>
   </div>
 
 
@@ -5023,7 +5014,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261229-dev-v139-merchants</span>
+      <span class="sh-bid">판본 20261229-dev-v1310-mobilefix</span>
     </div>
   </div>
 </div>
@@ -9346,15 +9337,28 @@ var OPENING=(function(){
   var seq=document.getElementById('openingSeq');
   if(!seq){ try{ document.body.classList.remove('is-opening'); }catch(e){} return null; }
   var bar=document.getElementById('opBar'), msg=document.getElementById('opMsg');
-  var vid=document.getElementById('opVideo'), skip=document.getElementById('opSkip');
+  var vid=document.getElementById('opVideo'), skip=document.getElementById('opSkip'), tap=document.getElementById('opTap');
   var REDUCED=false;
   try{ REDUCED=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
   var MIN1=REDUCED?400:1200;                 /* 1단계 최소 호흡 */
   var IMG_CAP=REDUCED?600:2800;              /* 준비(CSS·DOM) 완료 후 아틀라스 이미지 추가 대기 상한 */
   var VIDEO_CAP=REDUCED?800:3600;            /* 영상 버퍼(canplaythrough) 대기 상한 */
   var t0=Date.now(), stage=1, confirmed=false, closed=false, total=0, loaded=0, poll=0, confirmRaf=0, stallTimer=0, bufTimer=0, quietTimer=0;
-  var docReadyAt=0, homeReady=false, restarts=0, playAt=0;
+  var docReadyAt=0, homeReady=false, restarts=0, playAt=0, waitTap=false;
   try{ window.__openingT0=t0; }catch(e){}
+
+  /* [v13.10] 자동재생 차단 시 조용히 건너뛰지 않고 '터치해서 입장' 안내를 띄운다 */
+  function showTap(){
+    if(closed) return;
+    waitTap=true;
+    clearTimeout(bufTimer); bufTimer=0;
+    try{ seq.classList.add('tap'); }catch(e){}
+    try{ window.__openingTapAt=Date.now(); window.__openingTapBlocked=true; }catch(e){}
+  }
+  function hideTap(){
+    waitTap=false;
+    try{ seq.classList.remove('tap'); }catch(e){}
+  }
 
   /* [v13.9] 오프닝이 끝난 뒤로 미루는 부팅 후 작업(보조 이미지 디코딩·복귀 리포트 등) */
   var deferred=[];
@@ -9448,7 +9452,7 @@ var OPENING=(function(){
     restarts=0;
     seekThenPlay();
     clearTimeout(bufTimer);
-    bufTimer=setTimeout(function(){ if(!confirmed) toMain(); }, 14000);
+    bufTimer=setTimeout(function(){ if(!confirmed && !waitTap) toMain(); }, 14000);
   }
 
   function seekThenPlay(){
@@ -9462,10 +9466,14 @@ var OPENING=(function(){
         try{ window.__openingPlayAt=Date.now(); }catch(e){}
         var pr=vid.play();
         if(pr && pr.then){
-          pr.then(function(){ startConfirmLoop(); })
-            .catch(function(){
-              if(restarts<2){ restarts++; try{ window.__openingRestarts=restarts; }catch(e){} try{ vid.currentTime=0; }catch(e){} setTimeout(seekThenPlay, 90); }
-              else toMain();
+          pr.then(function(){ hideTap(); startConfirmLoop(); })
+            .catch(function(err){
+              if(closed) return;
+              /* [v13.10] 자동재생 차단(NotAllowedError 등) → 조용히 건너뛰지 않고 '터치해서 입장' 안내.
+                 디코딩·네트워크 오류(NotSupportedError 등)만 메인으로 통과 */
+              if(err && err.name==='NotSupportedError'){ toMain(); return; }
+              try{ if(vid.error){ toMain(); return; } }catch(e){}
+              showTap();
             });
         } else {
           startConfirmLoop();
@@ -9503,7 +9511,7 @@ var OPENING=(function(){
             try{
               playAt=performance.now();
               var pr=vid.play();
-              if(pr && pr.then) pr.then(function(){ confirmRaf=requestAnimationFrame(check); }, function(){ toMain(); });
+              if(pr && pr.then) pr.then(function(){ confirmRaf=requestAnimationFrame(check); }, function(){ showTap(); });
               else confirmRaf=requestAnimationFrame(check);
             }catch(e){ toMain(); }
           }, 120);
@@ -9523,6 +9531,7 @@ var OPENING=(function(){
   function revealStage2(){
     if(confirmed||closed) return;
     confirmed=true;
+    hideTap();
     try{ window.__openingStage2At=Date.now(); }catch(e){}
     clearTimeout(bufTimer);
     seq.classList.remove('st2pre');
@@ -9544,6 +9553,7 @@ var OPENING=(function(){
   function toMain(bySkip){
     if(closed) return;
     closed=true;
+    hideTap();
     try{ window.__openingRevealAt=Date.now(); }catch(e){}
     clearTimeout(bufTimer);
     try{ clearInterval(stallTimer); }catch(e){}
@@ -9578,13 +9588,28 @@ var OPENING=(function(){
     setTimeout(function(){
       try{ if(window.panoOnShow) window.panoOnShow(); }catch(e){}
       try{ if(window.__panoHintStart) window.__panoHintStart(); }catch(e){}
-      try{ if(window.__fsTipShow) window.__fsTipShow(); }catch(e){}
     }, REDUCED?150:420);
   }
   if(skip){
     skip.addEventListener('click', function(e){
       e.preventDefault(); e.stopPropagation();
       if(stage===2 && confirmed) toMain(true);
+    });
+  }
+  /* [v13.10] '터치해서 입장' 탭 : 전체화면 + 영상 재생을 함께 시도하고, 성공하면 1단계가 걷히며 영상이 보인다 */
+  if(tap){
+    tap.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(closed||stage!==2||!waitTap) return;
+      hideTap();
+      try{ if(window.__enterFullscreen) window.__enterFullscreen(true); }catch(err){}
+      if(REDUCED){ toMain(); return; }
+      try{ if(vid.error){ toMain(); return; } }catch(err){}
+      restarts=0;
+      try{ window.__openingTapResumedAt=Date.now(); }catch(err){}
+      seekThenPlay();
+      clearTimeout(bufTimer);
+      bufTimer=setTimeout(function(){ if(!confirmed && !waitTap) toMain(); }, 14000);
     });
   }
   /* 1단계 : 실제 원석 아틀라스·텍스처 프리로드 진행률을 진행바에 반영 (구 BOOT 과 동일한 이미지 목록) */
@@ -11227,11 +11252,12 @@ window.addEventListener('orientationchange', function(){ setTimeout(syncDockH,16
 var VIEWGO={home:'메인 가는중',shop:'이동중',open:'개창 가는중',report:'감정중',hist:'장부 가는중',coll:'소장품 가는중',gear:'도구 가는중',ws:'공방 가는중',craft:'가공 준비중',alb:'알바 가는중'};
 var pageLoadT=null;
 /* 페이지 전환 로딩 : 최초 부트와 같은 스타일(#busy) · 원석/옥 시장 진입 2초, 나머지 1초 */
-/* ===== 전체화면 토글 (우측상단) ===== */
+/* ===== 전체화면 토글 (우측상단) + 시작·첫 터치 자동 전체화면 [v13.10] ===== */
 (function(){
-  var b=document.getElementById('scFull'); if(!b) return;
+  var b=document.getElementById('scFull');
   function fsEl(){ return document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement||null; }
-  function sync(){ var on=!!fsEl(); b.classList.toggle('off',!on);
+  function sync(){ var on=!!fsEl(); if(!b) return;
+    b.classList.toggle('off',!on);
     b.setAttribute('aria-label', on?'전체화면 해제':'전체화면');
     b.setAttribute('title', on?'전체화면 해제':'전체화면'); }
   function exitFs(){
@@ -11239,50 +11265,53 @@ var pageLoadT=null;
          else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
          else if(document.msExitFullscreen) document.msExitFullscreen(); }catch(e){}
   }
-  function enterFs(){
+  /* quiet=true : 브라우저가 거부해도 토스트 없이 조용히 넘어간다(자동 시도용) */
+  function enterFs(quiet){
     var d=document.documentElement;
+    if(fsEl()) return;
     var fn=d.requestFullscreen||d.webkitRequestFullscreen||d.msRequestFullscreen;
-    if(!fn){ toast('이 환경에서는 전체화면을 사용할 수 없습니다'); return; }
-    try{ var r=fn.call(d); if(r&&r.catch) r.catch(function(){ toast('전체화면 전환이 차단되었습니다'); }); }catch(e){}
+    if(!fn){ if(!quiet) toast('이 환경에서는 전체화면을 사용할 수 없습니다'); return; }
+    try{
+      var r=fn.call(d);
+      if(r && r.then){
+        r.then(function(){ sync(); }, function(){ if(!quiet) toast('전체화면 전환이 차단되었습니다'); });
+      } else if(r && r.catch){
+        r.catch(function(){ if(!quiet) toast('전체화면 전환이 차단되었습니다'); });
+      }
+    }catch(e){ if(!quiet) toast('전체화면 전환이 차단되었습니다'); }
   }
-  var tip=document.getElementById('fsTip'), tipTimer=null, tipConsumed=false;
-  function tipShow(){
-    if(!tip||tipConsumed||fsEl()) return;
-    tip.classList.add('on');
-    clearTimeout(tipTimer);
-    tipTimer=setTimeout(function(){ tipHide(true); },12000);
+  if(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(fsEl()){ exitFs(); toast('전체화면 해제'); } else { enterFs(false); }
+      setTimeout(sync,120);
+    });
   }
-  /* consume=true 이면 다시 뜨지 않음(클릭·자동소멸). false면 접속 등이 덮은 일시 가림 */
-  function tipHide(consume){
-    if(tip) tip.classList.remove('on');
-    clearTimeout(tipTimer);
-    if(consume) tipConsumed=true;
-  }
-  /* 스플래시·접속 등 전체 화면 오버레이가 걷힌 뒤에만 표시 */
-  function tipBlocked(){
-    try{ if(document.body.classList.contains('is-opening')) return true; }catch(e){}
-    var lv=document.getElementById('loginView');
-    if(lv && lv.classList.contains('on')) return true;
-    return false;
-  }
-  b.addEventListener('click',function(e){
-    e.stopPropagation();
-    tipHide(true);
-    if(fsEl()){ exitFs(); toast('전체화면 해제'); } else { enterFs(); }
-    setTimeout(sync,120);
-  });
-  document.addEventListener('fullscreenchange',function(){ sync(); if(fsEl()) tipHide(true); });
-  document.addEventListener('webkitfullscreenchange',function(){ sync(); if(fsEl()) tipHide(true); });
+  document.addEventListener('fullscreenchange',function(){ sync(); });
+  document.addEventListener('webkitfullscreenchange',function(){ sync(); });
   sync();
-  window.__fsTipShow=function(){ if(!tipBlocked()) tipShow(); };
-  /* 부트~접속 해제까지 폴링. 표시가 소비되면 중단 */
-  var tipTicks=0;
-  var tipPoll=setInterval(function(){
-    tipTicks++;
-    if(tipConsumed || tipTicks>120){ clearInterval(tipPoll); return; }
-    if(tipBlocked()){ if(tip.classList.contains('on')) tipHide(false); return; }
-    if(!tip.classList.contains('on')) tipShow();
-  },500);
+  window.__enterFullscreen=function(quiet){ try{ enterFs(!!quiet); }catch(e){} };
+  /* 시작 시 자동 전체화면 시도 (제스처 없는 로드는 브라우저가 조용히 거부 → 무시) */
+  setTimeout(function(){ try{ enterFs(true); }catch(e){} }, 80);
+  /* 첫 실제 터치/클릭 한 번에 자동 전체화면 — capture·once 로 조용히 1회만 */
+  var fsTriedAt=0;
+  function firstGestureFs(e){
+    try{
+      if(fsEl()) return;
+      if(e && e.target && e.target.closest && e.target.closest('#scFull')) return;  /* 수동 토글 버튼은 그 버튼 몫 */
+      var now=Date.now();
+      if(now-fsTriedAt<500) return;
+      fsTriedAt=now;
+      enterFs(true);
+    }catch(err){}
+  }
+  try{
+    document.addEventListener('pointerdown', firstGestureFs, {capture:true, once:true, passive:true});
+    document.addEventListener('click', firstGestureFs, {capture:true, once:true, passive:true});
+    document.addEventListener('touchend', firstGestureFs, {capture:true, once:true, passive:true});
+  }catch(e){
+    document.addEventListener('pointerdown', firstGestureFs, true);
+  }
 })();
 
 function pageLoad(v){
@@ -24595,7 +24624,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261229-dev-v139-merchants';
+var DOSE_BUILD='20261229-dev-v1310-mobilefix';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -29052,9 +29081,6 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
   try{
     var app=document.getElementById('app');
     window.scrollTo=function(x,y){ if(app && typeof y==='number'){ app.querySelector('main.wrap').scrollTop=Math.max(0,y); } };
-    /* 전체화면 안내 말풍선(#fsTip)을 HUD 밴드(.sc-top) 바로 아래에 절대 배치 */
-    var ft=document.getElementById('fsTip');
-    if(ft && app) app.appendChild(ft);   /* 프레임 기준 하단 알약으로 배치 */
     var _getY=function(){ return 0; };
     try{ Object.defineProperty(window,'pageYOffset',{get:_getY,configurable:true}); }catch(e){}
   }catch(e){}
@@ -30139,13 +30165,14 @@ try{ updateTodUi(); }catch(e){}
   transform:translateY(5px) scale(.97);transform-origin:100% 60%;
   transition:opacity .42s ease,transform .42s ease;will-change:opacity,transform}
 .stBub.on{opacity:1;transform:translateY(0) scale(1)}
+/* [v13.10] 네 모서리 모두 둥글게(border-radius 14px) · 말풍선·글씨 20% 축소 */
 .stBub .stBub-in{position:relative;display:block;box-sizing:border-box;
   background:linear-gradient(180deg,rgba(250,244,228,.97),rgba(234,222,196,.97));
-  border:1px solid rgba(92,66,34,.55);border-radius:11px 11px 4px 11px;
-  padding:7px 10px 7px 11px;font-family:"Noto Serif KR",serif;font-size:11.5px;line-height:1.55;font-weight:600;
+  border:1px solid rgba(92,66,34,.55);border-radius:14px;
+  padding:5.6px 8px 5.6px 8.8px;font-family:"Noto Serif KR",serif;font-size:9.2px;line-height:1.55;font-weight:600;
   color:#2b1c0d;letter-spacing:-.01em;word-break:keep-all;
-  box-shadow:0 6px 18px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,252,240,.35)}
-.stBub .stBub-tail{position:absolute;right:-7px;top:22px;width:11px;height:11px;pointer-events:none;
+  box-shadow:0 5px 14px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,252,240,.35)}
+.stBub .stBub-tail{position:absolute;right:-6px;top:18px;width:9px;height:9px;pointer-events:none;
   background:#e9ddc1;border-right:1px solid rgba(92,66,34,.55);border-bottom:1px solid rgba(92,66,34,.55);
   transform:rotate(-45deg)}
 </style>
@@ -31000,8 +31027,8 @@ try{ window.__qInit=qInit; }catch(e){}
 var MERCHANT=(function(){
   var M={on:false,tab:'',timer:0,hideT:0,hx:0,hy:0,recent:[]};
   var TABKEY={normal:'small',pool3:'large',blind:'blind'};
-  /* 배경 그림 속 상인 얼굴 위치(가로·세로 비율) */
-  var HEAD={small:{x:0.48,y:0.33},large:{x:0.52,y:0.345},blind:{x:0.49,y:0.355}};
+  /* 배경 그림 속 상인 얼굴 위치(가로·세로 비율) + 얼굴 반폭(hw) — 말풍선이 얼굴을 가리지 않게 배치 */
+  var HEAD={small:{x:0.50,y:0.315,hw:0.098},large:{x:0.51,y:0.31,hw:0.09},blind:{x:0.50,y:0.315,hw:0.09}};
 
   var LINES={
     small:{
@@ -31243,25 +31270,30 @@ var MERCHANT=(function(){
     var sc=document.getElementById('stall3Scene'); if(!sc) return;
     var key=curKey(), H=HEAD[key]||HEAD.small;
     var W=sc.clientWidth||360, SH=sc.clientHeight||600;
-    var hx=W*H.x, hy=SH*H.y;
+    var hx=W*H.x, hy=SH*H.y, faceL=W*(H.x-H.hw);
     var g=null; try{ g=(typeof STALL3!=='undefined'&&STALL3.geom)?STALL3.geom():null; }catch(e){}
-    if(g&&g.w){ hx=(g.x||0)+H.x*g.w; hy=(g.y||0)+H.y*g.h; }
+    if(g&&g.w){
+      hx=(g.x||0)+H.x*g.w; hy=(g.y||0)+H.y*g.h;
+      faceL=(g.x||0)+(H.x-H.hw)*g.w;
+    }
     M.hx=hx; M.hy=hy;
     var hb=0;
     try{
       var headEl=document.querySelector('#v-shop .topRow')||document.querySelector('#v-shop .shophead');
       if(headEl){ var hr=headEl.getBoundingClientRect(), sr=sc.getBoundingClientRect(); hb=Math.max(0,hr.bottom-sr.top); }
     }catch(e){}
-    var maxW=Math.max(118,Math.min(196,hx-34));
+    /* [v13.10] 20% 축소(최대 157px) · 얼굴 왼쪽 밖에 붙이고 꼬리 끝도 얼굴에 닿지 않게 gap 14px */
+    var gap=14, mLeft=10;
+    var maxW=Math.max(90, Math.min(157, Math.floor(faceL-gap-mLeft)));
     b.style.maxWidth=Math.round(maxW)+'px';
-    var top=Math.max(hb+8, hy-34);
-    b.style.top=Math.round(top)+'px';
+    var bh=b.offsetHeight||44;
+    var top=Math.max(hb+8, Math.round(hy-bh/2));
+    b.style.top=top+'px';
     var w=b.offsetWidth||maxW;
-    b.style.left=Math.round(Math.max(6,hx-24-w))+'px';
+    b.style.left=Math.round(Math.max(mLeft, faceL-gap-w))+'px';
     var tail=document.getElementById('stBubTail');
     if(tail){
-      var bh=b.offsetHeight||46;
-      tail.style.top=Math.round(Math.max(14,Math.min(bh-14,hy-top+2)))+'px';
+      tail.style.top=Math.round(Math.max(9,Math.min(bh-12,hy-top-5)))+'px';
     }
   }
 
