@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261229-dev-v1319-perf-qa
+  BUILD: 20261230-dev-v1320-bugfix
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -570,7 +570,7 @@ body.open-mode{padding-bottom:0;overflow:hidden;height:100dvh}
   z-index:95}
 #v-open .stage .hint.off{opacity:0}
 #v-open #fx{position:absolute;pointer-events:none;image-rendering:pixelated;z-index:40}
-#magWrap{position:fixed;z-index:70;pointer-events:none;display:none;width:176px;height:176px}
+#magWrap{position:fixed;z-index:300;pointer-events:none;display:none;width:176px;height:176px}
 #mag{position:absolute;left:0;top:0;width:176px;height:176px;border-radius:50%;pointer-events:none;
   box-shadow:0 0 0 2px rgba(255,236,190,.92),0 0 0 7px rgba(10,20,14,.55),0 12px 30px rgba(0,0,0,.55);
   display:block;image-rendering:pixelated;background:#050d09}
@@ -4870,6 +4870,47 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 #questDlg .ql.qreq.no{color:#9e2f20;font-weight:700}
 #questDlg .ql.qreq.ok{color:#3d6b55}
 </style>
+
+<style id="patch_v1320">
+/* ============================================================
+   [v13.20-bugfix] 형틀(제단) 화면 — 개창 화면과 같은 크기·선명도
+   · 다른 UI(형틀 선택줄·연마 위탁·안내줄·버튼줄)가 세로 공간을 먹어
+     390×693 에서 스테이지가 214px 로 쪼그라들던 문제 → 형틀 모드에서만 압축.
+   · 스테이지 캔버스는 512px 로 렌더(전에는 256 → 3배 확대라 흐렸다).
+   ============================================================ */
+#v-craft.craftframe{gap:2px!important}
+#v-craft.craftframe .cf-head{padding-top:0!important}
+#v-craft.craftframe .cf-head .cf-back{min-height:30px!important;padding:0 9px!important;font-size:10px!important;border-width:5px!important}
+#v-craft.craftframe .cf-head .cf-title{font-size:12.5px!important}
+#v-craft.craftframe .cf-head .cf-fee{font-size:8px!important;padding:0 4px!important;min-height:28px!important;border-width:5px!important}
+#v-craft.craftframe .cf-path .ps{font-size:7.5px!important;gap:1px!important}
+#v-craft.craftframe .cf-tpl{padding:0 2px 1px!important}
+#v-craft.craftframe .cf-tpl .jtpl{padding:19px 2px 2px!important}
+#v-craft.craftframe .cf-tpl .jtpl .jt-ic{width:18px!important;height:18px!important;top:1px!important}
+#v-craft.craftframe .cf-tpl .jtpl b{font-size:8.5px!important}
+#v-craft.craftframe .cf-tpl .jtpl span{font-size:7px!important;line-height:1.1!important}
+#v-craft.craftframe #jcComm{padding:2px 8px!important;margin:0 2px!important}
+#v-craft.craftframe #jcComm .cm-t b{font-size:10px!important}
+#v-craft.craftframe #jcComm .cm-t s{display:none!important}
+#v-craft.craftframe #jcComm .cm-sw{width:38px!important;height:20px!important}
+#v-craft.craftframe #jcComm .cm-sw i{width:14px!important;height:14px!important;top:2px!important;left:2px!important}
+#v-craft.craftframe #jcComm .cm-sw[aria-checked="true"] i{left:20px!important}
+#v-craft.craftframe #jcSel{padding:2px 8px!important;font-size:8.5px!important;line-height:1.3!important}
+#v-craft.craftframe .cf-cost{padding:2px 8px!important}
+#v-craft.craftframe .cf-cost .l{font-size:8.5px!important;line-height:1.25!important}
+#v-craft.craftframe .cf-cost .r{font-size:10.5px!important}
+#v-craft.craftframe .cf-acts .cbtn{padding:5px 6px!important;font-size:11px!important}
+#v-craft.craftframe #jcWhy{display:none!important}
+/* 뒷조명 토글 (형틀 화면 전용, 스테이지 우하단) */
+#jcLamp{position:absolute;right:6px;bottom:6px;z-index:14;display:none;align-items:center;gap:3px;
+  border:1px solid rgba(43,32,19,.5);border-radius:999px;padding:4px 9px;background:rgba(255,251,241,.9);
+  color:#3a2a16;font-size:9px;font-weight:700;letter-spacing:.02em;line-height:1.15;cursor:pointer;
+  box-shadow:0 2px 6px rgba(30,18,6,.28);min-height:28px}
+#jcLamp b{font-size:9px;color:#8a3a24}
+#jcLamp.on{background:rgba(255,244,206,.95);border-color:rgba(150,110,40,.8)}
+#jcLamp.on b{color:#2f6b4e}
+#v-craft.craftframe #jcLamp{display:inline-flex}
+</style>
 </head>
 <body class="is-opening">
 <div id="app">
@@ -4942,7 +4983,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.19-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.20-개발판 · © 2026</span>
   </div>
 
 
@@ -5024,7 +5065,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261229-dev-v1319-perf-qa</span>
+      <span class="sh-bid">판본 20261230-dev-v1320-bugfix</span>
     </div>
   </div>
 </div>
@@ -5301,6 +5342,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
         <div style="margin:2px auto 0;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid rgba(240,226,192,.32)"></div>
       </div>
       <div class="cf-bdg" id="jcBadge"></div>
+      <button type="button" id="jcLamp" class="cf-lamp" aria-pressed="false" title="뒷조명 켜기/끄기">뒷조명 <b>OFF</b></button>
       <div id="jcHandles"></div>
       <!-- [v11.7] 연마 위탁 : 제단이 끝나면 이 덮개로 '연마 진행 중'을 보여준 뒤 완성품을 공개 -->
       <div id="jcPolLoad" class="jc-pl">
@@ -6730,11 +6772,12 @@ var PRICE_K2 = 5.5;        /* 매입가 = 기본가 × 10 기준에서 기대값
 var PIAOHUA_ADD = 25;     /* 표화 飄花 = 색 배율 가산 */
 /* [v13.17-features] 보너스 4종(표화·쇄금·금사녹·설화면) — 일반 색(COLORS) 확률과 완전 분리된 별도 주사위.
    · SURF_BONUS_K : 광산별 잔존 확률표(surf:{piaohua,feijin,jinsi})에 곱하는 보너스 게이트 배율
-     → 전체 보너스 등장 확률 약 6~12%(가중 평균 ≈ 10%) 수준.
    · SEOLHWA_P : 무나(木那) + 빙종 이상(정빙종·고빙종·유리종)에서만 도는 설화면 전용 확률(아주 낮음).
-   · SURF_ADD : 당첨 요소가 색 배율(cMult)에 가산하는 값(50 단위 정규화 — 25 = 색 배율 +0.5). */
-var SURF_BONUS_K = 0.18;
-var SEOLHWA_P = 0.02;
+   · SURF_ADD : 당첨 요소가 색 배율(cMult)에 가산하는 값(50 단위 정규화 — 25 = 색 배율 +0.5).
+   [v13.20-bugfix] 0.18 → 0.045 : 표화·쇄금·금사녹이 너무 자주 떠서 희소 보너스 느낌이 사라지던 문제.
+     실측(시드 2,500개) 표화 ≈1.3% · 쇄금 ≈0.6% · 금사녹 ≈0.6% · 전체 ≈2.2~2.5%, 설화면(무나+빙종↑) ≈0.9%. */
+var SURF_BONUS_K = 0.045;
+var SEOLHWA_P = 0.009;
 var SURF_ADD = { piaohua: PIAOHUA_ADD, feijin: 25, jinsi: 20, seolhwa: 30 };
 /* 확률표 : 원석 값 구간 → 種 분포 (값이 비쌀수록 상위 種 확률↑) */
 var TIER_W = [
@@ -9567,6 +9610,9 @@ var JadeTex=(function(){
     '유리종':{tex:'boli'}
   };
   var ORDER=['두종','나종','세나종','나화종','나빙종','정빙종','고빙종','유리종'];
+  /* [v13.20] 뒷조명(뒤에서 비추는 밝은 점광원) — 나화종(VARS idx 3) 이상 5종만 ON,
+     두종·나종·세나종은 OFF(표면 반사·불투명 옥면만). 개창·절단면·형틀·연마·완성 공통. */
+  function backlitOf(name){ return ORDER.indexOf(name)>=3; }
   var DBG={}, LAST={}, AUDIT=false, OPTS={};
 
   function mk(w,h){ var c=document.createElement('canvas'); c.width=w; c.height=h||w; return c; }
@@ -9600,7 +9646,7 @@ var JadeTex=(function(){
       name = mult<=1?'두종':(mult<=10?'나종':(mult<=60?'나빙종':(mult<=240?'고빙종':'유리종')));
     }
     var s=SPECIES[name], p=JADE_TEX_PRESETS[s.tex];
-    return {name:name,tex:s.tex,preset:p,
+    return {name:name,tex:s.tex,preset:p,backlit:backlitOf(name),
       bright:p.bright,contrast:p.contrast,alpha:p.alpha,leak:p.leak,lightRad:p.lightRad,lightPwr:p.lightPwr,zoom:p.zoom};
   }
   /* [v13.16-tune] 시드 결정론 변주 — 확정 zoom 1.00 을 그대로 지키기 위해 확대 크롭 대신
@@ -9611,14 +9657,12 @@ var JadeTex=(function(){
     return {zoom:1.00,rot:q*Math.PI/2,flip:flip};
   }
   /* [v13.16-tune] 담록 회백 42% 선틴트 제거 — 원본 alpha_v3 텍스처의 휘도·알파를 그대로 쓰고,
-     옥색은 튜너의 '옥색 테스트'와 같은 source-atop 52% 오버레이(bodyFor)로만 입힌다. */
+     옥색은 튜너의 '옥색 테스트'와 같은 source-atop 52% 오버레이(bodyFor)로만 입힌다.
+     [v13.20-bugfix] 색맥(색근) 색은 '맥 부위'에만 — 바탕 옥면과 뒷조명(glow)은 색맥 색을 따라가지 않는다.
+     (이전엔 stone.color 로 옥면 전체·뒷조명이 물들어 색맥이 나오면 원석 전체 색이 바뀌어 보였다) */
+  var BASE_TINT=[222,231,226];   /* 무색 기본 — 튜너 무색(#eef2ef) 계열 */
   function tintOf(stone){
-    var c=stone&&stone.color;
-    if(c && c.stops && c.stops.length){
-      var hi=rch(c.stops[Math.min(c.stops.length-1,2)]), lo=rch(c.stops[Math.min(c.stops.length-1,1)]);
-      return [Math.round(hi[0]*0.60+lo[0]*0.40), Math.round(hi[1]*0.60+lo[1]*0.40), Math.round(hi[2]*0.60+lo[2]*0.40)];
-    }
-    return [222,231,226];   /* 무색 기본 — 튜너 무색(#eef2ef) 계열 */
+    return [BASE_TINT[0],BASE_TINT[1],BASE_TINT[2]];
   }
   /* 뒷조명 색 — 튜너 COLORS.glow 처럼 옥색을 흰빛 쪽으로 밝힌 색 */
   function glowOf(tint){
@@ -9850,7 +9894,9 @@ var JadeTex=(function(){
     x.fillStyle='#050608'; x.fillRect(0,0,w,h);
     x.fillStyle='#07090c'; x.fillRect(0,0,w,h);
     var tint=tintOf(stone), gc=glowOf(tint);
-    var lightOn=!o.noLight, gmA=(o.glowMul!=null?o.glowMul:1);
+    var isBacklit=(spec.backlit!==false);
+    var lightForce=(o.lightForce==null?null:!!o.lightForce);   /* [v13.20] 형틀 화면 뒷조명 토글(명시 override) */
+    var lightOn=(lightForce!=null?lightForce:isBacklit) && !o.noLight, gmA=(o.glowMul!=null?o.glowMul:1);
     var mwh=Math.max(w,h), r0=Math.max(0.6,mwh*0.008);
     /* 3-1) 뒷조명 광채 — 텍스처 아래 (lightRad 0.30 · lightPwr 1.80) */
     if(lightOn && gmA>0 && P.lightPwr>0.01){
@@ -9917,7 +9963,7 @@ var JadeTex=(function(){
     x.globalCompositeOperation='source-over';
     var dbg={surface:surface,w:w,h:h,seed:seed,species:spec.name,tex:spec.tex,
       bright:P.bright,contrast:P.contrast,alpha:P.alpha,leak:P.leak,lightRad:P.lightRad,lightPwr:P.lightPwr,zoom:P.zoom,
-      noLight:!!o.noLight, gain:GYRO_GAIN, gyroAmp:JadeGyro.amp,
+      noLight:!!o.noLight, lightOn:!!lightOn, backlit:isBacklit, gain:GYRO_GAIN, gyroAmp:JadeGyro.amp,
       lx:+lx.toFixed(2),ly:+ly.toFixed(2),lxn:+lxn.toFixed(4),lyn:+lyn.toFixed(4),
       gyro:{x:+g.x.toFixed(3),y:+g.y.toFixed(3)},
       lightInside:!!safeAt(arr,aw,ah,L[0],L[1],info.margin),
@@ -9929,7 +9975,7 @@ var JadeTex=(function(){
     DBG[surface]=dbg; LAST[surface]=cv;
     OPTS[surface]={__kind:'paint',__w:w,__h:h,stone:o.stone||null,seed:o.seed,masks:o.masks||null,maskCv:o.maskCv||null,
       maskData:o.maskData||null,maskW:o.maskW,rev:o.rev||null,surface:surface,noCrack:!!o.noCrack,noSand:!!o.noSand,noVein:!!o.noVein,noSurf:!!o.noSurf,
-      noLight:!!o.noLight, glowMul:o.glowMul,lightBias:o.lightBias||null,noGyro:!!o.noGyro,stampKey:o.stampKey||null,forceLight:o.forceLight||null,
+      noLight:!!o.noLight, lightForce:(o.lightForce==null?null:!!o.lightForce), glowMul:o.glowMul,lightBias:o.lightBias||null,noGyro:!!o.noGyro,stampKey:o.stampKey||null,forceLight:o.forceLight||null,
       crop:o.crop||null};
     return {cv:cv,dbg:dbg,maskCv:maskCv};
   }
@@ -9951,16 +9997,22 @@ var JadeTex=(function(){
     var lx=L[0], ly=L[1];
     var cv=mk(w,h), x=cv.getContext('2d');
     var tint=tintOf(stone), gc=glowOf(tint);
+    var isBacklit=(spec.backlit!==false);
+    var lightForce=(o.lightForce==null?null:!!o.lightForce);
+    var lightOn=(lightForce!=null?lightForce:isBacklit);   /* [v13.20] 두종·나종·세나종은 뒷조명 OFF */
     var gmA=(o.glowMul!=null?o.glowMul:1);
     var mwh=Math.max(w,h), r0=Math.max(0.6,mwh*0.008);
-    var rr=mwh*(P.lightRad*1.15), core=Math.min(1,P.leak*P.lightPwr*0.72*gmA);
-    var gl=x.createRadialGradient(lx,ly,r0,lx,ly,Math.max(r0+0.5,rr));
-    gl.addColorStop(0,'rgba(255,255,248,'+core.toFixed(3)+')');
-    gl.addColorStop(0.32,'rgba('+gc[0]+','+gc[1]+','+gc[2]+','+(core*0.70).toFixed(3)+')');
-    gl.addColorStop(1,'rgba(0,0,0,0)');
-    x.fillStyle=gl; x.fillRect(0,0,w,h);
-    x.globalCompositeOperation='destination-in'; x.drawImage(maskCv,0,0,w,h); x.globalCompositeOperation='source-over';
+    if(lightOn){
+      var rr=mwh*(P.lightRad*1.15), core=Math.min(1,P.leak*P.lightPwr*0.72*gmA);
+      var gl=x.createRadialGradient(lx,ly,r0,lx,ly,Math.max(r0+0.5,rr));
+      gl.addColorStop(0,'rgba(255,255,248,'+core.toFixed(3)+')');
+      gl.addColorStop(0.32,'rgba('+gc[0]+','+gc[1]+','+gc[2]+','+(core*0.70).toFixed(3)+')');
+      gl.addColorStop(1,'rgba(0,0,0,0)');
+      x.fillStyle=gl; x.fillRect(0,0,w,h);
+      x.globalCompositeOperation='destination-in'; x.drawImage(maskCv,0,0,w,h); x.globalCompositeOperation='source-over';
+    }
     var dbg={surface:surface,w:w,h:h,seed:seed,species:spec.name,tex:spec.tex,
+      lightOn:!!lightOn, backlit:isBacklit,
       bright:P.bright,contrast:P.contrast,alpha:P.alpha,leak:P.leak,lightRad:P.lightRad,lightPwr:P.lightPwr,zoom:P.zoom,
       gain:GYRO_GAIN, gyroAmp:JadeGyro.amp,
       lx:+lx.toFixed(2),ly:+ly.toFixed(2),lxn:+(lx/w).toFixed(4),lyn:+(ly/h).toFixed(4),gyro:{x:+g.x.toFixed(3),y:+g.y.toFixed(3)},
@@ -9969,7 +10021,7 @@ var JadeTex=(function(){
     if(AUDIT){ var au=auditOutside(cv,maskCv,w,h); dbg.outsidePx=au.outsidePx; dbg.outsideMaxAlpha=au.outsideMaxAlpha; }
     DBG[surface]=dbg; LAST[surface]=cv;
     OPTS[surface]={__kind:'glow',__w:w,__h:h,stone:o.stone||null,seed:o.seed,masks:o.masks||null,maskCv:o.maskCv||null,
-      surface:surface,glowMul:o.glowMul,lightBias:o.lightBias||null,noGyro:!!o.noGyro,forceLight:o.forceLight||null};
+      surface:surface,lightForce:(o.lightForce==null?null:!!o.lightForce),glowMul:o.glowMul,lightBias:o.lightBias||null,noGyro:!!o.noGyro,forceLight:o.forceLight||null};
     return {cv:cv,dbg:dbg};
   }
 
@@ -12183,20 +12235,42 @@ function grindAudio(){
   }catch(e){ GR=null; }
   return GR;
 }
-function grindContact(on,speed){
+function grindContact(on,speed,skin){
   if(!soundOn && !GR) return;
   if(!soundOn) on=false;
   var g=grindAudio(); if(!g) return;
   var t=g.c.currentTime;
   if(on){
     g.idle.gain.setTargetAtTime(.85,t,.05);
-    var v=Math.max(0,Math.min(1,speed||0));
-    g.fric.gain.setTargetAtTime((.16+.5*v)*.5,t,.03);
-    if(g.flt) g.flt.frequency.setTargetAtTime(1120+Math.random()*380,t,.08);
+    if(skin===false){
+      /* [v13.20] 원석 실루엣 바깥이거나 이미 표피를 벗긴 맨 옥면 위 = 공전음(빈 회전음)만 — 마찰(개창)음 0 */
+      g.fric.gain.setTargetAtTime(0,t,.04);
+    }else{
+      var v=Math.max(0,Math.min(1,speed||0));
+      g.fric.gain.setTargetAtTime((.16+.5*v)*.5,t,.03);
+      if(g.flt) g.flt.frequency.setTargetAtTime(1120+Math.random()*380,t,.08);
+    }
   }else{
     g.idle.gain.setTargetAtTime(0,t,.03);
     g.fric.gain.setTargetAtTime(0,t,.02);
   }
+}
+/* [v13.20] 브러시 아래에 '아직 안 벗긴 표피'(실루엣 안쪽·미개창 픽셀)가 있는지 — 이때만 개창(마찰)음 */
+function skinUnder(x,y){
+  try{
+    var g=G; if(!g||!g.stone||!g.stone.shape||!g.stone.shape.mask) return false;
+    var sh=g.stone.shape, r=Math.max(1,Math.round(brushR()*0.55));
+    var cx=Math.round(x), cy=Math.round(y);
+    for(var yy=cy-r; yy<=cy+r; yy++){
+      if(yy<0||yy>=W) continue;
+      for(var xx=cx-r; xx<=cx+r; xx++){
+        if(xx<0||xx>=W) continue;
+        var i=yy*W+xx;
+        if(sh.mask[i] && !g.rev[i]) return true;
+      }
+    }
+    return false;
+  }catch(e){ return true; }
 }
 function grindAudioStop(){ grindContact(false,0); }
 
@@ -14035,6 +14109,14 @@ function buildSong(){
      if(!cm[i]||!stone.shape.mask[i]) continue;
      var o=i*4; d[o]=20; d[o+1]=16; d[o+2]=12; d[o+3]=235;
     }
+    /* [v13.20] 제단·연마·완성까지 균열이 또렷이 남도록 균열 바로 옆에 옅은 밝은 테를 둔다.
+       (예전엔 어두운 선 하나뿐이라 발흑 바탕의 고빙종·유리종에서 균열이 배경에 묻혀 안 보였다) */
+    for(var yy=1;yy<mw-1;yy++) for(var xx=1;xx<mw-1;xx++){
+     var i2=yy*mw+xx; if(!stone.shape.mask[i2]) continue; if((cm[i2]||0)>0.5) continue;
+     if(((cm[i2-1]||0)>0.5)||((cm[i2+1]||0)>0.5)||((cm[i2-mw]||0)>0.5)||((cm[i2+mw]||0)>0.5)){
+      var o2=i2*4; if(d[o2+3]<40){ d[o2]=228; d[o2+1]=240; d[o2+2]=228; d[o2+3]=94; }
+     }
+    }
     ctx.putImageData(im,0,0);
    } else {
     drawCracks(stone.shape, stone, ctx, null, mw, false, null, null);
@@ -14787,15 +14869,22 @@ function refreshStats(force){
 
   /* 하자 안내 : 균열/면뭉침/불순물/표피 하자 발견 시 즉시 표시 */
   var hz=[], hzNew=null;
-  if(pRev>=2 && v.colorPrem>0.01){
-    /* 색이 드러나면 퍼센트만 아니라 색 이름까지 함께 표기 */
-    var cSt=G.stone.color&&G.stone.color.key!=='none' ? (G.stone.color.name+' '+G.stone.color.cn) : '';
+  /* [v13.20-bugfix] 색맥 노출 안내 — colorPrem(가격 상승분)이 0 이하인 초기 노출·저종·저농도에서도
+     '색맥이 드러났다'는 사실을 놓치지 않도록, 노출 여부(colorVisible) 기준으로 칩을 띄우고
+     1회성 토스트(색맥 노출 · ○○)를 같이 띄운다(같은 원석·같은 색맥당 1회). */
+  var colorShown = !!(G.stone.color && G.stone.color.key!=='none' && (v.colorVisible || pCol>=1));
+  if(colorShown){
+    var cSt=(G.stone.color.name||'')+(G.stone.color.cn?(' '+G.stone.color.cn):'');
     var cSurf=(v.colorSurf||[]).filter(function(cs){
       return cs.co && cs.co.key!==(G.stone.color&&G.stone.color.key);   /* 색과 같은 계열은 중복 표기 제거 */
     });
     var cNames=cSurf.length?cSurf.map(function(cs){return cs.co.name+' '+cs.co.cn;}).join('·'):'';
     var cLabel=[cSt,cNames].filter(function(x){return x;}).join(' · ');
-    hz.push('색'+(cLabel?' '+cLabel:'')+' <b>+'+Math.round(v.colorPrem*100)+'%</b>');
+    hz.push('색'+(cLabel?' '+cLabel:'')+(v.colorPrem>0.01?(' <b>+'+Math.round(v.colorPrem*100)+'%</b>'):' <b>노출</b>'));
+    if(!G.found.colorToast){
+      G.found.colorToast=true;
+      try{ setTimeout(function(){ try{ toast('색맥 노출 · '+cSt); }catch(eT1){} }, 0); }catch(eT0){}
+    }
   }
   if(pRev>=2){
     v.surfList.forEach(function(it){
@@ -14960,13 +15049,14 @@ function magShow(e){
   var r=src.getBoundingClientRect();
   LENS.x=(e.clientX-r.left)/r.width*W;
   LENS.y=(e.clientY-r.top)/r.height*W;
-  var sz=176, gap=132;
+  /* [v13.20] 돋보기는 항상 터치 지점 위쪽 — 손가락 아래로 뒤집히지 않는다.
+     위쪽으로 넘치면 화면 최상단(헤더 아래)에 붙여 잘림을 막는다. z-index 도 최상단(300). */
+  var sz=176, gap=30, minTop=8;
   var lx=e.clientX-sz/2, ly=e.clientY-sz-gap;
-  if(ly<8){ ly=e.clientY+gap*0.55; }                 /* 화면 위쪽이면 손가락 아래로 */
   var _ma=document.getElementById('app'), _mr=_ma?_ma.getBoundingClientRect():null;
   var _mw=_mr?_mr.width:window.innerWidth, _mh=_mr?_mr.height:window.innerHeight, _ml=_mr?_mr.left:0;
   lx=Math.max(6,Math.min(_mw-sz-6, lx-_ml));
-  ly=Math.max(6,Math.min(_mh-sz-30, ly));
+  ly=Math.max(minTop,Math.min(_mh-sz-30, ly));
   wrap.style.left=lx+'px'; wrap.style.top=ly+'px';
   wrap.style.display='block';
   magOn=true;
@@ -14983,9 +15073,10 @@ function bindGrind(){
     G.grinding=true; G.lastPt=null;
     try{cv.setPointerCapture(e.pointerId);}catch(err){}
     var p=localPos(e); G.lastPt=p;
+    var onSkin=skinUnder(p.x,p.y);   /* [v13.20] 깎기 전에 판정 — 표피가 없으면 공전음만 */
     carve(p.x,p.y,brushR());
     magShow(e);
-    grindContact(true,.12);
+    grindContact(true,.12,onSkin);
     addGrindShake(.4);
     lastBuzz=Date.now(); buzz(16);
     pump();
@@ -14996,10 +15087,11 @@ function bindGrind(){
     var p=localPos(e);
     var mv=G.lastPt?Math.hypot(p.x-G.lastPt.x,p.y-G.lastPt.y):0;
     var sp=Math.min(1,mv/3.6);   /* 192좌표 기준 320 프로토타입 d/6 환산 */
+    var onSkin=skinUnder(p.x,p.y);   /* [v13.20] */
     carvePath(p.x,p.y);
     magShow(e);
     G.lastPt=p;
-    grindContact(true,sp);
+    grindContact(true,sp,onSkin);
     if(sp>.05) addGrindShake(.35+sp*1.5);
     buzzTick();
     pump();
@@ -17633,6 +17725,8 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
 
   rec.value=val; rec.pnl=val-(rec.price||0); rec.cutDone=1; rec.revFrac=newRev;
   rec.cutCount=(rec.cutCount||0)+1;
+  /* [v13.20] 절단 후에도 균열 등급을 계승 — 제단 화면 배지가 '균열 없음'으로 오표기하던 문제(rec.crackIdx 미갱신) */
+  try{ rec.crackIdx=Math.max(0, crackIdxOf(stone||{})); }catch(eCK2){}
   rec.cutNote=notes.join(' · ');
   rec.cutColorGrew=colorGrew;
   rec.cutColorAvgF=colorAvgF;
@@ -17651,6 +17745,7 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
       DEX[q].sectNote=rec.sectNote; DEX[q].img=sectionURL; DEX[q].revFrac=newRev;
       DEX[q].cutColorAvgF=colorAvgF; DEX[q].cutCrackAvgF=crackAvgF;
       DEX[q].cutColorGrew=colorGrew; DEX[q].cutExpo=expoPct; DEX[q].cutConc=concPct;
+      try{ DEX[q].crackIdx=rec.crackIdx; }catch(eCK3){}
       if(certCut) DEX[q].certCut=certCut;
       if(rec.imgPeel) DEX[q].imgPeel=rec.imgPeel;
       break;
@@ -17940,7 +18035,7 @@ function jcStoneCfg(rec, imgCv){
     color:{key:col.key,name:col.name,cn:col.cn,mult:col.mult,
            stops:(col.key==='none'?['#3a4a44','#5d6f66','#8ea49a','#dbe6df']:col.stops).map(wsRGB)},
     grade:(rec.tier||1)+1,
-    crackTier:(rec.crackIdx==null||rec.crackIdx<0?0:Math.min(4,rec.crackIdx+1)),
+    crackTier:(rec.crackIdx==null||rec.crackIdx<0?0:Math.min(4,rec.crackIdx)),   /* [v13.20] CRACKS 인덱스 = 배지 단계(0 없음·1 소·2 중·3 대·4 특대) */
     wmm:wmm,
     cov:(rec.cov==null?.6:rec.cov)
   };
@@ -19478,7 +19573,9 @@ window.WS_PEEL=wsPeel;
     var cx = this._fmCx;
     cx.clearRect(0, 0, S, S);
     cx.fillStyle = '#fff';
-    cx.fill(pathOf(def));
+    /* [v13.20] evenodd — 뱅글·평안구의 내경(빈 구멍)은 충돌 판정에서 제외한다.
+       (nonzero 로 채우면 도넛 안쪽까지 막힌 것으로 세어져 안쪽에 다른 형틀을 놓을 수 없었다) */
+    cx.fill(pathOf(def), 'evenodd');
     var d = cx.getImageData(x0, y0, w, h).data;
     var m = new Uint8Array(S * S);
     for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
@@ -19605,11 +19702,15 @@ window.WS_PEEL=wsPeel;
       if (!global.JadeTex) return false;
       var ji = this.jadeInfo; if (!ji) return false;
       var def = shapeDef(f), path = pathOf(def);
-      var key = f.shape + '|' + f.s + '|' + (f.sx == null ? 1 : f.sx) + '|' + (f.sy == null ? 1 : f.sy) + '|' + Math.round(f.cx * 10) + '|' + Math.round(f.cy * 10) + '|' + (ji.seed || 0);
+      /* [v13.20] 형틀 스테이지 화질 — 256 렌더를 768 캔버스로 3배 확대하느라 흐렸다. 512로 직접 렌더. */
+      var Q = 512, qk = Q / size;
+      var lf = (global.JC_LIGHT_OV == null ? 'a' : (global.JC_LIGHT_OV ? '1' : '0'));
+      var key = f.shape + '|' + f.s + '|' + (f.sx == null ? 1 : f.sx) + '|' + (f.sy == null ? 1 : f.sy) + '|' + Math.round(f.cx * 10) + '|' + Math.round(f.cy * 10) + '|' + (ji.seed || 0) + '|' + lf;
       this._jtm = this._jtm || {};
       var mc = this._jtm[key];
       if (!mc) {
-        mc = this.mk(size, size); var mx = mc.getContext('2d');
+        mc = this.mk(Q, Q); var mx = mc.getContext('2d');
+        mx.setTransform(qk, 0, 0, qk, 0, 0);
         mx.fillStyle = '#fff'; mx.fill(path, 'evenodd');
         this._jtm[key] = mc;
       }
@@ -19617,8 +19718,9 @@ window.WS_PEEL=wsPeel;
       this._jtc = this._jtc || {}; this._jtl = this._jtl || {};
       var c = this._jtc[key];
       if (!c || (now - (this._jtl[key] || 0)) > 90) {
-        var r = global.JadeTex.paint(size, size, { stone: ji.stone, seed: ji.seed, masks: ji.masks, maskCv: mc,
-          surface: surface || 'frame', now: now, lightBias: ji.bias || null });
+        var r = global.JadeTex.paint(Q, Q, { stone: ji.stone, seed: ji.seed, masks: ji.masks, maskCv: mc,
+          surface: surface || 'frame', now: now, lightBias: ji.bias || null,
+          lightForce: (global.JC_LIGHT_OV == null ? null : !!global.JC_LIGHT_OV) });
         if (!r || !r.dbg || !r.dbg.hasTex) return false;   /* 텍스처 로드 실패 → 기존 comp 폴백 */
         c = r.cv; this._jtc[key] = c; this._jtl[key] = now;
       }
@@ -23160,6 +23262,18 @@ function sparkFxStart(){
     size();
     var r=cv.getBoundingClientRect(), W0=r.width, H0=r.height;
     var sc=Math.min(W0,H0), ox0=(W0-sc)/2, oy0=(H0-sc)/2;
+    /* [v13.20] 완성 화면이 라이브 캔버스로 바뀌어, 저장 좌표(완성 크롭 512 기준 0~1)를
+       캔버스 뷰 변환(applyView POLISH_ZOOM)으로 옮겨 그 위에 반짝임을 그린다. */
+    var mp=null;
+    try{
+      if(W&&W.jobs&&W.jobs[W.cur]&&W._PO&&W.view&&global.WorkshopCore&&WorkshopCore.shapeDef){
+        var _bb=WorkshopCore.shapeDef(W.jobs[W.cur].f).bbox, _po=W._PO, _PL=(global.Workshop&&Workshop.PL)||512;
+        var _kC=_PL/Math.max(1,_po.side), _wR=_bb.w*_kC, _hR=_bb.h*_kC;
+        var _padR=Math.max(4, Math.max(_wR,_hR)*0.10), _sideR=Math.max(_wR,_hR)+_padR*2;
+        mp={po:_po,kC:_kC,sideR:_sideR,cxR:(_bb.x-_po.x)*_kC+_wR/2,cyR:(_bb.y-_po.y)*_kC+_hR/2,
+            zm:W.view.zm,tx:W.view.tx,ty:W.view.ty};
+      }
+    }catch(eMp){ mp=null; }
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,W0,H0);
     var tt=(performance.now()-t0)/1000;
@@ -23167,7 +23281,12 @@ function sparkFxStart(){
       var p=pts[i], ph=i*1.37;
       var tw=0.5+0.5*Math.sin(tt*2.4+ph);
       if(tw<0.08) continue;
-      var x=ox0+p.x*sc, y=oy0+p.y*sc;
+      var x, y;
+      if(mp){
+        var xPL=mp.cxR-mp.sideR/2+p.x*mp.sideR, yPL=mp.cyR-mp.sideR/2+p.y*mp.sideR;
+        var lxL=mp.po.x+xPL/mp.kC, lyL=mp.po.y+yPL/mp.kC;
+        x=(lxL*mp.zm+mp.tx)/256*W0; y=(lyL*mp.zm+mp.ty)/256*H0;
+      } else { x=ox0+p.x*sc; y=oy0+p.y*sc; }
       var R=(sc*0.0088)*(0.75+0.55*tw)*((p.k||1)*0.9);
       var a=0.32+0.68*tw;
       ctx.globalCompositeOperation='lighter';
@@ -23239,6 +23358,18 @@ function showFrameNote(force){
   frameNoteSeen=true; n.style.display='flex';
   var ok=ID('FrameOk'); if(ok) ok.onclick=function(){ n.style.display='none'; };
 }
+/* [v13.20] 형틀 화면 뒷조명 토글 — 기본값은 종 규칙(#6: 나화종 이상 ON), 버튼으로 잠시 켜고 끈다(형틀 화면 한정) */
+function jcLampAutoOn(){
+  try{ var ji=W&&W.jadeInfo; var nm=ji&&ji.stone&&ji.stone.variety&&ji.stone.variety.name;
+    return ['나화종','나빙종','정빙종','고빙종','유리종'].indexOf(nm)>=0; }catch(e){ return false; }
+}
+function jcLampSync(){
+  var b=document.getElementById('jcLamp'); if(!b) return;
+  var on=(window.JC_LIGHT_OV==null)?jcLampAutoOn():!!window.JC_LIGHT_OV;
+  b.classList.toggle('on',on);
+  b.setAttribute('aria-pressed',on?'true':'false');
+  b.innerHTML='뒷조명 <b>'+(on?'ON':'OFF')+'</b>';
+}
 function onMode(m){
   try{
     if(m!=='done'){ try{ document.getElementById('v-craft').classList.remove('craftdone'); }catch(eCD){} }
@@ -23253,6 +23384,9 @@ function onMode(m){
   try{
     var vc=document.getElementById('v-craft');
     if(vc) vc.classList.toggle('polishing',m==='polish');
+    if(vc) vc.classList.toggle('craftframe',m==='frame');   /* [v13.20] 형틀 모드 전용 압축 레이아웃 */
+    if(m!=='frame') window.JC_LIGHT_OV=null;                  /* 형틀 화면을 벗어나면 뒷조명은 종 규칙(#6)으로 */
+    try{ jcLampSync(); }catch(eLp0){}
     if(el&&el.stage) el.stage.classList.toggle('polishing',m==='polish');
     requestAnimationFrame(function(){ fitCraftStage(); updatePolHud(); });
     setTimeout(fitCraftStage,90);
@@ -23261,24 +23395,20 @@ function onMode(m){
     var di=ID('DoneImg'), ba=ID('Base'), fx=ID('Fx');
     if(m==='done'){
       var pi=(W?W.cur:0), pr=(prods&&prods[pi])||null;
-      if(di){
-        di.src=(pr&&(pr.slotImg||pr.img))||'';
-        di.style.display='block';
-        /* 완성 제품을 박스 중앙에 72% 크기로 표시(너무 크게 보이던 문제) */
-        di.style.inset='auto';
-        di.style.width='72%'; di.style.height='72%';
-        di.style.left='50%'; di.style.top='50%';
-        di.style.transform='translate(-50%,-50%)';
-      }
-      if(ba) ba.style.visibility='hidden';
-      if(fx) fx.style.visibility='hidden';
-      /* [v11.9] 큐티클 반짝임 모션 — 완성 이미지와 같은 72% 박스에 겹쳐 재생 */
+      /* [v13.20-bugfix] 완성품 후광 복구 — 베이크드 시트 이미지(72% 박스)가 라이브 캔버스를 덮어
+         연마 화면의 뒷조명·후광이 완성품에서 사라져 보였다.
+         이제 라이브 #jcBase(연마 합성 + drawJadeGlow + 자이로)를 그대로 보여준다.
+         (뒷조명은 #6 규칙 — 두종·나종·세나종은 OFF, 나화종↑ 만 ON) */
+      if(di){ di.style.display='none'; di.removeAttribute('src'); }
+      if(ba) ba.style.visibility='visible';
+      if(fx) fx.style.visibility='visible';
+      /* [v11.9] 큐티클 반짝임 모션 — 완성 캔버스 전체(좌표는 sparkFxStart 가 캔버스 뷰로 변환) */
       try{
         var sfxC=ID('SparkFx');
         if(sfxC){
           var si=sfxC.style;
-          si.inset='auto'; si.width='72%'; si.height='72%';
-          si.left='50%'; si.top='50%'; si.transform='translate(-50%,-50%)';
+          si.inset='0'; si.width='100%'; si.height='100%';
+          si.left=''; si.top=''; si.transform='';
           sparkFxStart();
           /* 좌표(반짝임)는 완성 이미지 베이크 직후 채워지므로 몇 번 더 재시도한다 */
           setTimeout(function(){ try{ sparkFxStart(); }catch(eK1){} }, 180);
@@ -23471,6 +23601,7 @@ function tintJade256(st, jadeCv){
 /* ---------- 열기 ---------- */
 function open(cfgIn,cb){
   if(W){ try{ close(); }catch(e0){ W=null; } }
+  try{ window.JC_LIGHT_OV=null; }catch(eLO0){}   /* [v13.20] 새 원석 = 뒷조명 토글 초기화(종 규칙) */
   try{ frameNoteSeen=false; lastMode=''; var fn0=ID('FrameNote'); if(fn0) fn0.style.display='none'; }catch(eFN){}
   cfg=cfgIn||{}; CB=cb||null; prods=[]; layouts=[];
   /* [v11.5] 새 원석 가공 시작 → 짜투리 생성 가드 리셋 */
@@ -23666,6 +23797,15 @@ function bindOnce(){
     setHint('원석 위를 아래로 쓸어 표피를 전개하세요');
   });
   if(el.craft) el.craft.addEventListener('click',function(e){ e.preventDefault(); startCut(); });
+  var lb=ID('Lamp');
+  if(lb&&!lb._bd){ lb._bd=true;
+    lb.addEventListener('pointerdown',function(e){ e.preventDefault(); e.stopPropagation(); });
+    lb.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
+      var cur=(window.JC_LIGHT_OV==null)?jcLampAutoOn():!!window.JC_LIGHT_OV;
+      window.JC_LIGHT_OV=cur?0:1; jcLampSync();
+      try{ wt('뒷조명 '+((window.JC_LIGHT_OV)?'켜짐':'꺼짐')); }catch(eLp1){}
+    });
+  }
   var tb=ID('Tools');
   if(tb&&!tb._bd){
     tb._bd=true;
@@ -26065,7 +26205,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261229-dev-v1319-perf-qa';
+var DOSE_BUILD='20261230-dev-v1320-bugfix';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -31834,8 +31974,8 @@ var QDB = [
     acc:'둥근 원은 중심이 흔들리면 안 돼요. 패의 선을 고르게 다듬어 오세요.',
     done:'안정된 손길이네요. 가운데를 비워 平安을 담는 평안구 도안을 전수해 드릴게요.' },
   { id:'M-03', npc:'scholar', role:'형틀 전수 · 여의', cls:'mold', mold:'ruyi',
-    title:'여의(如意) 형틀 전수', goal:'찹쌀종 이상 · 평안구 1점', reward:'여의 형틀 해금',
-    ask:'구름처럼 휘는 곡선은 종수가 받쳐 줘야 삽니다. 찹쌀종 이상 평안구로 감각을 익혀 오세요.',
+    title:'여의(如意) 형틀 전수', goal:'나종 이상 · 평안구 1점', reward:'여의 형틀 해금',
+    ask:'구름처럼 휘는 곡선은 종수가 받쳐 줘야 삽니다. 나종 이상 평안구로 감각을 익혀 오세요.',
     acc:'곡선은 한 번에 그리려 하지 말고, 숨을 고르며 조금씩 밀어내세요.',
     done:'빛이 매끄럽게 도네요. 이제 여의(如意) 곡선에 도전하셔도 좋겠어요.' },
   { id:'M-04', npc:'scholar', role:'형틀 전수 · 완두콩', cls:'mold', mold:'pea',
@@ -31925,12 +32065,12 @@ var QDB = [
 
   /* ===== 2단계 · 기초 숙련 ===== */
   { id:'Q-201', npc:'n12_10', role:'2단계 의뢰', cls:'',
-    title:'아들의 첫 무사패', goal:'무사패 1점 (찹쌀종 이상)', reward:'+95,000원 · 신뢰 +4', gold:95000, trust:4,
+    title:'아들의 첫 무사패', goal:'무사패 1점 (나종 이상)', reward:'+95,000원 · 신뢰 +4', gold:95000, trust:4,
     ask:'큰일 없이 무사히만 다녀오라고, 아들에게 작은 무사패 하나 채워 주려 해요.',
     acc:'정성껏 부탁드립니다. 기다릴게요.',
     done:'어머, 이렇게 고울 수가… 정말 고맙습니다.' },
   { id:'Q-202', npc:'n12_09', role:'2단계 의뢰', cls:'',
-    title:'다정한 쌍 평안구', goal:'찹쌀종 이상 · 평안구 1점', reward:'+110,000원 · 신뢰 +5', gold:110000, trust:5,
+    title:'다정한 쌍 평안구', goal:'나종 이상 · 평안구 1점', reward:'+110,000원 · 신뢰 +5', gold:110000, trust:5,
     ask:'혼례 전에 양가 어른께 드릴 평안구를 맞추고 있어요… 맑았으면 좋겠어요.',
     acc:'예쁘게만 나와 준다면 기꺼이 기다릴게요.',
     done:'빛이 맑아서 어르신들이 무척 기뻐하실 것 같아요!' },
