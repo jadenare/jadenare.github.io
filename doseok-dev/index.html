@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261229-dev-v138-polish
+  BUILD: 20261229-dev-v139-merchants
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4666,15 +4666,20 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
    ===================================================================== */
 
 /* ---------- 오프닝 오버레이 (#app 프레임 안 전체 · 100dvh) ---------- */
-#openingSeq{position:absolute;inset:0;z-index:500;overflow:hidden;background:#0d0a07;
+#openingSeq{position:absolute;inset:0;z-index:9999;overflow:hidden;background:#141210;
   opacity:1;pointer-events:auto;transition:opacity .65s ease}
 #openingSeq.fast{transition-duration:.25s}
 #openingSeq.fade{opacity:0}
 #openingSeq.done{display:none!important;pointer-events:none!important}
+/* [v13.9] 첫 페인트부터 프레임 안 모든 요소를 완전히 가린다 — 반쯤 로딩된 화면이 겹쳐 보이지 않게 */
+body.is-opening{background:#141210!important}
+body.is-opening #app{background:#141210!important}
+body.is-opening #app > *:not(#openingSeq){visibility:hidden!important}
+
 #openingSeq .op-stage{position:absolute;inset:0;overflow:hidden}
 
 /* ---------- 1단계 · 수묵 모션 로딩 ---------- */
-#openingSeq .op-st1{background:#0d0a07;transition:opacity .45s ease;z-index:2}
+#openingSeq .op-st1{background:#141210 url("./assets/opening/opening_poster.jpg") center 56%/cover no-repeat;transition:opacity .45s ease;z-index:2}
 #openingSeq.st2pre .op-st2{opacity:1;pointer-events:none}
 #openingSeq.st2 .op-st1{opacity:0;pointer-events:none}
 #opStage1 .op-poster{position:absolute;left:-4%;top:-4%;width:108%;height:108%;
@@ -4724,7 +4729,7 @@ button:focus-visible,[role="button"]:focus-visible,.ctab:focus-visible{
   opacity:0;animation:opFade .55s ease .42s both}
 
 /* ---------- 2단계 · 역재생 공방 진입 (opening_rev.mp4) ---------- */
-#openingSeq .op-st2{opacity:0;pointer-events:none;background:#0b0805;transition:none;z-index:1}
+#openingSeq .op-st2{opacity:0;pointer-events:none;background:#141210;transition:none;z-index:1}
 #openingSeq.st2pre .op-st2{opacity:1;pointer-events:none}
 #openingSeq.st2 .op-st2{opacity:1;pointer-events:auto}
 #opStage2 .op-video{position:absolute;inset:0;width:100%;height:100%;display:block;
@@ -4867,7 +4872,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 <body class="is-opening">
 <div id="app">
 <!-- [v13.7-opening] 수묵 모션 로딩 → 역재생 공방 진입 → 메인 화면 등장 (구 #bootS · #splash 대체) -->
-<div id="openingSeq" role="status" aria-label="도석의 길 오프닝">
+<div id="openingSeq" role="status" aria-label="도석의 길 오프닝" style="position:absolute;inset:0;z-index:9999;background:#141210">
   <div class="op-stage op-st1" id="opStage1">
     <img class="op-poster" src="./assets/opening/opening_poster.jpg" alt="" draggable="false">
     <div class="op-mist" aria-hidden="true"></div>
@@ -4936,7 +4941,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.8-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.9-개발판 · © 2026</span>
   </div>
 
 
@@ -5003,17 +5008,6 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
   <div id="viewFade" aria-hidden="true"></div>
 </section>
 
-<div id="rateDlg">
-  <div class="ratecard">
-    <div class="rate-h"><b>시세 동향 · 時勢</b><button type="button" id="rateClose">닫기</button></div>
-    <div class="rate-day" id="rateDay">1일차</div>
-    <div class="rate-news" id="rateNews"></div>
-    <div class="rate-sec">매입 시세 5단계</div>
-    <div id="rateTiers"></div>
-    <div class="rate-note">산지·색 시세는 며칠에 걸쳐 서서히 반영됩니다. 표시된 배율은 기본가 대비 매입가 기준입니다.</div>
-  </div>
-</div>
-
 <div id="scHelpModal">
   <div class="sh-box">
     <div class="sh-h"><b>게임 설명서 · 說明書</b><button class="sh-x" id="scHelpClose">닫기</button></div>
@@ -5029,7 +5023,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261229-dev-v138-polish</span>
+      <span class="sh-bid">판본 20261229-dev-v139-merchants</span>
     </div>
   </div>
 </div>
@@ -5394,12 +5388,8 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <div class="optrow">
         <button class="optbtn gold" id="btnKind">확률표</button>
         <button class="optbtn" id="btnGear2">도구</button>
-        <button class="optbtn" id="btnRate">시세변동</button>
         <button class="optbtn home" id="btnShopHome">← 홈</button>
       </div>
-    </div>
-    <div class="dayRow" id="shopDayRow">
-      <div id="newsBar"></div>
     </div>
     <div class="mkttabs" id="mktTabs">
       <button data-t="normal" class="on">소형 원석</button>
@@ -9359,9 +9349,24 @@ var OPENING=(function(){
   var vid=document.getElementById('opVideo'), skip=document.getElementById('opSkip');
   var REDUCED=false;
   try{ REDUCED=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
-  var MIN1=REDUCED?400:1200, HARD1=REDUCED?800:3000;   /* 1단계 최소 · 하드 캡(ms) */
-  var t0=Date.now(), stage=1, confirmed=false, closed=false, total=0, loaded=0, poll=0, confirmRaf=0, stallTimer=0, bufTimer=0;
+  var MIN1=REDUCED?400:1200;                 /* 1단계 최소 호흡 */
+  var IMG_CAP=REDUCED?600:2800;              /* 준비(CSS·DOM) 완료 후 아틀라스 이미지 추가 대기 상한 */
+  var VIDEO_CAP=REDUCED?800:3600;            /* 영상 버퍼(canplaythrough) 대기 상한 */
+  var t0=Date.now(), stage=1, confirmed=false, closed=false, total=0, loaded=0, poll=0, confirmRaf=0, stallTimer=0, bufTimer=0, quietTimer=0;
+  var docReadyAt=0, homeReady=false, restarts=0, playAt=0;
   try{ window.__openingT0=t0; }catch(e){}
+
+  /* [v13.9] 오프닝이 끝난 뒤로 미루는 부팅 후 작업(보조 이미지 디코딩·복귀 리포트 등) */
+  var deferred=[];
+  window.__openingDefer=function(fn){
+    if(closed || window.__openingDone){ try{ fn(); }catch(e){} return; }
+    deferred.push(fn);
+  };
+  function runDeferred(){
+    var q=deferred.slice(); deferred.length=0;
+    for(var i=0;i<q.length;i++){ try{ q[i](); }catch(e){} }
+  }
+
   function setMsg(t){ if(msg) msg.textContent=t; }
   function paint(){
     var p=total?Math.min(1,loaded/total):1;
@@ -9369,8 +9374,53 @@ var OPENING=(function(){
     setMsg(p>=1 ? '공방 문을 여는 중…' : ('원석 준비 중… '+Math.round(p*100)+'%'));
     return p;
   }
-  /* 1단계 → 2단계 버퍼링 : 영상 레이어를 1단계 '뒤에' 불투명하게 깔고(겹침 페이드 없음)
-     영상이 실제로 디코딩·재생을 시작할 때까지 1단계를 그대로 유지한다. */
+
+  /* 1단계 동안 홈 파노라마(낮·밤)를 미리 디코딩해 둔다 — 오프닝이 걷힐 때 반쯤 로딩된 홈이 보이지 않게 */
+  (function(){
+    var imgs=[];
+    try{
+      var a=document.getElementById('panoImg'), b=document.getElementById('panoImgNight');
+      if(a) imgs.push(a); if(b) imgs.push(b);
+    }catch(e){}
+    if(!imgs.length){ homeReady=true; return; }
+    var left=imgs.length;
+    function done(){ left--; if(left<=0) homeReady=true; }
+    imgs.forEach(function(im){
+      var ok=function(){ done(); };
+      try{
+        if(im.complete && im.naturalWidth>0){
+          if(im.decode) im.decode().then(ok, ok); else ok();
+        } else {
+          im.addEventListener('load', function(){ if(im.decode) im.decode().then(ok, ok); else ok(); }, {once:true});
+          im.addEventListener('error', ok, {once:true});
+        }
+      }catch(e){ ok(); }
+    });
+    setTimeout(function(){ homeReady=true; }, 2800);   /* 디코딩이 지연돼도 로딩이 멈추지 않게 */
+  })();
+
+  /* [v13.9] 재생 직전 · 메인 스레드가 잠잠해진 뒤(3프레임 연속 안정 + 300ms)에 영상 시작 */
+  function waitQuiet(cb){
+    if(quietTimer){ clearTimeout(quietTimer); quietTimer=0; }
+    if(REDUCED){ quietTimer=setTimeout(cb, 60); return; }
+    var need=3, ok=0, last=0, start=performance.now();
+    function onFrame(ts){
+      if(closed) return;
+      var dt=last?ts-last:0; last=ts;
+      if(dt>0 && dt<42) ok++; else ok=0;
+      if(ok>=need || performance.now()-start>1600){
+        try{ window.__openingQuietAt=Date.now(); }catch(e){}
+        quietTimer=setTimeout(function(){
+          quietTimer=0;
+          requestAnimationFrame(function(){ if(!closed) cb(); });
+        }, 300);
+        return;
+      }
+      confirmRaf=requestAnimationFrame(onFrame);
+    }
+    confirmRaf=requestAnimationFrame(onFrame);
+  }
+
   function beginStage2(){
     if(stage!==1||closed) return;
     stage=2;
@@ -9392,33 +9442,83 @@ var OPENING=(function(){
     var src=vid.querySelector('source');
     if(src) src.addEventListener('error', onEnded, {once:true});
     try{ vid.muted=true; vid.playsInline=true; }catch(e){}
-    var pr=null;
-    try{ pr=vid.play(); }catch(e){ toMain(); return; }
-    if(pr && pr.then){
-      pr.then(function(){ startConfirmLoop(); })
-        .catch(function(){ toMain(); });
-    } else {
-      startConfirmLoop();
-    }
-    /* 버퍼링이 오래 걸리면(9초) 1단계 위에서 그대로 메인으로 폴백 — 검은 화면/무한 대기 없음 */
+    /* [v13.9] 영상은 언제나 첫 프레임(0초)에서 시작 — 먼저 0초로 되감고 나서 재생한다 */
+    try{ vid.pause(); }catch(e){}
+    try{ if(vid.currentTime && vid.currentTime>0.02) vid.currentTime=0; }catch(e){}
+    restarts=0;
+    seekThenPlay();
     clearTimeout(bufTimer);
-    bufTimer=setTimeout(function(){ if(!confirmed) toMain(); }, 9000);
+    bufTimer=setTimeout(function(){ if(!confirmed) toMain(); }, 14000);
   }
-  /* play() 해결 후 실제 프레임이 움직이는지 확인 : readyState>=2 && currentTime>0.03 && !paused */
+
+  function seekThenPlay(){
+    if(closed) return;
+    var started=false;
+    function go(){
+      if(started||closed) return; started=true;
+      try{ vid.removeEventListener('seeked', go); }catch(e){}
+      try{
+        playAt=performance.now();
+        try{ window.__openingPlayAt=Date.now(); }catch(e){}
+        var pr=vid.play();
+        if(pr && pr.then){
+          pr.then(function(){ startConfirmLoop(); })
+            .catch(function(){
+              if(restarts<2){ restarts++; try{ window.__openingRestarts=restarts; }catch(e){} try{ vid.currentTime=0; }catch(e){} setTimeout(seekThenPlay, 90); }
+              else toMain();
+            });
+        } else {
+          startConfirmLoop();
+        }
+      }catch(e){ toMain(); }
+    }
+    try{
+      var ct=vid.currentTime||0;
+      if(ct>0.02 && vid.readyState>=1){
+        vid.addEventListener('seeked', go, {once:true});
+        try{ vid.currentTime=0; }catch(e){ go(); }
+        setTimeout(go, 260);
+      } else go();
+    }catch(e){ go(); }
+  }
+
+  /* play() 해결 후 실제 프레임이 움직이는지 확인 — 첫 프레임이 0.3초를 넘어 건너뛰면 0초부터 한 번 더 재시작 */
   function startConfirmLoop(){
     if(closed||confirmed) return;
-    var check=function(){
+    var first=true, resets=0;
+    function check(){
       if(closed||confirmed||stage!==2) return;
       try{ if(vid.error){ toMain(); return; } }catch(e){}
       var rs=0, ct=0, paused=true;
       try{ rs=vid.readyState||0; ct=vid.currentTime||0; paused=!!vid.paused; }catch(e){}
-      if(rs>=2 && ct>0.03 && !paused){
+      if(first && rs>=2){
+        first=false;
+        try{ window.__openingFirstCt=ct; }catch(e){}
+        if(ct>0.30 && resets<2){
+          resets++; restarts++;
+          try{ window.__openingRestarts=restarts; }catch(e){}
+          try{ vid.pause(); vid.currentTime=0; }catch(e){}
+          setTimeout(function(){
+            if(closed) return;
+            try{
+              playAt=performance.now();
+              var pr=vid.play();
+              if(pr && pr.then) pr.then(function(){ confirmRaf=requestAnimationFrame(check); }, function(){ toMain(); });
+              else confirmRaf=requestAnimationFrame(check);
+            }catch(e){ toMain(); }
+          }, 120);
+          return;
+        }
+      }
+      if(rs>=2 && ct>0.03 && ct<=0.6 && !paused){
+        try{ window.__openingFirstAdvanceCt=ct; }catch(e){}
         revealStage2(); return;
       }
       confirmRaf=requestAnimationFrame(check);
-    };
+    }
     confirmRaf=requestAnimationFrame(check);
   }
+
   /* 영상이 실제로 움직이는 것을 확인한 뒤에만 1단계를 페이드아웃(0.45s) — 영상 레이어는 계속 1 */
   function revealStage2(){
     if(confirmed||closed) return;
@@ -9449,6 +9549,7 @@ var OPENING=(function(){
     try{ clearInterval(stallTimer); }catch(e){}
     try{ cancelAnimationFrame(confirmRaf); }catch(e){}
     try{ clearInterval(poll); }catch(e){}
+    try{ clearTimeout(quietTimer); }catch(e){}
     try{ if(vid && !vid.paused) vid.pause(); }catch(e){}
     seq.classList.add('fade'); if(REDUCED) seq.classList.add('fast');
     /* is-opening 해제 → HUD·파노라마 버튼·창밖 손님이 차례대로 스르륵 (op-reveal) */
@@ -9464,11 +9565,14 @@ var OPENING=(function(){
     }catch(e){}
     if(bySkip){ try{ bgmUnmute(); impactSound(); }catch(e){} }
     /* 페이드아웃이 끝나면 완전히 걷어낸다 — 이후 어떤 터치도 가로채지 않는다.
-       클라우드 접속 화면(#loginView)은 오프닝이 완전히 걷힌 '뒤에'만 띄운다(영상/페이드 위 겹침 차단). */
+       클라우드 접속 화면(#loginView)과 미뤄 둔 부팅 작업은 오프닝이 완전히 걷힌 '뒤에'만 시작한다. */
     setTimeout(function(){
       try{ seq.classList.add('done'); document.body.classList.remove('op-reveal'); }catch(e){}
       try{ window.__openingDone=true; window.__openingDoneAt=Date.now(); }catch(e){}
-      setTimeout(function(){ try{ cloudBoot(); }catch(e){} }, 60);
+      setTimeout(function(){
+        try{ cloudBoot(); }catch(e){}
+        try{ runDeferred(); }catch(e){}
+      }, 60);
     }, REDUCED?420:1250);
     /* 파노라마 정렬 · 좌우 안내 · 전체화면 힌트 */
     setTimeout(function(){
@@ -9498,20 +9602,28 @@ var OPENING=(function(){
     loaded=Math.max(loaded, imgs.filter(function(im){ return im.complete && im.naturalWidth>0; }).length);
   }catch(e){ total=0; loaded=0; }
   paint();
-  /* [v13.8] 페이지 로딩(스크립트·초기화)이 완전히 끝난 뒤에만 2단계로 —
-     메인 스레드가 바쁜 동안 영상이 뒤에서 재생되며 앞부분이 건너뛰어지는 문제를 막는다.
-     최소 1.2초 수묵 모션 → 문서 로딩 완료 → 남은 프리로드 최대 1.2초 대기 → 버퍼링 단계 */
-  var docReadyAt=0;
-  window.addEventListener('load', function(){ if(!docReadyAt) docReadyAt=Date.now(); });
+
+  /* [v13.9] 1단계 유지 조건 :
+     · 문서 파싱·스크립트 실행 완료(readyState 'interactive' 이상 — 글꼴 시트 같은 느린 외부 자원에 멈추지 않는다)
+     · 최소 호흡(MIN1) 경과
+     · 준비된 이미지(loaded>=total) 또는 상한(IMG_CAP) 경과
+     · 홈 파노라마 디코딩 완료(homeReady)
+     · 영상 버퍼 준비(readyState>=3) 또는 상한(VIDEO_CAP) 경과
+     → 모두 끝나면 메인 스레드가 잠잠해질 때까지 기다렸다가(3프레임+300ms) 영상 시작 */
   poll=setInterval(function(){
     if(closed){ clearInterval(poll); return; }
     if(stage!==1) return;
-    if(document.readyState!=='complete') return;
+    if(document.readyState==='loading') return;
     if(!docReadyAt){ docReadyAt=Date.now(); try{ window.__openingDocReadyAt=docReadyAt; }catch(e){} }
-    var el=Date.now()-t0, elR=Date.now()-docReadyAt;
-    if(el>=MIN1 && (loaded>=total || elR>=1200 || el>=HARD1)){
+    var now=Date.now(), el=now-t0, sinceDoc=now-docReadyAt;
+    var imgsOK=(loaded>=total) || sinceDoc>=IMG_CAP || el>=MIN1+IMG_CAP;
+    var vRS=4, vErr=false;
+    try{ if(vid){ vRS=vid.readyState||0; vErr=!!vid.error; } }catch(e){}
+    var videoOK=(!vid) || vRS>=3 || vErr || sinceDoc>=VIDEO_CAP;
+    if(el>=MIN1 && imgsOK && homeReady && videoOK){
       if(loaded<total){ loaded=total; paint(); }
-      beginStage2();
+      clearInterval(poll); poll=0;
+      waitQuiet(beginStage2);
     }
   }, 80);
   return { toMain:toMain, goStage2:beginStage2 };
@@ -11188,6 +11300,7 @@ function show(v){
   if(v==='ws') v='home';
   var _prev=state.view;
   state.view=v;
+  try{ if(window.MERCHANT) window.MERCHANT.onView(v); }catch(e){}
   try{ document.body.classList.toggle('paper-page',(v==='gear'||v==='hist'||v==='coll'||v==='report'||v==='store')); }catch(e){}
   try{ document.body.classList.toggle('store-mode', v==='store');
     document.body.classList.toggle('sub-mode', v==='store'||v==='craft'||v==='alb'||v==='cut'); }catch(e){}
@@ -11564,36 +11677,7 @@ function rollShop3(){
   state.pool3=out;
 }
 
-function renderNewsBar(){
-  var el=$('newsBar'); if(!el) return;
-  var h='<span class="nbday">시세변동</span>';
-  if(state.news && state.news.length){
-    state.news.forEach(function(n){
-      var cls=n.pct>=0?'up':'dn';
-      var tag=(n.type==='color'?'색':'산지');
-      h+='<span class="nbchip '+cls+'"><em>'+tag+'</em>'+n.label+' '+(n.pct>0?'+':'')+Math.round(n.pct*100)+'%</span>';
-    });
-  } else {
-    h+='<span class="nbchip dn">시세 미확인 · 다음날 다시 방문 시 갱신</span>';
-  }
-  try{
-    var _gd=Math.round(gradeMarketDiscount()*100), _tp=Math.round(trustMarketPenalty()*100);
-    if(_gd>0) h+='<span class="nbchip up">감별 '+gradeOf()+'급 매입 −'+_gd+'%</span>';
-    if(_tp>0) h+='<span class="nbchip dn">신뢰 40 미만 매입 +'+_tp+'%</span>';
-  }catch(e){}
-  el.innerHTML=h;
-  var rn=$('rateNews'); if(rn) rn.innerHTML=h;
-  var rd=$('rateDay'); if(rd) rd.textContent=Math.max(1,Math.round(state.day||1))+'일차 · 오늘의 변동';
-  var rt=$('rateTiers');
-  if(rt&&!rt.childNodes.length){
-    var TN=['시세 1.0배','시세 1.2배','시세 1.5배','시세 1.9배','시세 2.4배'];
-    var th='';
-    for(var ti=0;ti<TN.length;ti++){
-      th+='<div class="rate-tier"><b>'+TN[ti]+'</b><i style="opacity:'+(0.35+ti*0.16).toFixed(2)+'"></i></div>';
-    }
-    rt.innerHTML=th;
-  }
-}
+/* [v13.9-merchants] 시세뉴스 박스 제거 — 시세 수치는 감정가·판매가에만 조용히 반영된다. */
 function cardHtml(st){
   var sizeLine=st.blind ? '<div class="msize unknown">사이즈 미상</div>'
                         : '<div class="msize">'+st.L+'×'+st.Wd+'×'+st.T+'mm</div>';
@@ -11739,6 +11823,7 @@ var STALL3=(function(){
     S.scene.style.backgroundImage='url("'+COUNTER.url+'")';
     S.scene.style.backgroundSize=dispW+'px '+dispH+'px';
     S.scene.style.backgroundPosition=offX+'px '+offY+'px';
+    S.geom={w:dispW,h:dispH,x:offX,y:offY};
     S.bgOK=true;
   }
 
@@ -11947,7 +12032,8 @@ var STALL3=(function(){
     S.bound=1;
     cv.addEventListener('pointerdown',function(ev){
       var p=pos(ev), e=pick(p.x,p.y);
-      if(!e) return;
+      if(!e){ S.tap0={x:p.x,y:p.y,t:performance.now()}; return; }
+      S.tap0=null;
       try{ cv.setPointerCapture(ev.pointerId); }catch(err){}
       SFX.init();
       e.z=++S.zTop;
@@ -11958,6 +12044,11 @@ var STALL3=(function(){
       try{ ev.preventDefault(); }catch(err){}
     },{passive:false});
     cv.addEventListener('pointermove',function(ev){
+      if(S.tap0){
+        var pt0=pos(ev);
+        if(Math.abs(pt0.x-S.tap0.x)+Math.abs(pt0.y-S.tap0.y)>14) S.tap0=null;
+        return;
+      }
       if(!S.drag) return;
       var p=pos(ev), e=S.drag.e, q=unsp(p.x,p.y);
       var pad=halfW(e);
@@ -11971,6 +12062,12 @@ var STALL3=(function(){
       try{ ev.preventDefault(); }catch(err){}
     },{passive:false});
     cv.addEventListener('pointerup',function(){
+      if(S.tap0){
+        var q0=S.tap0; S.tap0=null;
+        if(performance.now()-q0.t<420){
+          try{ if(window.MERCHANT) window.MERCHANT.tapAt(q0.x,q0.y); }catch(err){}
+        }
+      }
       if(!S.drag) return;
       var dt=performance.now()-S.t0;
       var e=S.drag.e, vx=S.drag.vx||0, vy=S.drag.vy||0;
@@ -11983,7 +12080,7 @@ var STALL3=(function(){
       e.vy=clamp(vy*0.9,-26,26);
       e.rotV=clamp(vx*0.0008,-0.05,0.05);
     },{passive:true});
-    cv.addEventListener('pointercancel',function(){ S.drag=null; },{passive:true});
+    cv.addEventListener('pointercancel',function(){ S.drag=null; S.tap0=null; },{passive:true});
     window.addEventListener('resize',function(){
       if(document.getElementById('stall3Wrap')){ placeCounter(); resize(); }
     });
@@ -12024,6 +12121,7 @@ var STALL3=(function(){
       en.s=sizeOf(en.st);
       en.m=(en.s*0.42)*(en.s*0.42);
     }
+    try{ if(window.MERCHANT) window.MERCHANT.layout(); }catch(e){}
   }
 
   function tick(){
@@ -12075,7 +12173,7 @@ var STALL3=(function(){
     ensureLoop();
   }
 
-  return {mount:mount,resize:resize,VIEW:VIEW,S:S,sp:sp,unsp:unsp,pick:pick};
+  return {mount:mount,resize:resize,VIEW:VIEW,S:S,sp:sp,unsp:unsp,pick:pick,geom:function(){ return S.geom||null; }};
 })();
 
 function stall3Markup(){
@@ -12087,6 +12185,7 @@ function stall3Markup(){
     wrap.className='stall3Wrap';
     wrap.innerHTML='<div class="stall3Scene" id="stall3Scene">'
       +'<canvas id="stall3Cv"></canvas>'
+      +'<div class="stBub" id="stBub" role="status" aria-live="polite"><div class="stBub-in"><span id="stBubT"></span><i class="stBub-tail" id="stBubTail"></i></div></div>'
       +'<div class="stall3Tip">밀어서 원석 옮기기 · 짧게 누르면 가격·구매</div>'
       +'</div>';
   }
@@ -12100,7 +12199,6 @@ function renderShop(){
   (state.pool3||[]).forEach(function(s,i){ if(s){ s.p3Idx=i; s.poolKey='pool3'; } });
   var host=$('shopList'); if(!host) return;
   host.innerHTML='';
-  renderNewsBar();
   var tab = (state.mktTab==='blind') ? 'blind' : (state.mktTab==='pool3' ? 'pool3' : 'normal');
   if($('mktTabs')){
     $('mktTabs').querySelectorAll('button').forEach(function(b){
@@ -12117,6 +12215,7 @@ function renderShop(){
   try{
     STALL3.mount(tab==='pool3' ? state.pool3 : (tab==='blind' ? state.blindPool : state.pool), BGKEY);
   }catch(e){}
+  try{ if(window.MERCHANT) window.MERCHANT.sync(); }catch(e){}
 
   /* [v8.5] 하단 '남은 원석' 안내 박스 제거 */
   syncNextDayBtn();
@@ -12131,12 +12230,6 @@ function syncNextDayBtn(){
   b.classList.remove('off');
   b.textContent='시간 떼우기';
 }
-function openRate(){
-  try{ renderNewsBar(); }catch(e){}
-  var d=$('rateDlg'); if(d) d.classList.add('on');
-}
-function closeRate(){ var d=$('rateDlg'); if(d) d.classList.remove('on'); }
-
 function buy(st){
   var pay=buyPriceOf(st);
   if(pay>state.cap){ errSound(); toast('자본이 부족합니다'); return; }
@@ -14083,7 +14176,7 @@ function settleSell(){
   try{ logEvent({type:'sell', pay:val, channel:'immediate'}); }catch(e){}
   saveCap(); saveDEX(); updateHud();
   coinSound();
-  toast('감정가로 판매 · +'+won(val)+(nb?(' · 시세 프리미엄 '+Math.round(nb*100)+'%'):''));
+  toast('감정가로 판매 · +'+won(val));
   afterDeal();
 }
 function settleKeep(){
@@ -14663,7 +14756,7 @@ function openDetail(kind, i){
       (rec.kind==='prod'?'':row2('매입가', won(rec.price)))+
       row2('감정가', won(rec.value))+
       (rec.kind==='prod'?'':row2('손익', (rec.pnl>=0?'+':'')+won(rec.pnl)))+
-      (function(){ var nb=newsBonus(rec); return nb? row2('시세 적용가', won(sellValueOf(rec))+'  (+'+Math.round(nb*100)+'%)') : ''; })()+
+      (function(){ var nb=newsBonus(rec); return nb? row2('시세 적용가', won(sellValueOf(rec))) : ''; })()+
       row2('種 種水', rec.vg||'—')+
       row2('색 色', impHtml(rec.colorTxt||'—'))+
       (rec.kind==='prod'?'':row2('하자 瑕疵', rec.hazTxt||'—'))+
@@ -14679,7 +14772,7 @@ function openDetail(kind, i){
   if(kind==='coll' && $('btnSellOne')){
     $('btnSellOne').addEventListener('click',function(){
       var val=sellValueOf(rec, true), nb=newsBonus(rec);
-      askDialog('감정가로 판매', '이 원석을 '+won(val)+'에 팔까요?'+(nb?(' · 시세 프리미엄 '+Math.round(nb*100)+'%'):''), function(){
+      askDialog('감정가로 판매', '이 원석을 '+won(val)+'에 팔까요?', function(){
         state.cap+=val; saveCap(); updateHud();
         COLL.splice(i,1); saveCOLL();
         for(var q=DEX.length-1;q>=0;q--){ if((DEX[q].n||0)===(rec.n||0)){ DEX[q].act='판매'; break; } }
@@ -14687,7 +14780,7 @@ function openDetail(kind, i){
         $('hModal').classList.remove('on');
         renderColl();
         coinSound();
-        toast('소장 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
+        toast('소장 원석 판매 · +'+won(val));
       });
     });
   }
@@ -15527,7 +15620,7 @@ function wsPickInfo(rec, mode, idx){
     for(var q=DEX.length-1;q>=0;q--){ if((DEX[q].n||0)===(rec.n||0)){ DEX[q].act='판매'; break; } }
     saveDEX(); coinSound();
     wsSheetClose();
-    toast('절단면 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
+    toast('절단면 원석 판매 · +'+won(val));
     try{ storeRender(); }catch(e){}
     try{ wsShelfRender(); }catch(e){}
   });
@@ -15574,7 +15667,7 @@ function wsObserve(i){
   h+='<div class="wrow"><span>하자 瑕疵</span><b>'+(rec.hazTxt||'—')+'</b></div>';
   h+='<div class="wrow"><span>크기 · 무게</span><b>'+(rec.sizeTxt||'—')+'</b></div>';
   h+='<div class="wrow"><span>감정가</span><b class="gold">'+won(rec.value)+'</b></div>';
-  if(nb) h+='<div class="wrow"><span>시세 적용</span><b class="ok">'+won(val)+' (+'+Math.round(nb*100)+'%)</b></div>';
+  if(nb) h+='<div class="wrow"><span>시세 적용</span><b class="ok">'+won(val)+'</b></div>';
   h+='<div class="wbtns2"><button class="wb2" id="wsObsX">닫기</button>'+
      '<button class="wb2 gold" id="wsObsS">감정가로 판매</button></div>';
   wsSheetOpen(h);
@@ -16454,7 +16547,7 @@ function wsCutSell(i){
   saveDEX(); coinSound();
   CUT.rec=null;
   wsCutClose();
-  toast('절단 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
+  toast('절단 원석 판매 · +'+won(val));
   wsAfterCutGoWs();
 }
 
@@ -16940,7 +17033,7 @@ setInterval(function(){
     if(done) wsCheckDone(); else if(busy) wsSlotsRender();
   }catch(e){}
 },1000);
-setTimeout(function(){ try{ wsCheckDone(); wsRender(); }catch(e){} }, 700);
+setTimeout(function(){ var go=function(){ try{ wsCheckDone(); wsRender(); }catch(e){} }; if(window.__openingDefer) window.__openingDefer(go); else go(); }, 700);
 
 /* ---------- 진입 ---------- */
 function openWs(){ try{ wsPurgeStaleSlots(); }catch(eP){} try{ wsCheckDone(); }catch(e){} wsRender(); show('ws'); }
@@ -17113,7 +17206,7 @@ window.WS_PEEL=wsPeel;
       });
     } catch (e) {}
   }
-  if (typeof setTimeout === 'function') setTimeout(rasterPreload, 900); else rasterPreload();
+  if (typeof setTimeout === 'function') setTimeout(function(){ if(window.__openingDefer) window.__openingDefer(rasterPreload); else rasterPreload(); }, 900); else { if(window.__openingDefer) window.__openingDefer(rasterPreload); else rasterPreload(); }
   Workshop.RASTER = RASTER;
   Workshop.MOLD_PATHS = MOLD_PATHS;
 
@@ -20476,7 +20569,8 @@ var PROD_SHEET={cab:'cab',wushi:'wushi',pingan:'pingan',bangle:'bangle'};
 var ALB_TILE_CACHE={};
 (function(){ /* [4.8] 제작 레이어가 즉시 쓸 수 있도록 광택 시트 타일 선로딩 */
   var ks=['cab','pingan','wushi','bangle'], t0=setTimeout(function(){
-    for(var i=0;i<ks.length;i++) for(var j=0;j<5;j++) albTileURL(ks[i],j);
+    var go=function(){ for(var i=0;i<ks.length;i++) for(var j=0;j<5;j++) albTileURL(ks[i],j); };
+    if(window.__openingDefer) window.__openingDefer(go); else go();
   },600); if(t0&&t0.unref) t0.unref();
 })();
 function albTileURL(kind,st){
@@ -22375,9 +22469,6 @@ function fitWs(){ /* v3.7 : 배경은 CSS cover로 처리 */ }
   var sh0=document.getElementById('btnShopHome');
   if(sh0) sh0.addEventListener('click',function(){ uiClick(); show('home'); });
   var c2=$('btnColl2'); if(c2) c2.addEventListener('click',function(){ uiClick(); openColl(); });
-  var rb=$('btnRate'); if(rb) rb.addEventListener('click',function(){ uiClick(); openRate(); });
-  var rc=$('rateClose'); if(rc) rc.addEventListener('click',function(){ uiClick(); closeRate(); });
-  var rd=$('rateDlg'); if(rd) rd.addEventListener('click',function(e){ if(e.target===rd) closeRate(); });
   var nd=$('btnNextDayHome');
   if(nd) nd.addEventListener('click',function(){
     uiClick();
@@ -24504,7 +24595,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261229-dev-v138-polish';
+var DOSE_BUILD='20261229-dev-v139-merchants';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -26241,14 +26332,14 @@ $('crSell').addEventListener('click',function(){
     state.cap+=val; saveCap(); updateHud();
     COLL.splice(CUT.i,1); saveCOLL();
     for(var q=DEX.length-1;q>=0;q--){ if((DEX[q].n||0)===(rec.n||0)){ DEX[q].act='판매'; break; } }
-    saveDEX(); coinSound(); toast('절단 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
+    saveDEX(); coinSound(); toast('절단 원석 판매 · +'+won(val));
     CUT.rec=null; try{$('crOverlay').classList.remove('on');}catch(e){}; show('coll'); renderColl();
   } else {
     rec.act='판매';
     /* [v13.3] [판매중] 로딩 카드(1.4초) 없이 즉시 정산 */
     state.cap+=val; saveCap(); saveDEX(); updateHud();
     for(var q2=DEX.length-1;q2>=0;q2--){ if((DEX[q2].n||0)===(rec.n||0)){ DEX[q2].value=val; DEX[q2].act='판매'; break; } }
-    coinSound(); toast('절단 원석 판매 · +'+won(val)+(nb?(' · 시세 '+Math.round(nb*100)+'%'):''));
+    coinSound(); toast('절단 원석 판매 · +'+won(val));
     CUT.rec=null; afterDeal();
   }
 });
@@ -26886,7 +26977,7 @@ function firstDealEnsure(st){
 }
 
 setTimeout(dbgInit, 800);
-setTimeout(bootReturnReport, 1200);
+setTimeout(function(){ if(window.__openingDefer) window.__openingDefer(bootReturnReport); else bootReturnReport(); }, 1200);
 
 </script>
 <script id="cut-port-bundle">
@@ -30043,6 +30134,20 @@ try{ updateTodUi(); }catch(e){}
 .vn-layer .vn-btn.skip{color:#9b2618;filter:drop-shadow(0 3px 6px rgba(155,38,24,.2)) sepia(.18) hue-rotate(-14deg) saturate(1.15)}
 .vn-layer .vn-btn.jade{color:#1e5745;filter:drop-shadow(0 3px 6px rgba(30,87,69,.22)) sepia(.15) hue-rotate(88deg) saturate(1.1)}
 
+/* ===== [v13.9-merchants] 판매상인 간헐 말풍선 (화선지·먹선) ===== */
+.stBub{position:absolute;z-index:6;pointer-events:none;opacity:0;
+  transform:translateY(5px) scale(.97);transform-origin:100% 60%;
+  transition:opacity .42s ease,transform .42s ease;will-change:opacity,transform}
+.stBub.on{opacity:1;transform:translateY(0) scale(1)}
+.stBub .stBub-in{position:relative;display:block;box-sizing:border-box;
+  background:linear-gradient(180deg,rgba(250,244,228,.97),rgba(234,222,196,.97));
+  border:1px solid rgba(92,66,34,.55);border-radius:11px 11px 4px 11px;
+  padding:7px 10px 7px 11px;font-family:"Noto Serif KR",serif;font-size:11.5px;line-height:1.55;font-weight:600;
+  color:#2b1c0d;letter-spacing:-.01em;word-break:keep-all;
+  box-shadow:0 6px 18px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,252,240,.35)}
+.stBub .stBub-tail{position:absolute;right:-7px;top:22px;width:11px;height:11px;pointer-events:none;
+  background:#e9ddc1;border-right:1px solid rgba(92,66,34,.55);border-bottom:1px solid rgba(92,66,34,.55);
+  transform:rotate(-45deg)}
 </style>
 <!-- [v13.5-npc] 수묵 두루마리 대화 화면 (프로토 확정안 · 상단 X 버튼 없음) -->
 <div class="vn-layer" id="vnLayer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="의뢰 대화">
@@ -30882,6 +30987,362 @@ qInit();
 try{ window.__qInit=qInit; }catch(e){}
 })();
 
+</script>
+
+<script id="merchants_v139_js">
+/* =====================================================================
+   [v13.9-merchants] 판매상인 간헐 말풍선 — 신뢰도별 일상 · 노하우 · 실제 시세 힌트
+   · 시세뉴스 박스·% 노출은 없앴다. 시세 수치는 감정가·판매가에만 조용히 반영된다.
+   · 소형=청년 점원 · 대형=노인 장인 · 밀봉=여성 점원
+   · 신뢰도 0~39 담백·예의 / 40~69 편한 일상+노하우 / 70~100 단골 안부+실제 시세 힌트
+   · 말풍선은 5~8초 간격으로 천천히 떠오르고, 상인을 누르면 다음 대사로 넘어간다.
+   ===================================================================== */
+var MERCHANT=(function(){
+  var M={on:false,tab:'',timer:0,hideT:0,hx:0,hy:0,recent:[]};
+  var TABKEY={normal:'small',pool3:'large',blind:'blind'};
+  /* 배경 그림 속 상인 얼굴 위치(가로·세로 비율) */
+  var HEAD={small:{x:0.48,y:0.33},large:{x:0.52,y:0.345},blind:{x:0.49,y:0.355}};
+
+  var LINES={
+    small:{
+      low:[
+        '어서 오세요. 천천히 둘러보세요.',
+        '오늘 바람이 제법 선선하네요.',
+        '겉껍질부터 찬찬히 보시는 게 좋습니다.',
+        '작은 돌도 빛을 대 보면 인상이 달라집니다.',
+        '오늘은 한가롭네요. 편하게 보세요.',
+        '마음에 드는 돌이 있으면 불러 주세요.',
+        '처음 보시는 돌이라면 천천히 만져 보세요.',
+        '오늘도 평안한 하루 보내세요.',
+        '가게 안이 조금 서늘하니 몸 따뜻하게 하고 보세요.',
+        '필요하신 게 있으면 언제든 말씀해 주세요.',
+        '작은 원석은 손에 올려 무게부터 느껴 보시면 좋습니다.',
+        '오늘 들어온 돌은 아직 자리를 못 잡았네요. 천천히 보세요.'
+      ],
+      mid:[
+        '점심은 챙겨 드셨어요? 장터가 오늘따라 북적이네요.',
+        '차 한 잔 하고 가세요. 급할수록 돌은 잘 안 보이더라고요.',
+        '면(棉)이 곱고 적으면 빛이 참 편안하게 퍼집니다.',
+        '아침에 들어온 돌들이 꽤 괜찮아요. 천천히 골라 보세요.',
+        '요즘은 해 질 무렵 시장이 제일 활기가 있더라고요.',
+        '손전등 빛을 돌려 가며 대 보시면 결이 더 잘 보입니다.',
+        '표피가 얇은 돌은 속이 읽히기 쉬워요. 처음이시면 그쪽부터 보세요.',
+        '어제 비가 와서인지 장터 공기가 한결 맑네요.',
+        '색근(色根)은 빛을 대야 제대로 보인답니다.',
+        '작은 원석은 장신구에 쓰이니 찾는 분이 꾸준해요.',
+        '오늘은 따뜻한 차가 생각나는 날이네요.',
+        '돌을 고를 때는 첫눈보다 두 번째 눈이 더 정확해요.',
+        '아침 일찍 오시면 새로 들어온 돌을 먼저 보실 수 있어요.',
+        '장터 어귀의 만두집이 오늘도 줄이 길더라고요.'
+      ],
+      high:[
+        '단골이시니 마음 놓고 보셔도 됩니다. 오늘 좋은 돌이 몇 놓였어요.',
+        '오늘도 오셨네요. 반갑습니다.',
+        '빛을 대 볼 때 색근(色根)이 고운지 먼저 보세요. 오래 가는 돌은 거기서 갈립니다.',
+        '고빙종은 면(棉)이 적고 고와야 빛이 맑게 삽니다.',
+        '개창하기 전에 종·색·균열을 한번 짚어 두시면 감정서 볼 때 공부가 됩니다.',
+        '제가 눈여겨본 돌이 있으면 조용히 알려 드릴게요.',
+        '작은 돌 하나라도 결이 고운 건 오래 사랑받습니다.',
+        '감별 눈이 트이셨네요. 오늘 고르는 솜씨가 예사롭지 않습니다.',
+        '차 한 잔 드시고 계세요. 오늘은 시간이 넉넉하시네요.',
+        '표피의 균열은 빛이 새는 방향을 따라가며 보시면 잘 보입니다.',
+        '작은 돌은 색이 선명할수록 빛이 고와집니다. 그 점을 눈여겨보세요.',
+        '요즘 들어오는 돌 중에 결이 고운 아이들이 꽤 있습니다.'
+      ]
+    },
+    large:{
+      low:[
+        '어서 오시게. 큰 돌은 무게가 있어서 천천히 봐야 하네.',
+        '서두르지 말고 하나씩 집어 보게.',
+        '겉이 크다고 다 좋은 돌은 아니지.',
+        '오늘은 바람이 잔잔하니 돌 보기 좋은 날이야.',
+        '들여다볼 시간은 충분하네. 천천히 보게.',
+        '큰 돌은 손으로 무게를 느껴 보는 게 먼저일세.',
+        '오늘도 평안한 하루가 되게.',
+        '필요한 게 있으면 내게 말하게.',
+        '돌은 조급한 손을 싫어한다네.',
+        '허리 조심하게. 큰 돌은 생각보다 묵직하니.',
+        '가게 안이 넓으니 편하게 돌아보게.'
+      ],
+      mid:[
+        '허허, 점심은 먹었는가? 배가 고프면 눈이 돌을 못 알아본다네.',
+        '큰 돌일수록 표피 아래에 답이 숨어 있지.',
+        '물빛이 깊은 돌은 손에 올렸을 때 묵직하면서도 미끄럽지 않아야 하네.',
+        '상종은 오히려 어둡게 가라앉는 법이라, 어두워도 놀라지 말게.',
+        '차 한 잔은 내가 대접하지. 앉아서 한숨 돌리고 보게.',
+        '장터는 아침보다 해 질 녘에 사람이 많아진다네.',
+        '균열은 잘 살피게. 빛이 새는 자리엔 꼭 이유가 있지.',
+        '큰 원석은 개창 20%는 넘겨야 감정서가 나오지. 급할 건 없네.',
+        '표피가 두꺼우면 투광을 오래 대 보게. 서두르면 놓치네.',
+        '설화면(雪花棉)은 아무 돌에서나 보이지 않는다네.',
+        '오늘 같은 날은 장작불 냄새가 참 좋지.',
+        '가는 실금이 굵은 금보다 더 무섭다네.',
+        '무거운 돌은 두 손으로 들어 올리게. 허리를 다치면 안 되니.',
+        '아침 차는 진하게 우려야 정신이 드는 법이지.'
+      ],
+      high:[
+        '자네는 이제 눈이 어느 정도 트였으니, 큰 돌도 겁내지 말고 보게.',
+        '면(棉)이 곱고 적으면 빛이 편안하게 퍼지지. 오늘 놓인 돌 중에도 그런 아이가 있네.',
+        '큰 돌은 무게와 결을 함께 보게. 한쪽만 보면 속단하기 쉬우니.',
+        '모시사는 흑피만 보고 속단 마시게. 빛을 깊이 대 보면 다 보이네.',
+        '빙종 이상에서 설화면이 나오면 그건 하늘이 준 선물이지.',
+        '단골이니 말하지. 오늘은 큰 돌 마음 놓고 골라도 좋네.',
+        '균열은 개창하기 전에 꼭 짚어 두게. 나중에 뼈아프다네.',
+        '절단면을 열어 보면 속이 더 선명해지지. 두려워 말고 보게.',
+        '차 한 잔은 언제나 준비되어 있네. 앉아서 천천히 보게.',
+        '큰 돌은 빛을 대는 각도를 바꿔 가며 보게. 한 방향만 보면 속는다네.',
+        '자네 눈썰미라면 오늘도 괜찮은 돌을 건질 걸세.'
+      ]
+    },
+    blind:{
+      low:[
+        '어서 오세요. 밀봉 원석은 천천히 골라 주세요.',
+        '오늘 날씨가 참 맑네요.',
+        '궁금한 게 있으시면 편하게 물어보세요.',
+        '밀봉된 돌은 겉으로 알기 어렵지만, 그 설렘이 재미지요.',
+        '천천히 구경하셔도 괜찮아요.',
+        '봉인이 잘된 돌은 겉이 매끈한 게 좋아요.',
+        '마음에 드시는 돌이 있으면 말씀해 주세요.',
+        '오늘도 좋은 하루 보내세요.',
+        '바람이 부니 봉인지가 살랑거리네요.',
+        '가게 안이 조용해서 돌을 살피기 좋은 날이에요.',
+        '급하게 고르지 않으셔도 괜찮아요. 기다려 드릴게요.'
+      ],
+      mid:[
+        '점심 드셨어요? 저는 근처 국수집이 참 좋아요.',
+        '밀봉 원석은 예측은 못 하지만, 개창하고 나면 나름의 이야기가 있답니다.',
+        '요즘 장터 분위기가 한결 살아난 것 같아요.',
+        '차 한 잔 드시고 천천히 보세요. 마음이 급하면 놓치는 게 있더라고요.',
+        '봉인이 잘된 돌은 안이 어둡지 않고 누래 보이는 게 좋아요.',
+        '표피에 금 간 자리는 빛을 대 보면 조금 다르게 보이기도 해요.',
+        '밀봉은 운이 크지만, 봉인 상태만 봐도 실수를 줄일 수 있어요.',
+        '오늘은 해가 길어서 장터가 더 오래 열려 있어요.',
+        '간식 먹었어요? 배고프면 좋은 선택을 못 한답니다.',
+        '봉인 종이의 매끈한 결도 한번 살펴보세요.',
+        '작은 돌 하나에도 얻는 기쁨이 크지요.',
+        '오전에 들른 손님이 좋은 돌을 찾아 가셨어요. 오후에도 기대해 보세요.'
+      ],
+      high:[
+        '단골님 오셨네요! 오늘도 기분 좋은 돌 만나실 거예요.',
+        '밀봉은 운도 크지만, 봉인 상태부터 살피시면 실수를 줄일 수 있어요.',
+        '빛이 잘 드는 날에는 돌의 속이 더 궁금해지죠.',
+        '오늘 오신 김에 조금 편하게 계세요. 차라도 한 잔 드릴게요.',
+        '단골님이라 조심해서 말씀드려요. 봉인이 얇게 들뜬 돌은 피하시는 게 좋아요.',
+        '봉인 원석은 감정서가 나온 뒤에야 속이 드러나니, 여유 자금으로 즐기시는 게 좋아요.',
+        '개창할 때 표피가 부드러우면 안쪽도 고울 가능성이 커요.',
+        '봉인지에 얼룩이 번진 돌은 오래 묵은 돌이랍니다. 참고하세요.',
+        '단골님은 눈썰미가 있어서 밀봉에서도 좋은 돌을 잘 골라 가시더라고요.',
+        '오늘은 특히 봉인이 곱게 된 돌이 많이 들어왔어요.',
+        '돌을 고르실 때 너무 오래 고민하시면 마음이 흔들려요. 첫 느낌도 소중하답니다.'
+      ]
+    }
+  };
+
+  /* 실제 시세·수요에서 뽑은 힌트 (숫자·퍼센트 없이 말로만) */
+  function hintList(key){
+    var out=[];
+    try{
+      var news=(state.news&&state.news.length)?state.news:rollNews();
+      var undU=null,undD=null,colU=null,colD=null,i;
+      for(i=0;i<news.length;i++){
+        var n=news[i], p=n.pct||0;
+        if(n.type==='origin'){
+          if(p>0.04 && (!undU || p>(undU.pct||0))) undU=n;
+          if(p<-0.04 && (!undD || p<(undD.pct||0))) undD=n;
+        } else if(n.type==='color'){
+          if(p>0.04 && (!colU || p>(colU.pct||0))) colU=n;
+          if(p<-0.04 && (!colD || p<(colD.pct||0))) colD=n;
+        }
+      }
+      var dm={};
+      try{ dm=demandState().mul||{}; }catch(e){}
+      var hot=null, weak=null;
+      TKEY_LIST.forEach(function(t){
+        var m=dm[t]||1;
+        if(m>=1.18 && (!hot || m>(dm[hot]||0))) hot=t;
+        if(m<=0.85 && (!weak || m<(dm[weak]||1))) weak=t;
+      });
+      var P={
+        small:{
+          cu:'요즘 {c} 색이 인기가 많더라고요. 빛이 그 색으로 도는 돌이면 값을 잘 받으실 거예요.',
+          cd:'요즘 {c} 색은 수요가 조금 시들하더라고요. 급히 파실 게 아니면 기다려 보셔도 좋아요.',
+          ou:'요즘 {o} 원석이 부쩍 찾는 분이 많아요. 그쪽 돌이면 값을 잘 받으실 거예요.',
+          od:'요즘 {o} 쪽은 물량이 넘쳐 값이 좀 눌려 있네요. 서두르지 않는 게 좋아요.',
+          hh:'요즘 {p} 주문이 많아요. 손님들이 그쪽을 많이 찾으시더라고요.',
+          hw:'요즘은 {p} 쪽 주문이 뜸하네요. 다른 쪽을 노려 보셔도 좋아요.'
+        },
+        large:{
+          cu:'자네, 요즘 {c} 색이 인기라더군. 빛이 그 색으로 도는 돌이면 값을 잘 받을 걸세.',
+          cd:'요즘 {c} 색은 좀 잠잠하네. 급하게 팔 생각은 접어 두게.',
+          ou:'요즘 {o} 원석이 귀하다는 소리가 들리네. 그런 돌이 눈에 들어오면 놓치지 말게.',
+          od:'요즘 {o} 쪽은 물량이 넘쳐 값이 눌려 있지. 기다려 보는 것도 지혜일세.',
+          hh:'요즘은 {p} 주문이 꾸준히 들어오더군. 그쪽 작품을 염두에 두게.',
+          hw:'요즘 {p} 쪽은 주문이 뜸하네. 다른 형틀을 노려 보게.'
+        },
+        blind:{
+          cu:'요즘 {c} 색이 참 인기가 많아요. 빛이 그 색으로 도는 돌이면 잘 팔릴 거예요.',
+          cd:'요즘 {c} 색은 조금 잠잠하더라고요. 급하게 파실 건 없어요.',
+          ou:'요즘 {o} 원석이 귀하다는 이야기가 들려요. 그쪽 돌이면 값을 잘 받으실 거예요.',
+          od:'요즘 {o} 쪽은 물량이 많아 값이 좀 낮아요. 천천히 보셔도 좋아요.',
+          hh:'요즘 {p} 주문이 많이 들어와요. 손님들이 그쪽을 많이 찾으시더라고요.',
+          hw:'요즘은 {p} 주문이 뜸해서요. 다른 걸 노려 보셔도 좋아요.'
+        }
+      };
+      var p=P[key]||P.small;
+      if(colU) out.push(p.cu.replace('{c}',colU.label));
+      if(colD) out.push(p.cd.replace('{c}',colD.label));
+      if(undU) out.push(p.ou.replace('{o}',undU.label));
+      if(undD) out.push(p.od.replace('{o}',undD.label));
+      if(hot) out.push(p.hh.replace('{p}',TNAME[hot]));
+      if(weak) out.push(p.hw.replace('{p}',TNAME[weak]));
+    }catch(e){}
+    return out;
+  }
+
+  function trustNow(){ try{ return Math.round(APPR.trust||0); }catch(e){ return 0; } }
+  function tier(){ var t=trustNow(); return t<40?'low':(t<70?'mid':'high'); }
+  function curKey(){ var t=(typeof state!=='undefined'&&state.mktTab)||'normal'; return TABKEY[t]||'small'; }
+
+  function pickLine(key){
+    var t=tier();
+    var a=(LINES[key]&&LINES[key][t])?LINES[key][t].slice():[];
+    var h=hintList(key);
+    if(h.length){
+      if(t==='high'){
+        h.forEach(function(s){ a.push(s); a.push(s); });   /* 단골 : 힌트 비중을 높인다 */
+      } else if(t==='mid'){
+        h.forEach(function(s){ a.push(s); });              /* 보통 : 가끔 섞이는 정도 */
+      }
+    }
+    if(!a.length) return '';
+    for(var k=0;k<10;k++){
+      var s=a[Math.floor(Math.random()*a.length)];
+      if(M.recent.indexOf(s)<0){ M.recent.push(s); if(M.recent.length>5) M.recent.shift(); return s; }
+    }
+    var s0=a[Math.floor(Math.random()*a.length)];
+    M.recent.push(s0); if(M.recent.length>5) M.recent.shift();
+    return s0;
+  }
+
+  function ensureEl(){
+    var sc=document.getElementById('stall3Scene'); if(!sc) return null;
+    var b=document.getElementById('stBub');
+    if(b && b.parentNode!==sc){ try{ b.parentNode.removeChild(b); }catch(e){} b=null; }
+    if(!b){
+      b=document.createElement('div');
+      b.id='stBub'; b.className='stBub';
+      b.setAttribute('role','status'); b.setAttribute('aria-live','polite');
+      b.innerHTML='<div class="stBub-in"><span id="stBubT"></span><i class="stBub-tail" id="stBubTail"></i></div>';
+      sc.appendChild(b);
+    }
+    return b;
+  }
+
+  function layout(){
+    var b=document.getElementById('stBub'); if(!b) return;
+    var sc=document.getElementById('stall3Scene'); if(!sc) return;
+    var key=curKey(), H=HEAD[key]||HEAD.small;
+    var W=sc.clientWidth||360, SH=sc.clientHeight||600;
+    var hx=W*H.x, hy=SH*H.y;
+    var g=null; try{ g=(typeof STALL3!=='undefined'&&STALL3.geom)?STALL3.geom():null; }catch(e){}
+    if(g&&g.w){ hx=(g.x||0)+H.x*g.w; hy=(g.y||0)+H.y*g.h; }
+    M.hx=hx; M.hy=hy;
+    var hb=0;
+    try{
+      var headEl=document.querySelector('#v-shop .topRow')||document.querySelector('#v-shop .shophead');
+      if(headEl){ var hr=headEl.getBoundingClientRect(), sr=sc.getBoundingClientRect(); hb=Math.max(0,hr.bottom-sr.top); }
+    }catch(e){}
+    var maxW=Math.max(118,Math.min(196,hx-34));
+    b.style.maxWidth=Math.round(maxW)+'px';
+    var top=Math.max(hb+8, hy-34);
+    b.style.top=Math.round(top)+'px';
+    var w=b.offsetWidth||maxW;
+    b.style.left=Math.round(Math.max(6,hx-24-w))+'px';
+    var tail=document.getElementById('stBubTail');
+    if(tail){
+      var bh=b.offsetHeight||46;
+      tail.style.top=Math.round(Math.max(14,Math.min(bh-14,hy-top+2)))+'px';
+    }
+  }
+
+  function hide(){ var b=document.getElementById('stBub'); if(b) b.classList.remove('on'); }
+
+  function schedule(ms){
+    clearTimeout(M.timer);
+    M.timer=setTimeout(function(){
+      M.timer=0;
+      if(!M.on) return;
+      if(typeof state==='undefined' || state.view!=='shop'){ stop(); return; }
+      showLine();
+    }, ms);
+  }
+
+  function showLine(){
+    var b=ensureEl(); if(!b) return;
+    var txt=pickLine(curKey()); if(!txt) return;
+    var t=document.getElementById('stBubT'); if(t) t.textContent=txt;
+    layout();
+    b.classList.remove('on');
+    void b.offsetWidth;   /* 페이드 인 다시 재생 */
+    b.classList.add('on');
+    clearTimeout(M.hideT);
+    var hold=Math.max(3900, Math.min(5600, 3100+txt.length*58));
+    M.hideT=setTimeout(function(){
+      M.hideT=0;
+      hide();
+      if(!M.on) return;
+      schedule(1500+Math.random()*1300);
+    }, hold);
+  }
+
+  function start(){
+    var key=curKey();
+    if(M.on && M.tab===key){ layout(); return; }
+    M.tab=key; M.on=true;
+    clearTimeout(M.timer); clearTimeout(M.hideT); M.timer=0; M.hideT=0;
+    M.recent=[];
+    ensureEl(); hide();
+    schedule(900+Math.random()*500);
+  }
+  function stop(){
+    M.on=false;
+    clearTimeout(M.timer); clearTimeout(M.hideT); M.timer=0; M.hideT=0;
+    hide();
+  }
+  function sync(){
+    if(typeof state!=='undefined' && state.view==='shop') start(); else stop();
+  }
+  function onView(v){ if(v==='shop') start(); else stop(); }
+  function cycle(){
+    clearTimeout(M.timer); clearTimeout(M.hideT); M.timer=0; M.hideT=0;
+    if(!M.on) return;
+    showLine();
+  }
+  function tapAt(x,y){
+    if(!M.on) return false;
+    var sc=document.getElementById('stall3Scene'); if(!sc) return false;
+    var dx=x-M.hx, dy=y-M.hy;
+    var hit=(Math.abs(dx)<=54 && dy>=-60 && dy<=66);
+    if(!hit){
+      var b=document.getElementById('stBub');
+      if(b && b.classList.contains('on')){
+        var r=sc.getBoundingClientRect(), br=b.getBoundingClientRect();
+        var ax=r.left+x, ay=r.top+y;
+        if(ax>=br.left-4 && ax<=br.right+4 && ay>=br.top-4 && ay<=br.bottom+4) hit=true;
+      }
+    }
+    if(!hit) return false;
+    try{ uiClick(); }catch(e){}
+    cycle();
+    return true;
+  }
+
+  return {sync:sync,onView:onView,layout:layout,tapAt:tapAt,cycle:cycle,start:start,stop:stop,
+    info:function(){ return {key:curKey(),tier:tier(),trust:trustNow(),on:M.on,hx:M.hx,hy:M.hy,
+      txt:(document.getElementById('stBubT')||{}).textContent||'',onCls:!!(document.getElementById('stBub')&&document.getElementById('stBub').classList.contains('on'))}; },
+    pools:function(){ return LINES; }};
+})();
+try{ window.MERCHANT=MERCHANT; }catch(e){}
 </script>
 
 </body>
