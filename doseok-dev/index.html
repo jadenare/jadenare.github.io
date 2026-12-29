@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261229-dev-v1311-balance
+  BUILD: 20261229-dev-v1312-cutfix
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -1514,8 +1514,8 @@ body.home-mode{padding-top:0!important;padding-bottom:0!important}
 .onote{display:block!important;height:auto!important;flex:none!important;-webkit-line-clamp:unset!important;-webkit-box-orient:horizontal!important;overflow:visible!important;margin-top:3px;font-size:9.5px;line-height:1.35}
 .onote:empty{display:none!important}
 /* JS가 원석 실제 경계 기준으로 배율을 계산한다. 투명 여백은 stage overflow:hidden으로 클립되고
-   보이는 원석은 항상 스테이지 안에 들어온다. 512 원본 사용에 맞춰 픽셀 선명도 유지(스무딩 없음). */
-#v-open .stage canvas{max-width:none!important;max-height:none!important;image-rendering:pixelated}
+   보이는 원석은 항상 스테이지 안에 들어온다. [v13.12] DPR 표시 버퍼에 320 엔진을 고품질 보간으로 확대(계단 테두리 완화). */
+#v-open .stage canvas{max-width:none!important;max-height:none!important;image-rendering:auto}
 #v-open .stage{overflow:hidden!important}
 .ohead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
 .ohead b{font-family:"Noto Serif KR",serif;font-size:13px;color:#ffe6b8;letter-spacing:.06em}
@@ -4511,8 +4511,17 @@ body.paper-page #app{
 /* 절단 모션 무대(body에 직접 붙는 오버레이)도 프레임 안에 가둔다 */
 #wsCutStage{left:var(--appLeft)!important;right:auto!important;top:0!important;bottom:auto!important;
   width:var(--appW)!important;height:100dvh!important}
-.wcs-wrap canvas{width:min(96%,60vh)!important}
-.wcs-bottom{width:min(94%,480px)!important}
+/* [v13.12] 절단 무대: 캔버스는 wrap 안에서만 scale(잘림 0) · 결과 패널은 남는 높이를 넘으면 줄고 스크롤 */
+#wsCutStage .wcs-main{flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:10px!important;overflow:hidden!important}
+#wsCutStage.res .wcs-main{justify-content:flex-start!important;gap:0!important}
+#wsCutStage .wcs-wrap{flex:0 1 auto!important;min-height:0!important;width:100%!important;max-height:100%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+#wsCutStage.res .wcs-wrap{flex:1 1 0!important;min-height:126px!important}
+#wsCutStage .wcs-wrap canvas{display:block!important;width:auto!important;height:auto!important;
+  max-width:96%!important;max-height:100%!important;aspect-ratio:1/1!important}
+#wsCutStage.res .wcs-status{display:none!important}
+#wsCutStage .wcs-bottom{flex:0 1 auto!important;min-height:0!important;width:min(94%,480px)!important}
 
 /* 화선지 페이지가 HUD 뒤까지 종이로 덮던 음수 마진 →
    이제 #app(화선지 바탕)이 뒤를 이어 채우므로 음수 마진 없이 같은 위치로 */
@@ -4853,7 +4862,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 }
 @keyframes npcBadgeBob138{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 /* 개창 캔버스 : applyStoneFit 의 경계 중심 좌표(left/top)를 그대로 쓰도록 absolute */
-#v-open .stage > canvas#cv{position:absolute!important;image-rendering:pixelated!important}
+#v-open .stage > canvas#cv{position:absolute!important;image-rendering:auto!important}
 /* 의뢰 조건(감별 등급) */
 .vn-layer .slip-req.no span{color:#9e2f20;font-weight:800}
 .vn-layer .slip-req.ok span{color:#2f6b4e;font-weight:700}
@@ -4934,7 +4943,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.11-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.12-개발판 · © 2026</span>
   </div>
 
 
@@ -5016,7 +5025,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261229-dev-v1311-balance</span>
+      <span class="sh-bid">판본 20261229-dev-v1312-cutfix</span>
     </div>
   </div>
 </div>
@@ -6769,21 +6778,27 @@ var GEAR_ITEMS=[
    desc:'소모품 · 1장당 10회',
    note:'수동·전동 절단기 공용입니다. 1장당 <b>10회 절단</b> 가능하며, 잔여 내구가 0이 되면 예비 톱날이 자동 장착됩니다. 톱날이 없으면 절단이 불가능합니다.',ih:58},
   {id:'lamp1',short:'손전등 · 입문자용',name:'손전등 · 입문자용',price:500000,icon:'../doseok/assets/img/gear/lamp1.png',kind:'lamp',lv:1,
+   spec:'범위 0.65배',questBy:'도구 장인 의뢰',
    desc:'의뢰 보상 · 범위 0.65배',
    note:'기본 손전등(0.50배)보다 넓은 <b>0.65배</b> 관찰 범위. <b>도구 장인</b>의 의뢰 보상으로 받으며 입문자용→숙련자용→전문가용 순서로 받습니다.',ih:64},
   {id:'lamp2',short:'손전등 · 숙련자용',name:'손전등 · 숙련자용',price:1000000,icon:'../doseok/assets/img/gear/lamp2.png',kind:'lamp',lv:2,
+   spec:'범위 0.80배',questBy:'도구 장인 의뢰',
    desc:'의뢰 보상 · 범위 0.80배',
    note:'관찰 범위 <b>0.80배</b>. 빛이 닿는 면적이 넓어져, 켜둔 10초 동안 더 넓은 단면을 직접 확인할 수 있습니다.',ih:70},
   {id:'lamp3',short:'손전등 · 전문가용',name:'손전등 · 전문가용',price:10000000,icon:'../doseok/assets/img/gear/lamp3.png',kind:'lamp',lv:3,
+   spec:'범위 1.00배',questBy:'도구 장인 의뢰',
    desc:'의뢰 보상 · 범위 1.00배',
    note:'최대 관찰 범위 <b>1.00배</b>. 4색 광원·이중 조사로 미세한 색층과 수선(水線)까지 확인합니다.',ih:74},
   {id:'saw1',short:'절단기 · 하급',name:'전동 절단기 하급 · 거침',price:2500000,icon:'../doseok/assets/img/gear/saw1.png',kind:'saw',lv:1,
+   spec:'중앙 고정 · 느림',questBy:'광산 석공 의뢰',
    desc:'의뢰 보상 · 중앙 고정 · 2배 느림',
    note:'원석이 <b>중앙에 고정</b>되어 좌우 이동이 없습니다. 절단 속도는 수동의 절반 수준이며 단면 감가 <b>×0.88</b>. <b>광산 석공</b>의 의뢰 보상으로 받습니다.',ih:58},
   {id:'saw2',short:'절단기 · 중급',name:'전동 절단기 중급 · 약간거침',price:7000000,icon:'../doseok/assets/img/gear/saw2.png',kind:'saw',lv:2,
+   spec:'좌우 이동 · 중간',questBy:'광산 석공 의뢰',
    desc:'의뢰 보상 · 좌우 이동 · 중간',
    note:'좌우 이동이 가능해 원하는 위치에서 절단할 수 있습니다. 속도 중간, 단면 감가 <b>×0.95</b>.',ih:54},
   {id:'saw3',short:'절단기 · 상급',name:'전동 절단기 상급 · 매끈',price:20000000,icon:'../doseok/assets/img/gear/saw3.png',kind:'saw',lv:3,
+   spec:'좌우 이동 · 매끈',questBy:'광산 석공 의뢰',
    desc:'의뢰 보상 · 좌우 이동 · 정상 속도',
    note:'좌우 이동 + 정상 속도. 단면이 매끈해 <b>절단 감가가 없습니다</b>.',ih:60}
 ];
@@ -9019,7 +9034,7 @@ var InkCotton=(function(){
             return best;
           }};
 })();
-function paintJadeProc(shape, stone, w, masks){
+function paintJadeProc(shape, stone, w, masks, opt){
   var cv=makeCanvas(w), ctx=cv.getContext('2d');
   var img=ctx.createImageData(w,w), d=img.data;
   var seed=(stone.seed||1)>>>0;
@@ -9116,7 +9131,9 @@ function paintJadeProc(shape, stone, w, masks){
         var sgv = sgh>0.93 ? 158 : (16+Math.round(sdv*44));
         c=[c[0]*(1-sdd)+sgv*sdd, c[1]*(1-sdd)+(sgv+2)*sdd, c[2]*(1-sdd)+(sgv-2)*sdd];
       }
-      var r1=ringEmpty(shape,i,x,y,w,1), r2=ringEmpty(shape,i,x,y,w,2);
+      /* [v13.12] opt.noRing : 절단면은 512에서 새 윤곽선을 그리므로 여기 굽는 1px 링을 생략 */
+      var _nr=opt&&opt.noRing;
+      var r1=_nr?0:ringEmpty(shape,i,x,y,w,1), r2=_nr?0:ringEmpty(shape,i,x,y,w,2);
       if(r1) c=[14,20,17];
       else if(r2) c=[c[0]*0.82,c[1]*0.86,c[2]*0.82];
       var qq=6, bb=(bayer(x,y)*0.45+(hash2(x,y,seed+15)-0.5)*0.55)*qq;
@@ -9131,8 +9148,8 @@ function paintJadeProc(shape, stone, w, masks){
   return cv;
 }
 
-function paintJade(shape, stone, w, masks){
-  if(JADE_PROC) return paintJadeProc(shape, stone, w, masks);
+function paintJade(shape, stone, w, masks, opt){
+  if(JADE_PROC) return paintJadeProc(shape, stone, w, masks, opt);
   if(HYB && hybReady(JADE_IMGS)) return reliefApply(paintJadeSprite(shape, stone, w, masks), shape, stone, 'j');
   var cv=makeCanvas(w), ctx=cv.getContext('2d');
   var img=ctx.createImageData(w,w), d=img.data;
@@ -9308,7 +9325,8 @@ function paintJade(shape, stone, w, masks){
       /* 가장자리 */
       var ef2=Math.pow(t,6.0);
       if(ef2>0.02){ var g4=Math.min(0.44,ef2*0.40); c=[c[0]*(1-g4),c[1]*(1-g4),c[2]*(1-g4)]; }
-      var r1=ringEmpty(shape,i,x,y,w,1), r2=ringEmpty(shape,i,x,y,w,2);
+      var _nr2=opt&&opt.noRing;
+      var r1=_nr2?0:ringEmpty(shape,i,x,y,w,1), r2=_nr2?0:ringEmpty(shape,i,x,y,w,2);
       if(r1) c=[9,13,11];
       else if(r2) c=[c[0]*0.80,c[1]*0.84,c[2]*0.80];
       var q=6, b=(bayer(x,y)*0.45+(hash2(x,y,seed+15)-0.5)*0.55)*q;
@@ -10439,7 +10457,7 @@ var BAL = {
   floorCoreBy: [0.30, 0.18, 0.18, 0.15, 0.12],
   /* [v12.3] 회전 리베이트 : 3점 판매마다 '다음 판매 1회' 수수료 인하(중첩 불가) */
   rebateEvery: 3, rebateRate: 0.02,
-  /* [v12.3] 감정 크레딧 : 표피 30%↑ 개창 후 감정하면 숙련 배수 */
+  /* [v12.3] 감정 보정 : 표피 30%↑ 개창 후 감정하면 숙련 배수 */
   creditRev: 0.30, creditXp: 1.25,
   feeRate: 0.04            /* 판매 수수료 */
 };
@@ -11500,7 +11518,8 @@ function syncOpenRes(){
   var want=Math.max(384, Math.min(1280, Math.round(side*dpr)));
   if(cv.width!==want){
     cv.width=want; cv.height=want;
-    var ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+    /* [v13.12] DPR 네이티브 표시 버퍼는 320 엔진을 부드럽게 확대(계단 테두리 제거) */
+    var ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
     try{
       if(typeof G!=='undefined' && G && G.e320 && window.GCX && GCX.blit) GCX.blit();
     }catch(e){}
@@ -13067,6 +13086,7 @@ function buildSong(){
   var ctx=g.ctx||$('cv').getContext('2d');
   var _ik=((ctx.canvas&&ctx.canvas.width)||GW)/GW;
   ctx.save(); ctx.setTransform(_ik,0,0,_ik,0,0);
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
   ctx.drawImage(INK.tmp,0,0);
   ctx.restore();
  }
@@ -13086,7 +13106,8 @@ function buildSong(){
   var ctx=cv.getContext('2d');
   ctx.setTransform(1,0,0,1,0,0);
   ctx.globalCompositeOperation='source-over';
-  ctx.imageSmoothingEnabled=false;
+  /* [v13.12] 320 엔진 → DPR 표시 버퍼 확대는 고품질 보간(가장자리 계단 현상 완화) */
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
   ctx.clearRect(0,0,res,res);
   ctx.drawImage(ENGCV,0,0,GW,GW,0,0,res,res);
  }
@@ -13149,12 +13170,12 @@ function openGrind(st){
   var ctx, shellCv=null, e320v=null;
   if(isBlindOpen){
     cv.width=cv.height=openViewRes();
-    ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+    ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
     shellCv = blindUnder(st.shape,st,W);
   } else {
     /* [7.0] 개창 화면은 320 엔진(시안 로직·B안)이 그린다 — [v13.8] 표시 캔버스는 DPR 해상도 전용 버퍼 */
     cv.width=cv.height=openViewRes();
-    ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+    ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
     /* 정본 표피(192)를 먼저 확정해 마스크를 아틀라스 경계로 맞춘다.
        이후 GCX 320 엔진과 레거시 합성이 같은 표피/마스크를 공유한다. */
     try{ shellCv = ensureShellCv(st); if(!shellCv) shellCv=paintShell(st.shape,st,W); }catch(e){ shellCv=null; }
@@ -13305,7 +13326,8 @@ function unveilBlind(g){
   st.blindCv=null;
   if(!g.e320){
     /* [v13.8] 표시 캔버스 해상도는 그대로 두고(고해상 버퍼) 엔진만 320 오프스크린으로 승격 */
-    g.cv.getContext('2d').imageSmoothingEnabled=false;
+    g.cv.getContext('2d').imageSmoothingEnabled=true;
+    g.cv.getContext('2d').imageSmoothingQuality='high';
     /* 깨끗한 표피(틴트/블러 전 blindBase 우선, 없으면 아틀라스 정본)로 확정 */
     try{ g.shell=st.blindBase||ensureShellCv(st)||g.shell; }catch(e){}
     g.e320=GCX.load(st);
@@ -13421,6 +13443,7 @@ function redrawStone(){
   }
   var _lcv=g.cv, _lres=(_lcv&&_lcv.width)||W, _lk=_lres/W;
   g.ctx.save();
+  g.ctx.imageSmoothingEnabled=true; g.ctx.imageSmoothingQuality='high';
   g.ctx.setTransform(_lk,0,0,_lk,0,0);
   drawLayers(g.ctx, g.stone, g.rev, g.shell, W, g.shadow, true);
   g.ctx.restore();
@@ -13572,7 +13595,7 @@ function refreshStats(force){
     });
     var cNames=cSurf.length?cSurf.map(function(cs){return cs.co.name+' '+cs.co.cn;}).join('·'):'';
     var cLabel=[cSt,cNames].filter(function(x){return x;}).join(' · ');
-    hz.push('색 色'+(cLabel?' '+cLabel:'')+' <b>+'+Math.round(v.colorPrem*100)+'%</b>');
+    hz.push('색'+(cLabel?' '+cLabel:'')+' <b>+'+Math.round(v.colorPrem*100)+'%</b>');
   }
   if(pRev>=2){
     v.surfList.forEach(function(it){
@@ -14038,7 +14061,7 @@ function appraiseCore(){
   if(st.fake) hazItems.push('표피 진위 · 가짜 의심(가치 급락)');
   if(v.crackPen>0) hazPush('균열 '+(v.crackStrands||0)+'가닥', v.crackPen);
   if(v.sandPen>0) hazPush('불순물', v.sandPen);
-  if(v.skinPen>0) hazPush('표피 하자 '+(st.skinDef?st.skinDef.name:'')+'('+Math.round(v.conf*100)+'%)', v.skinPen);
+  if(v.skinPen>0) hazPush(((st.skinDef&&st.skinDef.name)?st.skinDef.name:'표피 하자')+'('+Math.round(v.conf*100)+'%)', v.skinPen);
   else if(st.skinDef && st.skinDef.type==='裂') hazItems.push('피열 반전 皮裂 · 표피 '+(st.skinDef.count||2)+'가닥 · 속 깨끗(감가 없음)');
   v.signList.forEach(function(it){
     if(it.v<0) hazPush(it.label, -it.v);
@@ -14051,9 +14074,9 @@ function appraiseCore(){
     var pr=st.predRes;
     rPred.push(['예측 현황', pr.line, (pr.gain?'+':'')+pr.gain+'숙련']);
     var xpTodayN=Math.round(APPR.xpToday||0), xpLeft=Math.max(0,12-xpTodayN);
-    rPred.push(['금일 감별 숙련', '오늘 '+xpTodayN+' / 12 숙련 획득 · 남은 '+xpLeft+' 숙련', (pr.gain<pr.rawGain?'일일 상한 적용':'')]);
+    rPred.push(['금일 감별 숙련', '오늘 '+xpTodayN+'/12 획득 · 남은 '+xpLeft, (pr.gain<pr.rawGain?'일일 상한 적용':'')]);
   }else if(APPR.xpDay===new Date().toISOString().slice(0,10)){
-    rPred.push(['금일 감별 숙련', '오늘 '+Math.round(APPR.xpToday||0)+' / 12 숙련 획득', '']);
+    rPred.push(['금일 감별 숙련', '오늘 '+Math.round(APPR.xpToday||0)+'/12 획득', '']);
   }
   var rows = rBase.concat(rOrigin, rVar, rColor, rQ, rDefect);
   rows = rows.concat(rConf, rPred);
@@ -15816,12 +15839,12 @@ function wsCutStone(rec){
 }
 
 /* 균열이 구워지지 않은 깨끗한 옥면(색맥/질감만) 캔버스. masksOverride로 색맥 계승본을 그린다. */
-function wsCleanJadeCv(st, masksOverride){
+function wsCleanJadeCv(st, masksOverride, opt){
   try{
     var W0=W;
     var masks=masksOverride||st.masks;
-    var jade = HYB ? paintJade(st.shape,st,W0,masks)
-                   : pixelateMasked(st.shape, paintJade(st.shape,st,W0,masks), W0, 2);
+    var jade = HYB ? paintJade(st.shape,st,W0,masks,opt)
+                   : pixelateMasked(st.shape, paintJade(st.shape,st,W0,masks,opt), W0, 2);
     var cv=document.createElement('canvas'); cv.width=W0; cv.height=W0;
     var c=cv.getContext('2d'); c.clearRect(0,0,W0,W0); c.drawImage(jade,0,0);
     return cv;
@@ -16029,40 +16052,43 @@ function wsCutStageEnsure(){
   if(document.getElementById('wsCutStage')) return;
   var st=document.createElement('style');
   st.textContent=
-   '#wsCutStage{position:fixed;inset:0;z-index:220;display:none;flex-direction:column;'+
+   '#wsCutStage{position:fixed;inset:0;z-index:220;display:none;flex-direction:column;overflow:hidden;'+
    'background:radial-gradient(120% 95% at 50% 24%,rgba(255,252,244,.82) 0%,rgba(236,225,202,.96) 72%),url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f2e9d6;'+
    'padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);box-sizing:border-box}'+
    '#wsCutStage.on{display:flex}'+
-   '.wcs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#2b2013;font-weight:700;font-size:13.5px;letter-spacing:.05em;padding:2px 4px 8px}'+
+   '.wcs-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#2b2013;font-weight:700;font-size:13.5px;letter-spacing:.05em;padding:2px 4px 6px}'+
    '.wcs-top .wcs-r{display:flex;gap:8px;align-items:center}'+
    '.wcs-speed{display:flex;gap:5px}'+
    '.wcs-speed button{border:1px solid rgba(43,32,19,.30);background:rgba(255,251,241,.75);color:#5c4932;border-radius:999px;font-size:11px;padding:4px 9px;cursor:pointer}'+
    '.wcs-speed button.on{background:#2b2013;color:#f6ecd6;border-color:#2b2013}'+
-   '.wcs-skip{border:1px solid rgba(43,32,19,.30);background:rgba(255,251,241,.75);color:#5c4932;border-radius:999px;font-size:11px;padding:5px 11px;cursor:pointer}'+
-   '.wcs-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}'+
-   '.wcs-wrap canvas{width:min(96vw,60vh);height:auto;border-radius:14px;background:rgba(255,251,241,.48);box-shadow:0 12px 32px rgba(42,28,14,.22)}'+
-   '.wcs-wrap.done canvas{transform:scale(1.10);transition:transform .55s cubic-bezier(.2,.8,.2,1)}'+
-   '.wcs-bottom{display:none;width:min(94vw,480px);margin:6px auto 0;background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f4ead6;border:1px solid rgba(43,32,19,.28);border-radius:16px;padding:12px 14px;box-sizing:border-box;box-shadow:0 8px 24px rgba(42,28,14,.18)}'+
-   '.wcs-bottom.on{display:block}'+
-   '.wcs-rows{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:12.5px;color:#5b4a33;margin-bottom:10px}'+
-   '.wcs-rows b{color:#231708;font-weight:700;text-align:right}'+
-   '.wcs-rows .full{grid-column:1/-1;text-align:left;line-height:1.5;color:#6b5842}'+
-   '.wcs-btns{display:flex;gap:10px}'+
-   '.wcs-btns .btn{flex:1;padding:12px 8px;font-size:14px}'+
-   '.wcs-bottom{max-height:54vh;overflow-y:auto;-webkit-overflow-scrolling:touch}'+
-   '.wcs-wrap.done canvas{width:min(92vw,42.5vh);transform:none}'+
-   '.wcs-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}'+
-   '.wcs-cmp .cell{background:rgba(255,251,241,.80);border:1px solid rgba(43,32,19,.22);border-radius:10px;padding:7px 6px;text-align:center}'+
-   '.wcs-cmp .cell span{display:block;font-size:10.5px;color:#6b5842;margin-bottom:3px}'+
-   '.wcs-cmp .cell b{font-size:12px;line-height:1.35;word-break:keep-all;color:#231708}'+
-   '.wcs-cert{border-top:1px dashed rgba(43,32,19,.28);padding-top:8px;margin-bottom:10px}'+
-   '.wcs-cert-h{font-size:11px;letter-spacing:.10em;color:#5c4932;font-weight:700;margin-bottom:6px}'+
-   '.wcs-cert-r{display:grid;grid-template-columns:58px 1fr auto;gap:8px;font-size:11.5px;line-height:1.45;color:#3f2e1b;padding:3px 0;border-bottom:1px dashed rgba(43,32,19,.16)}'+
-   '.wcs-cert-r span{color:#6b5842}'+
-   '.wcs-cert-r em{font-style:normal;color:#2b2013;min-width:0}'+
-   '.wcs-cert-r i{font-style:normal;text-align:right;color:#4a3924;white-space:nowrap}'+
-   '.wcs-cert-r.sec{grid-template-columns:1fr;color:#e8d9b4;font-weight:600;border-bottom:none;padding-top:7px}'+
-   '.wcs-cert-r.tot{border-bottom:none;padding-top:6px}'+
+   '.wcs-main{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}'+
+   '.wcs-wrap{flex:0 1 auto;min-height:0;width:100%;max-height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}'+
+   '.wcs-wrap canvas{display:block;width:auto;height:auto;max-width:96%;max-height:100%;aspect-ratio:1/1;border-radius:14px;background:rgba(255,251,241,.48);box-shadow:0 12px 32px rgba(42,28,14,.22)}'+
+   '.wcs-wrap.done canvas{transform:none}'+
+   '.wcs-status{flex:none;width:min(96%,340px);display:block}'+
+   '.wcs-status .wcs-prog{height:7px;border-radius:999px;background:rgba(43,32,19,.14);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(43,32,19,.16)}'+
+   '.wcs-status .wcs-prog i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#8a6a34,#2b2013);transition:width .12s linear}'+
+   '.wcs-prog-lb{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:5px;font-size:11px;color:#5c4932;font-weight:600;letter-spacing:.02em}'+
+   '.wcs-prog-lb span:last-child{color:#7a6a50;font-weight:500;font-size:10.5px}'+
+   '#wsCutStage.res .wcs-main{justify-content:flex-start;gap:0}'+
+   '#wsCutStage.res .wcs-wrap{flex:1 1 0;min-height:126px;width:100%}'+
+   '#wsCutStage.res .wcs-status{display:none}'+
+   '.wcs-bottom{display:none;flex:0 1 auto;min-height:0;width:min(94%,480px);margin:6px auto 0;background:url("../doseok/assets/img/ui2/paper_seam.png") center/558px 324px repeat,#f4ead6;border:1px solid rgba(43,32,19,.28);border-radius:16px;padding:9px 12px 10px;box-sizing:border-box;box-shadow:0 8px 24px rgba(42,28,14,.18)}'+
+   '.wcs-bottom.on{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}'+
+   '.wcs-btns{display:flex;gap:8px}'+
+   '.wcs-btns .btn{flex:1;padding:10px 8px;font-size:13.5px;line-height:1.15}'+
+   '.wcs-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}'+
+   '.wcs-cmp .cell{background:rgba(255,251,241,.80);border:1px solid rgba(43,32,19,.22);border-radius:9px;padding:5px 4px 6px;text-align:center}'+
+   '.wcs-cmp .cell span{display:block;font-size:10px;color:#6b5842;margin-bottom:2px}'+
+   '.wcs-cmp .cell b{font-size:11px;line-height:1.32;word-break:keep-all;color:#231708}'+
+   '.wcs-cert{border-top:1px dashed rgba(43,32,19,.28);padding-top:5px;margin-bottom:8px}'+
+   '.wcs-cert-h{font-size:10.5px;letter-spacing:.09em;color:#5c4932;font-weight:700;margin-bottom:3px}'+
+   '.wcs-cert-r{display:grid;grid-template-columns:66px 1fr auto;gap:6px;font-size:11px;line-height:1.38;color:#3f2e1b;padding:2px 0;border-bottom:1px dashed rgba(43,32,19,.16)}'+
+   '.wcs-cert-r span{color:#6b5842;font-size:10px;letter-spacing:-.02em;white-space:nowrap}'+
+   '.wcs-cert-r em{font-style:normal;color:#2b2013;min-width:0;word-break:keep-all}'+
+   '.wcs-cert-r i{font-style:normal;text-align:right;color:#4a3924;white-space:nowrap;font-size:10.5px}'+
+   '.wcs-cert-r.sec{grid-template-columns:1fr;color:#e8d9b4;font-weight:600;border-bottom:none;padding-top:6px}'+
+   '.wcs-cert-r.tot{border-bottom:none;padding-top:5px}'+
    '.wcs-cert-r.tot em{color:#ffe9b8;font-weight:700}'+
    '.up{color:#7ee2a8!important}.down{color:#f08a8a!important}.flat{color:#c9bd9c!important}';
   document.head.appendChild(st);
@@ -16071,14 +16097,20 @@ function wsCutStageEnsure(){
     '<div class="wcs-top"><span id="wcsTitle">절단 준비 중…</span>'+
     '<span class="wcs-r"><span class="wcs-speed" id="wcsSpeed"></span>'+
     '</span></div>'+
-    '<div class="wcs-wrap" id="wcsWrap"></div>'+
+    '<div class="wcs-main" id="wcsMain">'+
+      '<div class="wcs-wrap" id="wcsWrap"></div>'+
+      '<div class="wcs-status" id="wcsStatus">'+
+        '<div class="wcs-prog"><i id="wcsProgBar"></i></div>'+
+        '<div class="wcs-prog-lb"><span id="wcsProgTxt">절단 0%</span><span id="wcsBladeTxt"></span></div>'+
+      '</div>'+
+    '</div>'+
     '<div class="wcs-bottom" id="wcsBottom"></div>';
   document.body.appendChild(ov);
   var sp=$('wcsSpeed');
   for(var n=1;n<=4;n++){
     (function(n){
       var b=document.createElement('button'); b.type='button'; b.textContent=n+'단';
-      b.addEventListener('click',function(){ if(wsCutMot){ wsCutMot.setStage(n); wsCutSpeedUI(n); } });
+      b.addEventListener('click',function(){ if(wsCutMot){ wsCutMot.setStage(n); wsCutSpeedUI(n); try{ wsCutProgTick(wsCutMot); }catch(e){} } });
       sp.appendChild(b);
     })(n);
   }
@@ -16091,7 +16123,9 @@ function wsCutSpeedUI(n){
 }
 function wsCutClose(){
   if(wsCutMot){ try{ wsCutMot.reset(); }catch(e){} }
-  var ov=$('wsCutStage'); if(ov) ov.classList.remove('on');
+  if(_wsProgRaf){ try{ cancelAnimationFrame(_wsProgRaf); }catch(e){} _wsProgRaf=0; }
+  _wsProgMot=null;
+  var ov=$('wsCutStage'); if(ov){ ov.classList.remove('on'); ov.classList.remove('res'); }
   var w=$('wcsWrap'); if(w){ w.classList.remove('done'); w.innerHTML=''; }
   var b=$('wcsBottom'); if(b){ b.classList.remove('on'); b.innerHTML=''; }
   wsCutMot=null; wsCutChosen=false;
@@ -16126,7 +16160,11 @@ function wsAutoCut(i){
   }
   var jadeURL='', jadeCv=null, crackCv=null, crackInfo={total:crackTotal,kept:0,grown:0,keptIds:[],factors:{},avgF:1}, crackMode='gen';
   if(stone){
-    jadeCv=wsCleanJadeCv(stone, inhMasks);
+    /* [v13.12] 절단면 베이스는 불순물 점·먹 테두리를 굽지 않은 깨끗한 옥면을 쓴다.
+       불순물은 CutPlane 이 512 해상도의 둥근 먹물 점으로, 윤곽선은 한 겹 먹선으로 새로 그린다. */
+    var jmasks=Object.assign({}, (inhMasks||stone.masks||{}));
+    jmasks.sand=null;
+    jadeCv=wsCleanJadeCv(stone, jmasks, {noRing:true});
     jadeURL=jadeCv?jadeCv.toDataURL('image/png'):'';
     if(jadeCv){
       /* 절단면 농도는 계승된 옥면 픽셀에서 직접 측정 */
@@ -16256,13 +16294,16 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
   /* 단면은 표피 없는 옥면(jadeImg)에서만 생성. jadeImg가 없으면 구버전 호환으로 외면 사용. */
   var planeSrc=jadeImg||img;
   try{
+    var _sandM=(cutCtx&&cutCtx.stone&&cutCtx.stone.masks&&cutCtx.stone.masks.sand)||null;
     plan=window.__CUT_PORT.CutPlane.create(planeSrc,{
       size:S, field:field, seed:rec.seed, depth:0.50,
       crackImg:crackCv,                 /* 개창 균열 줄기(확률 생존) */
       noGenCrack:(crackMode==='baked'||crackMode==='clean'),  /* 구워진 균열/균열없음이면 생성 균열 생략 */
       /* 실제 색은 옥면 베이스(개창 색맥 50% 계승)로 렌더하므로,
          산지 필드 기반의 절차 녹색 맥을 더 이상 얹지 않는다(중복·비연결 제거). */
-      noVein:true
+      noVein:true,
+      /* [v13.12] 192 그리드 불순물 마스크 → 512 둥근 먹물 점으로 렌더 */
+      sandMask:_sandM, sandW:W
     });
   }catch(e){ console.error('[cutplane]',e); toast('절단면 생성 중 오류가 발생했습니다'); return; }
 
@@ -16427,31 +16468,27 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
        bbox비율 × 기준폭(=프레임폭-30)이 되어 개창과 같은 크기로 보인다. */
     var cwCss=Math.min(((function(){ try{ var w=$('wcsWrap'); return w?w.clientWidth:374; }catch(e){ return 374; }})())*0.96, window.innerHeight*0.60);
     var refW=(function(){ var a=0; try{ a=($('app')||document.body).clientWidth; }catch(e){} if(!a) a=window.innerWidth||390; return Math.max(160,a-30); })();
-    /* [v12.1] 절단면 크기 정규화 — 단면(평면 슬라이스)은 표피 실루엣보다 작게 그려져
-       그대로 두면 개창 원석보다 작아 보인다. 표피 bbox 비율(f_u)·단면 bbox 비율(pf)을 재서
-       "단면 화면 지름 = 표피 지름(= bbox비율 × 기준폭)"이 되는 fit을 역산한다.
-       fit>1이면 씬 사각형이 캔버스를 조금 넘지만 표피 bbox 자체는 캔버스 안에 남는다. */
-    var cutFit=0.96, pf=0, pfh=0;
+    /* [v13.12] 단면 bbox를 기준으로 fit와 장면 중심을 계산한다.
+       - 크기: 개창 화면과 같은 기준폭 비례(refW/cwCss)
+       - 상한: 단면 bbox가 캔버스의 90% 안에 들어오도록 가로·세로 모두 제한
+       - 중심: bbox 중심이 캔버스 정중앙에 오게 sceneCX/sceneCY를 역산
+       (기존엔 장면 중심을 위 0.385로 고정해 키 큰 원석의 윗부분이 캔버스 밖으로 잘렸다) */
+    var cutFit=0.96, pf=0, pfh=0, pbcx=0.5, pbcy=0.5;
     try{
-      var ub=null;
-      if(img&&img.getContext) ub=alphaBBox(img);
-      else if(img){ var tb=document.createElement('canvas'); tb.width=tb.height=W; var tbx=tb.getContext('2d'); tbx.imageSmoothingEnabled=false; tbx.drawImage(img,0,0,W,W); ub=alphaBBox(tb); }
       var pb=alphaBBox(plan.cv);
-      var fu=(ub&&ub.w>12)?(ub.w/(ub.sw||W)):0;
       pf=(pb&&pb.w>12)?(pb.w/S):0;
       pfh=(pb&&pb.h>12)?(pb.h/S):0;
-      if(fu>0.2&&pf>0.2&&cwCss>40){
-        cutFit=(fu*refW)/(pf*cwCss);
-        window.__CUTDBG={fu:fu,pf:pf,fit:cutFit};
-      }
+      if(pb&&pb.w>12){ pbcx=(pb.x0+pb.w/2)/S; pbcy=(pb.y0+pb.h/2)/S; }
+      cutFit = (cwCss>40) ? (refW/cwCss) : 1.0;
     }catch(eN){}
-    /* [v12.4] 단면이 스테이지 밖으로 잘려 나가지 않도록 상한을 단면 bbox 기준으로 제한 */
     if(pf>0.2) cutFit=Math.min(cutFit, 0.90/pf);
-    if(pfh>0.2) cutFit=Math.min(cutFit, 0.84/pfh);
-    cutFit=Math.max(0.62,Math.min(1.18,cutFit));
-    try{ window.__CUTDBG=Object.assign({},window.__CUTDBG||{},{fitFinal:cutFit,pf:pf,pfh:pfh}); }catch(eD){}
+    if(pfh>0.2) cutFit=Math.min(cutFit, 0.90/pfh);
+    cutFit=Math.max(0.45,Math.min(1.30,cutFit));
+    var sceneCX=0.5+cutFit*(0.5-pbcx);
+    var sceneCY=0.5+cutFit*(0.5-pbcy);
+    try{ window.__CUTDBG={pf:pf,pfh:pfh,fitFinal:cutFit,sceneCX:sceneCX,sceneCY:sceneCY,cwCss:cwCss,refW:refW}; }catch(eD){}
     mot=window.__CUT_PORT.CutMotion.create({
-      size:S, cut:plan, stage:4, sound:true, fit:cutFit,
+      size:S, cut:plan, stage:4, sound:true, fit:cutFit, sceneCX:sceneCX, sceneCY:sceneCY,
       under:function(c){ wsCutCover(c,img,S); },
       onReveal:function(){ wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasColor); }
     });
@@ -16463,7 +16500,30 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
   wsCutMot=mot; wsCutChosen=false;
   wrap.appendChild(mot.cv);
   wsCutSpeedUI(4);
+  ov.classList.remove('res');
+  var btx=$('wcsBladeTxt');
+  if(btx) btx.textContent='남은 톱날 '+(typeof gearBlades==='function'?gearBlades():0)+'회';
+  var pbar=$('wcsProgBar'), ptxt=$('wcsProgTxt');
+  if(pbar) pbar.style.width='0%';
+  if(ptxt) ptxt.textContent='절단 0%';
   mot.start(function(){ /* 암전·공개까지 완료 */ });
+  try{ wsCutProgTick(mot); }catch(eP){}
+}
+var _wsProgRaf=0, _wsProgMot=null;
+function wsCutProgTick(mot){
+  mot=mot||wsCutMot; if(!mot) return;
+  if(_wsProgRaf && _wsProgMot===mot) return;
+  _wsProgMot=mot;
+  function step(){
+    var st=mot.st||{};
+    var pr=$('wcsProgBar'), pt=$('wcsProgTxt');
+    var p=Math.max(0,Math.min(1,st.p||0));
+    if(pr) pr.style.width=Math.round((st.phase==='cut'?p:1)*100)+'%';
+    if(pt) pt.textContent=(st.phase==='cut')?('절단 '+Math.round(p*100)+'%'):(st.phase==='done'?'절단 완료':'절단 마무리 중…');
+    if(wsCutMot!==mot || st.done || !st.playing){ _wsProgRaf=0; if(_wsProgMot===mot) _wsProgMot=null; return; }
+    _wsProgRaf=requestAnimationFrame(step);
+  }
+  _wsProgRaf=requestAnimationFrame(step);
 }
 function wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasColor){
   var title=$('wcsTitle'); if(title) title.textContent='절단면 공개';
@@ -16480,10 +16540,12 @@ function wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasCo
      노출 면적%를 비교바에 직접 붙여 계산 결과가 보이도록 한다. */
   var expoPct=(rec.cutExpo==null?null:rec.cutExpo);
   function vtag(base){ return base+(expoPct!=null?(' · 노출 '+expoPct+'%'):''); }
+  /* [v13.12] 색맥·균열 카드는 '변동 방향+크기'만 표기(감정서 배율 행과 혼동되지 않게 부호 제거) */
   function pctLabel(f, upWord, downWord){
     f=(f==null?1:f);
-    if(f>=1) return upWord+' +'+Math.round((f-1)*100)+'%';
-    return downWord+' -'+Math.round((1-f)*100)+'%';
+    if(Math.abs(f-1)<0.005) return '변화 없음';
+    if(f>1) return upWord+' '+Math.round((f-1)*100)+'%';
+    return downWord+' '+Math.round((1-f)*100)+'%';
   }
   var veinCls, veinTxt;
   if(!hasColor){ veinCls='flat'; veinTxt='없음'; }
@@ -16513,8 +16575,8 @@ function wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasCo
   var cmp=
     '<div class="wcs-cmp">'+
       '<div class="cell"><span>감정가</span><b class="'+valCls+'">'+won(prev)+' → '+won(val)+'</b></div>'+
-      '<div class="cell"><span>색맥</span><b class="'+veinCls+'">'+veinTxt+'</b></div>'+
-      '<div class="cell"><span>균열</span><b class="'+crackCls+'">'+crackTxt+'</b></div>'+
+      '<div class="cell"><span>색맥 변동</span><b class="'+veinCls+'">'+veinTxt+'</b></div>'+
+      '<div class="cell"><span>균열 변동</span><b class="'+crackCls+'">'+crackTxt+'</b></div>'+
     '</div>';
 
   /* 감정서와 동일한 항목 표시. 절단 후 재계산본(rec.certCut)이 있으면 그것을,
@@ -16547,6 +16609,7 @@ function wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasCo
       '<button class="btn ghost" id="wcsKeep" type="button">소장 유지</button>'+
     '</div>';
   bottom.classList.add('on');
+  var _ov=$('wsCutStage'); if(_ov) _ov.classList.add('res');
   bottom.scrollTop=0;
   $('wcsSell').addEventListener('click',function(){ if(wsCutChosen)return; wsCutChosen=true; wsCutSell(i); });
   $('wcsKeep').addEventListener('click',function(){ if(wsCutChosen)return; wsCutChosen=true; wsCutKeep(i); });
@@ -23773,7 +23836,7 @@ function scorePrediction(st){
   if(APPR.xpDay!==today){ APPR.xpDay=today; APPR.xpToday=0; }
   var allow=Math.max(0,12-(APPR.xpToday||0));
   var applied=Math.min(gain,allow);
-  /* [v12.3] 감정 크레딧 : 표피를 30% 이상 개창한 뒤 감정하면 숙련 ×1.25 */
+  /* [v12.3] 감정 보정 : 표피를 30% 이상 개창한 뒤 감정하면 숙련 ×1.25 */
   var creditOn=((st._revFrac||0)>=(BAL.creditRev||0.30));
   if(creditOn){ applied=Math.min(allow, Math.round(applied*(BAL.creditXp||1.25))); }
   var lvFrom=gradeOf();
@@ -23786,7 +23849,7 @@ function scorePrediction(st){
     for(var q=0;q<items.length;q++){ if(items[q].key===k) line.push(PRED_LABEL[k][0]+' '+(items[q].ok?'정답':'오답')); }
   });
   if(bonusApplied) line.push('완전 정답 +'+bonusApplied);
-  st.predRes={items:items, gain:applied, rawGain:gain, hits:hits, asked:asked, line:line.join(' · ')+(creditOn?' · 감정 크레딧 ×1.25':''),
+  st.predRes={items:items, gain:applied, rawGain:gain, hits:hits, asked:asked, line:line.join(' · ')+(creditOn?' · 감정 보정 ×1.25':''),
               lvFrom:lvFrom, lvTo:lvTo, xpAfter:APPR.xp, next:(nx?nx.need:null)};
   if(lvTo>lvFrom) toast('감별사 '+lvTo+'급 승급! · 혜택이 열렸습니다');
   else toast('예측 '+hits+'/'+asked+' 정답 · +'+applied+'숙련'+(applied<gain?' (일일 상한)':''));
@@ -24636,7 +24699,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261229-dev-v1311-balance';
+var DOSE_BUILD='20261229-dev-v1312-cutfix';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -28035,6 +28098,42 @@ root.Vein = {
     return c;
   }
 
+  /* [v13.12] 결정론 해시 (불순물 점 무늬용) */
+  function h2(x, y, s) {
+    var n = (Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 1442695041)) >>> 0;
+    n = Math.imul(n ^ (n >>> 13), 1274126177) >>> 0;
+    n = (n ^ (n >>> 16)) >>> 0;
+    return n / 4294967296;
+  }
+  /* [v13.12] 불순물(모래점) — 192 그리드의 픽셀 점을 512 해상도의 둥근 수묵 번짐 점으로 다시 그린다.
+     (기존: 192 픽셀 점이 ×2.67 업스케일되어 네모 블록으로 보이던 문제) */
+  function drawSand(c, sandMask, sw, S, seed) {
+    var k = S / sw;
+    for (var y = 0; y < sw; y++) {
+      for (var x = 0; x < sw; x++) {
+        var m0 = sandMask[y * sw + x];
+        if (m0 < 0.05) continue;
+        var h1 = h2(x, y, seed + 9001), h2v = h2(x, y, seed + 9013), h3 = h2(x, y, seed + 9029);
+        var cxp = (x + 0.5 + (h1 - 0.5) * 0.6) * k;
+        var cyp = (y + 0.5 + (h2v - 0.5) * 0.6) * k;
+        var inten = Math.min(1, m0 * 1.5);
+        var rr = (0.72 + inten * 1.45 + h3 * 0.5) * k;
+        var a = Math.min(0.86, 0.24 + inten * (0.42 + 0.36 * h3));
+        var dk = 34 + Math.round(h1 * 18);
+        var g = c.createRadialGradient(cxp, cyp, 0, cxp, cyp, rr);
+        g.addColorStop(0, 'rgba(' + dk + ',' + (dk + 5) + ',' + (dk + 1) + ',' + a.toFixed(3) + ')');
+        g.addColorStop(0.55, 'rgba(' + (dk + 16) + ',' + (dk + 22) + ',' + (dk + 15) + ',' + (a * 0.66).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + (dk + 34) + ',' + (dk + 40) + ',' + (dk + 32) + ',0)');
+        c.fillStyle = g;
+        c.beginPath(); c.arc(cxp, cyp, rr, 0, 6.2832); c.fill();
+        if (h3 > 0.84) {
+          c.fillStyle = 'rgba(236,242,232,' + (0.24 + 0.22 * h2v).toFixed(3) + ')';
+          c.beginPath(); c.arc(cxp + (h1 - 0.5) * rr * 0.55, cyp + (h2v - 0.5) * rr * 0.55, rr * 0.26, 0, 6.2832); c.fill();
+        }
+      }
+    }
+  }
+
   function create(img, o) {
     o = o || {};
     var S = o.size || 512;
@@ -28044,6 +28143,28 @@ root.Vein = {
     var rl = rollAt(o.rollSeed || (seed * 29 + 11));
 
     var photo = Sil.of(img, S);
+
+    /* [v13.12] 실루엣 마스크를 512에서 새로 만든다.
+       - 192 옥면 알파를 그대로 쓰면 ×2.67 업스케일 계단 + 반투명 테두리가 겹쳐
+         '이중 고스트 윤곽'처럼 보였다.
+       - 살짝 블러 후 부드럽게 다시 세워 AA 경계 하나만 남긴다. */
+    var mask = (function () {
+      var m = mk(S), mx = g2(m);
+      try { mx.filter = 'blur(1.5px)'; } catch (eF) {}
+      mx.drawImage(photo, 0, 0);
+      try { mx.filter = 'none'; } catch (eF2) {}
+      var im = mx.getImageData(0, 0, S, S), dd = im.data;
+      for (var i = 0, n = S * S; i < n; i++) {
+        var a = dd[i * 4 + 3] / 255;
+        var t = (a - 0.34) / 0.32;
+        t = t < 0 ? 0 : (t > 1 ? 1 : t);
+        t = t * t * (3 - 2 * t);
+        dd[i * 4] = 255; dd[i * 4 + 1] = 255; dd[i * 4 + 2] = 255;
+        dd[i * 4 + 3] = Math.round(t * 255);
+      }
+      mx.putImageData(im, 0, 0);
+      return m;
+    })();
 
     /* 색맥 : 1회만 굽고, 롤 값은 무게중심 축 스케일로만 적용한다.
        (Vein.create 를 파라미터 바꿔 재호출하면 뿌리가 중심으로 클램프돼 위치가 이동) */
@@ -28098,7 +28219,6 @@ root.Vein = {
     /* ── 절단면 ──────────────────────────────────────────────────── */
     /* [v12.9] 테두리 물자국 제거 : erosion+feather로 안쪽이 파이며 비쳐 나오던 창백한 링 제거 */
     var rim = 0;
-    var mask = photo;
 
     var cut = mk(S), x = g2(cut);
 
@@ -28106,8 +28226,16 @@ root.Vein = {
        예전엔 JadeFace 프리셋(brightness 1.09·saturate 1.14·hue-rotate -6°·blur 0.4px)
        + tint + vig(0.16, 중심 반경 154px)가 덮여 절단·제단·연마 색이 달라지고
        옥면 안쪽에 원래 없던 둥근 테두리(비네트 고리)가 보였다. */
-    var inner = root.JadeFace.create(img, { size: S, mask: photo, raw: true }).cv;
-    x.drawImage(inner, 0, 0);
+    var inner = root.JadeFace.create(img, { size: S, mask: mask, raw: true }).cv;
+    /* [v13.12] 192 옥면을 ×2.67 업스케일하며 드러나던 네모 체커 무늬를 없애기 위해
+       반폭(256)으로 부드럽게 내렸다가 다시 올린다(수묵 물번짐 느낌의 저대역 통과). */
+    try {
+      var _sm = mk(128), _sx = g2(_sm);
+      _sx.imageSmoothingEnabled = true; _sx.imageSmoothingQuality = 'high';
+      _sx.drawImage(inner, 0, 0, 128, 128);
+      x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+      x.drawImage(_sm, 0, 0, S, S);
+    } catch (eSM) { x.drawImage(inner, 0, 0); }
 
     /* 3) 색맥 단면 — 표면과 같은 뿌리. 색조는 'color' 블렌드(주황 바탕에서 마룬으로 죽지 않게)
        · o.noVein : 실제 내부 색(st.color/color2/color3)이 없는 무색 원석에는
@@ -28126,6 +28254,14 @@ root.Vein = {
       x.globalCompositeOperation = 'multiply';
       x.globalAlpha = (0.16 + d * 0.26) * (0.85 + 0.15 * rl.vf);
       x.drawImage(vein.core, 0, 0);
+      x.restore();
+    }
+
+    /* 3.5) [v13.12] 불순물 점 — 베이스 옥면에는 굽지 않고(wsCleanJadeCv {noRing, sand:null})
+       여기서 512 해상도의 둥근 먹물 점으로 그린다. */
+    if (o.sandMask && o.sandW) {
+      x.save();
+      drawSand(x, o.sandMask, o.sandW, S, seed);
       x.restore();
     }
 
@@ -28155,6 +28291,17 @@ root.Vein = {
     x.drawImage(mask, 0, 0);
     x.globalCompositeOperation = 'source-over';
 
+    /* 6.5) [v13.12] 단일 먹 윤곽선 — 최종 마스크에서 바로 뽑아 정확히 정렬된 한 겹 테두리.
+       (기존: 192 옥면에 구워진 링 + 업스케일 알파 테두리가 어긋나 보이던 이중 고스트 윤곽) */
+    var ring = mk(S), rx = g2(ring);
+    rx.drawImage(mask, 0, 0);
+    rx.globalCompositeOperation = 'destination-out';
+    rx.drawImage(erode(mask, 2.4, S), 0, 0);
+    rx.globalCompositeOperation = 'source-in';
+    rx.fillStyle = 'rgba(20,27,22,0.86)';
+    rx.fillRect(0, 0, S, S);
+    x.save(); x.globalAlpha = 0.94; x.drawImage(ring, 0, 0); x.restore();
+
     /* 7) 절단 모서리 하이손전등 */
     var edge = mk(S), ex = g2(edge);
     ex.drawImage(mask, 0, 0);
@@ -28165,12 +28312,12 @@ root.Vein = {
     ex.fillRect(0, 0, S, S);
 
     /* ── 실루엣 상하 테두리 표 (톱날 접점 계산용) ─────────────────── */
-    var silData = g2(photo).getImageData(0, 0, S, S).data;
+    var silData = g2(mask).getImageData(0, 0, S, S).data;
     var topArr = new Float32Array(S), botArr = new Float32Array(S);
     for (var cx0 = 0; cx0 < S; cx0++) {
       var ty = -1, by = -1;
       for (var cy0 = 0; cy0 < S; cy0++) {
-        if (silData[(cy0 * S + cx0) * 4 + 3] > 16) { if (ty < 0) ty = cy0; by = cy0; }
+        if (silData[(cy0 * S + cx0) * 4 + 3] > 128) { if (ty < 0) ty = cy0; by = cy0; }
       }
       topArr[cx0] = ty < 0 ? S * 0.5 : ty;
       botArr[cx0] = by < 0 ? S * 0.5 : by;
@@ -28414,11 +28561,19 @@ root.Vein = {
      톱날 — 안쪽 면은 막힌 원판(구멍 없음)
      ═════════════════════════════════════════════════════════════════ */
   function drawBlade(c, px, py, R, ang, a, S) {
-    var bodyR = R * 0.90, n = Math.max(48, Math.round(R * 0.16)), step = 6.2832 / n;
+    var bodyR = R * 0.86, n = Math.max(24, Math.round(R * 0.24)), step = 6.2832 / n;
     c.save();
     c.globalAlpha = a == null ? 1 : a;
 
-    /* 뒤쪽 옅은 후광 — 어두운 배경과 분리 */
+    /* [v13.12] 원판 아래 부드러운 그림자 — 종이 위에 떠 있는 느낌(전체 캔버스 비네트 제거) */
+    var shg = c.createRadialGradient(px + R * 0.03, py + R * 0.06, R * 0.80, px + R * 0.03, py + R * 0.06, R * 1.16);
+    shg.addColorStop(0, 'rgba(28,22,12,0.26)');
+    shg.addColorStop(0.60, 'rgba(28,22,12,0.12)');
+    shg.addColorStop(1, 'rgba(28,22,12,0)');
+    c.fillStyle = shg;
+    c.beginPath(); c.arc(px + R * 0.03, py + R * 0.06, R * 1.16, 0, 6.2832); c.fill();
+
+    /* 뒤쪽 옅은 후광 */
     var halo = c.createRadialGradient(px, py, R * 0.55, px, py, R * 1.10);
     halo.addColorStop(0, 'rgba(126,150,160,0.13)');
     halo.addColorStop(0.72, 'rgba(96,124,136,0.07)');
@@ -28524,16 +28679,6 @@ root.Vein = {
     c.fillStyle = 'rgba(24,34,38,0.97)';
     c.beginPath(); c.arc(px, py, R * 0.042, 0, 6.2832); c.fill();
 
-    /* 배경 비네트 — 원판이 앞으로 나오지 않게 */
-    if (S) {
-      var vg = c.createRadialGradient(S / 2, S * 0.46, S * 0.18, S / 2, S * 0.46, S * 0.80);
-      vg.addColorStop(0, 'rgba(0,0,0,0)');
-      vg.addColorStop(0.55, 'rgba(0,0,0,0.22)');
-      vg.addColorStop(1, 'rgba(0,0,0,0.62)');
-      c.fillStyle = vg;
-      c.fillRect(0, 0, S, S);
-    }
-
     /* 안쪽 경계를 살리는 어두운 링 */
     c.save();
     c.globalAlpha = 0.55;
@@ -28577,10 +28722,11 @@ root.Vein = {
     var tC = mk(S), tc = g2(tC);
     var tSh = mk(S), tsh = g2(tSh);
 
-    /* ── 화면 배치 : 원석을 위로 올려 아래에 톱 자리를 만든다 ─────── */
+    /* ── 화면 배치 : 단면 bbox가 캔버스 정중앙에 들어오도록 sceneCX/sceneCY를 받는다 ─────── */
     var fit = o.fit == null ? 0.86 : o.fit;
+    var sceneCX = S * (o.sceneCX == null ? 0.5 : o.sceneCX);
     var sceneCY = S * (o.sceneCY == null ? 0.385 : o.sceneCY);
-    var ox = S / 2 - (S / 2) * fit;
+    var ox = sceneCX - (S / 2) * fit;
     var oy = sceneCY - (S / 2) * fit;
     function setScene(c) { c.setTransform(fit, 0, 0, fit, ox, oy); }
     function toX(x) { return ox + x * fit; }
@@ -28593,7 +28739,7 @@ root.Vein = {
       var d = g2(cut.mask).getImageData(0, 0, S, S).data;
       var l = S, r = 0, top = S, bot = 0;
       for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) {
-        if (d[(y * S + x) * 4 + 3] > 16) {
+        if (d[(y * S + x) * 4 + 3] > 128) {
           if (x < l) l = x; if (x > r) r = x;
           if (y < top) top = y; if (y > bot) bot = y;
         }
@@ -28603,15 +28749,20 @@ root.Vein = {
     })();
     var outL = toX(bounds.l), outR = toX(bounds.r), outBot = toY(bounds.bot), outTop = toY(bounds.top);
 
-    /* 톱날 — 중심은 화면 최상단, 지름은 화면 아래까지 내려온다 */
-    var bladeR = S * (o.bladeR == null ? 0.50 : o.bladeR);
-    var bladeY = S * (o.bladeCY == null ? 0.00 : o.bladeCY);
-    var travel = S * (o.travel == null ? 0.10 : o.travel);
-    var x0 = outL - travel;
-    var x1 = outR + travel;
+    /* [v13.12] 톱날 — 완전한 원판이 캔버스 안에 항상 통째로 들어오게 배치(위·좌우 잘림 없음).
+       중심은 원석 한가운데 높이에서 좌→우로 지나가고, 반지름 0.135S로 원석을 가른다. */
+    var bladeR = S * (o.bladeR == null ? 0.135 : o.bladeR);
+    var marginB = S * 0.022;
+    var bladeY = Math.max(marginB + bladeR, Math.min(S - marginB - bladeR, outTop + (outBot - outTop) * 0.5));
+    if (o.bladeCY != null) bladeY = Math.max(marginB + bladeR, Math.min(S - marginB - bladeR, S * o.bladeCY));
+    var bxMin = marginB + bladeR, bxMax = S - marginB - bladeR;
+    var x0 = Math.max(bxMin, Math.min(bxMax, outL));
+    var x1 = Math.max(bxMin, Math.min(bxMax, outR));
+    if (x1 - x0 < S * 0.25) { x0 = bxMin; x1 = bxMax; }
     var SPIN = 30;
 
     var photoData = g2(cut.photo).getImageData(0, 0, S, S).data;
+    var maskData = g2(cut.mask).getImageData(0, 0, S, S).data;
 
     var st = { t: 0, p: 0, phase: 'idle', done: false };
     var last = 0, raf = 0, cb = null, revealed = false;
@@ -28620,7 +28771,7 @@ root.Vein = {
 
     function insideStone512(x, y) {
       if (x < 0 || y < 0 || x >= S || y >= S) return false;
-      return photoData[((y | 0) * S + (x | 0)) * 4 + 3] > 40;
+      return maskData[((y | 0) * S + (x | 0)) * 4 + 3] > 128;
     }
     function stoneColor512(x, y) {
       var px = Math.max(0, Math.min(S - 1, x | 0)), py = Math.max(0, Math.min(S - 1, y | 0));
@@ -28645,7 +28796,9 @@ root.Vein = {
 
     /* 절단선이 테두리와 만나는 위·아래 */
     function kerfPoints(bx) {
-      var x5 = toSx(bx), ct = cut.contactAt(x5), pts = [];
+      var x5 = toSx(bx), pts = [];
+      if (x5 < bounds.l + 1 || x5 > bounds.r - 1) return pts;   /* 실루엣 밖이면 접점 없음 */
+      var ct = cut.contactAt(x5);
       if (ct[0] < S * 0.999) pts.push([x5, ct[0] + 1]);
       if (ct[1] < S * 0.999) pts.push([x5, ct[1] - 1]);
       return pts;
@@ -28683,22 +28836,16 @@ root.Vein = {
             g: 0.03, life: 26 + Math.random() * 20, max: 46,
             s: 5 + Math.random() * 7, grow: 0.6 });
         } else {
+          /* [v13.12] 파편도 네모 블록 대신 작고 둥근 먹물 점(물번짐)으로 */
           var big = Math.random();
-          var size = big < 0.22 ? 6.4 : big < 0.55 ? 4.2 : 2.6;
-          /* 불규칙 파쇄편 — 생성 시 꼭짓점을 정해 회전해도 모양이 유지된다 */
-          var vt = [], vn = 4 + (Math.random() < 0.5 ? 1 : 0);
-          for (var vq = 0; vq < vn; vq++) {
-            var av = vq / vn * 6.2832 + (Math.random() - 0.5) * 0.7;
-            vt.push([Math.cos(av) * (0.55 + Math.random() * 0.62), Math.sin(av) * (0.5 + Math.random() * 0.58)]);
-          }
+          var size = big < 0.20 ? 7.6 : big < 0.55 ? 5.0 : 3.1;
           spawn({
             k: 'chip', x: X, y: Y,
             vx: nx * sp + tx * tv, vy: ny * sp + ty * tv - 0.35,
             g: 0.28, life: 40 + Math.random() * 30, max: 70,
             s: size, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.46,
-            v: vt,
-            c: [Math.min(255, col[0] * 1.18), Math.min(255, col[1] * 1.18), Math.min(255, col[2] * 1.10)],
-            c2: [Math.min(255, col[0] * 1.62 + 30), Math.min(255, col[1] * 1.62 + 30), Math.min(255, col[2] * 1.55 + 28)]
+            c: [Math.min(255, col[0] * 0.86 + 8), Math.min(255, col[1] * 0.88 + 10), Math.min(255, col[2] * 0.84 + 6)],
+            c2: [Math.min(255, col[0] * 1.35 + 34), Math.min(255, col[1] * 1.35 + 34), Math.min(255, col[2] * 1.30 + 30)]
           });
         }
       }
@@ -28733,25 +28880,22 @@ root.Vein = {
       for (i = 0; i < parts.length; i++) {
         p = parts[i];
         if (p.k !== 'chip') continue;
-        var al = Math.min(1, p.life / 12) * 0.95;
+        /* [v13.12] 둥근 먹물 방울 — 부드러운 가장자리의 원형 물번짐(네모 픽셀 제거) */
+        var al = Math.min(1, p.life / 14) * 0.92;
+        var rad = p.s * 0.55;
         c.save();
         c.globalAlpha = al;
-        c.translate(p.x, p.y); c.rotate(p.rot);
-        var hs = p.s * 0.5, vv = p.v, vn2 = vv.length;
-        c.beginPath();
-        c.moveTo(vv[0][0] * hs, vv[0][1] * hs);
-        for (var q2 = 1; q2 < vn2; q2++) c.lineTo(vv[q2][0] * hs, vv[q2][1] * hs);
-        c.closePath();
-        c.fillStyle = 'rgb(' + (p.c[0] | 0) + ',' + (p.c[1] | 0) + ',' + (p.c[2] | 0) + ')';
-        c.fill();
-        /* 파쇄면 하이손전등 — 한쪽 면만 밝게 */
-        c.beginPath();
-        c.moveTo(vv[0][0] * hs, vv[0][1] * hs);
-        c.lineTo(vv[1][0] * hs, vv[1][1] * hs);
-        c.lineTo(vv[Math.min(2, vn2 - 1)][0] * hs * 0.42, vv[Math.min(2, vn2 - 1)][1] * hs * 0.42);
-        c.closePath();
-        c.fillStyle = 'rgb(' + Math.min(255, p.c2[0] | 0) + ',' + Math.min(255, p.c2[1] | 0) + ',' + Math.min(255, p.c2[2] | 0) + ')';
-        c.fill();
+        var chg = c.createRadialGradient(p.x - rad * 0.22, p.y - rad * 0.22, rad * 0.08, p.x, p.y, rad);
+        chg.addColorStop(0, 'rgb(' + (p.c[0] | 0) + ',' + (p.c[1] | 0) + ',' + (p.c[2] | 0) + ')');
+        chg.addColorStop(0.58, 'rgb(' + (p.c[0] * 0.90 | 0) + ',' + (p.c[1] * 0.90 | 0) + ',' + (p.c[2] * 0.90 | 0) + ')');
+        chg.addColorStop(1, 'rgba(' + (p.c[0] * 0.90 | 0) + ',' + (p.c[1] * 0.90 | 0) + ',' + (p.c[2] * 0.90 | 0) + ',0)');
+        c.fillStyle = chg;
+        c.beginPath(); c.arc(p.x, p.y, rad, 0, 6.2832); c.fill();
+        if (rad > 1.45) {
+          c.globalAlpha = al * 0.5;
+          c.fillStyle = 'rgb(' + Math.min(255, p.c2[0] | 0) + ',' + Math.min(255, p.c2[1] | 0) + ',' + Math.min(255, p.c2[2] | 0) + ')';
+          c.beginPath(); c.arc(p.x - rad * 0.24, p.y - rad * 0.24, rad * 0.26, 0, 6.2832); c.fill();
+        }
         c.restore();
       }
       c.save();
@@ -28774,15 +28918,18 @@ root.Vein = {
     /* 절단 자국 — 표면에 남는 톱눈금 */
     function kerfLine(c, bx, a) {
       if (a <= 0.01) return;
-      var x5 = toSx(bx), ct = cut.contactAt(x5);
+      var x5 = toSx(bx);
+      if (x5 < bounds.l + 1 || x5 > bounds.r - 1) return;
+      var ct = cut.contactAt(x5);
       c.save();
       setScene(c);
-      c.strokeStyle = 'rgba(22,30,24,' + (0.34 * a).toFixed(3) + ')';
-      c.lineWidth = 2.0 / fit;
+      c.lineCap = 'round';
+      c.strokeStyle = 'rgba(22,30,24,' + (0.55 * a).toFixed(3) + ')';
+      c.lineWidth = 2.4 / fit;
       c.beginPath(); c.moveTo(x5, ct[0] + 2); c.lineTo(x5, ct[1] - 2); c.stroke();
-      c.strokeStyle = 'rgba(246,250,240,' + (0.20 * a).toFixed(3) + ')';
+      c.strokeStyle = 'rgba(246,250,240,' + (0.26 * a).toFixed(3) + ')';
       c.lineWidth = 0.8 / fit;
-      c.beginPath(); c.moveTo(x5 - 1.1, ct[0] + 2); c.lineTo(x5 - 1.1, ct[1] - 2); c.stroke();
+      c.beginPath(); c.moveTo(x5 - 1.2, ct[0] + 3); c.lineTo(x5 - 1.2, ct[1] - 3); c.stroke();
       c.restore();
     }
 
@@ -28855,16 +29002,7 @@ root.Vein = {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, S, S);
 
-      /* 1) 최하단 : 톱날 — 원석이 위에서 덮는다 */
-      if (soundOn) {
-        var ang = phase === 'cut' ? (t / 1000) * SPIN : (dur / 1000) * SPIN;
-        var bA = phase === 'cut' ? 1 : 1;
-        if (phase === 'cut') bA = clamp01(t / 180);
-        else if (phase === 'darkin') bA = 1 - clamp01((t - dur) / darkIn);
-        drawBlade(ctx, bx, bladeY, bladeR, ang, bA, S);
-      }
-
-      /* 2) 원석 : 개창 후 표면 → 암전 → 절단면 */
+      /* 1) 원석 : 개창 후 표면 → 암전 → 절단면 */
       if (phase === 'reveal') {
         var kk = clamp01((t - dur - darkIn - darkHold) / revealIn);
         sceneCut(ctx, smooth(Math.min(1, kk * 1.30)));
@@ -28875,7 +29013,19 @@ root.Vein = {
         sceneSurface(ctx);
       }
 
-      /* 3) 절단 자국 + 파편 + 접점 불빛 */
+      /* 2) 절단 자국 — 표면 위를 지나는 톱눈금 */
+      if (cutOn) kerfLine(ctx, bx, 1);
+
+      /* 3) 톱날 — 원석 앞에서 돌며 가른다 (원판 전체가 세로로는 항상 캔버스 안) */
+      if (soundOn) {
+        var ang = phase === 'cut' ? (t / 1000) * SPIN : (dur / 1000) * SPIN;
+        var bA = phase === 'cut' ? 1 : 1;
+        if (phase === 'cut') bA = clamp01(t / 180);
+        else if (phase === 'darkin') bA = 1 - clamp01((t - dur) / darkIn);
+        drawBlade(ctx, bx, bladeY, bladeR, ang, bA, S);
+      }
+
+      /* 4) 파편 + 접점 불빛 */
       if (cutOn) {
         drawParts(ctx);
         var glowPts = cps.concat(kps);
@@ -28924,12 +29074,9 @@ root.Vein = {
         Snd.level(ov, bx / S);
         var str = 0.6 + ov * 0.9;
         for (var ci = 0; ci < cps.length; ci++) emitAt(cps[ci][0], cps[ci][1], str);
-        /* 절단선 끝단 파편 — 톱날이 실제로 닿는 범위 안에 있을 때만 */
-        var cyB = toSy(bladeY), Rb = bladeR / fit;
+        /* 절단선 위·아래 접점 파편 — 톱이 지나가는 동안 항상 */
         for (var ki = 0; ki < kps.length; ki++) {
-          var kx = toX(kps[ki][0]), ky = toY(kps[ki][1]);
-          if (Math.hypot(kx - bx, ky - bladeY) > Rb * 1.12) continue;
-          if (Math.random() < 0.7) emitAt(kps[ki][0], kps[ki][1], str * 0.85);
+          if (Math.random() < 0.55) emitAt(kps[ki][0], kps[ki][1], str * 0.85);
         }
         if ((cps.length || kps.length) && Math.random() < 0.55) Snd.tick(bx / S);
         stepParts(dtLast);
@@ -28971,6 +29118,7 @@ root.Vein = {
     var mot = {
       cv: cv, ctx: ctx, st: st, bounds: bounds, bladeR: bladeR, bladeY: bladeY,
       total: total, dur: dur, fit: fit, stage: stage,
+      x0: x0, x1: x1, ox: ox, oy: oy, sceneCX: sceneCX, sceneCY: sceneCY,
       start: function (done) {
         try{Snd.build();}catch(e){}
         if (root.navigator && navigator.vibrate) { try { navigator.vibrate(6); } catch (e) {} }
@@ -29465,7 +29613,7 @@ function lvgOpen(kind){
     h+='<div class="rk-sec">등급 올리는 방법</div>';
     h+='<div class="rk-txt">원석 상세에서 개창 전 예측(종·색·균열)을 고르고 감정서를 발급하면 자동으로 채점됩니다. 정답마다 종 3 · 색 2 · 균열 3 숙련, 하루 최대 12 숙련.<br>'+
        '· 4급부터 종·색·균열을 모두 맞히면 우대 +2 숙련, 8급부터 +4 숙련.<br>'+
-       '· 표피를 30% 이상 개창한 뒤 감정하면 숙련 ×1.25 (감정 크레딧).<br>'+
+       '· 표피를 30% 이상 개창한 뒤 감정하면 숙련 ×1.25 (감정 보정).<br>'+
        '· 감정서를 발급할 때마다 위 표의 감정료가 들어옵니다.<br>'+
        '· 등급이 오르면 균열 예측에서 「다」·「소」 보기가 지워지고, 투광 시간·시장가 정확도가 올라갑니다.</div>';
   }
@@ -30863,10 +31011,12 @@ window.gearCardHTML=function(it){
     var qq=gearRewardQuest(it);
     var own=!!st.owned;
     var tag = own ? '<span class="gtag own">보유</span>' : '<span class="gtag lock">의뢰 보상</span>';
+    /* [v13.12] 보유 도구는 한 줄 성능 요약, 미보유는 짧은 의뢰처 안내(잘리는 「의뢰 제목」 제거) */
+    var sub = own ? (it.spec||'') : (it.questBy||(it.kind==='lamp'?'도구 장인 의뢰':'광산 석공 의뢰'));
     return '<div class="gcard'+(own?' owned':' locked')+'" data-gear="'+it.id+'">'+tag+
       '<div class="gic"><img src="'+it.icon+'" alt="'+it.short+'" style="height:'+(it.ih||56)+'px"></div>'+
       '<div class="ginfo"><div class="gnm">'+it.short+'</div>'+
-      '<div class="gpz" style="font-size:10px">'+(qq?('「'+qq.title+'」'):'의뢰 보상')+'</div></div></div>';
+      '<div class="gpz'+(own?'':' dim')+'" style="font-size:10px;overflow:visible;text-overflow:clip">'+sub+'</div></div></div>';
   }
   var price=gearPriceOf(it);
   var tag2 = st.owned ? '<span class="gtag own">보유</span>' : (st.locked?'<span class="gtag lock">잠김</span>':'');
@@ -30991,7 +31141,7 @@ window.lvgOpen=function(kind){
     h+='<div class="rk-sec">등급 올리는 방법</div>';
     h+='<div class="rk-txt">원석 상세에서 개창 전 예측(종·색·균열)을 고르고 감정서를 발급하면 자동으로 채점됩니다. 정답마다 종 3 · 색 2 · 균열 3 숙련, 하루 최대 12 숙련.<br>'+
        '· 4급부터 종·색·균열을 모두 맞히면 우대 +2 숙련, 8급부터 +4 숙련.<br>'+
-       '· 표피를 30% 이상 개창한 뒤 감정하면 숙련 ×1.25 (감정 크레딧).<br>'+
+       '· 표피를 30% 이상 개창한 뒤 감정하면 숙련 ×1.25 (감정 보정).<br>'+
        '· 감정서를 발급할 때마다 위 표의 감정료가 들어옵니다.<br>'+
        '· 3급부터 균열 예측에서 「다」, 7급부터 「다·소」 선택지가 미리 지워집니다.<br>'+
        '· 시장가 오차는 5급부터 ±12%, 9급부터 ±6%로 좁아집니다.<br>'+
