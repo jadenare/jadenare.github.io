@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261230-dev-v1324-sumie-ui
+  BUILD: 20261230-dev-v1325-sumie-polish
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -5049,7 +5049,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.24-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.25-개발판 · © 2026</span>
   </div>
 
 
@@ -5131,7 +5131,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261230-dev-v1324-sumie-ui</span>
+      <span class="sh-bid">판본 20261230-dev-v1325-sumie-polish</span>
     </div>
   </div>
 </div>
@@ -5431,21 +5431,24 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="cf-doneinfo" id="jcDoneInfo"></div>
-  <div class="cf-tpl" id="jcTbtns"></div>
-  <!-- [v10.59] 연마 위탁 : 형틀 단계에서 켜면 제단 후 연마를 건너뛰고 완성 상태로 -->
-  <div class="cf-comm" id="jcComm">
-    <div class="cm-t"><b>연마 위탁</b><s>제단이 끝나면 광택 마감을 맡기고 완성 상태로 바로 넘깁니다</s></div>
-    <button type="button" class="cm-sw" id="jcCommSw" role="switch" aria-checked="false"><i></i></button>
+  <!-- [v13.25] 하단 영역(형틀 목록 · 연마 위탁 · 안내문 · 버튼줄)을 한 장 카드로 묶는다 -->
+  <div class="cf-botcard" id="jcBotCard">
+    <div class="cf-tpl" id="jcTbtns"></div>
+    <!-- [v10.59] 연마 위탁 : 형틀 단계에서 켜면 제단 후 연마를 건너뛰고 완성 상태로 -->
+    <div class="cf-comm" id="jcComm">
+      <div class="cm-t"><b>연마 위탁</b><s>제단이 끝나면 광택 마감을 맡기고 완성 상태로 바로 넘깁니다</s></div>
+      <button type="button" class="cm-sw" id="jcCommSw" role="switch" aria-checked="false"><i></i></button>
+    </div>
+    <div class="cf-sel" id="jcSel"></div>
+    <div class="cf-cost"><div class="l" id="jcCostL">형틀 배치 시 예상 가공비가 표시됩니다</div><div class="r" id="jcCostR">—</div></div>
+    <div class="cf-acts">
+      <button class="cbtn g bu-sec" id="jcSwap">교체</button>
+      <button class="cbtn p bu-pri" id="jcCraft">확인 · 제단 시작</button>
+      <button class="cbtn g bu-sec" id="jcKeep" style="display:none">소장하기</button>
+      <button class="cbtn p bu-pri" id="jcSell" style="display:none">판매하기</button>
+    </div>
+    <div class="cf-why" id="jcWhy"></div>
   </div>
-  <div class="cf-sel" id="jcSel"></div>
-  <div class="cf-cost"><div class="l" id="jcCostL">형틀 배치 시 예상 가공비가 표시됩니다</div><div class="r" id="jcCostR">—</div></div>
-  <div class="cf-acts">
-    <button class="cbtn g bu-sec" id="jcSwap">교체</button>
-    <button class="cbtn p bu-pri" id="jcCraft">확인 · 제단 시작</button>
-    <button class="cbtn g bu-sec" id="jcKeep" style="display:none">소장하기</button>
-    <button class="cbtn p bu-pri" id="jcSell" style="display:none">판매하기</button>
-  </div>
-  <div class="cf-why" id="jcWhy"></div>
 </section>
 
 <section id="v-alb" class="view albview">
@@ -5477,8 +5480,8 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="alb-fx" id="albFx" aria-hidden="true"><img id="albFxImg" src="./assets/opt/pol_500.webp" alt="" draggable="false" loading="lazy" decoding="async"></div>
     <div class="alb-foot">
       <div class="alb-info"><b id="albName">—</b><span id="albSub">—</span></div>
-      <div class="alb-g2"><span class="gl">손목 피로</span><div class="alb-gauge"><i id="albFill3" class="g3"></i></div><b class="gv" id="albPct3">0%</b></div>
-      <div class="alb-note">손목 피로 100% → 오늘 마감 · 다음날 회복 · 공방 숙련 +2</div>
+      <div class="alb-g2"><span class="gl">피로도</span><div class="alb-gauge"><i id="albFill3" class="g3"></i></div><b class="gv" id="albPct3">0%</b></div>
+      <div class="alb-note">피로도 100% → 오늘 마감 · 다음날 회복 · 공방 숙련 +2</div>
     </div>
     <div class="alb-acts">
       <button class="cbtn g bu-cancel" id="albCancel" type="button">취소</button>
@@ -5613,14 +5616,15 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <button class="optbtn gold bu-pri" id="btnSellGo" style="display:none">판매 0</button>
     </div>
   </div>
-  <div class="card tight" style="padding:10px 13px 11px;margin-top:0">
-    <p class="small" id="collCount">소장 중인 원석입니다. 눌러서 자세히 봅니다.</p>
-    <div class="ctabs" id="collTabs">
-      <button class="ctab on" data-k="prod">작품</button>
-      <button class="ctab" data-k="museum">박물관</button>
-    </div>
+  <div class="ctabs" id="collTabs">
+    <button class="ctab on" data-k="prod">작품</button>
+    <button class="ctab" data-k="museum">박물관</button>
   </div>
-  <div id="collGrid" class="hgrid"></div>
+  <div class="st-sec" id="collSec">
+    <div class="st-sh"><b>소장품 · 作品</b><span id="collN">0</span></div>
+    <p class="small sec-note" id="collCount">소장 중인 원석입니다. 눌러서 자세히 봅니다.</p>
+    <div id="collGrid" class="hgrid"></div>
+  </div>
 </section>
 
 <!-- ============ HISTORY ============ -->
@@ -5632,10 +5636,11 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <button class="optbtn del bu-cancel" id="btnClearHist">전체 삭제</button>
     </div>
   </div>
-  <div class="card tight" style="padding:10px 13px;margin-top:0">
-    <p class="small" id="histCount">감정이 끝난 원석 기록입니다. 눌러서 자세히 봅니다.</p>
+  <div class="st-sec" id="histSec">
+    <div class="st-sh"><b>도석 기록 · 鑑定記錄</b><span id="histN">0</span></div>
+    <p class="small sec-note" id="histCount">감정이 끝난 원석 기록입니다. 눌러서 자세히 봅니다.</p>
+    <div id="histGrid" class="hgrid"></div>
   </div>
-  <div id="histGrid" class="hgrid"></div>
 </section>
 
 <div id="gearModal">
@@ -17568,6 +17573,7 @@ function cutLvlStart(lv, mot){
   if(gl){ gl.style.transform='translateY(0px)'; gl.classList.remove('on'); }
   if(gr){ gr.style.transform='translateY(0px)'; gr.classList.remove('on'); }
   var oh=$('wcsOneHand'); if(oh){ oh.classList.remove('on'); oh.textContent='한손 보조'; }
+  var pf0=$('wcsProgFill'), pp0=$('wcsProgPct'); if(pf0) pf0.style.width='0%'; if(pp0) pp0.textContent='0%';
   var ball=$('lvlBall'); if(ball){ ball.style.left='50%'; ball.classList.remove('bad'); }
   var stEl=$('lvlSt'); if(stEl){ stEl.textContent='양손 그립 잡기'; stEl.classList.remove('ok'); }
   L.zone=cutLvlZoneHalf();
@@ -17577,6 +17583,15 @@ function cutLvlTick(now){
   var L=CUT_LVL; if(!L){ CUT_LVL_RAF=0; return; }
   var dt=L.last?Math.min(0.05,(now-L.last)/1000):0.016; L.last=now; L.t+=dt;
   var d=L.d;
+  /* [v13.25] 상단 절단 진행도 게이지 — 톱날 통과 진행(st.p)과 실시간 연동(0→100%) */
+  try{
+    var _pf=$('wcsProgFill'), _pp=$('wcsProgPct');
+    if(_pf && wsCutMot && wsCutMot.st){
+      var _pg=Math.max(0, Math.min(1, wsCutMot.st.p||0));
+      _pf.style.width=(_pg*100).toFixed(1)+'%';
+      if(_pp) _pp.textContent=Math.round(_pg*100)+'%';
+    }
+  }catch(ePg){}
   var bothHeld = L.oneHand ? (L.lHeld||L.rHeld) : (L.lHeld&&L.rHeld);
   var tiltInput = L.oneHand ? ((L.lHeld?-L.lDY:0)+(L.rHeld?L.rDY:0))/30 : (L.rDY-L.lDY)/30;
   var wave=(Math.sin(L.t*1.9)+Math.sin(L.t*3.1)*0.55)*d.drift*0.55;
@@ -17677,22 +17692,31 @@ function wsCutStageEnsure(){
    '.up{color:#7ee2a8!important}.down{color:#f08a8a!important}.flat{color:#c9bd9c!important}';
   document.head.appendChild(st);
   var ov=document.createElement('div'); ov.id='wsCutStage';
+  /* [v13.25] 상→하 인체공학 배치 : ① 진행도 게이지 ② 절단 화면 ③ 수평계 ④ 좌·우 세로 그립 + 가운데 안내 */
   ov.innerHTML=
     '<div class="wcs-top"><span id="wcsTitle">절단 준비 중…</span>'+
     '<span class="wcs-r"><button class="wcs-onehand" id="wcsOneHand" type="button">한손 보조</button>'+
     '<span class="wcs-saw" id="wcsSaw">—</span>'+
     '</span></div>'+
+    '<div class="wcs-prog" id="wcsProg">'+
+      '<div class="wcs-pb"><i id="wcsProgFill"></i></div>'+
+      '<b class="wcs-pp" id="wcsProgPct">0%</b>'+
+    '</div>'+
     '<div class="wcs-main" id="wcsMain">'+
       '<div class="wcs-wrap" id="wcsWrap"></div>'+
     '</div>'+
     '<div class="wcs-lvl" id="wcsLvl">'+
-      '<div class="lvl-col" id="lvlTrackL"><button class="lvl-knob" id="lvlGripL" type="button" aria-label="왼손 그립"><b>왼손</b></button></div>'+
       '<div class="lvl-mid">'+
-        '<span class="lvl-st" id="lvlSt">양손 그립 잡기</span>'+
         '<div class="lvl-tube" id="lvlTube"><div class="lvl-inner"><i class="lvl-safe" id="lvlSafe"></i><i class="lvl-ball" id="lvlBall"></i></div></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="wcs-grips" id="wcsGrips">'+
+      '<button class="lvl-knob" id="lvlGripL" type="button" aria-label="왼손 그립"><b>왼손</b></button>'+
+      '<div class="lvl-mid2">'+
+        '<span class="lvl-st" id="lvlSt">양손 그립 잡기</span>'+
         '<span class="lvl-sub" id="lvlSub">기포를 안전 구간에 유지</span>'+
       '</div>'+
-      '<div class="lvl-col" id="lvlTrackR"><button class="lvl-knob" id="lvlGripR" type="button" aria-label="오른손 그립"><b>오른손</b></button></div>'+
+      '<button class="lvl-knob" id="lvlGripR" type="button" aria-label="오른손 그립"><b>오른손</b></button>'+
     '</div>'+
     '<div class="wcs-bottom" id="wcsBottom"></div>';
   document.body.appendChild(ov);
@@ -22836,12 +22860,15 @@ function buildTplBtns(){
     b.className='jtpl'+(open?'':' lock'); b.setAttribute('data-key',k);   /* [v11.0] 신 엔진이 버튼→제품키를 직접 읽는다 */
     if(open){
       /* [v10.56] 형틀 아이콘 — 연마 산출물 형태를 그대로 축소 표시 */
-      var _ic=({cab:'jt_cab',wushi:'jt_wushi',pingan:'jt_pingan',bangle:'jt_bangle',
-                 bead:'jt_bead',buddha:'rs_buddha_shade',ruyi:'rs_ruyi_shade',pea:'rs_pea_shade',leaf:'rs_leaf_shade'})[k]||'jt_cab';
-      b.innerHTML='<i class="jt-ic"><img src="./assets/opt/'+_ic+'.webp" alt=""></i>'+
+      var _ic=({cab:'jt_ic_cab',wushi:'jt_ic_wushi',pingan:'jt_ic_pingan',bangle:'jt_ic_bangle',
+                 bead:'jt_ic_bead',buddha:'jt_ic_buddha',ruyi:'jt_ic_ruyi',pea:'jt_ic_pea',leaf:'jt_ic_leaf'})[k]||'jt_ic_cab';
+      b.innerHTML='<i class="jt-ic"><img src="./assets/opt/'+_ic+'.webp?v=1325" alt=""></i>'+
                   '<b>'+t.name+'</b><span>'+t.cn+'</span>';
     }else{
-      b.innerHTML='<b>🔒 '+t.name+'</b><span>'+(gd?gd.n:'교육생')+' 개방</span>';
+      var _ic2=({cab:'jt_ic_cab',wushi:'jt_ic_wushi',pingan:'jt_ic_pingan',bangle:'jt_ic_bangle',
+                 bead:'jt_ic_bead',buddha:'jt_ic_buddha',ruyi:'jt_ic_ruyi',pea:'jt_ic_pea',leaf:'jt_ic_leaf'})[k]||'jt_ic_cab';
+      b.innerHTML='<i class="jt-ic"><img src="./assets/opt/'+_ic2+'.webp?v=1325" alt=""></i>'+
+                  '<b>'+t.name+'</b><span>'+(gd?gd.n:'교육생')+' 개방</span>';
     }
     b.onclick=function(){
       if(craftBusy) return;
@@ -24666,11 +24693,11 @@ function albFatSync(){
   return ALB.fat||0;
 }
 var ALB_FATSAY=[
-  '아… 손목이 점점 저려온다.',
+  '아… 피로도가 점점 올라온다.',
   '이거 내일 일 못 나가는 거 아니야?',
-  '손목에서 소리가 나는 것 같아.',
+  '피로도가 이만저만이 아니야.',
   '여기서 더 하면 진짜 위험하겠는데.',
-  '손목이 굳었다… 오늘은 여기까지 하자.'
+  '피로도가 한계다… 오늘은 여기까지 하자.'
 ];
 function albFatAdd(v){
   var b=Math.floor((ALB.fat||0)/20);
@@ -24691,8 +24718,8 @@ function albFatStop(){
   try{ albSndStop(); }catch(eP2){}
   try{ var st=document.getElementById('albStart'); if(st) { st.classList.add('dis'); st.textContent='납품'; } }catch(eP3){}
   try{ var hi=document.getElementById('albHint');
-    if(hi) hi.textContent='손목 피로 한계 · 오늘은 연마 불가 · [시간 떼우기] 후 회복'; }catch(eP4){}
-  try{ errSound(); toast('손목이 한계 · 연마 중지 · 마무리까지 끝낸 제품만 납품 가능'); }catch(eP5){}
+    if(hi) hi.textContent='피로도 한계 · 오늘은 연마 불가 · [시간 떼우기] 후 회복'; }catch(eP4){}
+  try{ errSound(); toast('피로도 한계 · 연마 중지 · 마무리까지 끝낸 제품만 납품 가능'); }catch(eP5){}
 }
 /* [5.0] 사포 4종 : 500 → 1000 → 1500 → 마무리 */
 var ALB_TOOLS=[
@@ -25257,7 +25284,7 @@ function albNewJob(){
     ALB.closed=true; ALB.started=false;
     var st0=document.getElementById('albStart'); if(st0) st0.classList.add('dis');
     var hi0=document.getElementById('albHint');
-    if(hi0) hi0.textContent='오늘은 손목이 한계 · [다음날 다시 오기] 후 회복';
+    if(hi0) hi0.textContent='오늘은 피로도 한계 · [다음날 다시 오기] 후 회복';
     return;
   }
   var j=ALB_JOBS[Math.floor(Math.random()*ALB_JOBS.length)];
@@ -25307,7 +25334,7 @@ function albNewJob(){
       st=document.getElementById('albStart');
   if(nm) nm.textContent=j.n+' · '+j.cn;
   if(sb) sb.textContent=(j.k==='bangle'?'뱅글 · 內徑 20 / 外徑 33 · ':'')+'무광 400 → 사포 4회 → 가죽 광택';
-  if(fe) fe.textContent='인건비 '+won(j.f)+' · 손목 '+Math.round(ALB.fat||0)+'%';
+  if(fe) fe.textContent='인건비 '+won(j.f)+' · 피로도 '+Math.round(ALB.fat||0)+'%';
   if(hi) hi.textContent='사포를 골라 문지르면 바로 연마 · 문질러진 네모박스 안만 광택이 오릅니다';
   if(st){ st.classList.add('dis'); st.textContent='납품'; }
   albHud(); albRender();
@@ -25357,14 +25384,14 @@ function albDeliver(){
   try{ if(Math.random()<0.30){ rumorTxt=boardAddRumor(); } }catch(e){}
   try{ coinSound(); }catch(e){}
   var fat=Math.round(albFatSync());
-  toast('납품 완료 · 인건비 +'+won(fee)+questTxt+xpTxt+' · 손목 '+fat+'%');
+  toast('납품 완료 · 인건비 +'+won(fee)+questTxt+xpTxt+' · 피로도 '+fat+'%');
   if(rumorTxt) setTimeout(function(){ toast('루머 입수 · 주문 게시판에 기록'); },1900);
   var st=document.getElementById('albStart'); if(st){ st.classList.add('dis'); st.textContent='납품'; }
   ALB.done=false; ALB.delivered=true;
   if(ALB.fat>=ALB_FAT){
     ALB.closed=true; ALB.started=false;
     var hi3=document.getElementById('albHint');
-    if(hi3) hi3.textContent='손목 피로 한계 · 원석시장에서 [다음날 다시 오기] 후 회복';
+    if(hi3) hi3.textContent='피로도 한계 · 원석시장에서 [다음날 다시 오기] 후 회복';
     return;
   }
   var hi2=document.getElementById('albHint');
@@ -25445,7 +25472,7 @@ document.getElementById('wsBoard')&&document.getElementById('wsBoard').addEventL
   box.querySelectorAll('.alb-tool').forEach(function(chip){
     chip.addEventListener('pointerdown',function(ev){
       if(ALB.done){ toast('마무리 완료 · [납품]을 눌러 정산하세요'); return; }
-      if(!ALB.started){ toast('지금은 연마할 수 없습니다 · 손목 회복 후 다시'); return; }
+      if(!ALB.started){ toast('지금은 연마할 수 없습니다 · 피로도 회복 후 다시'); return; }
       ev.preventDefault();
       ALB.held=+chip.getAttribute('data-t');
       ALB.tool=ALB.held; ALB.last=null;
@@ -25488,7 +25515,7 @@ document.getElementById('albBack')&&document.getElementById('albBack').addEventL
 });
 document.getElementById('albStart')&&document.getElementById('albStart').addEventListener('click',function(){
   if(!ALB.job) return;
-  if(!ALB.done && (ALB.closed||albFatSync()>=ALB_FAT)){ errSound(); toast('손목 피로 한계 · 다음날 오기 후 회복'); return; }
+  if(!ALB.done && (ALB.closed||albFatSync()>=ALB_FAT)){ errSound(); toast('피로도 한계 · 다음날 오기 후 회복'); return; }
   try{ uiClick(); }catch(e){}
   albDeliver();
 });
@@ -26534,7 +26561,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261230-dev-v1324-sumie-ui';
+var DOSE_BUILD='20261230-dev-v1325-sumie-polish';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -34063,6 +34090,568 @@ body .vn-layer .vn-quest-slip{
 
 /* 품팔이 · 제단(형틀) 화면 버튼 */
 #app#app #v-alb .alb-acts{gap:8px!important}
+
+</style>
+<style id="v1325-polish">
+/* =====================================================================
+   [v13.25-sumie-polish] 사용자 실기기 피드백 11건 + 검수 보너스 4건
+   #1 절단면 공개(결과)·#2 원석 상세 복구·#3 품팔이·#4 시장 제목·#5 HUD 정렬·
+   #6 보관함 기준 통일·#7 순위 (나) 행·#8 형틀 화면·#9 절단 진행 재배치·
+   #10 등급 안내 확대·#11 버튼 4종 형상 통일 (+ 보너스 #12~#15)
+   ===================================================================== */
+
+/* ── #11 버튼 스프라이트 4종: 같은 캔버스(640x150)·같은 외곽 형상(색조만 다름) ── */
+:root{
+  --su-pri:url("./assets/sumie_ui/btn_pri.webp?v=1325");
+  --su-sec:url("./assets/sumie_ui/btn_sec.webp?v=1325");
+  --su-cancel:url("./assets/sumie_ui/btn_cancel.webp?v=1325");
+  --su-dis:url("./assets/sumie_ui/btn_dis.webp?v=1325");
+}
+
+/* =====================================================================
+   #11) 같은 줄 버튼 100% 동일 규격 — 외곽(slice/width)·높이·패딩·글자 크기 통일
+   ===================================================================== */
+#app#app .bu-pri, #app#app .bu-sec, #app#app .bu-cancel, #app#app .bu-dis,
+#app#app .optbtn:not(.home):not(.bu-back),
+#app#app .cbtn, #app#app .wb2,
+#app#app .askbtns button,
+#app#app #timeDlg .tbtns button,
+#app#app .hm-btns .btn,
+#app#app .gm2 .gbtns button,
+#app#app #v-report .acts .btn, #app#app #cutResult .cr-acts .btn,
+#app#app #stSell, #app#app #smBuy, #app#app #v-open #btnAppraise,
+#app#app .st-acts .btn,
+#app#app #scDone,
+body .vn-layer .vn-btn{
+  border-image-slice:42 52 fill!important;
+  border-image-width:11px 13px!important;
+  border-image-outset:0!important;
+  border-image-repeat:stretch!important;
+  border-radius:10px!important;
+  height:44px!important;
+  min-height:44px!important;
+  max-height:44px!important;
+  padding:2px 14px!important;
+  font-size:13.5px!important;
+  line-height:1.1!important;
+  box-sizing:border-box!important;
+}
+/* 인라인 display:none (미사용 버튼)은 강제 표시 규칙보다 항상 우선 */
+#app#app [style*="display:none" i], #app#app [style*="display: none" i]{display:none!important}
+/* 작은 머리글 보조 버튼(확률표·도구·교환권·선택 판매·전체 삭제)은 같은 형상 유지 */
+#app#app .optbtn:not(.home):not(.bu-back){padding:2px 14px!important;font-size:12.5px!important}
+
+/* =====================================================================
+   #5) 상단 공통 HUD — 우측 토글 아이콘 상단 라인에 맞춰 정렬
+   ===================================================================== */
+#app#app .sc-top{
+  padding:calc(22px + env(safe-area-inset-top,0px)) 12px 8px!important;
+  gap:4px!important;
+}
+#app#app .sc-top .st-row{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:8px!important;
+}
+#app#app .sc-top .st-cap{padding-top:1px!important}
+#app#app .sc-top .st-k{line-height:1.05!important}
+#app#app .sc-top .st-caprow{align-items:center!important}
+#app#app .sc-top .st-caprow b{line-height:1.08!important}
+#app#app .sc-top #rankBar{margin-top:2px!important;line-height:1.1!important}
+#app#app .sc-top .st-ico{align-items:flex-start!important}
+
+/* =====================================================================
+   #4) 원석 시장 좌상단 제목 — 여유 있는 가로 명패(card_rect 9-슬라이스)
+   ===================================================================== */
+#app#app #v-shop .shophead .topRow .t,
+#app#app #v-shop .shophead .t{
+  background:none!important;
+  background-color:transparent!important;
+  border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-cardrect)!important;
+  border-image-slice:56 60 fill!important;
+  border-image-width:10px 14px!important;
+  border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;box-shadow:none!important;
+  font-family:"Noto Serif KR",serif!important;
+  font-size:14.5px!important;font-weight:800!important;letter-spacing:.05em!important;
+  color:#221607!important;text-shadow:none!important;
+  padding:8px 22px 8px 28px!important;
+  min-height:44px!important;height:44px!important;min-width:112px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  white-space:nowrap!important;line-height:1!important;box-sizing:border-box!important;
+  margin-left:-2px!important;
+}
+
+/* 보너스 #14) 원석시장 안내문이 하단 3탭 뒤로 비치던 문제 — 내비게이션 위로 */
+#v-shop .stall3Tip, .stall3Tip{
+  bottom:calc(env(safe-area-inset-bottom,0px) + 34px + 15.625vw + 68px)!important;
+  z-index:56!important;
+}
+
+/* =====================================================================
+   #6) 보관함 · 소장품 · 도석 기록 — 처마형 탭 + card_rect 섹션 카드로 통일
+   ===================================================================== */
+#app#app #v-coll .ctabs{
+  display:flex!important;gap:4px!important;height:46px!important;
+  margin:2px 0 6px!important;padding:0!important;
+  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  font-size:11.5px!important;
+}
+#app#app #v-coll .ctabs .ctab::first-line{font-size:inherit!important}
+#app#app #v-coll .ctabs .ctab{
+  flex:1 1 0!important;min-width:0!important;height:46px!important;padding:12px 8px 0!important;
+  background:var(--su-taboff) center/100% 100% no-repeat!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  color:#3a3024!important;font-family:"Noto Serif KR",serif!important;
+  font-size:11.5px!important;font-weight:700!important;letter-spacing:.03em!important;
+  line-height:12.5px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;
+}
+#app#app #v-coll .ctabs .ctab.on{background-image:var(--su-tabon)!important;color:#2c1a08!important;font-weight:800!important}
+/* base .ctab 규칙의 큰 글자/플로트 흔적 제거 — 탭 안 전용 정리 */
+#app#app #v-coll .ctabs .ctab{overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+#app#app #v-coll .ctabs .ctab:active{filter:brightness(.96)!important}
+
+#app#app #v-coll .st-sec, #app#app #v-hist .st-sec{
+  flex:none!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+  overflow:visible!important;padding:11px 12px 13px!important;margin:0!important;
+  background:none!important;
+  border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-cardrect)!important;border-image-slice:56 60 fill!important;
+  border-image-width:12px 13px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;box-shadow:none!important;
+}
+#app#app #v-coll .st-sh, #app#app #v-hist .st-sh{
+  flex:none!important;display:flex!important;justify-content:space-between!important;align-items:baseline!important;
+  border-bottom:1px solid rgba(96,64,32,.30)!important;padding:1px 3px 5px!important;margin-bottom:6px!important;
+  font-family:"Noto Serif KR",serif!important;font-size:12.5px!important;font-weight:800!important;color:#231708!important;
+}
+#app#app #v-coll .st-sh span, #app#app #v-hist .st-sh span{
+  font-size:10px!important;color:#6b5734!important;font-weight:600!important;letter-spacing:.04em!important;
+}
+#app#app #v-coll .sec-note, #app#app #v-hist .sec-note{
+  margin:0 2px 6px!important;font-size:10.5px!important;line-height:1.55!important;color:#5a4630!important;
+}
+#app#app #v-coll .hgrid, #app#app #v-hist .hgrid{margin-top:0!important}
+#app#app #v-coll, #app#app #v-hist, #app#app #v-gear, #app#app #v-report{min-height:0!important}
+#app#app #v-coll, #app#app #v-hist{padding-bottom:calc(var(--bb,24px) + 16px)!important}
+#app#app #v-gear{padding-bottom:calc(var(--bb,24px) + 24px)!important}
+#app#app #v-report{padding-bottom:calc(var(--bb,24px) + 18px)!important}
+
+/* =====================================================================
+   #7) 자본 순위 — (나) 강조 행 고대비 (연한 금빛 한지 + 진한 먹색)
+   ===================================================================== */
+#app#app #rkBoard .pf-row{
+  padding:8px 10px!important;
+  border-bottom:1px solid rgba(96,64,32,.22)!important;
+  color:#3f2e1b!important;
+}
+#app#app #rkBoard .pf-row .nm{color:#221607!important;font-weight:700!important}
+#app#app #rkBoard .pf-row .rno{color:#8a6a3a!important}
+#app#app #rkBoard .pf-row .mta{color:#6b5734!important}
+#app#app #rkBoard .pf-row .rv{color:#7a3510!important;font-weight:700!important}
+#app#app #rkBoard .pf-row .rv small{color:#6b5734!important}
+#app#app #rkBoard .pf-row.me{
+  background:linear-gradient(90deg,#f6e6bf 0%,#eed9a6 55%,#e3c88e 100%)!important;
+  box-shadow:inset 0 0 0 1.5px rgba(122,74,29,.62)!important;
+  border-radius:7px!important;color:#241606!important;
+}
+#app#app #rkBoard .pf-row.me .nm{color:#1d1104!important;font-weight:800!important}
+#app#app #rkBoard .pf-row.me .rno{color:#7a3510!important;font-weight:800!important}
+#app#app #rkBoard .pf-row.me .mta{color:#4a3620!important;font-weight:600!important}
+#app#app #rkBoard .pf-row.me .rv{color:#7a3510!important;font-weight:800!important}
+#app#app #rkBoard .pf-row.me .rv small{color:#5c4225!important}
+
+/* =====================================================================
+   #10) 등급 안내(감정·신뢰·공방/감별사) — 상단 밀착 + 가로·세로 확대
+   ===================================================================== */
+#app#app #lvgDlg, #app#app #rankDlg{
+  align-items:flex-start!important;justify-content:center!important;
+  padding:max(4px, calc(var(--hdr,84px) + 2px)) 4px 4px!important;
+}
+#app#app #lvgDlg .rkwrap, #app#app #rankDlg .rkwrap{
+  width:100%!important;max-width:480px!important;
+  max-height:calc(100dvh - var(--hdr,84px) - 6px)!important;
+  padding:12px 10px 14px!important;margin:0 auto!important;
+  overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+}
+#app#app #lvgDlg .rk-h, #app#app #rankDlg .rk-h{margin-bottom:8px!important;padding-bottom:9px!important}
+#app#app #lvgDlg .rk-sec, #app#app #rankDlg .rk-sec{font-size:11px!important;margin:9px 0 4px!important}
+#app#app #lvgDlg .rk-top, #app#app #rankDlg .rk-top{gap:6px!important}
+#app#app #lvgDlg .rk-box, #app#app #rankDlg .rk-box{padding:7px 9px 6px!important}
+#app#app #lvgDlg .rk-box b, #app#app #rankDlg .rk-box b{font-size:15px!important}
+#app#app #lvgDlg .rk-row, #app#app #rankDlg .rk-row{
+  font-size:11.5px!important;line-height:1.45!important;padding:5px 8px!important;gap:7px!important;
+}
+#app#app #lvgDlg .rk-row b, #app#app #rankDlg .rk-row b{font-size:11.5px!important;width:46px!important}
+#app#app #lvgDlg .rk-row em, #app#app #rankDlg .rk-row em{font-size:10px!important}
+#app#app #lvgDlg .rk-txt, #app#app #rankDlg .rk-txt{font-size:11px!important;line-height:1.6!important}
+#app#app #lvgDlg .lvg-rows .rk-row span{line-height:1.45!important}
+#app#app #lvgDlg .lvx{font-size:9.5px!important}
+
+/* =====================================================================
+   #2) 원석 상세(투광) — v13.22r 풀사이즈 검은 배경 + 큰 원석 + 두루마리 제목 복구
+   ===================================================================== */
+#app#app #stoneModal{
+  background:rgba(5,4,3,.95)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  padding:4px 6px!important;
+}
+#app#app #stoneModal .sm{
+  background:none!important;background-color:transparent!important;
+  border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;
+  padding:0!important;margin:0 auto!important;
+  width:100%!important;max-width:480px!important;height:calc(100dvh - 10px)!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:0!important;
+  position:relative!important;overflow:visible!important;
+}
+#app#app #stoneModal .sm-h{display:none!important}
+#app#app #stoneModal #smClose{
+  position:absolute!important;right:2px!important;top:2px!important;z-index:46!important;
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+  max-width:34px!important;max-height:34px!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:8px!important;
+  background:var(--su-close) center/100% 100% no-repeat!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.5)!important;
+  color:transparent!important;font-size:0!important;line-height:0!important;letter-spacing:0!important;
+  text-shadow:none!important;filter:none!important;text-indent:0!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden;white-space:nowrap!important;
+}
+#app#app #stoneModal .sm-chips{
+  flex:none!important;order:1!important;margin:4px auto 0!important;
+}
+#app#app #stoneModal .sm-stage{
+  order:2!important;flex:1 1 auto!important;width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+  margin:2px 0 0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  background:transparent!important;box-shadow:none!important;border:0!important;
+}
+#app#app #stoneModal .sm-stage canvas{width:100%!important;height:100%!important;object-fit:contain!important}
+#app#app #stoneModal .sm-sheet{
+  order:3!important;flex:none!important;position:static!important;margin:2px 0 0!important;
+  display:flex!important;flex-direction:column!important;gap:5px!important;
+  background:none!important;background-color:transparent!important;box-shadow:none!important;
+  border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-cardrect)!important;border-image-slice:56 60 fill!important;
+  border-image-width:12px 13px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;
+  padding:9px 11px 11px!important;box-sizing:border-box!important;
+}
+#app#app #stoneModal .sm-light, #app#app #stoneModal .sm-pred{
+  background:none!important;border:0!important;box-shadow:none!important;
+  padding:0!important;margin:0!important;
+}
+#app#app #stoneModal .sm-light{padding-bottom:5px!important;border-bottom:1px solid rgba(74,52,26,.20)!important}
+#app#app #stoneModal .sm-acts{
+  display:flex!important;align-items:stretch!important;gap:6px!important;
+  margin:2px 0 0!important;padding:0!important;
+}
+#app#app #stoneModal #smBuy{
+  flex:1 1 100%!important;width:100%!important;min-width:0!important;
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  font-size:14.5px!important;
+}
+
+/* =====================================================================
+   #3) 품팔이(연마 일) — 인건비 칸 여유 확보 · 전체 연마 % 글자 잘림 해결
+   ===================================================================== */
+#app#app #v-alb .alb-fee{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:36px!important;height:36px!important;padding:0 12px!important;
+  font-size:11px!important;line-height:1.15!important;font-weight:700!important;
+  letter-spacing:.01em!important;white-space:nowrap!important;border-radius:9px!important;
+  box-sizing:border-box!important;
+}
+/* 전체 연마 / 진행 바 — 트랙이 100% 폭을 먹고 % 글자를 바깥으로 밀던 문제 */
+#app#app .ph-total{padding:0 16px!important;gap:8px!important;min-height:42px!important;box-sizing:border-box!important}
+#app#app .ph-total .ph-lb{flex:0 0 auto!important;font-size:10.5px!important;white-space:nowrap!important}
+#app#app .ph-total .ph-track.ph-all, #app#app .ph-total .ph-all{
+  flex:1 1 0!important;width:auto!important;min-width:0!important;margin:0!important;
+}
+#app#app .ph-total b{
+  flex:none!important;width:auto!important;min-width:36px!important;text-align:right!important;
+  padding-right:2px!important;font-size:11.5px!important;white-space:nowrap!important;
+}
+
+/* =====================================================================
+   #8) 원석 가공(형틀) — 하단 한 장 카드 + 버튼줄 정리 + 뒷조명 글씨
+   ===================================================================== */
+#app#app #v-craft .cf-botcard{
+  flex:none!important;display:flex!important;flex-direction:column!important;gap:4px!important;
+  margin:0 0 2px!important;padding:7px 9px 8px!important;box-sizing:border-box!important;
+  background:none!important;box-shadow:none!important;
+  border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-cardrect)!important;border-image-slice:56 60 fill!important;
+  border-image-width:11px 12px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;
+}
+#app#app #v-craft.polishing .cf-botcard{display:none!important}
+#app#app #v-craft .cf-tpl{padding:0 1px 1px!important;gap:5px!important}
+#app#app #v-craft .cf-tpl .jtpl{
+  flex:0 0 auto!important;width:58px!important;min-width:58px!important;
+  padding:27px 2px 4px!important;border-radius:8px!important;
+  background:var(--su-chip) center/100% 100% no-repeat!important;
+  border:0!important;box-shadow:none!important;color:#2b1f12!important;
+}
+#app#app #v-craft .cf-tpl .jtpl .jt-ic{
+  width:25px!important;height:25px!important;top:3px!important;
+  filter:drop-shadow(0 1px 2px rgba(60,40,18,.32))!important;
+}
+#app#app #v-craft .cf-tpl .jtpl b{
+  font-family:"Noto Serif KR",serif!important;font-size:9px!important;font-weight:800!important;
+  color:#2b1f12!important;line-height:1.2!important;
+}
+#app#app #v-craft .cf-tpl .jtpl span{font-size:7px!important;color:#6b5734!important;line-height:1.15!important}
+#app#app #v-craft .cf-tpl .jtpl.lock{opacity:.66!important}
+#app#app #v-craft .cf-tpl .jtpl.lock b{color:#4a3c2a!important}
+#app#app #v-craft .cf-tpl .jtpl.lock .jt-ic{opacity:.55!important;filter:grayscale(.35)!important}
+#app#app #v-craft .cf-tpl .jtpl.sel{
+  background-image:var(--su-chip)!important;
+  box-shadow:inset 0 0 0 2.5px rgba(147,55,42,.82)!important;
+}
+#app#app #v-craft .cf-tpl .jtpl.sel b{color:var(--danger)!important}
+#app#app #v-craft #jcComm.on{
+  display:flex!important;margin:0!important;padding:2px 2px 5px!important;
+  background:none!important;border:0!important;border-bottom:1px dashed rgba(96,64,32,.30)!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+#app#app #v-craft #jcComm .cm-t b{font-size:11.5px!important}
+#app#app #v-craft #jcComm .cm-sw{width:44px!important;height:24px!important}
+#app#app #v-craft #jcComm .cm-sw i{display:none!important}
+#app#app #v-craft #jcSel{padding:1px 2px!important;font-size:9.5px!important;line-height:1.4!important;color:#4a3826!important}
+#app#app #v-craft .cf-cost{
+  margin:0!important;padding:5px 2px 1px!important;
+  background:none!important;border:0!important;border-top:1px dashed rgba(96,64,32,.30)!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+#app#app #v-craft .cf-cost .l{font-size:9.5px!important;line-height:1.3!important;color:#4a3826!important}
+#app#app #v-craft .cf-cost .r{font-size:12px!important}
+#app#app #v-craft .cf-acts{
+  display:flex!important;gap:7px!important;padding:3px 0 0!important;margin:0!important;
+}
+#app#app #v-craft .cf-acts .cbtn{
+  flex:1 1 0!important;width:auto!important;min-width:0!important;
+  padding:2px 8px!important;font-size:13px!important;
+}
+#app#app #v-craft .cf-doneinfo{
+  background:none!important;background-color:transparent!important;box-shadow:none!important;
+  border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-cardrect)!important;border-image-slice:56 60 fill!important;
+  border-image-width:11px 12px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;padding:8px 11px 9px!important;
+}
+/* #15) 뒷조명 OFF — 어두운 캔버스 위에서 읽히도록 밝은 글씨 + 먹 스크림 */
+#app#app #v-craft #jcLamp{
+  background:rgba(16,12,7,.62)!important;border:0!important;border-radius:99px!important;
+  padding:0 9px 0 2px!important;min-height:28px!important;gap:3px!important;
+  -webkit-backdrop-filter:blur(2px)!important;backdrop-filter:blur(2px)!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.45)!important;
+}
+#app#app #v-craft #jcLamp, #app#app #v-craft #jcLamp b{
+  color:#f7ead0!important;text-shadow:0 1px 2px rgba(0,0,0,.85)!important;
+  font-family:"Noto Serif KR",serif!important;font-size:9.5px!important;font-weight:700!important;
+}
+#app#app #v-craft #jcLamp.on{background:rgba(22,34,28,.68)!important}
+#app#app #v-craft #jcLamp.on b{color:#9fe0b6!important}
+
+/* =====================================================================
+   #1 · #9) 절단 무대(#wsCutStage — body 직속) — 수묵 부품화 + 상→하 재배치
+   ===================================================================== */
+body #wsCutStage{
+  padding:calc(env(safe-area-inset-top,0px) + 9px) 10px calc(env(safe-area-inset-bottom,0px) + 10px)!important;
+  background:radial-gradient(120% 95% at 50% 24%,rgba(255,252,244,.86) 0%,rgba(238,228,206,.97) 72%),url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#f2e9d6!important;
+}
+body #wsCutStage .wcs-top{
+  flex:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;padding:1px 2px 5px!important;min-height:38px!important;box-sizing:border-box!important;
+}
+body #wsCutStage .wcs-top #wcsTitle{
+  font-family:"Noto Serif KR",serif!important;font-size:16px!important;font-weight:800!important;
+  letter-spacing:.06em!important;color:#241807!important;
+}
+body #wsCutStage .wcs-top .wcs-r{display:flex!important;align-items:center!important;gap:6px!important}
+body #wsCutStage .wcs-onehand{
+  height:34px!important;min-height:34px!important;padding:0 14px!important;box-sizing:border-box!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  background:none!important;border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-sec)!important;border-image-slice:42 52 fill!important;
+  border-image-width:9px 11px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:9px!important;box-shadow:none!important;
+  color:#2b1f12!important;font-family:"Noto Serif KR",serif!important;font-size:11.5px!important;
+  font-weight:800!important;letter-spacing:.02em!important;line-height:1!important;white-space:nowrap!important;
+}
+body #wsCutStage .wcs-onehand.on{
+  border-image-source:var(--su-pri)!important;color:#3a2009!important;
+}
+body #wsCutStage .wcs-saw{
+  height:34px!important;min-height:34px!important;padding:0 14px!important;box-sizing:border-box!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  background:var(--su-chip) center/100% 100% no-repeat!important;
+  border:0!important;border-radius:8px!important;box-shadow:none!important;
+  color:#2b1f12!important;font-family:"Noto Serif KR",serif!important;font-size:11.5px!important;
+  font-weight:800!important;letter-spacing:.02em!important;white-space:nowrap!important;
+}
+
+/* #9 ① 맨 상단 절단 진행도 게이지 */
+body #wsCutStage .wcs-prog{
+  flex:none!important;display:none!important;align-items:center!important;gap:8px!important;
+  width:100%!important;margin:0 0 7px!important;padding:0 2px!important;box-sizing:border-box!important;
+}
+body #wsCutStage.cutting .wcs-prog{display:flex!important}
+body #wsCutStage .wcs-pb{
+  position:relative!important;flex:1 1 0!important;min-width:0!important;height:18px!important;
+  box-sizing:border-box!important;padding:3px 5px!important;border-radius:99px!important;
+  background:var(--su-barempty) center/100% 100% no-repeat!important;overflow:hidden!important;
+}
+body #wsCutStage .wcs-pb>i{
+  display:block!important;height:100%!important;width:0%!important;border-radius:99px!important;
+  background:linear-gradient(90deg,#7a4a22,#c08a3e)!important;
+}
+body #wsCutStage .wcs-pp{
+  flex:none!important;width:46px!important;text-align:right!important;
+  font-family:"Noto Serif KR",serif!important;font-size:13.5px!important;font-weight:800!important;
+  color:#3a2410!important;font-variant-numeric:tabular-nums!important;
+}
+
+/* #9 ② 절단 화면(캔버스 내부 치수·로직 불변) */
+body #wsCutStage .wcs-main{
+  flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:0!important;overflow:hidden!important;width:100%!important;
+}
+body #wsCutStage .wcs-wrap{
+  flex:1 1 0!important;min-height:0!important;width:100%!important;max-height:100%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;
+}
+body #wsCutStage .wcs-wrap canvas{
+  display:block!important;width:auto!important;height:auto!important;
+  max-width:100%!important;max-height:100%!important;aspect-ratio:1/1!important;
+}
+
+/* #9 ③ 수평계 게이지(기포 + 안전 구간) — 흐름 배치 */
+body #wsCutStage .wcs-lvl{
+  position:static!important;left:auto!important;bottom:auto!important;transform:none!important;
+  flex:none!important;width:100%!important;display:none!important;align-items:center!important;justify-content:center!important;
+  margin:6px 0 0!important;padding:5px 10px 6px!important;box-sizing:border-box!important;
+  background:none!important;box-shadow:none!important;
+  border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-cardrect)!important;border-image-slice:56 60 fill!important;
+  border-image-width:10px 12px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;
+}
+body #wsCutStage.cutting .wcs-lvl{display:flex!important}
+body #wsCutStage .wcs-lvl .lvl-mid{
+  flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:2px!important;
+}
+body #wsCutStage .wcs-lvl .lvl-tube{width:100%!important;max-width:236px!important;aspect-ratio:720/202!important}
+
+/* #9 ④ 맨 하단 좌·우 큰 세로 그립 + 가운데 안내 문구 */
+body #wsCutStage .wcs-grips{
+  flex:none!important;display:none!important;align-items:stretch!important;justify-content:space-between!important;
+  gap:8px!important;width:100%!important;margin:6px 0 0!important;padding:0!important;box-sizing:border-box!important;
+}
+body #wsCutStage.cutting .wcs-grips{display:flex!important}
+body #wsCutStage .lvl-knob{
+  position:relative!important;left:auto!important;top:auto!important;margin:0!important;
+  flex:none!important;width:86px!important;height:112px!important;padding:0!important;
+  border:0!important;border-radius:12px!important;
+  background:url("./assets/twohand/grip_tall.webp?v=1325") center/100% 100% no-repeat!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  touch-action:none!important;will-change:transform!important;cursor:grab!important;
+  filter:drop-shadow(0 3px 5px rgba(44,34,22,.28))!important;box-shadow:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+body #wsCutStage .lvl-knob b{
+  pointer-events:none!important;display:block!important;line-height:1!important;text-align:center!important;
+  font-family:"Noto Serif KR",serif!important;font-size:15.5px!important;font-weight:800!important;
+  letter-spacing:.06em!important;color:#2b1708!important;text-shadow:0 1px 0 rgba(255,246,224,.75)!important;
+}
+body #wsCutStage .lvl-knob.on{
+  filter:drop-shadow(0 0 7px rgba(29,63,52,.62)) brightness(1.05)!important;
+  cursor:grabbing!important;
+  box-shadow:inset 0 0 0 2.5px rgba(29,63,52,.7)!important;
+}
+body #wsCutStage .wcs-grips .lvl-mid2{
+  flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:4px!important;
+  text-align:center!important;padding:0 2px!important;
+}
+body #wsCutStage .wcs-grips .lvl-st{
+  font-family:"Noto Serif KR",serif!important;font-size:14px!important;font-weight:800!important;
+  letter-spacing:.03em!important;color:#2b2013!important;white-space:normal!important;line-height:1.25!important;
+}
+body #wsCutStage .wcs-grips .lvl-st.ok{color:#1d6b4c!important}
+body #wsCutStage .wcs-grips .lvl-sub{
+  font-size:10.5px!important;color:#6b5638!important;white-space:normal!important;
+  letter-spacing:.01em!important;line-height:1.35!important;
+}
+
+/* #1) 절단면 공개(결과) — 요약 3칸 · 감정서 표 · 하단 버튼 2개 */
+body #wsCutStage .wcs-bottom{
+  width:100%!important;max-width:480px!important;margin:6px auto 0!important;box-sizing:border-box!important;
+  background:none!important;background-color:transparent!important;
+  border:0!important;border-radius:10px!important;box-shadow:none!important;
+  border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-cardrect)!important;border-image-slice:56 60 fill!important;
+  border-image-width:12px 13px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  padding:10px 12px 12px!important;
+}
+body #wsCutStage .wcs-cmp{gap:6px!important;margin-bottom:7px!important}
+body #wsCutStage .wcs-cmp .cell{
+  background:none!important;box-shadow:none!important;
+  border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-cardsq)!important;border-image-slice:70 76 fill!important;
+  border-image-width:9px 10px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:9px!important;padding:7px 3px 8px!important;min-width:0!important;
+}
+body #wsCutStage .wcs-cmp .cell span{color:#6b5734!important;font-size:10px!important;margin-bottom:2px!important}
+body #wsCutStage .wcs-cmp .cell b{color:#231708!important;font-size:11.5px!important;font-weight:800!important}
+body #wsCutStage .wcs-cert{
+  border-top:1px dashed rgba(43,32,19,.32)!important;padding-top:6px!important;margin-bottom:8px!important;
+}
+body #wsCutStage .wcs-cert-h{
+  color:#5c4932!important;font-family:"Noto Serif KR",serif!important;font-weight:800!important;
+  font-size:11px!important;letter-spacing:.08em!important;margin-bottom:4px!important;
+}
+body #wsCutStage .wcs-cert-r{
+  border-bottom:1px dashed rgba(43,32,19,.18)!important;color:#3f2e1b!important;line-height:1.42!important;
+}
+body #wsCutStage .wcs-cert-r span{color:#6b5842!important}
+body #wsCutStage .wcs-cert-r em{color:#2b2013!important}
+body #wsCutStage .wcs-cert-r i{color:#4a3924!important}
+body #wsCutStage .wcs-cert-r.sec{
+  color:#6b3a12!important;font-family:"Noto Serif KR",serif!important;font-weight:800!important;
+  border-bottom:none!important;padding-top:7px!important;
+}
+body #wsCutStage .wcs-cert-r.tot em{color:#8a3324!important;font-weight:800!important}
+body #wsCutStage .up{color:#23663f!important}
+body #wsCutStage .down{color:#a3382a!important}
+body #wsCutStage .flat{color:#6b5842!important}
+body #wsCutStage .wcs-btns{display:flex!important;gap:8px!important}
+body #wsCutStage .wcs-btns .btn{
+  flex:1 1 0!important;min-width:0!important;height:46px!important;min-height:46px!important;max-height:46px!important;
+  padding:2px 10px!important;box-sizing:border-box!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  background:none!important;background-color:transparent!important;border-style:solid!important;
+  border-color:transparent!important;border-width:0!important;
+  border-image-slice:42 52 fill!important;border-image-width:11px 13px!important;
+  border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;
+  font-family:"Noto Serif KR",serif!important;font-size:14px!important;font-weight:800!important;
+  letter-spacing:.02em!important;line-height:1.1!important;white-space:nowrap!important;opacity:1!important;
+}
+body #wsCutStage .wcs-btns .btn.bu-sec, body #wsCutStage .wcs-btns .btn.ghost{
+  border-image-source:var(--su-sec)!important;color:#2b1f12!important;
+}
+body #wsCutStage .wcs-btns .btn.bu-pri, body #wsCutStage .wcs-btns .btn.primary{
+  border-image-source:var(--su-pri)!important;color:#3a2009!important;
+}
+body #wsCutStage .wcs-btns .btn:active{transform:translateY(1px)!important;filter:brightness(.95)!important}
+/* 소장품 탭 — base .ctab 규칙(10px 0)보다 뒤에서 확정 */
+#app#app #v-coll #collTabs .ctab{padding:12px 8px 0!important;box-sizing:border-box!important}
 
 </style>
 </body>
