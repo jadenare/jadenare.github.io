@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261230-dev-v1321-quickfix
+  BUILD: 20261230-dev-v1322-twohand
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4911,6 +4911,72 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 #jcLamp.on b{color:#2f6b4e}
 #v-craft.craftframe #jcLamp{display:inline-flex}
 </style>
+
+<style id="v1322-css">
+/* ===== [v13.22] 양손 개창(발판 스위치 + 돋보기 붉은 테두리) · 양손 절단(수평계) ===== */
+/* 개창 : 좌측 하단 발판 스위치 (원석·버튼·푸터와 겹침 0 — 스테이지 좌하단 모서리에만 얹는다) */
+#stage{--pd-s:1}
+#pedalSw{position:absolute;left:3px;bottom:3px;z-index:96;width:calc(46px*var(--pd-s));height:calc(62px*var(--pd-s));padding:0;border:0;background:transparent;
+  display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent;
+  transition:transform .07s;cursor:pointer}
+#pedalSw img{width:calc(44px*var(--pd-s));height:auto;display:block;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(24,16,8,.38))}
+#pedalSw .pd-on{display:none}
+#pedalSw.on{transform:translateY(2px) scale(.97)}
+#pedalSw.on .pd-off{display:none}
+#pedalSw.on .pd-on{display:block}
+#pedalSw .pd-cap{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);font-family:"Noto Serif KR",serif;
+  font-size:7.5px;font-weight:700;line-height:1.3;color:#2b2013;background:rgba(246,236,214,.88);
+  border:1px solid rgba(44,34,22,.35);border-radius:99px;padding:0 4px;white-space:nowrap;pointer-events:none}
+#pedalSw.on .pd-cap{background:rgba(40,30,18,.9);color:#f6ecd6;border-color:#2b2013}
+#pedalLock{position:absolute;left:3px;bottom:calc(5px + 62px*var(--pd-s));z-index:96;height:18px;padding:0 4px;border-radius:99px;
+  border:1px solid rgba(120,98,62,.65);background:rgba(248,240,222,.88);color:#2b2013;
+  font-family:"Noto Serif KR",serif;font-size:7.5px;font-weight:700;line-height:16px;letter-spacing:-.02em;
+  white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 3px rgba(24,16,8,.28)}
+#pedalLock.on{background:linear-gradient(180deg,#2a5748 0%,#1d3f34 100%);border-color:#c79a4e;color:#fff3d6}
+#magRed{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;
+  background:transparent;border:2px solid rgba(184,58,45,0.45);box-sizing:border-box;pointer-events:none;z-index:3}
+/* 절단 : 하단 수평계(level_tube.webp) + 좌/우 grip_knob 그립 — 절단 캔버스 아래 여백에만 오버레이 */
+#wcsLvl{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);
+  width:min(94%,440px);display:none;align-items:center;gap:4px;padding:5px 6px 6px;box-sizing:border-box;
+  background:linear-gradient(180deg,rgba(250,243,226,.94),rgba(236,224,198,.94));border:1px solid rgba(120,98,62,.55);
+  border-radius:12px;box-shadow:0 6px 18px rgba(60,40,16,.26),inset 0 1px 0 rgba(255,255,255,.6);z-index:5}
+#wsCutStage.cutting #wcsLvl{display:flex}
+.lvl-col{position:relative;flex:none;width:62px;height:94px;border-radius:10px}
+.lvl-col::before{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:3px;transform:translateX(-50%);border-radius:99px;
+  background:linear-gradient(180deg,rgba(44,34,22,.06),rgba(44,34,22,.42),rgba(44,34,22,.06))}
+.lvl-knob{position:absolute;left:50%;top:50%;width:62px;height:34px;margin:-17px 0 0 -31px;padding:0;border:0;cursor:grab;
+  background:url("./assets/twohand/grip_knob.webp?v=1322") center/100% 100% no-repeat;
+  color:#fff6df;font-family:"Noto Serif KR",serif;font-size:9px;font-weight:700;letter-spacing:.02em;
+  text-shadow:0 1px 2px rgba(24,16,8,.95),0 0 2px rgba(24,16,8,.8);
+  touch-action:none;will-change:transform;filter:drop-shadow(0 2px 3px rgba(44,34,22,.26));transition:filter .1s}
+.lvl-knob b{pointer-events:none;display:block;line-height:34px;text-align:center}
+.lvl-knob.on{filter:drop-shadow(0 0 6px rgba(29,63,52,.6)) brightness(1.07);cursor:grabbing}
+.lvl-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.lvl-st{font-family:"Noto Serif KR",serif;font-size:10px;font-weight:700;letter-spacing:.02em;color:#2b2013;white-space:nowrap}
+.lvl-st.ok{color:#1d6b4c}
+.lvl-sub{font-size:8px;color:#7a6242;white-space:nowrap;letter-spacing:.01em}
+.lvl-tube{position:relative;width:100%;max-width:236px;aspect-ratio:720/202;
+  background:url("./assets/twohand/level_tube.webp?v=1322") center/100% 100% no-repeat}
+.lvl-inner{position:absolute;left:12%;right:12%;top:23%;bottom:23%;overflow:hidden;border-radius:99px}
+.lvl-inner::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(44,34,22,.22);pointer-events:none}
+.lvl-safe{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);background:rgba(29,63,52,.16);
+  border-left:1.5px solid rgba(29,63,52,.75);border-right:1.5px solid rgba(29,63,52,.75);box-sizing:border-box}
+.lvl-ball{position:absolute;top:50%;left:50%;width:15px;height:15px;border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 36% 32%,rgba(255,253,245,.95) 0%,rgba(44,94,77,.86) 70%,rgba(29,63,52,.95) 100%);
+  border:1px solid rgba(44,34,22,.6);box-shadow:0 1px 3px rgba(29,63,52,.3)}
+.lvl-ball.bad{background:radial-gradient(circle at 36% 32%,rgba(255,245,240,.95) 0%,rgba(184,58,45,.86) 70%,rgba(130,38,28,.95) 100%);
+  border-color:rgba(130,38,28,.8)}
+#wsCutStage .wcs-top{min-height:34px;box-sizing:border-box}
+.wcs-saw{flex:none;display:inline-flex;align-items:center;height:26px;box-sizing:border-box;font-family:"Noto Serif KR",serif;font-size:10.5px;font-weight:700;color:#2b2013;
+  background:rgba(43,32,19,.08);border:1px solid rgba(43,32,19,.22);border-radius:999px;padding:0 8px;white-space:nowrap}
+.wcs-onehand{flex:none;display:inline-flex;align-items:center;height:26px;box-sizing:border-box;border:1px solid rgba(43,32,19,.30);background:rgba(255,251,241,.75);color:#5c4932;
+  border-radius:999px;font-size:10px;padding:0 8px;cursor:pointer;white-space:nowrap}
+.wcs-onehand.on{background:#1d3f34;border-color:#1d3f34;color:#f6ecd6}
+/* [v13.22] 도구 화면 안내문 ↔ 하단 판본 푸터 겹침 해소 — 하단 여유 확대 (기존 44px → 72px) */
+#v-gear{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+#v-gear .gtip{padding-bottom:10px}
+</style>
 </head>
 <body class="is-opening">
 <div id="app">
@@ -4983,7 +5049,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.21-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.22-개발판 · © 2026</span>
   </div>
 
 
@@ -5065,7 +5131,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261230-dev-v1321-quickfix</span>
+      <span class="sh-bid">판본 20261230-dev-v1322-twohand</span>
     </div>
   </div>
 </div>
@@ -5483,8 +5549,8 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="onote" id="oNote"></div>
   </div>
 
-  <div class="stage" id="stage"><canvas id="cv"></canvas><canvas id="fx" width="192" height="192"></canvas><div class="hint" id="hint">손가락으로 문질러 표피를 벗기세요</div></div>
-  <div id="magWrap"><canvas id="mag" width="352" height="352"></canvas><span id="magLb">확대 ×5</span></div>
+  <div class="stage" id="stage"><canvas id="cv"></canvas><canvas id="fx" width="192" height="192"></canvas><div class="hint" id="hint">손가락으로 문질러 표피를 벗기세요</div><button id="pedalLock" type="button" aria-pressed="false" title="발판 고정 (한손·PC용)">발판 고정</button><button id="pedalSw" type="button" aria-label="발판 스위치 (누르고 있는 동안만 개창)"><img class="pd-off" src="./assets/twohand/pedal_off.webp?v=1322" alt="" draggable="false"><img class="pd-on" src="./assets/twohand/pedal_on.webp?v=1322" alt="" draggable="false"><span class="pd-cap">발판</span></button></div>
+  <div id="magWrap"><canvas id="mag" width="352" height="352"></canvas><div id="magRed"></div><span id="magLb">확대 ×5</span></div>
 
   <div class="tools" id="toolsBar" style="display:none">
     <span class="lb">조각기</span>
@@ -12676,7 +12742,7 @@ document.addEventListener('visibilitychange', function(){
   if(document.hidden){ if(bgmEl) bgmEl.pause(); }
   else if(bgmOn){ startBgm(); }
 });
-window.addEventListener('resize', function(){ syncHdr(); fitStage(); fitWs(); fitSmStage(); });
+window.addEventListener('resize', function(){ syncHdr(); fitStage(); fitWs(); fitSmStage(); try{ pedalFit(); }catch(e){} });
 setTimeout(syncHdr,60); setTimeout(syncHdr,320);
 ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){
   document.addEventListener(ev, function(){ setTimeout(function(){ syncHdr(); syncDockH(); fitStage(); },260); });
@@ -14491,10 +14557,12 @@ function openGrind(st){
   if(st.blind && !st.revealed){ tapeArm(G); redrawStone(); }
   G.brush=3; setBrush(3);
   resetGrindShake(); grindAudioStop();
+  try{ pedalReset(); }catch(e){}
   fxReset(); G.fxPal=null; fitFx(); LENS.x=W/2; LENS.y=W/2; magSetup();
 
   syncHdr();
   fitStage();
+  try{ pedalFit(); setTimeout(pedalFit, 120); }catch(e){}
   refreshStats(true);
   /* [5.1] 20% 전에도 눌러서 안내를 받을 수 있게 (비활성처럼 보이게만) */
   $('btnAppraise').disabled=false;
@@ -14735,7 +14803,7 @@ function redrawStone(){
 var _ofitT=null;
 function scheduleOpenFit(){
   if(_ofitT) return;
-  _ofitT=setTimeout(function(){ _ofitT=null; try{ fitOpenBySprite(); }catch(e){} }, 40);
+  _ofitT=setTimeout(function(){ _ofitT=null; try{ fitOpenBySprite(); }catch(e){} try{ pedalFit(); }catch(eP){} }, 40);
 }
 function fitOpenBySprite(){
   if(state.view!=='open') return;
@@ -14979,6 +15047,15 @@ function setBrush(n){
   G.brush = Math.max(0, Math.min(BRUSH.length-1, n));
   var v=$('bVal'); if(v) v.textContent = BRUSH_LV[G.brush];
   var sl=$('bSlide'); if(sl && +sl.value!==G.brush) sl.value = G.brush;
+  try{ magRing(); }catch(e){}
+}
+/* [v13.22] 돋보기 내부 붉은 원 — 실제 깎이는 브러시 반경 × 돋보기 배율(LENS.z)과 정확히 일치.
+   돋보기 1 논리단위(192) = LENS.z(5) CSS px 로 표시되므로 지름 = 2 × brushR() × LENS.z */
+function magRing(){
+  var el=$('magRed'); if(!el) return;
+  if(typeof G==='undefined' || !G) return;
+  var d=2*brushR()*LENS.z;
+  el.style.width=d+'px'; el.style.height=d+'px';
 }
 function carvePath(x,y){
   var r=brushR();
@@ -15046,6 +15123,7 @@ function magDraw(){
   c.strokeStyle='rgba(12,24,18,.35)'; c.lineWidth=7;
   c.beginPath(); c.arc(cx,cy,r+5,0,6.28318); c.stroke();
   c.restore();
+  try{ magRing(); }catch(e){}
 }
 function magRefresh(){ if(magOn) magDraw(); }
 function magShow(e){
@@ -15068,48 +15146,145 @@ function magShow(e){
 }
 function magHide(){ magOn=false; var w=$('magWrap'); if(w) w.style.display='none'; }
 
+/* [v13.22] 양손 개창 — 왼손 발판 스위치(pointerId 분리). 발판 ON(pedalHeld || pedalLock)일 때만
+   실제 깎임·개창음·공전음·돌튀김(fxSpawn)이 작동하고, OFF면 오른손 조준·돋보기 추적만 한다. */
+var PEDAL={held:false, lock:false, ptr:null, aimPtr:null};
+function pedalActive(){ return PEDAL.held || PEDAL.lock; }
+function pedalUI(){
+  var b=$('pedalSw'), l=$('pedalLock'); var on=pedalActive();
+  if(b) b.classList.toggle('on', on);
+  if(l){ l.classList.toggle('on', PEDAL.lock); l.setAttribute('aria-pressed', PEDAL.lock?'true':'false'); l.textContent=PEDAL.lock?'고정 중':'발판 고정'; }
+}
+function pedalReset(){ PEDAL.held=false; PEDAL.lock=false; PEDAL.ptr=null; PEDAL.aimPtr=null; pedalUI(); }
+/* [v13.22] 발판 스위치를 스테이지 좌하단에서 원석(캔버스 알파)과 겹치지 않는 크기로 맞춘다.
+   기본 scale 1(발판 46×62 + 위쪽 '발판 고정' 토글). 원석이 좌하단 모서리까지 차면 최소 0.625배까지 줄여 겹침을 피한다. */
+function pedalFit(){
+  var st=$('stage'), cv=$('cv'), ps=$('pedalSw');
+  if(!st||!cv||!ps) return;
+  var SW=st.clientWidth, SH=st.clientHeight;
+  var rc=cv.getBoundingClientRect(), rs=st.getBoundingClientRect();
+  if(!(SW>60)||!(SH>60)||!(rc.width>10)) return;
+  var sc=1;
+  try{
+    var k=cv.width/rc.width, img=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+    var ox=rc.left-rs.left, oy=rc.top-rs.top;
+    function solid(px2,py2){
+      var x=Math.round((px2-ox)*k), y=Math.round((py2-oy)*k);
+      for(var dy=-2;dy<=2;dy+=2) for(var dx=-2;dx<=2;dx+=2){
+        var xx=x+dx, yy=y+dy;
+        if(xx>=0&&yy>=0&&xx<cv.width&&yy<cv.height && img[(yy*cv.width+xx)*4+3]>16) return true;
+      }
+      return false;
+    }
+    function roomH(w){
+      var h=0;
+      for(var y=SH-4; y>=0; y-=3){
+        var ok=true;
+        for(var x=2; x<=w+2; x+=3){ if(solid(x,y)){ ok=false; break; } }
+        if(!ok) break;
+        h=SH-4-y+3;
+      }
+      return h;
+    }
+    var picked=0;
+    for(var W=48; W>=30; W-=2){
+      var s2=W/48, need=29+62*s2, bw=Math.max(W,38);   /* +6px 여유 */
+      if(roomH(bw)>=need){ picked=s2; break; }
+    }
+    sc=picked||0.625;
+    try{ window.__pedalFit={room48:roomH(48), room40:roomH(40), scale:+sc.toFixed(3)}; }catch(eP){}
+  }catch(e){ sc=1; }
+  st.style.setProperty('--pd-s', sc.toFixed(3));
+}
+function pedalCutHere(strength){
+  if(!G || !G.lastPt) return;
+  var p=G.lastPt, onSkin=skinUnder(p.x,p.y);
+  carve(p.x,p.y,brushR());
+  grindContact(true,strength||.2,onSkin);
+  addGrindShake(.4);
+  lastBuzz=Date.now(); buzz(16);
+  pump();
+}
+function bindPedal(){
+  var b=$('pedalSw'), l=$('pedalLock');
+  if(b && !b._pBind){
+    b._pBind=1;
+    b.addEventListener('pointerdown',function(e){
+      e.preventDefault(); e.stopPropagation();
+      PEDAL.ptr=e.pointerId; PEDAL.held=true;
+      try{ b.setPointerCapture(e.pointerId); }catch(err){}
+      pedalUI();
+      if(PEDAL.aimPtr!==null && G && G.lastPt) pedalCutHere(.2);   /* 조준 중에 발판을 밟으면 그 자리부터 개창 */
+    });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){
+      b.addEventListener(ev,function(e){
+        if(e.pointerId!==PEDAL.ptr) return;
+        PEDAL.ptr=null; PEDAL.held=false; pedalUI();
+        if(!PEDAL.lock && G){ grindAudioStop(); pump(); }
+      });
+    });
+    b.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+  }
+  if(l && !l._pBind){
+    l._pBind=1;
+    l.addEventListener('pointerdown',function(e){ e.stopPropagation(); });
+    l.addEventListener('click',function(e){
+      e.preventDefault();
+      PEDAL.lock=!PEDAL.lock; pedalUI();
+      if(PEDAL.lock && PEDAL.aimPtr!==null && G) pedalCutHere(.2);
+      if(!PEDAL.lock && !PEDAL.held && G) grindAudioStop();
+    });
+  }
+}
+
 function bindGrind(){
   var cv=$('cv');
+  /* [v13.22] 양손 개창 — 오른손(조준·돋보기)은 PEDAL.aimPtr 한 손가락만 추적(pointerId 분리).
+     왼손 발판이 OFF면 조준·돋보기 추적만 하고 깎임·개창음·공전음·돌튀김은 모두 정지. */
   cv.addEventListener('pointerdown',function(e){
     e.preventDefault();
     if(!G) return;
     if(G.stone.blind && !G.stone.revealed){ startPeel(); return; }
+    if(PEDAL.aimPtr!==null) return;            /* 이미 다른 손가락이 조준 중 */
+    PEDAL.aimPtr=e.pointerId;
     G.grinding=true; G.lastPt=null;
     try{cv.setPointerCapture(e.pointerId);}catch(err){}
     var p=localPos(e); G.lastPt=p;
-    var onSkin=skinUnder(p.x,p.y);   /* [v13.20] 깎기 전에 판정 — 표피가 없으면 공전음만 */
-    carve(p.x,p.y,brushR());
     magShow(e);
-    grindContact(true,.12,onSkin);
-    addGrindShake(.4);
-    lastBuzz=Date.now(); buzz(16);
-    pump();
+    if(pedalActive()){
+      var onSkin=skinUnder(p.x,p.y);   /* [v13.20] 깎기 전에 판정 — 표피가 없으면 공전음만 */
+      carve(p.x,p.y,brushR());
+      grindContact(true,.12,onSkin);
+      addGrindShake(.4);
+      lastBuzz=Date.now(); buzz(16);
+      pump();
+    }
   });
   cv.addEventListener('pointermove',function(e){
-    if(!G||!G.grinding) return;
+    if(!G||PEDAL.aimPtr!==e.pointerId) return;
     e.preventDefault();
     var p=localPos(e);
+    magShow(e);                        /* OFF여도 조준·돋보기 추적은 그대로 */
+    if(!pedalActive()){ G.lastPt=p; return; }   /* 발판 OFF : 깎임·소리·파편 정지 */
     var mv=G.lastPt?Math.hypot(p.x-G.lastPt.x,p.y-G.lastPt.y):0;
     var sp=Math.min(1,mv/3.6);   /* 192좌표 기준 320 프로토타입 d/6 환산 */
     var onSkin=skinUnder(p.x,p.y);   /* [v13.20] */
     carvePath(p.x,p.y);
-    magShow(e);
     G.lastPt=p;
     grindContact(true,sp,onSkin);
     if(sp>.05) addGrindShake(.35+sp*1.5);
     buzzTick();
     pump();
   });
-  cv.addEventListener('pointerup',function(){
-    if(!G) return;
-    G.grinding=false; G.lastPt=null;
-    magHide();
-    grindAudioStop();
-    refreshStats();
-  });
-  cv.addEventListener('pointercancel',function(){
-    if(!G) return; G.grinding=false; G.lastPt=null; magHide();
-    grindAudioStop();
+  ['pointerup','pointercancel'].forEach(function(ev){
+    cv.addEventListener(ev,function(e){
+      if(!G || PEDAL.aimPtr!==e.pointerId) return;
+      PEDAL.aimPtr=null;
+      G.grinding=false; G.lastPt=null;
+      magHide();
+      grindAudioStop();
+      refreshStats();
+    });
   });
   if($('bSlide')){
     var onSlide=function(e){ setBrush(+e.target.value); };
@@ -17346,6 +17521,123 @@ function wsCutCover(c,img,S){
   /* Sil.of 와 동일하게 정사각 원석을 스트레치(위치 정렬 일치) */
   c.drawImage(img,0,0,S,S);
 }
+/* ===== [v13.22] 양손 절단 수평계 밸런스 =====
+   좌·우 grip_knob 그립을 양손으로 잡고 상하로 기울여 기포를 안전 구간 안에 유지할 때만
+   톱날 진행도(0→100%)가 전진한다. 벗어나거나 한 손/양손 모두 떼면 정지.
+   절단기 단계별 사용자 지정 수치: 기본(0) 15초·1.5cm / 하급(1) 12초·1.4cm / 중급(2) 10초·1.3cm / 상급(3) 8초·1.2cm */
+var CUT_LVL_TIERS=[
+  {name:'기본', sec:15.0, zoneCm:1.5, drift:0.55},
+  {name:'하급', sec:12.0, zoneCm:1.4, drift:0.80},
+  {name:'중급', sec:10.0, zoneCm:1.3, drift:1.08},
+  {name:'상급', sec:8.0,  zoneCm:1.2, drift:1.38}
+];
+function cutLvlTier(lv){ return CUT_LVL_TIERS[Math.max(0,Math.min(3,(lv|0)))]; }
+var CUT_LVL=null, CUT_LVL_RAF=0;
+function cutLvlStop(){ CUT_LVL=null; if(CUT_LVL_RAF){ cancelAnimationFrame(CUT_LVL_RAF); CUT_LVL_RAF=0; } }
+function wsCutSawBadge(n){
+  var el=$('wcsSaw'); if(!el) return;
+  var t=cutLvlTier(Math.max(0,Math.min(3,(n|0)-1)));
+  el.textContent=t.name+' · '+Math.round(t.sec)+'초 · '+t.zoneCm.toFixed(1)+'cm';
+}
+function cutLvlZoneHalf(){
+  try{
+    var tube=$('lvlTube'), safe=$('lvlSafe');
+    if(!tube||!safe) return 0.2;
+    var tw=tube.getBoundingClientRect().width, zw=safe.getBoundingClientRect().width;
+    if(!(tw>10)) return 0.2;
+    var inner=tw*0.76;                 /* .lvl-inner = 튜브 좌우 12% 제외 */
+    return Math.max(0.06, Math.min(0.45, (zw/2)/(inner*0.46)));
+  }catch(e){ return 0.2; }
+}
+function cutLvlStart(lv, mot){
+  cutLvlStop();
+  wsCutStageEnsure();
+  var tier=cutLvlTier(lv);
+  var L={lv:Math.max(0,Math.min(3,lv|0)), d:tier, mot:mot, t:0, last:0,
+    lHeld:false, rHeld:false, lPtr:null, rPtr:null, lY:0, rY:0, lDY:0, rDY:0,
+    ballPos:0, ballVel:0, oneHand:false, zone:0.2};
+  L.ok=function(){
+    if(!L.mot || !L.mot.st || L.mot.st.phase!=='cut' || L.mot.st.done) return false;
+    var held = L.oneHand ? (L.lHeld||L.rHeld) : (L.lHeld&&L.rHeld);
+    return held && Math.abs(L.ballPos)<=L.zone;
+  };
+  CUT_LVL=L;
+  var ov=$('wsCutStage'); if(ov) ov.classList.add('cutting');
+  var safe=$('lvlSafe'); if(safe) safe.style.width=tier.zoneCm+'cm';
+  var gl=$('lvlGripL'), gr=$('lvlGripR');
+  if(gl){ gl.style.transform='translateY(0px)'; gl.classList.remove('on'); }
+  if(gr){ gr.style.transform='translateY(0px)'; gr.classList.remove('on'); }
+  var oh=$('wcsOneHand'); if(oh){ oh.classList.remove('on'); oh.textContent='한손 보조'; }
+  var ball=$('lvlBall'); if(ball){ ball.style.left='50%'; ball.classList.remove('bad'); }
+  var stEl=$('lvlSt'); if(stEl){ stEl.textContent='양손 그립 잡기'; stEl.classList.remove('ok'); }
+  L.zone=cutLvlZoneHalf();
+  CUT_LVL_RAF=requestAnimationFrame(cutLvlTick);
+}
+function cutLvlTick(now){
+  var L=CUT_LVL; if(!L){ CUT_LVL_RAF=0; return; }
+  var dt=L.last?Math.min(0.05,(now-L.last)/1000):0.016; L.last=now; L.t+=dt;
+  var d=L.d;
+  var bothHeld = L.oneHand ? (L.lHeld||L.rHeld) : (L.lHeld&&L.rHeld);
+  var tiltInput = L.oneHand ? ((L.lHeld?-L.lDY:0)+(L.rHeld?L.rDY:0))/30 : (L.rDY-L.lDY)/30;
+  var wave=(Math.sin(L.t*1.9)+Math.sin(L.t*3.1)*0.55)*d.drift*0.55;
+  if(bothHeld){
+    L.ballVel+=(wave*0.9 + tiltInput*1.55 - L.ballPos*0.6)*dt;
+  }else{
+    L.ballVel+=(Math.sin(L.t*2.4)*0.35 - L.ballPos*0.3)*dt;
+  }
+  L.ballVel*=Math.pow(0.28,dt);
+  L.ballPos=Math.max(-0.92,Math.min(0.92,L.ballPos+L.ballVel*dt*2.1));
+  L.zone=cutLvlZoneHalf();
+  var inZone=Math.abs(L.ballPos)<=L.zone;
+  var ball=$('lvlBall'); if(ball){ ball.style.left=(50+L.ballPos*46)+'%'; ball.classList.toggle('bad', bothHeld && !inZone); }
+  var stEl=$('lvlSt');
+  if(stEl){
+    var txt, ok=false;
+    if(!bothHeld) txt=L.oneHand?'그립을 잡으세요':'양손 그립 잡기';
+    else if(inZone){ txt='균형 유지 중!'; ok=true; }
+    else txt='중심 맞추기';
+    if(stEl.textContent!==txt) stEl.textContent=txt;
+    stEl.classList.toggle('ok', ok);
+  }
+  CUT_LVL_RAF=requestAnimationFrame(cutLvlTick);
+}
+function wsCutLevelBind(){
+  function bindKnob(el, side){
+    if(!el || el._lvlBind) return; el._lvlBind=1;
+    el.addEventListener('pointerdown',function(e){
+      var L=CUT_LVL; if(!L) return;
+      e.preventDefault(); e.stopPropagation();
+      try{ el.setPointerCapture(e.pointerId); }catch(err){}
+      if(side==='L'){ L.lHeld=true; L.lPtr=e.pointerId; L.lY=e.clientY; L.lDY=0; el.style.transform='translateY(0px)'; }
+      else { L.rHeld=true; L.rPtr=e.pointerId; L.rY=e.clientY; L.rDY=0; el.style.transform='translateY(0px)'; }
+      el.classList.add('on');
+    });
+    el.addEventListener('pointermove',function(e){
+      var L=CUT_LVL; if(!L) return;
+      if(side==='L' && e.pointerId===L.lPtr){ L.lDY=Math.max(-30,Math.min(30,e.clientY-L.lY)); el.style.transform='translateY('+L.lDY+'px)'; }
+      else if(side==='R' && e.pointerId===L.rPtr){ L.rDY=Math.max(-30,Math.min(30,e.clientY-L.rY)); el.style.transform='translateY('+L.rDY+'px)'; }
+    });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){
+      el.addEventListener(ev,function(e){
+        var L=CUT_LVL; if(!L) return;
+        if(side==='L' && e.pointerId===L.lPtr){ L.lHeld=false; L.lPtr=null; L.lDY=0; el.classList.remove('on'); el.style.transform='translateY(0px)'; }
+        else if(side==='R' && e.pointerId===L.rPtr){ L.rHeld=false; L.rPtr=null; L.rDY=0; el.classList.remove('on'); el.style.transform='translateY(0px)'; }
+      });
+    });
+  }
+  bindKnob($('lvlGripL'),'L'); bindKnob($('lvlGripR'),'R');
+  var oh=$('wcsOneHand');
+  if(oh && !oh._lvlBind){
+    oh._lvlBind=1;
+    oh.addEventListener('click',function(e){
+      e.preventDefault();
+      var L=CUT_LVL; if(!L) return;
+      L.oneHand=!L.oneHand;
+      oh.classList.toggle('on', L.oneHand);
+      oh.textContent=L.oneHand?'한손 보조 ON':'한손 보조';
+    });
+  }
+}
 function wsCutStageEnsure(){
   if(document.getElementById('wsCutStage')) return;
   var st=document.createElement('style');
@@ -17387,31 +17679,35 @@ function wsCutStageEnsure(){
   var ov=document.createElement('div'); ov.id='wsCutStage';
   ov.innerHTML=
     '<div class="wcs-top"><span id="wcsTitle">절단 준비 중…</span>'+
-    '<span class="wcs-r"><span class="wcs-speed" id="wcsSpeed"></span>'+
+    '<span class="wcs-r"><button class="wcs-onehand" id="wcsOneHand" type="button">한손 보조</button>'+
+    '<span class="wcs-saw" id="wcsSaw">—</span>'+
     '</span></div>'+
     '<div class="wcs-main" id="wcsMain">'+
       '<div class="wcs-wrap" id="wcsWrap"></div>'+
     '</div>'+
+    '<div class="wcs-lvl" id="wcsLvl">'+
+      '<div class="lvl-col" id="lvlTrackL"><button class="lvl-knob" id="lvlGripL" type="button" aria-label="왼손 그립"><b>왼손</b></button></div>'+
+      '<div class="lvl-mid">'+
+        '<span class="lvl-st" id="lvlSt">양손 그립 잡기</span>'+
+        '<div class="lvl-tube" id="lvlTube"><div class="lvl-inner"><i class="lvl-safe" id="lvlSafe"></i><i class="lvl-ball" id="lvlBall"></i></div></div>'+
+        '<span class="lvl-sub" id="lvlSub">기포를 안전 구간에 유지</span>'+
+      '</div>'+
+      '<div class="lvl-col" id="lvlTrackR"><button class="lvl-knob" id="lvlGripR" type="button" aria-label="오른손 그립"><b>오른손</b></button></div>'+
+    '</div>'+
     '<div class="wcs-bottom" id="wcsBottom"></div>';
   document.body.appendChild(ov);
-  var sp=$('wcsSpeed');
-  for(var n=1;n<=4;n++){
-    (function(n){
-      var b=document.createElement('button'); b.type='button'; b.textContent=n+'단';
-      b.addEventListener('click',function(){ if(wsCutMot){ wsCutMot.setStage(n); wsCutSpeedUI(n); } });
-      sp.appendChild(b);
-    })(n);
-  }
+  wsCutLevelBind();
   if($('wcsSkip')) $('wcsSkip').addEventListener('click',function(){ if(wsCutMot) wsCutMot.skip(); });
 }
 function wsCutSpeedUI(n){
-  var sp=$('wcsSpeed'); if(!sp) return;
-  var bs=sp.querySelectorAll('button');
-  for(var k=0;k<bs.length;k++) bs[k].classList.toggle('on', k+1===n);
+  var sp=$('wcsSpeed'); if(sp){ var bs=sp.querySelectorAll('button');
+    for(var k=0;k<bs.length;k++) bs[k].classList.toggle('on', k+1===n); }
+  try{ wsCutSawBadge(n); }catch(e){}
 }
 function wsCutClose(){
+  try{ cutLvlStop(); }catch(e){}
   if(wsCutMot){ try{ wsCutMot.reset(); }catch(e){} }
-  var ov=$('wsCutStage'); if(ov){ ov.classList.remove('on'); ov.classList.remove('res'); }
+  var ov=$('wsCutStage'); if(ov){ ov.classList.remove('on'); ov.classList.remove('res'); ov.classList.remove('cutting'); }
   var w=$('wcsWrap'); if(w){ w.classList.remove('done'); w.innerHTML=''; }
   var b=$('wcsBottom'); if(b){ b.classList.remove('on'); b.innerHTML=''; }
   wsCutMot=null; wsCutChosen=false;
@@ -17797,9 +18093,13 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
     try{ window.__CUTDBG={pf:pf,pfh:pfh,fitFinal:cutFit,sceneCX:sceneCX,sceneCY:sceneCY,cwCss:cwCss,refW:refW}; }catch(eD){}
     /* [v13.14] 원석 가로 실치수(mm) — sizeTxt '39×38×29mm · 141.83g' 첫 값(L) */
     var stoneMm=(function(){ var m=/([\d.]+)\s*(?:mm)?\s*[×x]\s*([\d.]+)/.exec((rec&&rec.sizeTxt)||''); return m?parseFloat(m[1]):40; })();
+    /* [v13.22] 양손 수평계 절단 — 절단기 단계별 시간(기본 15·하급 12·중급 10·상급 8초)과
+       gate(양손 그립 + 기포 안전 구간)로 기존 톱 통과 진행(0→1)을 제어한다. 기존 치수·레이어·파편·onReveal 은 그대로. */
+    var _sawLv=Math.max(0,Math.min(3,GEAR.saw||0)), _lvlT=cutLvlTier(_sawLv);
     mot=window.__CUT_PORT.CutMotion.create({
-      size:S, cut:plan, stage:4, sound:true, fit:cutFit, sceneCX:sceneCX, sceneCY:sceneCY,
+      size:S, cut:plan, stage:_sawLv+1, dur:Math.round(_lvlT.sec*1000), sound:true, fit:cutFit, sceneCX:sceneCX, sceneCY:sceneCY,
       stoneMm:stoneMm,
+      gate:function(){ return !!(CUT_LVL && CUT_LVL.ok && CUT_LVL.ok()); },
       under:function(c){ wsCutCover(c,img,S); },
       onReveal:function(){ wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasColor); }
     });
@@ -17810,11 +18110,14 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
   }
   wsCutMot=mot; wsCutChosen=false;
   wrap.appendChild(mot.cv);
-  wsCutSpeedUI(4);
+  wsCutSpeedUI(_sawLv+1);
+  cutLvlStart(_sawLv, mot);
   ov.classList.remove('res');
   mot.start(function(){ /* 암전·공개까지 완료 */ });
 }
 function wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasColor){
+  try{ cutLvlStop(); }catch(e){}
+  var _lvlOv=$('wsCutStage'); if(_lvlOv) _lvlOv.classList.remove('cutting');
   var title=$('wcsTitle'); if(title) title.textContent='절단면 공개';
   var wrap=$('wcsWrap'); if(wrap) wrap.classList.add('done');
   var bottom=$('wcsBottom'); if(!bottom) return;
@@ -24312,7 +24615,7 @@ $('btnAppraise').addEventListener('click',function(){
   try{ appraise(); }
   catch(e){ G.done=false; try{ toast('감정서 발급 실패 · 다시 시도해 주세요'); }catch(_e){} }
 });
-bindGrind();
+bindGrind(); bindPedal();
 
 /* ============ v3.26 품팔이 : 무작위 제품 손연마 ============ */
 /* [v10.54] 에셋 경로 해석 : 단일 HTML 패키징 시 __ASSETMAP(data URI) 사용, 일반 실행 시 원경로 */
@@ -26234,7 +26537,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261230-dev-v1321-quickfix';
+var DOSE_BUILD='20261230-dev-v1322-twohand';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -30129,6 +30432,7 @@ root.Vein = {
     /* [v13.14] 30cm 톱날 실비례 — 톱니(다이아몬드 세그먼트) 깊이는 약 4mm×pxPerMm(=R×0.027)를
        12~34px 로 제한해 R 이 440~1800px 로 커져도 거대한 상어 이빨이 되지 않게 한다.
        톱니 수 n 은 원주를 따라 늘어나 피치(2πR/n ≈ 39px)가 R 과 무관하게 일정하다. */
+    if (a != null && a <= 0.001) return;   /* [v13.22] 알파 0(수평계 정지 시작)이면 톱날을 그리지 않는다 — 내부 save/restore 불균형으로 남던 잔상 차단 */
     var toothDepth = Math.max(12, Math.min(34, R * 0.027));
     var bodyR = R - toothDepth, n = Math.max(48, Math.round(R * 0.16)), step = 6.2832 / n;
     c.save();
@@ -30279,6 +30583,8 @@ root.Vein = {
     o = o || {};
     var S = o.size || 512;
     var cut = o.cut;
+    /* [v13.22] 양손 수평계 게이트 — cut 단계는 gate()가 참일 때만 톱날이 전진(정지 중엔 시간·회전·파편·소리 모두 정지) */
+    var gate = (typeof o.gate === 'function') ? o.gate : null;
     /* 1~4단계 절단 속도 — 톱 통과 시간 10초 → 5초 */
     var STAGES = (o.speeds && o.speeds.length === 4) ? o.speeds.slice() : SPEED_STAGES.slice();
     var stage = Math.max(1, Math.min(4, (o.stage == null ? 4 : o.stage) | 0));
@@ -30347,7 +30653,7 @@ root.Vein = {
     var photoData = g2(cut.photo).getImageData(0, 0, S, S).data;
     var maskData = g2(cut.mask).getImageData(0, 0, S, S).data;
 
-    var st = { t: 0, p: 0, phase: 'idle', done: false };
+    var st = { t: 0, p: 0, phase: 'idle', done: false, paused: false };
     var last = 0, raf = 0, cb = null, revealed = false;
     var parts = [];
     var dtLast = 16.67;
@@ -30618,7 +30924,7 @@ root.Vein = {
       }
 
       /* 3) 절단 자국 + 파편 + 접점 불빛 */
-      if (cutOn) {
+      if (cutOn && !st.paused) {
         drawParts(ctx);
         var glowPts = cps.concat(kps);
         ctx.save();
@@ -30654,7 +30960,10 @@ root.Vein = {
       }
 
       /* 6) 소리·파편 */
-      if (cutOn) {
+      if (cutOn && st.paused) {
+        /* [v13.22] 수평계 정지 중 — 톱날·파편·소리 모두 정지 */
+        Snd.level(0); Snd.idle(false);
+      } else if (cutOn) {
         var ct = cut.contactAt(toSx(bx));
         /* [v13.14] 30cm 날은 하단 원호가 절단선을 지나는 높이까지 파고든다 —
            절단선(ct[0]~ct[1]) 위에서 날이 덮은 비율을 소리·파편 강도로 쓴다. */
@@ -30693,7 +31002,10 @@ root.Vein = {
       var dt = Math.min(64, now - last);
       last = now;
       dtLast = dt;
-      st.t += dt;
+      var _lvlPause = false;
+      if (st.phase === 'cut' && gate) { try { _lvlPause = !gate(); } catch (eG) { _lvlPause = false; } }
+      st.paused = _lvlPause;
+      if (!_lvlPause) st.t += dt;
       render(st.t);
 
       if (!revealed && st.t >= dur + darkIn + darkHold) {
@@ -30720,7 +31032,7 @@ root.Vein = {
       start: function (done) {
         try{Snd.build();}catch(e){}
         if (root.navigator && navigator.vibrate) { try { navigator.vibrate(6); } catch (e) {} }
-        st.t = 0; st.p = 0; st.phase = 'cut'; st.playing = true; st.done = false;
+        st.t = 0; st.p = 0; st.phase = 'cut'; st.playing = true; st.done = false; st.paused = false;
         last = 0; dtLast = 16.67; parts.length = 0; revealed = false;
         cb = done || null;
         if (raf) cancelAnimationFrame(raf);
