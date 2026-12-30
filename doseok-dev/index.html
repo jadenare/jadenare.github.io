@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261230-dev-v1320-bugfix
+  BUILD: 20261230-dev-v1321-quickfix
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -2020,7 +2020,7 @@ body.ws-mode:has(#v-ws.shelf-open) .sc-title{display:none!important}
 .rdbtn.off{opacity:.42;filter:saturate(.35)}
 .jtpl.sel{border-color:#ffd98d}
 
-#jcHandles{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .14s}
+#jcHandles{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .14s;z-index:15}   /* [v13.21] 뒷조명 버튼(14) 위 — 큰 뱅글의 크기 핸들이 버튼에 가리지 않게 */
 #jcHandles.on{opacity:1}
 #jcHandles.on .jhnd,#jcHandles.on .jhbtns{pointer-events:auto}
 /* ===== v3.10 형틀 조작 ===== */
@@ -2029,11 +2029,11 @@ body.ws-mode:has(#v-ws.shelf-open) .sc-title{display:none!important}
 .jhnd.scale::after{inset:8px}
 .jhnd.rot::after{font-size:14px}
 /* [7.3] 형틀 핸들 : 크기(우하) + 회전(좌) — 단일 표시 */
-.jhnd2{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;
+.jhnd2{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;   /* [v13.21] 16→22 : 손가락으로 크기 핸들 잡기 쉽게 */
   display:flex;align-items:center;justify-content:center;font-size:9px;color:#ffd98d;
   border:1px solid rgba(255,217,141,.85);background:rgba(22,18,11,.72);
   box-shadow:0 0 8px rgba(255,214,120,.22);pointer-events:auto;touch-action:none;z-index:3}
-.jhnd2.scale::after{content:"";width:6px;height:6px;border-radius:50%;background:#ffd98d}
+.jhnd2.scale::after{content:"";width:7px;height:7px;border-radius:50%;background:#ffd98d}
 .jhnd2.rot{transform-origin:center}
 .jhnd2.del{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:11px;color:#ff9b8a;
   border-color:rgba(255,120,100,.9);background:rgba(40,14,10,.82);box-shadow:0 0 8px rgba(255,90,70,.3)}
@@ -4983,7 +4983,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.20-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.21-개발판 · © 2026</span>
   </div>
 
 
@@ -5065,7 +5065,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261230-dev-v1320-bugfix</span>
+      <span class="sh-bid">판본 20261230-dev-v1321-quickfix</span>
     </div>
   </div>
 </div>
@@ -5464,7 +5464,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
   <div class="card tight">
     <div class="gtitle">판매 품목</div>
     <div id="gearGrid" class="ggrid"></div>
-    <div class="gtip">기본 손전등(0.50배)은 처음부터 지급되고 <b>전지</b>가 필요합니다. 손전등 입문자용·숙련자용·전문가용은 <b>도구 장인</b>의 의뢰 보상으로 받으며 범위가 0.50 → 0.65 → 0.80 → 1.00배로 넓어집니다. 투광에는 보유한 가장 높은 단계의 손전등이 자동으로 적용됩니다. 투광은 원석을 누르면 <b>10초간</b> 켜지고 횟수 제한이 없으며, 켜진 시간만큼 전지가 차감됩니다(<b>1개 = 120초</b>).<br>전동 절단기는 <b>하급(느림·거침) → 중급(보통·중간) → 상급(빠름·매끈)</b>이며 <b>광산 석공</b>의 의뢰 보상으로 받습니다. <b>수동 절단기를 포함한 모든 절단에는 톱날(1장 = 내구 10회)</b>이 필요하고, 톱날이 없으면 절단할 수 없습니다.<br>도구에서는 소모품인 <b>전지</b>와 <b>톱날</b>만 구입합니다. 항목을 누르면 설명과 함께 <b>구매 / 취소</b> 창이 열립니다.</div>
+    <div class="gtip">기본 손전등(1.00배)은 처음부터 지급되고 <b>전지</b>가 필요합니다. 손전등 입문자용·숙련자용·전문가용은 <b>도구 장인</b>의 의뢰 보상으로 받으며 범위가 1.00 → 1.30 → 1.60 → 2.00배로 넓어집니다. 투광에는 보유한 가장 높은 단계의 손전등이 자동으로 적용됩니다. 투광은 원석을 누르면 <b>10초간</b> 켜지고 횟수 제한이 없으며, 켜진 시간만큼 전지가 차감됩니다(<b>1개 = 120초</b>).<br>전동 절단기는 <b>하급(느림·거침) → 중급(보통·중간) → 상급(빠름·매끈)</b>이며 <b>광산 석공</b>의 의뢰 보상으로 받습니다. <b>수동 절단기를 포함한 모든 절단에는 톱날(1장 = 내구 10회)</b>이 필요하고, 톱날이 없으면 절단할 수 없습니다.<br>도구에서는 소모품인 <b>전지</b>와 <b>톱날</b>만 구입합니다. 항목을 누르면 설명과 함께 <b>구매 / 취소</b> 창이 열립니다.</div>
   </div>
 </section>
 
@@ -5679,7 +5679,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
         <span class="sm-hud">
           <span class="sm-batt" id="smBatt"><i id="smBattFill"></i></span>
           <span class="sm-batt-txt" id="smLights">—</span>
-          <span class="sm-lv sm-lv-fixed" id="smLvBadge">기본 · 0.50배</span>
+          <span class="sm-lv sm-lv-fixed" id="smLvBadge">기본 · 1.00배</span>
         </span>
       </div>
       <p class="sm-lhint" id="smLightHint">원석을 누르면 10초간 빛이 켜집니다. 켜진 시간만큼 전지가 차감됩니다.</p>
@@ -6808,8 +6808,8 @@ var LIGHT_MAX = 3;
 var GEARKEY='doseok_gear_v1';
 /* lamp: 0=기본 지급 손전등(범위 0.50배) / 1~3=전문가용 손전등 단계(영구 해금) */
 var GEAR={lamp:0,batt:120,saw:0,blade:1,bladeDur:0,v:3};
-var LAMP_BASE=0.50;                  /* [v13.11] 4단계 광량 배율 0.50 / 0.65 / 0.80 / 1.00 */
-var LAMP_RANGE=[0,0.65,0.80,1.00];
+var LAMP_BASE=0.50;                  /* [v13.11] 4단계 광량 배율 0.50 / 0.65 / 0.80 / 1.00 — 실제 투광 연산. [v13.21] 표시는 ×2(1.00/1.30/1.60/2.00배) */
+var LAMP_RANGE=[0,0.65,0.80,1.00];   /* 실제 광량 배율 — 화면 표시 전용은 gearLampRangeDispLv() */
 var LAMP_PEN=[0.55,0.70,0.85,1.00]; /* 단계별 표피 관통력(튜닝용) */
 /* 절단기 단계 : 0=수동(무료) 1=느림·거침 2=보통·중간 3=빠름·매끈 */
 var SAW_TIERS=[
@@ -6828,17 +6828,17 @@ var GEAR_ITEMS=[
    desc:'소모품 · 1장당 10회',
    note:'수동·전동 절단기 공용입니다. 1장당 <b>10회 절단</b> 가능하며, 잔여 내구가 0이 되면 예비 톱날이 자동 장착됩니다. 톱날이 없으면 절단이 불가능합니다.',ih:58},
   {id:'lamp1',short:'손전등 · 입문자용',name:'손전등 · 입문자용',price:500000,icon:'./assets/opt/lamp1.webp',kind:'lamp',lv:1,
-   spec:'범위 0.65배',questBy:'도구 장인 의뢰',
-   desc:'의뢰 보상 · 범위 0.65배',
-   note:'기본 손전등(0.50배)보다 넓은 <b>0.65배</b> 관찰 범위. <b>도구 장인</b>의 의뢰 보상으로 받으며 입문자용→숙련자용→전문가용 순서로 받습니다.',ih:64},
+   spec:'범위 1.30배',questBy:'도구 장인 의뢰',
+   desc:'의뢰 보상 · 범위 1.30배',
+   note:'기본 손전등(1.00배)보다 넓은 <b>1.30배</b> 관찰 범위. <b>도구 장인</b>의 의뢰 보상으로 받으며 입문자용→숙련자용→전문가용 순서로 받습니다.',ih:64},
   {id:'lamp2',short:'손전등 · 숙련자용',name:'손전등 · 숙련자용',price:1000000,icon:'./assets/opt/lamp2.webp',kind:'lamp',lv:2,
-   spec:'범위 0.80배',questBy:'도구 장인 의뢰',
-   desc:'의뢰 보상 · 범위 0.80배',
-   note:'관찰 범위 <b>0.80배</b>. 빛이 닿는 면적이 넓어져, 켜둔 10초 동안 더 넓은 단면을 직접 확인할 수 있습니다.',ih:70},
+   spec:'범위 1.60배',questBy:'도구 장인 의뢰',
+   desc:'의뢰 보상 · 범위 1.60배',
+   note:'관찰 범위 <b>1.60배</b>. 빛이 닿는 면적이 넓어져, 켜둔 10초 동안 더 넓은 단면을 직접 확인할 수 있습니다.',ih:70},
   {id:'lamp3',short:'손전등 · 전문가용',name:'손전등 · 전문가용',price:10000000,icon:'./assets/opt/lamp3.webp',kind:'lamp',lv:3,
-   spec:'범위 1.00배',questBy:'도구 장인 의뢰',
-   desc:'의뢰 보상 · 범위 1.00배',
-   note:'최대 관찰 범위 <b>1.00배</b>. 4색 광원·이중 조사로 미세한 색층과 수선(水線)까지 확인합니다.',ih:74},
+   spec:'범위 2.00배',questBy:'도구 장인 의뢰',
+   desc:'의뢰 보상 · 범위 2.00배',
+   note:'최대 관찰 범위 <b>2.00배</b>. 4색 광원·이중 조사로 미세한 색층과 수선(水線)까지 확인합니다.',ih:74},
   {id:'saw1',short:'절단기 · 하급',name:'전동 절단기 하급 · 느림·거침',price:2500000,icon:'./assets/opt/saw1.webp',kind:'saw',lv:1,
    spec:'느림 · 거침',questBy:'광산 석공 의뢰',
    desc:'의뢰 보상 · 느림 · 거침',
@@ -6872,6 +6872,10 @@ function gearPriceOf(it){ return Math.max(0, Math.round(it.price||0)); }
 function gearLampRangeLv(lv){ lv=Math.max(0,Math.min(3,lv||0)); return lv>0?LAMP_RANGE[lv]:LAMP_BASE; }
 function gearLampNameLv(lv){ lv=Math.max(0,Math.min(3,lv||0)); return ['기본 손전등','손전등 · 입문자용','손전등 · 숙련자용','손전등 · 전문가용'][lv]||'기본 손전등'; }
 function gearLampRange(){ return gearLampRangeLv(GEAR.lamp); }
+/* [v13.21] 표시 전용 손전등 배율 — 실제 광량·반경 계산(LAMP_BASE/LAMP_RANGE, lightFrame)은 그대로 두고
+   화면에 보이는 배율만 ×2 기준(기본 1.00배 → 전문가 2.00배)으로 표기한다. */
+function gearLampRangeDispLv(lv){ return gearLampRangeLv(lv)*2; }
+function gearLampDispTxt(lv){ return gearLampRangeDispLv(lv).toFixed(2)+'배'; }
 function gearLampName(){ return gearLampNameLv(GEAR.lamp); }
 function fmtSec(sec){ sec=Math.max(0,Math.round(sec||0)); var m=Math.floor(sec/60), ss=sec%60; return m>0?(m+'분 '+ss+'초'):(ss+'초'); }
 function gearBlades(){ return (GEAR.bladeDur||0)+(GEAR.blade||0)*BLADE_MAX; }
@@ -6907,7 +6911,7 @@ function gearBuy(id){
   if(SM.st && $('stoneModal').classList.contains('on')) smRefresh();
 }
 function gearInvRows(){
-  var lampTxt = gearLampNameLv(GEAR.lamp)+' · 범위 '+gearLampRange().toFixed(2)+'배';
+  var lampTxt = gearLampNameLv(GEAR.lamp)+' · 범위 '+gearLampDispTxt(GEAR.lamp);   /* [v13.21] 표시 ×2 기준 */
   var rows=[
     ['손전등', lampTxt],
     ['전지', fmtSec(GEAR.batt||0)],
@@ -9585,7 +9589,7 @@ var JadeGyro=(function(){
 var JadeTex=(function(){
   'use strict';
   var BASE='assets/jade_tex/';
-  var FILES={duo:'01_douzhong.webp',nuo:'02_nuozhong.webp',nuobing:'03_nuobingzhong.webp',bing:'04_bingzhong.webp',boli:'05_bolizhong.webp'};
+  var FILES={duo:'01_douzhong.webp?v=1321',nuo:'02_nuozhong.webp',nuobing:'03_nuobingzhong.webp',bing:'04_bingzhong.webp',boli:'05_bolizhong.webp'};   /* [v13.21] 두종 텍스처(다각형 격자 제거) 교체 → 캐시 갱신 */
   /* [v13.16-tune] 확정 JADE_TEX_PRESETS — 사용자 튜너(backlight_jade_proto/index.html)에서 확정한 값 1:1.
      5종 공통: bright 0.99 · contrast 1.30 · alpha 1.00 · leak 1.40 · lightRad 0.30 · lightPwr 1.80 · zoom 1.00
      → 게임의 8종(SPECIES) 전부에 동일 수치로 적용한다. (종별 alpha·dark·lightLeak 덮어쓰기 없음) */
@@ -18497,8 +18501,8 @@ window.WS_PEEL=wsPeel;
                                //   예전엔 전체가 100%로 보여도 특정 셀 90% 미만이면 막혀 "100%인데 안 넘어감" 버그가 있었음.
     GATE_CELL_MIN: 8,          // (사용 안 함) 셀 면적 최소 픽셀 수
     STRIP_GAIN: 1.30,          // 전개 드래그 → 제거량 계수
-    FRAME_MIN_S: 0.40,         // 형틀 스케일 하한
-    FRAME_MAX_S: 1.50,         // 형틀 스케일 상한
+    FRAME_MIN_S: 0.25,         // [v13.21] 형틀 스케일 하한 (0.40 → 0.25 : 작은 뱅글·옥구슬 축소 여유)
+    FRAME_MAX_S: 4.00,         // [v13.21] 형틀 스케일 상한 (0.40~1.50 이라 뱅글 외경 50~80mm 규격에 손이 안 닿았다 — 규격 클램프는 frameScaleClamp 가 mm 로 함)
     FRAME_BASE_S: 1.00,        // 형틀 기본 스케일
     FRAME_AUTO_S: 0.44,        // 자동 추가 형틀 스케일
     FINISH_DELAY: 1250,        // 마지막 연마 후 완성 화면까지(ms)
@@ -22762,12 +22766,31 @@ function renderSel(warn){
     ' · 이탈 <b class="'+(out?'bad':'ok')+'">'+(out?'있음':'없음')+'</b>'+
     sandTxt+
     ((mb)?' · <b class="bad">'+mb.msg+'</b>':'')+
-    ((ov||out)?' · <b class="bad">형틀을 안쪽으로 옮기세요</b>':'');
+    ((ov||out)?' · <b class="bad">형틀을 안쪽으로 옮기세요</b>':'')+
+    fitHintTxt(f);
 }
 /* ---------- 선택 핸들 : 회전(좌) + 우하단 크기(자유 비율) ----------
    옥알·무사패는 우하단 핸들 하나로 가로/세로를 각각 자유롭게 조절
    (비율 고정 아님). 각 축은 mm 최소/최대 범위로만 클램프.
    원형(평안구·뱅글)은 균일 스케일. */
+/* [v13.21] 원석이 형틀 최소 규격보다 작아 어떤 크기로도 원석 안에 들어가지 않을 때의 안내 */
+function fitHintTxt(f){
+  try{
+    if(!f || !(f._out>8) || (f._ov>6) || frameMmBad(f)) return '';
+    var c=frameScaleClamp(f.shape, f.s);
+    if(!(c.feasible && f.s <= c.lo+0.004)) return '';
+    var sp=FRAME_MM[f.shape]; if(!sp) return '';
+    var need=sp.d ? sp.d[0] : Math.min(sp.w[0], sp.h[0]);
+    /* 원석 자체(실루엣 최소변)가 최소 규격보다 작을 때만 안내 — 위치만 옮기면 들어가는 원석까지 이 문구를 띄우지 않는다 */
+    var sb=W&&W.stone&&W.stone.bbox; if(!sb) return '';
+    var smm=Math.min(sb.w||0, sb.h||0)*(192/256)*frameMp();
+    if(!(smm < need-0.3)) return '';
+    var nm=Workshop.SHAPE_NAME[f.shape]||'형틀';
+    var mn=sp.d ? ('외경 '+need+'mm') : ('가로·세로 '+need+'mm');
+    return ' · <b class="bad">원석이 '+nm+' 최소 규격('+mn+')보다 작아 원석 안에 맞지 않습니다 · 다른 형틀을 고르세요</b>';
+  }catch(eFH){}
+  return '';
+}
 function drawHandles(){
   if(!W||W.mode!=='frame'||W.active<0||!W.frames[W.active]){ if(el.handles){ el.handles.innerHTML=''; el.handles.classList.remove('on'); } return; }
   var i0=W.active, def=Workshop.shapeDef(W.frames[i0]), b=def.bbox, f=W.frames[i0];
@@ -22792,6 +22815,12 @@ function drawHandles(){
   var lw=bb0.w*s0*sx0, lh=bb0.h*s0*sy0;
   var cornerX=f.cx+(lw/2)*ca-(lh/2)*sa;
   var cornerY=f.cy+(lw/2)*sa+(lh/2)*ca;
+  /* [v13.21] 도넛(뱅글·평안구)은 크기 핸들을 빈 bbox 모서리가 아니라 링 위(45°)에 둔다 —
+     큰 뱅글의 모서리 핸들이 우하단 뒷조명 버튼(z-index 14) 아래로 들어가 안 잡히던 문제 + 링에서 덜 떨어져 찾기 쉽게 */
+  if(f.shape==='bang'||f.shape==='anhk'){
+    var rr0=Math.min(lw,lh)/2, ang45=(f.a||0)+Math.PI/4;
+    cornerX=f.cx+Math.cos(ang45)*rr0; cornerY=f.cy+Math.sin(ang45)*rr0;
+  }
   if(sc){ sc.style.left=(cornerX/N*100)+'%'; sc.style.top=(cornerY/N*100)+'%'; }
   if(ro){ ro.style.left=((b.x)/N*100)+'%'; ro.style.top=((b.y+b.h/2)/N*100)+'%'; }
   if(dl2){ dl2.style.left=((b.x)/N*100)+'%'; dl2.style.top=((b.y)/N*100)+'%'; }
@@ -22987,7 +23016,7 @@ function frameMmOf(f){
 /* 드래그 스케일을 mm 범위로 클램프. 돌이 너무 작아 최소규격을 만들 수 없으면 feasible=false */
 function frameScaleClamp(shape,s){
   var spec=FRAME_MM[shape], b=frameBasePx(shape), k=192/256, mp=frameMp();
-  var GLO=0.4, GHI=1.5, lo=GLO, hi=GHI, feasible=true;
+  var GLO=0.25, GHI=4.0, lo=GLO, hi=GHI, feasible=true;   /* [v13.21] 하드 한계 0.25~4.00 — 뱅글(외경 50~80mm)이 어떤 원석에서도 최소~최대 규격에 닿도록 */
   if(spec){
     if(spec.d){
       var per=b.w*k*mp;
@@ -26205,7 +26234,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261230-dev-v1320-bugfix';
+var DOSE_BUILD='20261230-dev-v1321-quickfix';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -26751,7 +26780,7 @@ function updateSmBatt(){
   if(lvBadge&&SM.st){
     /* [v13.11] 투광은 보유한 가장 높은 단계의 손전등으로 고정 */
     var lv=Math.max(0,Math.min(3,GEAR.lamp||0));
-    lvBadge.textContent=(['기본','입문자용','숙련자용','전문가용'][lv]||'기본')+' · '+gearLampRangeLv(lv).toFixed(2)+'배';
+    lvBadge.textContent=(['기본','입문자용','숙련자용','전문가용'][lv]||'기본')+' · '+gearLampDispTxt(lv);   /* [v13.21] 표시 ×2 기준(실제 광량은 gearLampRangeLv) */
   }
   var hint=$('smLightHint');
   if(hint&&SM.st){
