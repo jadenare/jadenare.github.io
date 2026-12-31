@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261231-dev-v1330-backlight-certs
+  BUILD: 20261231-dev-v1331-gallery-themes-certs
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -5019,7 +5019,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.30-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.31-개발판 · © 2026</span>
   </div>
 
 
@@ -5105,13 +5105,13 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="sh-li"><span class="sh-n">4</span><div><b>감정</b> — 개창 20%부터 감정서 발급(30% 초과 시 감가). 개창 전 예측(종·색·균열)을 골라 두면 감정서 발급 때 자동 채점되어 감정 등급이 오릅니다.</div></div>
     <div class="sh-li"><span class="sh-n">5</span><div><b>판매 / 소장</b> — 팔면 자본으로, 소장은 소장품에 보관합니다.</div></div>
     <div class="sh-li"><span class="sh-n">6</span><div><b>도구</b> — 전지·톱날 같은 소모품만 팝니다. 손전등(입문자용·숙련자용·전문가용)은 도구 장인, 전동 절단기(하급·중급·상급)는 광산 석공의 의뢰 보상으로 받습니다.</div></div>
-    <div class="sh-li"><span class="sh-n">7</span><div><b>의뢰수첩</b> — 낮이고 신뢰도 70 이상이면 창밖에 손님이 찾아옵니다. 옥각 사범에게 형틀을, 도구 장인·광산 석공에게 손전등·절단기를, 여러 손님에게 의뢰를 받습니다.</div></div>
+    <div class="sh-li"><span class="sh-n">7</span><div><b>의뢰수첩</b> — 낮이고 신뢰도가 맞으면(의뢰마다 신뢰 40·50·60·70·80 · 총 43건) 창밖에 손님이 찾아옵니다. 옥각 사범에게 형틀을, 도구 장인·광산 석공에게 손전등·절단기를, 여러 손님에게 의뢰를 받습니다.</div></div>
     <div class="sh-li"><span class="sh-n">8</span><div><b>시간 떼우기</b> — 낮과 밤을 오갑니다. 밤에는 손님이 오지 않고, 밤에서 낮으로 넘어갈 때 오늘 구입·판매·가공 중 1건이라도 했으면 신뢰 변동 0, 아무 활동도 없었을 때만 −5입니다.</div></div>
     <div class="sh-copy">
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261231-dev-v1330-backlight-certs</span>
+      <span class="sh-bid">판본 20261231-dev-v1331-gallery-themes-certs</span>
     </div>
   </div>
 </div>
@@ -5542,7 +5542,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <span class="lb">조각기</span>
     <span class="bval" id="bVal">중</span>
   </div>
-  <canvas id="mag" width="512" height="512" style="display:none"></canvas>
+  <canvas id="magBig" width="512" height="512" style="display:none"></canvas>
 
   <div class="ogauge">
     <div class="og-track"><div class="og-green"></div><div class="og-red"></div><i class="og-mark" id="ogMark"></i></div>
@@ -5562,7 +5562,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 
 <!-- ============ REPORT ============ -->
 <section id="v-report" class="view">
-  <div class="card">
+  <div class="card" id="reportCard">
     <div class="rep-top">
       <div class="rep-img"><canvas id="rcv"></canvas></div>
       <div class="rep-head">
@@ -5573,7 +5573,6 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       </div>
     </div>
     <div id="rCore"></div>
-    <div class="sheetwrap"><table class="sheet" id="rTable"></table></div>
     <div id="rBand" class="rband" style="display:none"></div>
     <div id="rComment" class="rcomment" style="display:none"></div>
     <div class="money">
@@ -5794,12 +5793,12 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 <!-- ===== [3.18] 자본 순위 (순위 전용 창) ===== -->
 <div id="rkBoard">
   <div class="rkwrap">
-    <div class="rk-h"><b>자본 순위 · 상위 20명</b><button type="button" class="bu-x" id="rkbClose" aria-label="닫기">✕</button></div>
+    <div class="rk-h"><b>전시관 가치 순위 · 상위 20명</b><button type="button" class="bu-x" id="rkbClose" aria-label="닫기">✕</button></div>
     <div class="rk-top">
       <div class="rk-box"><span>내 닉네임</span><b id="rkbNick">—</b><i id="rkbMail">접속 없음</i></div>
-      <div class="rk-box"><span>내 자본</span><b id="rkbCap">—</b><i id="rkbDay">1일차</i></div>
+      <div class="rk-box"><span>내 전시관 가치</span><b id="rkbGal">—</b><i><span id="rkbCap">—</span> · <span id="rkbDay">1일차</span></i></div>
     </div>
-    <div class="rk-sec">자본 많은 순 <span style="color:#7f7059;letter-spacing:0">원격 기록 기준</span></div>
+    <div class="rk-sec">전시관 가치 높은 순 <span style="color:#7f7059;letter-spacing:0">가격 제외 · 희소성·조합 평가</span></div>
     <div id="rkbList" class="rk-list"><div class="pf-empty">불러오는 중…</div></div>
     <div class="pf-btnrow">
       <button id="rkbRefresh">새로고침</button>
@@ -5890,7 +5889,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="rk-sec">등급별 혜택</div>
     <div id="rkList" class="rk-list"></div>
     <div class="rk-sec">신뢰도 올리는 방법</div>
-    <div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가를 과하게 부르면 조금 내려갑니다. 가짜 감정서가 적발되면 크게 잃습니다. 신뢰도가 높으면 구매자가 더 비싸게 삽니다. 낮이고 신뢰도 70 이상이면 의뢰수첩이 열립니다.</div>
+    <div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가를 과하게 부르면 조금 내려갑니다. 가짜 감정서가 적발되면 크게 잃습니다. 신뢰도가 높으면 구매자가 더 비싸게 삽니다. 낮이고 신뢰도 40 이상이면 창밖에 손님이 찾아와 의뢰수첩이 열립니다(의뢰마다 요구 신뢰 40·50·60·70·80 · 총 43건).</div>
     <div id="rkTrustList" class="rk-list"></div>
   </div>
 </div>
@@ -5931,22 +5930,27 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 
 </main>
 <!-- ===== [v13.28-gallery-prestige] 전시관 풀스크린 — gallery_room_v5.webp (672×1456 · 9:19.5) ===== -->
+<!-- ===== [v13.31-gallery-themes] 전시관 풀스크린 — v7 4테마 (672×1456 · 9:19.5) ===== -->
 <div id="galOverlay" role="dialog" aria-modal="true" aria-label="전시관">
-  <div class="gal-blur" aria-hidden="true"></div>
+  <div class="gal-blur" id="galBlur" aria-hidden="true"></div>
   <div class="gal-wrap">
     <div class="gal-stage" id="galStage">
-      <img class="gal-room" id="galRoom" src="./assets/gallery/gallery_room_v5.webp" alt="전시관 방 · 벽 선반 7개와 하단 트레이 8칸" draggable="false">
+      <img class="gal-room" id="galRoom" src="./assets/gallery/gal_t1_hanji.webp" alt="전시관 방 · 벽 선반 7개와 하단 트레이 8칸" draggable="false">
       <div class="gal-slots" id="galSlots"></div>
     </div>
   </div>
   <div class="gal-barrow" id="galBarRow">
     <button type="button" class="gal-back bu-sec" id="galBack" aria-label="소장품으로 돌아가기">← 전시관</button>
+    <button type="button" class="gal-val" id="galValBtn" aria-label="전시관 가치 내역 보기"><span>전시관 가치</span><b id="galValT">0점</b></button>
+    <button type="button" class="gal-pres" id="galPres" aria-label="명성 상세 보기"><span>명성</span><b id="galPresT">1등급</b></button>
+  </div>
+  <div class="gal-bottom" id="galBottom">
     <div class="gal-inc" id="galInc">
       <span class="gi-k">관람수입</span><b id="galWon">0원</b><em>/ 100만원</em>
-      <button type="button" class="gal-claim bu-dis" id="galClaim" disabled>수령</button>
       <i class="gi-fill" id="galFill" aria-hidden="true"></i>
     </div>
-    <button type="button" class="gal-pres" id="galPres" aria-label="명성 상세 보기"><span>명성</span><b id="galPresT">1등급</b></button>
+    <button type="button" class="gal-claim bu-dis" id="galClaim" disabled>수령</button>
+    <button type="button" class="gal-theme" id="galThemeBtn" aria-label="전시관 테마 선택">테마</button>
   </div>
 </div>
 
@@ -5964,6 +5968,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <button type="button" class="bu-x" id="gmX" aria-label="닫기">✕</button>
     <div class="gm-h"><span>명성</span><b id="gmGrade">1등급</b><em id="gmTitle"></em></div>
     <div class="gm-mul" id="gmMul">관람수입 배수 ×1.00</div>
+    <div class="gm-val" id="gmValBox"></div>
     <div class="gm-axes" id="gmAxes"></div>
     <div class="gm-next" id="gmNext"></div>
     <div class="gm-titles" id="gmTitles"></div>
@@ -7382,7 +7387,8 @@ function saveWorld(){
       blind:(state.blindPool||[]).map(pk),
       p3:(state.pool3||[]).map(pk),
       quests:(state.quests||null),  /* [v13.5] 창밖 손님 의뢰 진행(구 세이브는 null → 기본값 보정) */
-      gallery:(state.gallery||null) /* [v13.28] 전시관 배치·관람수입(실제 시간 기준) */
+      gallery:(state.gallery||null), /* [v13.28] 전시관 배치·관람수입(실제 시간 기준) */
+      seenNpc:(state.seenNpc||null)  /* [v13.31] 이미 본 NPC — 대화 1탭 스킵 */
     }));
   }catch(e){}
   touchSave();
@@ -7421,6 +7427,7 @@ function loadWorld(){
     if(d.quests && typeof d.quests==='object') state.quests=d.quests; else state.quests=null;   /* [v13.5] 의뢰 진행 */
     /* [v13.28] 전시관 상태 — 구 세이브에 없으면 null → galEnsure 가 slots(15)·lastTs·accruedWon 자동 초기화 */
     if(d.gallery && typeof d.gallery==='object') state.gallery=d.gallery; else state.gallery=null;
+    if(d.seenNpc && typeof d.seenNpc==='object') state.seenNpc=d.seenNpc; else if(!Array.isArray(state.seenNpc)) state.seenNpc=[];
     try{ if(typeof galEnsure==='function') galEnsure(); }catch(eG){}
     return true;
   }catch(e){ return false; }
@@ -13485,7 +13492,6 @@ function stall3Markup(){
     wrap.className='stall3Wrap';
     wrap.innerHTML='<div class="stall3Scene" id="stall3Scene">'
       +'<canvas id="stall3Cv"></canvas>'
-      +'<div class="stBub" id="stBub" role="status" aria-live="polite"><div class="stBub-in"><span id="stBubT"></span><i class="stBub-tail" id="stBubTail"></i></div></div>'
       +'<div class="stall3Tip">밀어서 원석 옮기기 · 짧게 누르면 가격·구매</div>'
       +'</div>';
   }
@@ -15649,18 +15655,25 @@ function appraiseCore(){
     html+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
   });
   html+='<tr class="tot"><td>감정가</td><td>기본가 × 種 × 색(농도·노출) × 품질 − 하자</td><td>'+won(v.paid)+'</td></tr>';
-  $('rTable').innerHTML=html;
-  /* [v13.30] 감정서 5종 통일 — 핵심 항목 요약(산지·종·색·크기/무게·품질/하자·감정가·손익/수수료) */
+  /* [v13.31] 감정서 다이어트 — C5.card (사진 크게 · 제목 1줄 · 핵심 3칸 · 가격 1줄 · 계산 내역 ▾ 기본 접힘) */
   try{
-    if($('rCore') && window.C5) $('rCore').innerHTML=C5.core({
-      originLabel:'산지', origin: st.chang? (st.chang.name+(st.chang.cn?' '+st.chang.cn:'')) : '—',
-      variety: st.variety.name+' '+st.variety.cn,
-      color: colText+(isColorless?'':' · 농도 '+concPct2+'%'),
-      dim: st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight),
-      qual: C5.qual(st.rawQ.name+' '+st.rawQ.cn+' '+st.rawQ.grade+'/5', hazItems.length?hazItems.join(' + '):''),
-      value: won(v.paid), pnl: (pnl>=0?'+':'')+won(pnl), pnlCls:(pnl>=0?'wt':'tl'),
-      fee: (BAL.feeRate>0? ('판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수 · 정산 '+won(sellValueOf({value:v.paid, valueFull:vFull?vFull.paid:null, seed:st.seed, originKey:st.chang&&st.chang.key, kind:'raw'}, true))) : '')
-    });
+    if($('rCore') && window.C5 && C5.card){
+      var _photoR=''; try{ _photoR=rcv.toDataURL('image/png'); }catch(ePhR){}
+      var _feeR=(BAL.feeRate>0? ('판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수 · 정산 '+won(sellValueOf({value:v.paid, valueFull:vFull?vFull.paid:null, seed:st.seed, originKey:st.chang&&st.chang.key, kind:'raw'}, true))) : '');
+      var _tblR='<div class="sheetwrap"><table class="sheet" id="rTable">'+html+'</table></div>';
+      $('rCore').innerHTML=C5.card({
+        photo:_photoR,
+        kick:'감정서 鑑定書 · 원석',
+        headline:verdict, headlineCls:cls, headlineColor:(cls==='v-up'?'#1f6b4a':(cls==='v-down'?'#a8462c':'#7a6a44')),
+        title:st.variety.name+' · '+colText,
+        sub:'#'+(state.deals+1)+' · T'+((st.tier||0)+1)+' · '+(ratio>0.28?'수익':(ratio>-0.12?'본전':'손실'))+' '+r1(ratio)+'배',
+        cells:[['크기 · 무게', st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)],
+               ['산지', st.chang? (st.chang.name+(st.chang.cn?' '+st.chang.cn:'')) : '—'],
+               ['품질 · 하자', C5.qual(st.rawQ.name+' '+st.rawQ.cn+' '+st.rawQ.grade+'/5', hazItems.length?hazItems.join(' + '):'')]],
+        value:won(v.paid), pnl:((pnl>=0?'+':'')+won(pnl)), pnlCls:(pnl>=0?'wt':'tl'), pnlLabel:'손익',
+        note:_feeR, details:_tblR
+      });
+    }
   }catch(eC5r){}
 
   /* 절단 후에도 감정서 내용을 그대로 보여주기 위한 직렬화 스냅샷 */
@@ -16342,6 +16355,7 @@ function openDetail(kind, i){
   /* [v13.30] #10 감정서 5종 통일 — 상단 사진 → 핵심 항목(산지/형틀·종·색·크기/무게·품질/하자·감정가·손익/수수료) */
   var isProd = rec.kind==='prod';
   var certRows5 = (rec.certCut&&rec.certCut.rows)||(rec.cert&&rec.cert.rows)||null;
+  if(!certRows5 && kind==='coll'){ try{ for(var _dk=DEX.length-1;_dk>=0;_dk--){ var _dr=DEX[_dk]; if(_dr && (_dr.n||0)===(rec.n||0)){ certRows5=(_dr.certCut&&_dr.certCut.rows)||(_dr.cert&&_dr.cert.rows)||null; if(certRows5) break; } } }catch(eDR){} }
   var cr5 = (window.C5? C5.fromRows(certRows5):{origin:'',variety:'',color:'',quality:'',haz:''});
   var originTxt5 = isProd ? ((rec.pname||rec.name||'—')+((TCNAME&&TCNAME[rec.type])?(' '+TCNAME[rec.type]):''))
                           : ((cr5.origin)||((typeof wsOriginTxt==='function')?wsOriginTxt(rec.originKey):'—'));
@@ -16351,17 +16365,33 @@ function openDetail(kind, i){
   var nb5 = (typeof newsBonus==='function')? newsBonus(rec) : 0;
   var fee5 = '';
   try{ if(!isProd && BAL && BAL.feeRate>0) fee5='판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수 · 정산 '+won(sellValueOf(rec, true)); }catch(eFee5){}
-  b.innerHTML='<img class="hm-img" src="'+(rec.img||'')+'" alt="">'+
-    '<div class="c5-kick">감정서 鑑定書 · '+(isProd?'완성품':'원석')+'</div>'+
-    '<div class="hm-t">'+rec.name+' '+rec.cn+' · '+(rec.vg||'')+'</div>'+
-    '<div class="hm-s">#'+(rec.n||0)+' · '+rec.verdict+(rec.t?' · '+rec.t:'')+' · '+actTxt+'</div>'+
-    C5.core({ originLabel:isProd?'형틀':'산지', origin:originTxt5||'—', variety:rec.vg||'—', color:impHtml(rec.colorTxt||'—'),
-      dim:rec.sizeTxt||'—', qual:qualTxt5, value:won(rec.value),
-      pnl: (isProd? (prodPnl!=null? ((prodPnl>=0?'+':'')+won(prodPnl)) : null)
-                  : ((rec.pnl!=null)? ((rec.pnl>=0?'+':'')+won(rec.pnl)) : null)),
-      pnlCls: (((isProd? prodPnl : rec.pnl)||0)>=0?'wt':'tl'),
-      fee: fee5 })+
-    (nb5? '<div class="hm-rows">'+row2('시세 적용가', won(sellValueOf(rec)))+'</div>' : '')+
+  var _detH='';
+  if(certRows5 && certRows5.length){
+    _detH+='<table class="rp-tbl"><tr><th style="width:22%">항목</th><th>판정</th><th style="width:22%">배율</th></tr>';
+    certRows5.forEach(function(rw){
+      if(!rw) return;
+      _detH+='<tr><td>'+String(rw[0]==null?'':rw[0])+'</td><td>'+String(rw[1]==null?'':rw[1])+'</td><td>'+String(rw[2]==null?'':rw[2])+'</td></tr>';
+    });
+    _detH+='</table>';
+  } else {
+    _detH+='<div class="gmv-hint">이 기록에는 상세 계산 내역이 저장되어 있지 않습니다</div>';
+  }
+  if(nb5) _detH+='<div class="hm-rows">'+row2('시세 적용가', won(sellValueOf(rec)))+'</div>';
+  var _titleH=(isProd?((rec.pname||rec.name||'—')+' · '):'')+(rec.vg||'—')+' · '+(rec.colorTxt||'—');
+  b.innerHTML=C5.card({
+    photo: rec.img||'',
+    kick:'감정서 鑑定書 · '+(isProd?'완성품':'원석'),
+    title:_titleH,
+    sub:'#'+(rec.n||0)+' · '+rec.verdict+(rec.t?' · '+rec.t:'')+' · '+actTxt,
+    cells:[['크기 · 무게', rec.sizeTxt||'—'],
+           [isProd?'형틀':'산지', originTxt5||'—'],
+           ['품질 · 하자', qualTxt5]],
+    value:won(rec.value),
+    pnl: (isProd? (prodPnl!=null? ((prodPnl>=0?'+':'')+won(prodPnl)) : null)
+                : ((rec.pnl!=null)? ((rec.pnl>=0?'+':'')+won(rec.pnl)) : null)),
+    pnlCls: (((isProd? prodPnl : rec.pnl)||0)>=0?'wt':'tl'), pnlLabel:'손익',
+    note: fee5, details:_detH
+  })+
     (galOn?'<div class="hm-galnote">전시 중인 작품입니다 · 전시관에서 내려야 판매 · 납품할 수 있습니다</div>':'')+
     '<div class="hm-btns">'+
       (kind==='coll' && !galOn?'<button class="btn bu-pri" id="btnSellOne">정가 판매</button>':'')+
@@ -17076,8 +17106,8 @@ function wsOpenPick(){
   if(!list.length){
     wsSheetOpen('<h3>제단할 원석 선택</h3><div class="sub">제단할 원석 고르기</div>'+
       '<div class="wtip">절단을 마친 원석만 제단할 수 있습니다.<br>먼저 공방의 「절단」으로 표피를 자르고 단면을 확인하세요.</div>'+
-      '<div class="wbtns2"><button class="wb2 bu-cancel" id="wsPkClose">취소</button></div>',{wide:true});
-    var cx=$('wsPkClose'); if(cx) cx.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
+      '<div class="wbtns2"><button class="wb2 bu-cancel" id="wsPkCloseF0">취소</button></div>',{wide:true});
+    var cx=$('wsPkCloseF0'); if(cx) cx.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
     return;
   }
   var h='<h3>제단할 원석 선택</h3><div class="sub">제단할 원석 고르기 · '+list.length+'점</div>';
@@ -17090,7 +17120,7 @@ function wsOpenPick(){
        '<div class="vl">'+won(rec.value)+'</div></div>';
   });
   h+='</div>';
-  h+='<div class="wbtns2"><button class="wb2 bu-cancel" id="wsPkClose">취소</button></div>';
+  h+='<div class="wbtns2"><button class="wb2 bu-cancel" id="wsPkCloseF1">취소</button></div>';
   wsSheetOpen(h,{wide:false});
   var cells=$('wsSheetBox').querySelectorAll('.stcell');
   for(var c=0;c<cells.length;c++){
@@ -17105,7 +17135,7 @@ function wsOpenPick(){
       });
     })(cells[c]);
   }
-  var cx2=$('wsPkClose'); if(cx2) cx2.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
+  var cx2=$('wsPkCloseF1'); if(cx2) cx2.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
 }
 /* 절단 선택 : 표피가 남아 있고 아직 자르지 않은 원석만 */
 function wsOpenCutPick(){
@@ -17114,8 +17144,8 @@ function wsOpenCutPick(){
   if(!list.length){
     wsSheetOpen('<h3>절단할 원석 선택</h3><div class="sub">절단할 원석 고르기</div>'+
       '<div class="wtip">절단 가능한 원석이 없습니다.<br>개창(감정)을 완료하고 아직 절단하지 않은 원석만 선택할 수 있습니다.</div>'+
-      '<div class="wbtns2"><button class="wb2 bu-cancel" id="wsPkClose">취소</button></div>',{wide:true});
-    var cx=$('wsPkClose'); if(cx) cx.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
+      '<div class="wbtns2"><button class="wb2 bu-cancel" id="wsPkCloseC0">취소</button></div>',{wide:true});
+    var cx=$('wsPkCloseC0'); if(cx) cx.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
     return;
   }
   var h='<h3>절단할 원석 선택</h3><div class="sub">절단할 원석 고르기 · '+list.length+'점</div>';
@@ -17128,7 +17158,7 @@ function wsOpenCutPick(){
        '<div class="vl">'+won(rec.value)+'</div></div>';
   });
   h+='</div>';
-  h+='<div class="wbtns2"><button class="wb2 bu-cancel" id="wsPkClose">취소</button></div>';
+  h+='<div class="wbtns2"><button class="wb2 bu-cancel" id="wsPkCloseC1">취소</button></div>';
   wsSheetOpen(h,{wide:false});
   var cells=$('wsSheetBox').querySelectorAll('.stcell');
   for(var c=0;c<cells.length;c++){
@@ -17143,7 +17173,7 @@ function wsOpenCutPick(){
       });
     })(cells[c]);
   }
-  var cx2=$('wsPkClose'); if(cx2) cx2.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
+  var cx2=$('wsPkCloseC1'); if(cx2) cx2.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
 }
 function wsPickInfo(rec, mode, idx){
   rec=rec||{};
@@ -17166,33 +17196,35 @@ function wsPickInfo(rec, mode, idx){
   if(qualTxt==='—' && !c5.quality && !c5.haz) qualTxt='하자 없음 · 균열 '+((rec.crackIdx>0)?(rec.crackIdx+'단계'):'없음');
   var canSell = !crafted;
   var sellVal = canSell ? sellValueOf(rec, true) : 0;
-  /* [v13.30] #4 중복 썸네일·문구 제거 → 개창된 원석을 상단에 크게. #5 하단 [판매하기]|[절단하기] */
-  var h='';
-  h+='<div class="c5-topline"><div class="c5-kick">원석 정보 · 감정서 鑑定書</div><b>'+verdict+'</b></div>';
-  h+='<div class="c5-photo big"><img src="'+(rec.img||'')+'" alt=""></div>';
-  h+='<div class="pi-sub">등급 T'+((rec.tier||0)+1)+' · 표피 '+skinTxt+' · '+(rec.cutDone?'절단 완료':'미절단')+'</div>';
-  h+=C5.core({
-    originLabel:'산지', origin:originTxt||'—', variety:varietyTxt, color:colorTxt,
-    dim: rec.sizeTxt||'—', qual: qualTxt, value: won(value),
-    pnl:(pnl>=0?'+':'')+won(pnl), pnlCls:(pnl>=0?'wt':'tl'),
-    fee: (canSell && BAL && BAL.feeRate>0? ('판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수 · 정산 '+won(sellVal)) : '')
-  });
+  /* [v13.31] 감정서 다이어트 — C5.card (계산 내역 ▾ 기본 접힘) · 하단 [판매하기]|[절단하기] 유지 */
+  var _detPi='';
   if(rows){
-    h+='<table class="rp-tbl"><tr><th style="width:22%">항목</th><th>판정</th><th style="width:22%">배율</th></tr>';
+    _detPi='<table class="rp-tbl"><tr><th style="width:22%">항목</th><th>판정</th><th style="width:22%">배율</th></tr>';
     rows.forEach(function(r){
       if(!r) return;
-      h+='<tr><td>'+String(r[0]||'')+'</td><td>'+String(r[1]||'')+'</td><td>'+String(r[2]||'')+'</td></tr>';
+      _detPi+='<tr><td>'+String(r[0]||'')+'</td><td>'+String(r[1]||'')+'</td><td>'+String(r[2]||'')+'</td></tr>';
     });
-    h+='</table>';
+    _detPi+='</table>';
   }else{
-    /* [v13.30] 감정서 스냅샷이 없는 원석 — 같은 규격으로 최소 항목 표시(빈 표 방지) */
-    h+='<table class="rp-tbl"><tr><th style="width:25%">항목</th><th>판정</th></tr>'+
+    _detPi='<table class="rp-tbl"><tr><th style="width:25%">항목</th><th>판정</th></tr>'+
        '<tr><td>크기</td><td>'+(rec.sizeTxt||'—')+'</td></tr>'+
        '<tr><td>색 · 등급</td><td>'+impHtml(rec.colorTxt||'—')+' · T'+((rec.tier||0)+1)+'</td></tr>'+
        '<tr><td>하자</td><td>'+(rec.hazTxt||'없음')+'</td></tr>'+
        '<tr><td>균열</td><td>'+((rec.crackIdx>0)?(rec.crackIdx+'단계'):'없음')+'</td></tr>'+
        '<tr class="tot"><td>감정가</td><td>'+won(value)+'</td></tr></table>';
   }
+  var h=C5.card({
+    photo: rec.img||'',
+    kick:'원석 정보 · 감정서 鑑定書',
+    title: varietyTxt+' · '+colorTxt,
+    sub: verdict+' · 등급 T'+((rec.tier||0)+1)+' · 표피 '+skinTxt+' · '+(rec.cutDone?'절단 완료':'미절단'),
+    cells:[['크기 · 무게', rec.sizeTxt||'—'],
+           ['산지', originTxt||'—'],
+           ['품질 · 하자', qualTxt]],
+    value: won(value), pnl:(pnl>=0?'+':'')+won(pnl), pnlCls:(pnl>=0?'wt':'tl'), pnlLabel:'손익',
+    note: (canSell && BAL && BAL.feeRate>0? ('판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수 · 정산 '+won(sellVal)) : ''),
+    details: _detPi
+  });
   if(mode==='form'){
     if(rec.craftDone) h+='<div class="wtip"><b style="color:#a8402a">연마까지 완료된 원석입니다.</b> 완성품은 소장/판매로 정리해 주세요.</div>';
     else if(crafted) h+='<div class="wtip"><b style="color:#a8402a">이미 가공된 원석입니다.</b> 다른 원석을 고르세요.</div>';
@@ -18305,18 +18337,27 @@ function wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasCo
     certHtml+='</div>';
   }
 
-  /* [v13.30] 감정서 5종 통일 — 핵심 항목 요약 */
+  /* [v13.31] 감정서 다이어트 — C5.card (계산 내역 ▾ 기본 접힘 : 절단 변동 + 상세 영수증) */
   var coreHtml='';
   try{
     var _c5=C5.fromRows(certRows);
-    coreHtml='<div class="wcs-core">'+C5.core({
-      originLabel:'산지', origin:_c5.origin||'—', variety:_c5.variety||'—', color:_c5.color||'—',
-      dim: rec.sizeTxt||'—', qual: C5.qual(_c5.quality, _c5.haz), value: won(val),
-      pnl: ((val-prev)>=0?'+':'')+won(val-prev), pnlCls:((val-prev)>=0?'wt':'tl'),
-      fee: (BAL&&BAL.feeRate>0?('판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수'):'')
-    })+'</div>';
+    var _feeC=(BAL&&BAL.feeRate>0?('판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수 · 정산 '+won(sellValueOf(rec, true))):'');
+    var _hazC=(_c5.haz&&_c5.haz!=='무')?_c5.haz:((rec.hazTxt&&rec.hazTxt!=='없음')?rec.hazTxt:'');
+    coreHtml=C5.card({
+      photo: rec.img||'',
+      kick:'감정서 鑑定書 · 절단 후',
+      headline: (val>=prev?'재감정 상승 再鑑定':'재감정 하락 再鑑定'), headlineColor:(val>=prev?'#1f6b4a':'#a8402c'),
+      title: (_c5.variety||rec.vg||'—')+' · '+(_c5.color||rec.colorTxt||'—'),
+      sub:'절단 후 재감정 · '+(rec.sizeTxt||'—'),
+      cells:[['크기 · 무게', rec.sizeTxt||'—'],
+             ['산지', _c5.origin||((typeof wsOriginTxt==='function')?wsOriginTxt(rec.originKey):'')||'—'],
+             ['품질 · 하자', C5.qual(_c5.quality, _hazC)]],
+      value:won(val), pnl:((val-prev)>=0?'+':'')+won(val-prev), pnlCls:((val-prev)>=0?'wt':'tl'), pnlLabel:'절단 전 대비',
+      note:_feeC,
+      details: certHtml ? ('<div class="wcs-cmp-wrap">'+cmp+'</div>'+certHtml) : ('<div class="wcs-cmp-wrap">'+cmp+'</div>')
+    });
   }catch(eC5c){}
-  bottom.innerHTML=cmp+coreHtml+certHtml+
+  bottom.innerHTML=coreHtml+
     '<div class="wcs-btns">'+
       '<button class="btn ghost bu-sec" id="wcsKeep" type="button">소장 유지</button>'+
       '<button class="btn primary bu-pri" id="wcsSell" type="button">재감정가로 판매</button>'+
@@ -23409,40 +23450,44 @@ function renderDoneInfo(){
   var feeIn=(pr&&pr.feeIn!=null)?pr.feeIn:(feeCut+feePol);
   var val=(pr&&pr.value)||0;
   var rawVal=(cert&&cert.value)||r.value||0;
+  /* [v13.31] 감정서 다이어트 — C5.card (계산 내역 ▾ 기본 접힘 : 가공 상세) */
   var h='';
-  h+='<div class="di-head"><b>가공 완료 · 完工</b><span>'+sh+'</span></div>';
-  /* [v13.30] 감정서 5종 통일 — 핵심 항목 요약(형틀·종·색·크기/무게·품질/하자·감정가·손익/수수료) */
   try{
     var dval=(pr&&pr.dimW!=null)?(pr.dimW+'×'+pr.dimH+'mm · '+pr.weight+'g'):(r.sizeTxt||'—');
     var qualTxt=(pr&&pr.gradeTxt?pr.gradeTxt:'');
     if(pr&&pr.hazTxt&&pr.hazTxt!=='없음') qualTxt=C5.qual(qualTxt, pr.hazTxt);
     if(!qualTxt) qualTxt=(r.peeled?'표피 제거':'표피 잔존')+' · '+(r.crackIdx>0?(r.crackIdx+'단계'):'균열 없음');
     var dv=val-rawVal;
-    h+=C5.core({
-      originLabel:'형틀', origin: ((pr&&pr.name)||sh)+((pr&&pr.cn)?(' '+pr.cn):''),
-      variety:(pr&&pr.vg)||(cert&&cert.verdict)||r.vg||'—',
-      color:((pr&&pr.colorTxt)||r.colorTxt||'—')+((pr&&pr.areaPct!=null)?(' · 사용면 '+pr.areaPct+'%'):''),
-      dim:dval, qual:qualTxt, value:won(val),
-      pnl:((dv>=0?'+':'−')+won(Math.abs(dv))), pnlCls:(dv>=0?'wt':'tl'), pnlLabel:'원석 대비',
-      fee:'가공비 '+won(feeIn)+' (제단 '+won(feeCut)+' · 연마 '+won(feePol)+')'
+    var _detD='<table class="di-tbl">';
+    _detD+='<tr><td>원석</td><td>'+((cert&&cert.verdict)||r.vg||r.name||'—')+'</td></tr>';
+    _detD+='<tr><td>크기 · 색</td><td>'+(r.sizeTxt||'—')+' · '+impHtml(r.colorTxt||'—')+' · T'+((r.tier||0)+1)+'</td></tr>';
+    _detD+='<tr><td>표피 · 균열</td><td>'+(r.peeled?'제거':'잔존')+' · '+(r.crackIdx>0?(r.crackIdx+'단계'):'없음')+'</td></tr>';
+    if(pr && pr.sandHas){
+      var _spct=(pr.sandPct!=null)?pr.sandPct:0, _spen=(pr.sandPen!=null)?pr.sandPen:0;
+      _detD+='<tr><td>불순물 겹침</td><td>'+( _spct>0
+          ? ((Math.round(_spct*100)/100)+'% · 감가 −'+Math.round(_spen*100)+'%')
+          : ('0% · 감가 없음'))+'</td></tr>';
+    }
+    _detD+='<tr><td>원석 감정가</td><td>'+won(rawVal)+'</td></tr>';
+    _detD+='<tr><td>가공비 제단</td><td>'+won(feeCut)+'</td></tr>';
+    _detD+='<tr><td>가공비 연마'+(feePol<0?' (위탁 차감)':'')+'</td><td>'+won(feePol)+'</td></tr>';
+    _detD+='<tr class="tot"><td>반영 가공비</td><td>'+won(feeIn)+'</td></tr>';
+    _detD+='<tr class="tot"><td>완성품 가치</td><td>'+won(val)+'</td></tr>';
+    _detD+='</table>';
+    h=C5.card({
+      photo: (pr&&pr.img)||'',
+      kick:'감정서 鑑定書 · 완성품',
+      headline:'가공 완료 完工', headlineColor:'#231708',
+      title: ((pr&&pr.name)||sh)+' · '+((pr&&pr.vg)||(cert&&cert.verdict)||r.vg||'—')+' · '+((pr&&pr.colorTxt)||r.colorTxt||'—'),
+      sub: ((pr&&pr.gradeTxt)?pr.gradeTxt:'완성')+' · '+sh+((pr&&pr.areaPct!=null)?(' · 사용면 '+pr.areaPct+'%'):''),
+      cells:[['크기 · 무게', dval],
+             ['형틀', ((pr&&pr.name)||sh)+((pr&&pr.cn)?(' '+pr.cn):'')],
+             ['품질 · 하자', qualTxt]],
+      value:won(val), pnl:((dv>=0?'+':'−')+won(Math.abs(dv))), pnlCls:(dv>=0?'wt':'tl'), pnlLabel:'원석 대비',
+      note:'가공비 '+won(feeIn)+' (제단 '+won(feeCut)+' · 연마 '+won(feePol)+')',
+      details:_detD
     });
   }catch(eC5d){}
-  h+='<table class="di-tbl">';
-  h+='<tr><td>원석</td><td>'+((cert&&cert.verdict)||r.vg||r.name||'—')+'</td></tr>';
-  h+='<tr><td>크기 · 색</td><td>'+(r.sizeTxt||'—')+' · '+impHtml(r.colorTxt||'—')+' · T'+((r.tier||0)+1)+'</td></tr>';
-  h+='<tr><td>표피 · 균열</td><td>'+(r.peeled?'제거':'잔존')+' · '+(r.crackIdx>0?(r.crackIdx+'단계'):'없음')+'</td></tr>';
-  if(pr && pr.sandHas){
-    var _spct=(pr.sandPct!=null)?pr.sandPct:0, _spen=(pr.sandPen!=null)?pr.sandPen:0;
-    h+='<tr><td>불순물 겹침</td><td>'+( _spct>0
-        ? ((Math.round(_spct*100)/100)+'% · 감가 −'+Math.round(_spen*100)+'%')
-        : ('0% · 감가 없음'))+'</td></tr>';
-  }
-  h+='<tr><td>원석 감정가</td><td>'+won(rawVal)+'</td></tr>';
-  h+='<tr><td>가공비 제단</td><td>'+won(feeCut)+'</td></tr>';
-  h+='<tr><td>가공비 연마'+(feePol<0?' (위탁 차감)':'')+'</td><td>'+won(feePol)+'</td></tr>';
-  h+='<tr class="tot"><td>반영 가공비</td><td>'+won(feeIn)+'</td></tr>';
-  h+='<tr class="tot"><td>완성품 가치</td><td>'+won(val)+'</td></tr>';
-  h+='</table>';
   box.innerHTML=h;
   vc.classList.add('craftdone');
 }
@@ -26435,7 +26480,8 @@ async function buildPayload(){
     coll: await shrinkList(localStorage.getItem(COLLKEY)||'[]',['img','imgPeel'],60,96,0.50),
     ws: await shrinkWs(localStorage.getItem(WSKEY)||'',96,0.50)
   };
-  return {at:Date.now(), ver:'3.14', keys:keys};
+  var _gvPay=0; try{ _gvPay=(typeof galValNow==='function')?galValNow():0; }catch(e){}
+  return {at:Date.now(), ver:'3.14', galVal:_gvPay, keys:keys};
 }
 async function cloudPush(force){
   if(!CLOUD.user || CLOUD.busy) return;
@@ -26467,7 +26513,8 @@ function cloudSig(){
             WS.xp||0, WS.slots.filter(Boolean).length, APPR.xp||0, APPR.trust||0,
             (GEAR&&GEAR.v)||0,
             (state.quests?((state.quests.activeId||'')+','+(state.quests.acceptedIds||[]).length+','+(state.quests.doneIds||[]).length+','+(state.quests.unlockedMolds||[]).length):''),
-            (state.gallery?(((state.gallery.slots||[]).join(','))+'|'+Math.round(state.gallery.totalClaimed||0)):'')].join('|');
+            (state.gallery?(((state.gallery.slots||[]).join(','))+'|'+Math.round(state.gallery.totalClaimed||0)+'|'+(state.gallery.theme||'hanji')):''),
+            (typeof galValNow==='function'?galValNow():0)].join('|');
   }catch(e){ return ''; }
 }
 function hhmm(ts){
@@ -26671,6 +26718,8 @@ async function rankPush(){
       g: (typeof gradeOf==='function'?gradeOf():1),
       trust: (typeof APPR!=='undefined'?Math.round(APPR.trust||0):0),
       wl: (function(){ try{ return wsLv().n||1; }catch(e){ return 1; } })(),
+      galVal: (function(){ try{ return (typeof galValNow==='function')?galValNow():0; }catch(e){ return 0; } })(),
+      pres: (function(){ try{ return galPrestige().grade; }catch(e){ return 1; } })(),
       at: Date.now()
     }, {merge:true});
   }catch(e){}
@@ -26846,7 +26895,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261231-dev-v1330-backlight-certs';
+var DOSE_BUILD='20261231-dev-v1331-gallery-themes-certs';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -31876,8 +31925,8 @@ body.paper-page .sc-top .tod-chip{color:#4a3620!important;background:rgba(255,25
 /* [v13.3-daynight] 의뢰수첩 · 시간 떼우기(낮↔밤) · 낮/밤 HUD */
 function todIsNight(){ return (state.timeOfDay||'day')==='night'; }
 function isDayTime(){ return !todIsNight(); }
-/* 의뢰 발생 조건 : 낮 && 신뢰도 70 이상 */
-function canSpawnQuest(){ return isDayTime() && Math.round(APPR.trust||0)>=70; }
+/* 의뢰 발생 조건 : 낮 && 받을 수 있는 새 의뢰가 있는가 (신뢰 40·50·60·70·80 티어 · qCanArrive) */
+function canSpawnQuest(){ try{ if(typeof qCanArrive==='function') return !!qCanArrive(); }catch(e){} return isDayTime() && Math.round(APPR.trust||0)>=40; }
 /* [v13.19-perf-qa] 야경 파노라마는 밤으로 바뀌거나 오프닝 뒤 유휴 시간에만 붙인다 */
 function ensureNightPano(){
   try{ var pn=document.getElementById('panoImgNight'); if(pn && !pn.getAttribute('src') && pn.getAttribute('data-src')) pn.setAttribute('src', pn.getAttribute('data-src')); }catch(e){}
@@ -31942,7 +31991,12 @@ function timeFlowRun(){
   void ov.offsetWidth;   /* 리플로우 : 커튼 클립·페이드 애니메이션을 처음부터 다시 시작 */
   ov.setAttribute('aria-hidden','false');
   ov.classList.add('on');
-  var T0=performance.now(), MIN=1800, SWITCH=520;
+  /* [v13.31] 적응형 시간 전환 — 첫 3회 ~1,800ms · 4회차부터 900ms(절반 단축) */
+  var _tfN=0; try{ _tfN=parseInt(localStorage.getItem('doseok_tf_cnt_v1')||'0',10)||0; }catch(e){}
+  var _tfShort=(_tfN>=3);
+  try{ localStorage.setItem('doseok_tf_cnt_v1', String(_tfN+1)); }catch(e){}
+  var T0=performance.now(), MIN=(_tfShort?900:1800), SWITCH=(_tfShort?260:520), ARCMIN=(_tfShort?750:1500);
+  try{ window.__TF_LAST={min:MIN, count:(_tfN+1), short:_tfShort}; }catch(e){}
   var switched=false, ok=true, td=0, actTxt='';
   function applySwitch(){
     if(switched) return; switched=true;
@@ -31974,7 +32028,7 @@ function timeFlowRun(){
   function frame(now){
     var t=now-T0, p=Math.min(1,t/MIN);
     /* 해/달 궤적 아크(2차 베지어) 위를 오브가 지나간다 — 낮→밤은 지고, 밤→낮은 떠오른다 */
-    var u=toNight?Math.min(1,t/1500):Math.max(0,1-t/1500);
+    var u=toNight?Math.min(1,t/ARCMIN):Math.max(0,1-t/ARCMIN);
     var omt=1-u;
     var x=omt*omt*22 + 2*omt*u*110 + u*u*198;
     var y=omt*omt*112 + 2*omt*u*(-10) + u*u*112;
@@ -32011,13 +32065,13 @@ function questRender(){
   if(night){
     h+='<div class="qbadge mute"><i></i>밤 · 의뢰 없음</div>';
     h+='<div class="qmsg">밤에는 의뢰가 발생하지 않아요.<br><b>[시간 떼우기]</b>로 낮이 되면 열립니다.</div>';
-  } else if(tr>=70){
+  } else if(tr>=40){
     h+='<div class="qbadge"><i></i>의뢰 발생 조건 충족</div>';
     h+='<div class="qmsg">현재 의뢰가 발생할 수 있는 조건이에요.'
-      +'<div class="qnote">NPC·의뢰 목록은 검토 후 추가 예정입니다.</div></div>';
+      +'<div class="qnote">의뢰마다 요구 신뢰가 달라요 · 신뢰 40 / 50 / 60 / 70 / 80 · 의뢰 43건</div></div>';
   } else {
-    h+='<div class="qbadge mute"><i></i>신뢰도 70 미만</div>';
-    h+='<div class="qmsg">신뢰도 70 이상부터 의뢰가 발생해요. (현재 신뢰 '+tr+')</div>';
+    h+='<div class="qbadge mute"><i></i>신뢰도 40 미만</div>';
+    h+='<div class="qmsg">신뢰도 40 이상부터 의뢰가 발생해요 (의뢰마다 요구 신뢰 40·50·60·70·80 · 총 43건). (현재 신뢰 '+tr+')</div>';
   }
   bd.innerHTML=h;
 }
@@ -32837,8 +32891,12 @@ function qEligible(q){
   return true;
 }
 function qCandidate(){
-  for(var i=0;i<QDB.length;i++){ if(qEligible(QDB[i])) return QDB[i]; }
-  return null;
+  /* [v13.31] DB 순서 고정 → 적격 후보(qEligible) 중 랜덤 추첨(셔플). 하루 제한·3건 상한은 기존 유지 */
+  var pool=[];
+  for(var i=0;i<QDB.length;i++){ if(qEligible(QDB[i])) pool.push(QDB[i]); }
+  if(!pool.length) return null;
+  for(var j=pool.length-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var tmp=pool[j]; pool[j]=pool[k]; pool[k]=tmp; }
+  return pool[0];
 }
 function qPending(){ var Q=qNormState(); return Q.pendingId ? qById(Q.pendingId) : null; }
 /* 의뢰수첩 ! 느낌표 : 지금 손님을 맞이할 수 있는 새 의뢰가 있으면 그 의뢰, 없으면 null */
@@ -33106,7 +33164,7 @@ function qComplete(qid){
   return true;
 }
 
-/* ---------- 6. 창밖 손님 표시 (낮 + 신뢰 70 이상 + 대기 의뢰가 있을 때) ---------- */
+/* ---------- 6. 창밖 손님 표시 (낮 + 대기 의뢰가 있을 때 · 신뢰 티어는 의뢰마다 40·50·60·70·80) ---------- */
 var _qActorKey='';
 function qApplyActor(npc){
   var actor=document.getElementById('npcActor'), img=document.getElementById('npcImg');
@@ -33713,8 +33771,8 @@ window.lvgOpen=function(kind){
          '<em>지불 ×'+tb[2].toFixed(2)+(cur?' · 현재':'')+'</em></div>';
     });
     h+='</div>';
-    h+='<div class="rk-sec">신뢰도 70 · 손님이 찾아오는 선</div>';
-    h+='<div class="rk-txt">낮이고 신뢰도가 <b>70 이상</b>이면 창밖에 손님이 찾아와 <b>의뢰수첩</b>이 열립니다. 의뢰를 마치면 의뢰마다 정해진 만큼 신뢰가 오릅니다(신뢰 +2 ~ +20).</div>';
+    h+='<div class="rk-sec">신뢰도 40 · 손님이 찾아오는 선</div>';
+    h+='<div class="rk-txt">낮이고 신뢰도가 <b>40 이상</b>이면 창밖에 손님이 찾아와 <b>의뢰수첩</b>이 열립니다. 의뢰마다 요구 신뢰가 달라요(<b>40·50·60·70·80</b> · 총 43건). 의뢰를 마치면 의뢰마다 정해진 만큼 신뢰가 오릅니다(신뢰 +2 ~ +20).</div>';
     h+='<div class="rk-sec">신뢰 올리는 방법</div>';
     h+='<div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가가 110%를 넘으면 오히려 내려갑니다. 매대 판매의 신뢰 상승에는 <b>하루 상한이 없습니다(상한 없음)</b>. 매대 호가는 100~125%까지 부를 수 있고, <b>110% 이하에서는 손님이 무조건 구매</b>하며, <b>110% 초과 시 호가가 높을수록 이탈 확률</b>이 커집니다.</div>';
     h+='<div class="rk-list">'+
@@ -37291,6 +37349,676 @@ window.C5=(function(){
     return quality||haz||'—';
   }
   return {row:row, core:core, fromRows:fromRows, qual:qual, esc:esc};
+})();
+</script>
+
+
+<style id="v1331_css">
+/* =====================================================================
+   [v13.31-gallery-themes-certs]
+   A. 전시관 v7 4테마(명성 1/3/6/9) · 상·하단 바 재배치 · 테마 HUD 톤 매칭
+   B. 전시관 가치(galVal) 내역 · 순위 보드
+   C. 감정서 다이어트 — 공통 보석 감정서(c5-card) · 계산 내역 ▾ 접기
+   D. 다듬기 — 대화 1탭 스킵 칩 · 기타
+   ===================================================================== */
+
+/* ---------- A. 전시관 상단 바 : ← 전시관 | 전시관 가치 ○점 | 명성 ○등급 ---------- */
+#galOverlay .gal-val{flex:1 1 auto;min-width:0;height:32px;padding:0 10px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;overflow:hidden;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(28,20,12,.88),rgba(12,9,6,.88));
+  border:1px solid rgba(226,190,124,.52);box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,226,160,.18);
+  cursor:pointer;font-family:"Noto Serif KR",serif;-webkit-tap-highlight-color:transparent}
+#galOverlay .gal-val span{font-size:8.5px;letter-spacing:.1em;color:#c39a5c;font-weight:700}
+#galOverlay .gal-val b{font-size:12.5px;font-weight:800;color:#ffe2a6;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#galOverlay .gal-val:active{transform:translateY(1px)}
+
+/* ---------- A. 전시관 하단 고정 바 : 관람수입 ○원 / 100만원 | 수령 | 테마 ---------- */
+.gal-bottom{position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(4px + env(safe-area-inset-bottom,0px));
+  width:calc(100% - 16px);max-width:382px;display:flex;align-items:center;gap:5px;z-index:58;pointer-events:none}
+.gal-bottom>*{pointer-events:auto}
+#galOverlay .gal-bottom .gal-inc{flex:1 1 auto;min-width:0;height:34px;padding:0 4px 0 10px;gap:4px}
+#galOverlay .gal-bottom .gal-inc .gi-k{font-size:8.5px}
+#galOverlay .gal-bottom .gal-inc b{font-size:12px}
+#galOverlay .gal-bottom .gal-inc em{font-size:9px}
+#app#app #galOverlay .gal-bottom .gal-claim{position:static!important;flex:none!important;margin-left:2px!important;
+  height:26px!important;min-height:26px!important;max-height:26px!important;padding:0 9px!important;
+  font-size:10.5px!important;letter-spacing:.03em!important;border-image-width:7px 9px!important;
+  border-image-slice:36 46 fill!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+#galOverlay .gal-theme{flex:none;height:34px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,rgba(48,33,18,.94),rgba(16,11,7,.94));border:1px solid rgba(226,190,124,.6);
+  box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,226,160,.2);cursor:pointer;white-space:nowrap;
+  font-family:"Noto Serif KR",serif;font-size:11.5px;font-weight:800;color:#ffe2a6;letter-spacing:.04em;
+  -webkit-tap-highlight-color:transparent}
+#galOverlay .gal-theme:active{transform:translateY(1px)}
+#galOverlay .gal-barrow{top:var(--gal-top,112px)!important}
+.gslot.filled img{image-rendering:auto}
+
+/* ---------- A. 테마 선택 시트 ---------- */
+#galSheet .gth-list{gap:7px}
+#galSheet .gth-row{padding:6px 8px;gap:10px}
+#galSheet .gth-row img{flex:none;width:42px;height:88px;object-fit:cover;object-position:50% 30%;border-radius:6px;background:#efe6d2;
+  border:1px solid rgba(96,64,32,.24)}
+#galSheet .gth-row.on{background:rgba(255,246,222,.92);border-color:rgba(140,47,28,.55);box-shadow:inset 0 0 0 1.5px rgba(140,47,28,.35)}
+#galSheet .gth-row.lock{opacity:.55}
+#galSheet .gth-row.lock .gsr-r strong{color:#7a6748}
+#galSheet .gth-row .gsr-r strong{font-size:11px}
+#galSheet .gth-note{padding:8px 4px 2px;font-size:9.5px;line-height:1.5;color:#7a6748;text-align:center}
+
+/* ---------- A. 테마 HUD 톤 매칭 : 한지(밝음) ↔ 원목·묵색·묵록(송연묵) ---------- */
+/* 한지 벽 — 밝은 베이지 밴드 + 먹색 글씨 */
+body.gal-mode.gal-th-light #app#app .sc-top,
+body.gal-mode.paper-page.gal-th-light #app#app .sc-top{
+  background:linear-gradient(180deg,rgba(245,235,216,.97) 0%,rgba(237,223,198,.94) 62%,rgba(230,213,182,.78) 100%)!important;
+  box-shadow:0 1px 0 rgba(96,64,32,.38)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+body.gal-mode.gal-th-light #app#app .sc-top .st-k{color:#6b4a25!important;text-shadow:none!important}
+body.gal-mode.gal-th-light #app#app .sc-top .st-cap b{color:#1f1409!important;text-shadow:none!important}
+body.gal-mode.gal-th-light #app#app .sc-top .st-cap b em{color:#7a3510!important}
+body.gal-mode.gal-th-light #app#app .sc-top .st-day{color:#3b2a16!important;background:rgba(255,252,244,.62)!important;border-color:rgba(96,64,32,.42)!important;box-shadow:none!important}
+body.gal-mode.gal-th-light #app#app .sc-top .tod-chip{color:#3b2a16!important;background:rgba(255,252,244,.55)!important;border-color:rgba(96,64,32,.42)!important}
+body.gal-mode.gal-th-light #app#app .sc-top .rankbar *{color:#4a3620!important;text-shadow:none!important}
+body.gal-mode.gal-th-light #app#app .sc-top #rankBar #rankPres,
+body.gal-mode.gal-th-light #app#app .sc-top #rankBar #rankLev,
+body.gal-mode.gal-th-light #app#app .sc-top #rankBar #rankWs{color:#4a3620!important;text-shadow:none!important}
+body.gal-mode.gal-th-light #app#app .sc-top #rankBar #rankTrust{color:#1d5a44!important;text-shadow:none!important}
+body.gal-mode.gal-th-light #app#app .sc-top .rankbar i{background:rgba(96,64,32,.4)!important}
+body.gal-mode.gal-th-light #app#app .sc-top .pf-ava{background:radial-gradient(circle at 50% 40%,#fffaf0,#e2d2b4)!important;border-color:rgba(96,64,32,.55)!important}
+body.gal-mode.gal-th-light #app#app .sc-top .pf-ava span{color:#4a2f12!important}
+body.gal-mode.gal-th-light #app#app .sc-top .sic{filter:sepia(.18) brightness(.86)!important}
+body.gal-mode.gal-th-light #app#app .sc-top #scHapt svg{stroke:#2a1d10!important;color:#2a1d10!important}
+/* 어두운 3종 — 송연묵 밴드 + 밝은 크림/금빛 글씨 (paper-page 여부와 무관하게 동일) */
+body.gal-mode.gal-th-dark #app#app .sc-top,
+body.gal-mode.paper-page.gal-th-dark #app#app .sc-top{
+  background:linear-gradient(180deg,rgba(17,16,13,.97) 0%,rgba(13,13,11,.93) 62%,rgba(11,11,9,.70) 100%)!important;
+  box-shadow:0 1px 0 rgba(226,190,124,.34)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+body.gal-mode.gal-th-dark #app#app .sc-top .st-k{color:#d9ba7b!important;text-shadow:none!important}
+body.gal-mode.gal-th-dark #app#app .sc-top .st-cap b{color:#f8eed8!important;text-shadow:0 1px 3px rgba(0,0,0,.7)!important}
+body.gal-mode.gal-th-dark #app#app .sc-top .st-cap b em{color:#e2bf7e!important}
+body.gal-mode.gal-th-dark #app#app .sc-top .st-day{color:#f3e6c8!important;background:rgba(255,240,205,.14)!important;border-color:rgba(226,190,124,.55)!important;box-shadow:none!important}
+body.gal-mode.gal-th-dark #app#app .sc-top .tod-chip{color:#f3e6c8!important;background:rgba(255,240,205,.12)!important;border-color:rgba(226,190,124,.5)!important}
+body.gal-mode.gal-th-dark #app#app .sc-top .rankbar *{color:#efe1c2!important;text-shadow:none!important}
+body.gal-mode.gal-th-dark #app#app .sc-top #rankBar #rankPres,
+body.gal-mode.gal-th-dark #app#app .sc-top #rankBar #rankLev,
+body.gal-mode.gal-th-dark #app#app .sc-top #rankBar #rankWs{color:#f4e4bf!important;text-shadow:none!important}
+body.gal-mode.gal-th-dark #app#app .sc-top #rankBar #rankTrust{color:#a9e0c4!important;text-shadow:none!important}
+body.gal-mode.gal-th-dark #app#app .sc-top .rankbar i{background:rgba(226,190,124,.5)!important}
+body.gal-mode.gal-th-dark #app#app .sc-top .pf-ava{background:radial-gradient(circle at 50% 40%,#4a4130,#221c12)!important;border-color:rgba(226,190,124,.7)!important}
+body.gal-mode.gal-th-dark #app#app .sc-top .pf-ava span{color:#f6e2b4!important}
+body.gal-mode.gal-th-dark #app#app .sc-top .sic{filter:brightness(.9) saturate(.9)!important}
+body.gal-mode.gal-th-dark #app#app .sc-top #scHapt svg{stroke:#2a1d10!important;color:#2a1d10!important}
+
+/* ---------- B. 전시관 가치 내역 (명성 모달 안 섹션) ---------- */
+#galModal .gm-val{margin:0 0 10px;padding:8px 10px 8px;border-radius:5px;background:rgba(255,252,244,.62);
+  border:1px solid rgba(96,64,32,.22);color:#3d2c18}
+#galModal .gmv-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#galModal .gmv-top span{font-size:10px;letter-spacing:.14em;color:#7a5f3c;font-weight:700}
+#galModal .gmv-top b{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:900;color:#8c2f1c}
+#galModal .gmv-eq{margin-top:2px;font-size:9.5px;line-height:1.5;color:#5a4a33}
+#galModal .gmv-eq b{color:#241708;font-weight:800}
+#galModal .gmv-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+#galModal .gmv-chip{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;
+  border:1px solid rgba(96,64,32,.25);background:rgba(255,252,244,.5);color:#8b7a5f;white-space:nowrap}
+#galModal .gmv-chip.on{background:#274a3e;border-color:#1d3a30;color:#f2f8ea}
+#galModal .gmv-sec{margin-top:7px;font-size:9px;letter-spacing:.12em;color:#7a5f3c;font-weight:800}
+#galModal .gmv-list{display:flex;flex-direction:column;gap:3px;margin-top:3px}
+#galModal .gmv-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10px;color:#3d2c18;
+  padding:3px 2px;border-bottom:1px dashed rgba(96,64,32,.16)}
+#galModal .gmv-row:last-child{border-bottom:0}
+#galModal .gmv-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#galModal .gmv-row b{flex:none;font-weight:800;color:#241708}
+#galModal .gmv-row em{font-style:normal;font-size:9px;color:#7a5f3c;margin-left:4px}
+#galModal .gmv-next{margin-top:6px;padding-top:5px;border-top:1px dashed rgba(96,64,32,.28);font-size:9.5px;line-height:1.55;color:#5a4a33}
+#galModal .gmv-next b{color:#8c2f1c}
+#galModal .gmv-note{margin-top:4px;font-size:8.5px;line-height:1.45;color:#8a7a5c}
+
+/* ---------- B. 순위 보드 — 전시관 가치 중심 ---------- */
+#rkBoard .pf-row .rv{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+#rkBoard .pf-row .rv small{font-size:8px;font-weight:700;color:#7a5f3c}
+#rkBoard .rk-top .rk-box i{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rkBoard .rk-top .rk-box i span{display:inline!important;font-size:9.5px!important;letter-spacing:0!important;color:inherit!important;font-weight:700}
+
+/* ---------- C. 감정서 다이어트 — 공통 보석 감정서(c5-card) ---------- */
+.c5-card{display:flex;flex-direction:column;min-width:0}
+.c5-card .c5-photo.big{width:100%;max-width:236px;aspect-ratio:1/1;margin:0 auto 8px;border-radius:12px;overflow:hidden;
+  background:rgba(255,252,244,.42);border:1px solid rgba(96,64,32,.16);display:flex;align-items:center;justify-content:center;flex:none}
+.c5-card .c5-photo.big img{width:100%;height:100%;object-fit:contain;display:block}
+.c5-card .c5-kick{text-align:center;font-size:8.5px;letter-spacing:.2em;color:#8a6a3a;font-weight:700}
+.c5-card .c5-headline{text-align:center;font-family:"Noto Serif KR",serif;font-size:21px;font-weight:900;line-height:1.15;margin:1px 0 0;letter-spacing:.02em}
+.c5-card .c5-title{text-align:center;font-family:"Noto Serif KR",serif;font-size:15.5px;font-weight:800;color:#231708;line-height:1.22;margin:2px 2px 0;word-break:keep-all}
+.c5-card .c5-sub{text-align:center;font-size:10px;color:#6b5734;line-height:1.4;margin:1px 0 0}
+.c5-card .c5-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:9px 0 6px}
+.c5-card .c5-cell{background:rgba(255,252,244,.58);border:1px solid rgba(96,64,32,.2);border-radius:6px;padding:6px 6px 5px;
+  min-width:0;display:flex;flex-direction:column;gap:2px;box-sizing:border-box}
+.c5-card .c5-cell span{font-size:8.5px;letter-spacing:.04em;color:#7a5f3c;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c5-card .c5-cell b{font-size:10.5px;line-height:1.32;color:#231708;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.c5-card .c5-price{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:3px 4px 0;flex-wrap:wrap}
+.c5-card .c5-pv{display:inline-flex;align-items:baseline;gap:5px}
+.c5-card .c5-pv span{font-size:9px;letter-spacing:.06em;color:#7a3510;font-weight:700}
+.c5-card .c5-pv b{font-family:"Noto Serif KR",serif;font-size:21px;font-weight:900;color:#231708;letter-spacing:.01em;line-height:1.1}
+.c5-card .c5-pnl{display:inline-flex;align-items:baseline;gap:4px}
+.c5-card .c5-pnl span{font-size:8.5px;color:#7a5f3c;font-weight:700}
+.c5-card .c5-pnl b{font-size:11.5px;font-weight:800}
+.c5-card .c5-pnl.wt b{color:#2f6b4e}
+.c5-card .c5-pnl.tl b{color:#a8402a}
+.c5-card .c5-note{text-align:center;font-size:9px;line-height:1.4;color:#6b5734;margin-top:2px}
+.c5-card .c5-toggle{width:100%;height:34px;margin-top:8px;border-radius:7px;border:1px solid rgba(96,64,32,.3);
+  background:rgba(255,252,244,.52);color:#3d2c18;font-family:"Noto Serif KR",serif;font-size:11.5px;font-weight:800;letter-spacing:.05em;
+  display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c5-card .c5-toggle:active{transform:translateY(1px);background:rgba(255,250,238,.9)}
+.c5-card .c5-toggle i{font-style:normal;font-size:10px;display:inline-block;transition:transform .18s ease}
+.c5-card.open .c5-toggle i{transform:rotate(180deg)}
+.c5-card .c5-details{display:none;margin-top:6px}
+.c5-card.open .c5-details{display:block;animation:c5grow .2s ease}
+@keyframes c5grow{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.c5-card .c5-details .sheetwrap{margin-top:0}
+.c5-card .c5-details table.sheet{width:100%;border-collapse:collapse;font-size:10px}
+.c5-card .c5-details table.sheet th,.c5-card .c5-details table.sheet td{padding:4px 5px;border-bottom:1px dashed rgba(96,64,32,.2);text-align:left;vertical-align:top;color:#3d2c18}
+.c5-card .c5-details table.sheet th{font-size:8.5px;letter-spacing:.1em;color:#7a5f3c}
+.c5-card .c5-details table.sheet tr.tot td{font-weight:800;color:#231708}
+.c5-card .c5-details table.rp-tbl{width:100%;border-collapse:collapse;font-size:10px}
+.c5-card .c5-details table.rp-tbl th,.c5-card .c5-details table.rp-tbl td{padding:4px 5px;border-bottom:1px dashed rgba(96,64,32,.2);text-align:left;vertical-align:top;color:#3d2c18}
+.c5-card .c5-details table.rp-tbl th{font-size:8.5px;letter-spacing:.1em;color:#7a5f3c}
+.c5-card .c5-details table.di-tbl{width:100%;border-collapse:collapse;font-size:10px}
+.c5-card .c5-details table.di-tbl td{padding:4px 5px;border-bottom:1px dashed rgba(96,64,32,.2);color:#3d2c18}
+.c5-card .c5-details table.di-tbl tr.tot td{font-weight:800;color:#231708}
+.c5-card .c5-details .wcs-cert{margin-top:0}
+.c5-card .c5-details .wcs-cert-r{font-size:10px;padding:3px 4px;border-bottom:1px dashed rgba(96,64,32,.18)}
+.c5-card .c5-details .wcs-cert-h{font-size:8.5px;letter-spacing:.1em;color:#7a5f3c;margin-bottom:3px}
+.c5-card .c5-details .hm-rows{margin-top:4px}
+.c5-card .c5-details .gmv-hint{padding:8px 4px;text-align:center;font-size:10px;color:#6b5734}
+
+/* ---------- C. 개창 완료 감정서(#v-report) ---------- */
+#v-report .rep-top{display:none!important}
+#v-report #reportCard .money{display:none!important}
+#v-report #reportCard #rCore{margin-top:0}
+#v-report #reportCard > p.small{margin-top:8px!important}
+
+/* ---------- C. 절단 결과(#wcsBottom) · 가공 완료(#DoneInfo) · 원석 정보(wsSheetBox) ---------- */
+#wcsBottom .c5-card .c5-photo.big{max-width:190px}
+#wcsBottom .wcs-cmp{margin-bottom:6px}
+#jcDoneInfo .c5-card .c5-photo.big{max-width:210px}
+#jcDoneInfo .di-head{display:none!important}
+/* 연마 완료 감정 상세(#v-craft.craftdetail) — 스크롤 영역(약 360px) 안에 카드가 대부분 보이도록 사진·여백을 압축 */
+#app#app #v-craft.craftdetail .c5-card .c5-photo.big{max-width:156px;margin-bottom:3px;border-radius:10px}
+#app#app #v-craft.craftdetail .c5-card .c5-headline{font-size:17px}
+#app#app #v-craft.craftdetail .c5-card .c5-title{font-size:13.5px}
+#app#app #v-craft.craftdetail .c5-card .c5-grid3{margin:5px 0 2px;gap:4px}
+#app#app #v-craft.craftdetail .c5-card .c5-cell{padding:4px 5px 4px}
+#app#app #v-craft.craftdetail .c5-card .c5-pv b{font-size:18px}
+#app#app #v-craft.craftdetail .c5-card .c5-toggle{margin-top:4px;height:28px}
+#app#app #v-craft.craftdetail .c5-card .c5-sub{margin:0}
+#app#app #v-craft.craftdetail .c5-card .c5-kick{font-size:8px}
+#wsSheetBox .c5-card .c5-photo.big{max-width:216px}
+#wsSheetBox .c5-card .c5-title{text-align:left;padding:0 2px}
+#wsSheetBox .c5-card .c5-kick{text-align:left}
+#wsSheetBox .c5-card .c5-sub{text-align:left}
+#wsSheetBox .c5-card .c5-price{justify-content:flex-start}
+#wsSheetBox .c5-card .c5-note{text-align:left}
+#wsSheetBox .c5-card .c5-details .rp-tbl{font-size:9.5px}
+#hModal .c5-card .c5-photo.big{max-width:236px}
+
+/* ---------- D. 대화 1탭 스킵 칩 ---------- */
+.vn-skipchip{position:absolute;right:10px;top:8px;z-index:6;font-family:"Noto Serif KR",serif;font-size:9px;font-weight:700;
+  letter-spacing:.03em;color:#6b4a25;background:rgba(255,250,238,.88);border:1px solid rgba(96,64,32,.36);
+  border-radius:999px;padding:3px 9px;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+</style>
+
+<script id="v1331_js">
+/* =====================================================================
+   [v13.31-gallery-themes-certs]
+   A. 전시관 v7 4테마 · 반 높이 좌대 정합 · 상·하단 바
+   B. 전시관 가치(galVal) — 가격 0% · 희소성 × 중복감쇠 × 큐레이션
+   C. 감정서 다이어트 — C5.card() + 계산 내역 ▾ 접기
+   D. 다듬기 — 이미 본 NPC 1탭 스킵 · 뒤로가기(popstate) 오버레이 닫기 · 순위표 galVal
+   ===================================================================== */
+
+/* =====================================================================
+   C. 공통 보석 감정서 (C5.card) — 사진 크게 · 제목 1줄 · 핵심 3칸 · 가격 1줄 · 계산 내역 ▾
+   ===================================================================== */
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function card(o){
+    o=o||{};
+    var h='<div class="c5-card'+(o.open?' open':'')+'" data-c5card>';
+    if(o.photo) h+='<div class="c5-photo big"><img src="'+esc(o.photo)+'" alt="'+(o.photoAlt?esc(o.photoAlt):'')+'" draggable="false"></div>';
+    if(o.kick) h+='<div class="c5-kick">'+esc(o.kick)+'</div>';
+    if(o.headline) h+='<div class="c5-headline'+(o.headlineCls?(' '+o.headlineCls):'')+'"'+(o.headlineColor?(' style="color:'+o.headlineColor+'"'):'')+'>'+esc(o.headline)+'</div>';
+    if(o.title) h+='<div class="c5-title">'+(o.titleEsc===false?o.title:esc(o.title))+'</div>';
+    if(o.sub) h+='<div class="c5-sub">'+(o.subEsc===false?o.sub:esc(o.sub))+'</div>';
+    var cells=(o.cells||[]).filter(function(c){ return !!c; }).slice(0,3);
+    if(cells.length){
+      h+='<div class="c5-grid3">';
+      cells.forEach(function(c){
+        h+='<div class="c5-cell"><span>'+esc(c[0])+'</span><b>'+((c[1]==null||c[1]==='')?'—':c[1])+'</b></div>';
+      });
+      h+='</div>';
+    }
+    h+='<div class="c5-price"><div class="c5-pv"><span>'+esc(o.valueLabel||'감정가')+'</span><b>'+((o.value==null||o.value==='')?'—':o.value)+'</b></div>';
+    if(o.pnl!=null && o.pnl!=='') h+='<div class="c5-pnl '+(o.pnlCls||'')+'"><span>'+esc(o.pnlLabel||'손익')+'</span><b>'+o.pnl+'</b></div>';
+    h+='</div>';
+    if(o.note) h+='<div class="c5-note">'+o.note+'</div>';
+    h+='<button type="button" class="c5-toggle" data-c5toggle aria-expanded="'+(o.open?'true':'false')+'"><span>계산 내역</span><i>▾</i></button>';
+    h+='<div class="c5-details">'+(o.details||'')+'</div>';
+    h+='</div>';
+    return h;
+  }
+  window.C5=window.C5||{};
+  C5.card=card;
+  C5.toggle=function(btn){
+    var c=btn&&btn.closest?btn.closest('.c5-card'):null; if(!c) return false;
+    var on=c.classList.toggle('open');
+    btn.setAttribute('aria-expanded', on?'true':'false');
+    try{ uiClick(); }catch(e){}
+    return on;
+  };
+  /* 계산 내역 ▾ 토글 — 모든 화면 공통 위임(캡처 단계) */
+  document.addEventListener('click', function(e){
+    var t=e.target&&e.target.closest?e.target.closest('[data-c5toggle]'):null; if(!t) return;
+    e.preventDefault(); e.stopPropagation();
+    C5.toggle(t);
+  }, true);
+})();
+
+/* =====================================================================
+   A · B. 전시관 v7 4테마 + 전시관 가치(galVal)
+   ===================================================================== */
+(function(){
+  if(typeof GAL_SLOTS==='undefined' || !GAL_SLOTS || GAL_SLOTS.length!==15) return;
+
+  /* ---------- A. 4테마 정의 (명성 1 / 3 / 6 / 9) ---------- */
+  var TH=[
+    {k:'hanji',    n:'한지 벽',     s:'밝은 한지 벽 · 기본', req:1, f:'gal_t1_hanji.webp',    dark:false},
+    {k:'warmwood', n:'원목 패널',   s:'따뜻한 원목 패널',    req:3, f:'gal_t2_warmwood.webp', dark:true},
+    {k:'inkblack', n:'깊은 묵색',   s:'짙은 송연묵 벽',      req:6, f:'gal_t3_inkblack.webp', dark:true},
+    {k:'inkgreen', n:'깊은 묵록색', s:'깊은 묵록 빛 벽',     req:9, f:'gal_t4_inkgreen.webp', dark:true}
+  ];
+  function thDef(k){ for(var i=0;i<TH.length;i++){ if(TH[i].k===k) return TH[i]; } return TH[0]; }
+  function thValid(k){ for(var i=0;i<TH.length;i++){ if(TH[i].k===k) return true; } return false; }
+  function thUrl(d){ return './assets/gallery/'+d.f; }
+  function thKey(){ try{ var g=galEnsure(); if(!thValid(g.theme)) g.theme='hanji'; return g.theme; }catch(e){ return 'hanji'; } }
+  function thApply(){
+    var d=thDef(thKey()), url=thUrl(d);
+    var im=document.getElementById('galRoom'); if(im && im.getAttribute('src')!==url) im.setAttribute('src', url);
+    var bl=document.getElementById('galBlur'); if(bl) bl.style.backgroundImage='url("'+url+'")';
+    try{
+      document.body.classList.toggle('gal-th-light', !d.dark);
+      document.body.classList.toggle('gal-th-dark', !!d.dark);
+      window.__galTheme=d.k;
+    }catch(e){}
+  }
+  function thSet(k){
+    var d=thDef(k);
+    if(d.k!==k) return false;
+    var p=galPrestige();
+    if(p.grade < d.req){ try{ toast('「'+d.n+'」는 명성 '+d.req+'등급부터 열립니다 (현재 '+p.grade+'등급)'); }catch(e){} return false; }
+    var g=galEnsure(); g.theme=d.k; try{ galPersist(); }catch(e){}
+    thApply();
+    try{ galRenderAll(); }catch(e){}
+    try{ toast('전시관 테마 · '+d.n); }catch(e){}
+    return true;
+  }
+  function thOpenSheet(){
+    var p=galPrestige(), cur=thKey();
+    var h='<div class="gs-list gth-list">';
+    TH.forEach(function(d){
+      var ok=(p.grade>=d.req), on=(d.k===cur);
+      h+='<button type="button" class="gs-row gth-row'+(on?' on':'')+(ok?'':' lock')+'" data-theme="'+d.k+'"'+(ok?'':' disabled')+' aria-pressed="'+(on?'true':'false')+'">'+
+         '<img src="'+thUrl(d)+'" alt="" draggable="false">'+
+         '<span class="gsr-t"><b>'+d.n+'</b><em>'+d.s+' · 명성 '+d.req+'등급 해금'+(ok?'':' · 잠김')+'</em></span>'+
+         '<span class="gsr-r"><strong>'+(on?'사용 중':(ok?'선택':'명성 '+d.req+'등급'))+'</strong></span></button>';
+    });
+    h+='</div><div class="gs-empty gth-note">명성이 오르면 전시관 벽이 차례로 열립니다 · 한지 벽(1) · 원목 패널(3) · 깊은 묵색(6) · 깊은 묵록색(9)</div>';
+    galSheetOpen('전시관 테마', '현재 명성 '+p.grade+'등급', h);
+  }
+
+  /* ---------- A. v7 좌표 (672×1456 실측 · 반 높이 좌대 안장 최저점 + 트레이 한지 중앙) ---------- */
+  var WA7=[[50.1,33.50],[17.4,49.69],[50.2,49.69],[83.0,49.69],[17.3,66.18],[50.3,66.18],[82.9,66.18]];
+  var TA7=[[14.8,77.15],[37.6,77.15],[61.8,77.15],[85.4,77.15],[10.7,87.65],[36.3,87.65],[63.5,87.65],[89.0,87.65]];
+  var TE7=[[14.8,76.68],[37.6,76.68],[61.8,76.68],[85.4,76.68],[10.7,87.15],[36.3,87.15],[63.5,87.15],[89.0,87.15]];
+  var i;
+  for(i=0;i<7;i++){ var ws=GAL_SLOTS[i]; ws.cx=WA7[i][0]; ws.ax=WA7[i][0]; ws.ay=WA7[i][1]; ws.cy=+(WA7[i][1]-1.6).toFixed(2); }
+  for(i=0;i<8;i++){ var ts=GAL_SLOTS[7+i]; ts.cx=TE7[i][0]; ts.cy=TE7[i][1]; ts.ax=TA7[i][0]; ts.ay=TA7[i][1]; }
+  window.__GAL_WALL_BOX=19.0;          /* 뱅글 박스(가로 % of stage width) — 조명과 최소 여백 확보(18~20%) */
+  window.__GAL_TRAY_BASE=15.0;
+
+  /* ---------- B. 전시관 가치(galVal) 산식 — 가격(감정가·매입가)은 0% ---------- */
+  var GV_VAR=[6,10,15,20,25,30,35,40];                      /* 두종→유리종 (0~40) */
+  var GV_COLOR_MAP={none:6,baibing:6,                        /* 무색/백 6 */
+    pingguo:10,qingshui:10,doulu:10,molu:10,sky:10,hushui:10,laoqing:10,qiezi:10,fenzi:10,lavender:10,wuji:10,nan:10,youqing:10,   /* 기타 담색 10 */
+    lalu:15,bocai:15,blue:15,yellow:15,juhuang:15,chenghong:15,   /* 춘채·연록·황 15 */
+    yanglu:20,red:20,                                         /* 양록/비홍 20 */
+    green:25,diwangzi:25};                                    /* 제왕록/제왕자/정양록 25 */
+  window.GALV_COLOR_MAP=GV_COLOR_MAP;
+  var GV_FAM={green:'green',yanglu:'green',lalu:'green',bocai:'green',pingguo:'green',qingshui:'green',doulu:'green',molu:'green',youqing:'green',
+    sky:'blue',hushui:'blue',blue:'blue',laoqing:'blue',nan:'blue',
+    diwangzi:'purple',qiezi:'purple',fenzi:'purple',lavender:'purple',
+    red:'warm',chenghong:'warm',yellow:'warm',juhuang:'warm',
+    wuji:'mono',baibing:'mono',none:'mono',other:'other'};
+  var GV_FAM_NAME={green:'녹계',blue:'청람계',purple:'자색계',warm:'홍황계',mono:'흑백계',other:'기타'};
+  var GV_BONUS={piaohua:8,feijin:10,jinsi:15,seolhwa:20};
+  var GV_MOLD={cab:1,bead:1,wushi:2,pingan:2,pea:2,leaf:2,ruyi:3,buddha:4,bangle:5};
+
+  function gvColorKey(rec){
+    var k=String((rec&&rec.colorKey)||'');
+    if(k==='none') return 'none';
+    if(k && (GV_COLOR_MAP[k]!=null)) return k;
+    var txt=String((rec&&rec.colorTxt)||'').trim();
+    if(!txt || txt.indexOf('무색')===0 || txt.indexOf('없음')===0) return 'none';
+    try{
+      for(var i=0;i<COLORS.length;i++){ if(txt.indexOf(COLORS[i].name)===0 || txt.indexOf(COLORS[i].cn)===0) return COLORS[i].key; }
+    }catch(e){}
+    return 'other';
+  }
+  function gvQuality(rec){
+    var cs=(rec&&typeof rec.craftScore==='number')?rec.craftScore:0;
+    if(cs>0) return Math.max(0, Math.min(10, Math.round(((cs-80)/5.0)*10)/10));   /* craftScore 80~130 → 0~10 */
+    var t=String((rec&&rec.t)||'');
+    if(t.indexOf('파손')>=0) return 2;
+    if(t.indexOf('심한')>=0) return 4;
+    if(t.indexOf('경미')>=0) return 6;
+    if(t.indexOf('미세')>=0) return 7;
+    if(t.indexOf('우수')>=0) return 9;
+    return 5;
+  }
+  function gvItem(rec){
+    var vi=Math.max(0, Math.min(7, galVarIdx(rec)));
+    var ck=gvColorKey(rec);
+    var bk=galBonusKey(rec);
+    var type=galTypeOf(rec);
+    var p={var:GV_VAR[vi], color:(GV_COLOR_MAP[ck]!=null?GV_COLOR_MAP[ck]:10), bonus:(bk?(GV_BONUS[bk]||0):0), qual:gvQuality(rec), mold:(GV_MOLD[type]!=null?GV_MOLD[type]:1)};
+    return {vi:vi, ck:ck, bk:bk, type:type, parts:p, raw:p.var+p.color+p.bonus+p.qual+p.mold};
+  }
+  function galValBreak(){
+    var g=galEnsure(); try{ galEnsureGids(); }catch(e){}
+    var items=[], seen={}, rawSum=0, decSum=0;
+    var wallN=0, occ=0, types={}, typeN=0, fam={}, maxFam=0, maxFamKey='', bonusN=0;
+    for(var i=0;i<GAL_N;i++){
+      var rec=null; try{ rec=galRecAt(i); }catch(e){ rec=null; }
+      if(!rec) continue;
+      occ++;
+      var it=gvItem(rec);
+      var key=it.vi+'|'+it.type;
+      var nth=seen[key]||0; seen[key]=nth+1;
+      var w=(nth===0?1:(nth===1?0.5:0.25));
+      if(i<7 && it.type==='bangle') wallN++;
+      if(!types[it.type]){ types[it.type]=1; typeN++; }
+      var fm=GV_FAM[it.ck]||'other'; fam[fm]=(fam[fm]||0)+1;
+      if(fam[fm]>maxFam){ maxFam=fam[fm]; maxFamKey=fm; }
+      if(it.bk) bonusN++;
+      items.push({slot:i, name:(rec.pname||rec.name||'작품'), type:it.type, ck:it.ck, bk:it.bk, raw:it.raw, dec:w,
+        nth:nth+1, score:Math.round(it.raw*w*10)/10, parts:it.parts});
+      rawSum+=it.raw; decSum+=it.raw*w;
+    }
+    var wallAll=(wallN>=7);
+    var cColOn=(maxFam>=3), cColVal=(maxFam>=7?0.12:0.08);
+    var cMoldOn=(typeN>=5), cMoldVal=(typeN>=8?0.12:0.07);
+    var cBonusOn=(bonusN>=2);
+    var curb=[
+      {k:'wall',  label:'벽 7칸 뱅글 올세트', val:0.15, on:wallAll, now:wallN, need:7, unit:'칸'},
+      {k:'color', label:'동일 색 계열 통일', val:cColVal, on:cColOn, now:maxFam, need:(maxFam>=7?7:3), unit:'점', fam:GV_FAM_NAME[maxFamKey]||''},
+      {k:'mold',  label:'형틀 다양성', val:cMoldVal, on:cMoldOn, now:typeN, need:(typeN>=8?8:5), unit:'종'},
+      {k:'bonus', label:'희소 보너스 작품', val:0.08, on:cBonusOn, now:bonusN, need:2, unit:'점'}
+    ];
+    var add=0; curb.forEach(function(c){ if(c.on) add+=c.val; });
+    var mul=Math.round((1+add)*100)/100;
+    var total=Math.round(decSum*mul);
+    return {total:total, raw:Math.round(rawSum*10)/10, decayed:Math.round(decSum*10)/10, mul:mul, bonus:curb,
+      items:items, occ:occ, wallN:wallN, maxFam:maxFam, maxFamKey:maxFamKey, typeN:typeN, bonusN:bonusN};
+  }
+  function galValNow(){ try{ return galValBreak().total; }catch(e){ return 0; } }
+  window.galValBreak=galValBreak;
+  window.galValNow=galValNow;
+
+  function gmvHtml(b){
+    var h='<div class="gmv-top"><span>전시관 가치 · 收藏 價值</span><b>'+b.total+'점</b></div>';
+    h+='<div class="gmv-eq">희소성 합 <b>'+b.raw+'</b>점 → 중복 감쇠 후 <b>'+b.decayed+'</b>점 × 큐레이션 <b>×'+b.mul.toFixed(2)+'</b> = <b>'+b.total+'</b>점</div>';
+    h+='<div class="gmv-badges">';
+    b.bonus.forEach(function(c){
+      var lbl=c.label+' +'+c.val.toFixed(2)+(c.on?'':' ('+c.now+'/'+c.need+c.unit+')');
+      h+='<span class="gmv-chip'+(c.on?' on':'')+'">'+(c.on?'✓ ':'')+lbl+'</span>';
+    });
+    h+='</div>';
+    if(b.items.length){
+      h+='<div class="gmv-sec">진열 작품 · 희소성 → 반영</div><div class="gmv-list">';
+      b.items.slice().sort(function(a,c){ return c.score-a.score; }).forEach(function(it,idx){
+        var dec=(it.dec===1?'':(it.dec===0.5?' <em>중복 50%</em>':' <em>중복 25%</em>'));
+        h+='<div class="gmv-row"><span>'+(idx+1)+'. '+it.name+'</span><b>'+it.raw+' → '+it.score+'</b>'+dec+'</div>';
+      });
+      h+='</div>';
+    } else {
+      h+='<div class="gmv-hint">아직 진열된 작품이 없습니다 · 벽 선반(뱅글)과 트레이에 작품을 올려 보세요</div>';
+    }
+    var nx=[];
+    b.bonus.forEach(function(c){
+      if(c.on) return;
+      if(c.k==='wall') nx.push('벽 7칸 뱅글 올세트 +0.15 — 현재 '+c.now+'/7칸');
+      else if(c.k==='color') nx.push((c.now<3? '같은 색 계열 3점 +0.08' : '같은 색 계열 7점 +0.12')+' — 현재 최다 '+c.now+'점');
+      else if(c.k==='mold') nx.push((c.now<5? '서로 다른 형틀 5종 +0.07' : '서로 다른 형틀 8종 +0.12')+' — 현재 '+c.now+'종');
+      else if(c.k==='bonus') nx.push('희소 보너스(표화·쇄금·금사녹·설화면) 2점 +0.08 — 현재 '+c.now+'점');
+    });
+    h+='<div class="gmv-next"><b>다음 목표</b> · '+(nx.length? nx.join('<br>· ') : '모든 큐레이션 배지를 달성했습니다')+'</div>';
+    h+='<div class="gmv-note">감정가·매입가 같은 가격은 반영하지 않습니다(0%) · 종·색·보너스·연마·형틀의 희소성과 조합만 평가합니다.</div>';
+    return h;
+  }
+  function fillValBox(){
+    var el=document.getElementById('gmValBox'); if(!el) return;
+    try{ el.innerHTML=gmvHtml(galValBreak()); }catch(e){ el.innerHTML=''; }
+  }
+
+  /* ---------- 연결 : galShow / galBar / galOpenPrestige / 시트 클릭 ---------- */
+  var _galShow=window.galShow;
+  window.galShow=function(on){
+    if(on) thApply();
+    var r=_galShow.apply(this, arguments);
+    if(on){ thApply(); }
+    else { try{ document.body.classList.remove('gal-th-light','gal-th-dark'); }catch(e){} }
+    return r;
+  };
+  var _galBar=window.galBar;
+  window.galBar=function(){
+    var r=_galBar.apply(this, arguments);
+    try{ var el=document.getElementById('galValT'); if(el) el.textContent=galValNow()+'점'; }catch(e){}
+    return r;
+  };
+  var _galPres=window.galOpenPrestige;
+  window.galOpenPrestige=function(){
+    var r=_galPres.apply(this, arguments);
+    fillValBox();
+    return r;
+  };
+
+  var ov=document.getElementById('galOverlay');
+  if(ov) ov.addEventListener('click', function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('#galValBtn')){ try{ uiClick(); }catch(err){} window.galOpenPrestige(); return; }
+    if(t.closest('#galThemeBtn')){ try{ uiClick(); }catch(err){} thOpenSheet(); return; }
+  });
+  var sh=document.getElementById('galSheet');
+  if(sh) sh.addEventListener('click', function(e){
+    var b=e.target&&e.target.closest?e.target.closest('[data-theme]'):null; if(!b) return;
+    e.preventDefault(); e.stopPropagation(); try{ uiClick(); }catch(err){}
+    if(b.disabled) return;
+    if(thSet(b.getAttribute('data-theme'))) thOpenSheet();
+  });
+
+  window.GALTHEME={list:TH, key:thKey, apply:thApply, set:thSet, open:thOpenSheet, url:thUrl};
+  try{ galEnsure(); if(!thValid(state.gallery.theme)) state.gallery.theme='hanji'; thApply(); }catch(e){}
+})();
+
+/* =====================================================================
+   B. 순위표 개편 — 전시관 가치 1위 기준 (클라 정렬 · 새 인덱스 없음)
+   ===================================================================== */
+(function(){
+  window.pfRowHtml=function(i,r,me){
+    var cls='pf-row'+(me?' me':'');
+    var gv=Math.round(r.galVal||0);
+    var nm=nickClean(r.nick)||'무명';
+    var capTxt=(typeof won==='function')?won(r.cap||0):String(r.cap||0);
+    var meta='자본 '+capTxt+' · 명성 '+(r.pres==null?'–':(r.pres+'등급'))
+      +' · 신뢰 '+(r.trust==null?'–':Math.round(r.trust))
+      +' · 감별 '+(r.g==null?'–':r.g)+'급';
+    return '<div class="'+cls+'"><span class="pfl"><span class="rno">'+i+'</span>'
+      +'<span class="nmw"><span class="nm">'+nm+(me?' (나)':'')+'</span>'
+      +'<span class="mta">'+meta+'</span></span></span>'
+      +'<span class="rv">'+gv+'점<small>전시관 가치</small></span></div>';
+  };
+  window.rankLoad=async function(boxId){
+    var box=$((boxId||'rkbList')); if(!box) return;
+    if(!CLOUD.user){ box.innerHTML='<div class="pf-empty">접속하면 전시관 가치 순위가 표시됩니다<br>접속하지 않으면 기록되지 않습니다</div>'; return; }
+    if(!CLOUD.db){ box.innerHTML='<div class="pf-empty">연결 전입니다 · 잠시 후 새로고침을 눌러 주세요</div>'; return; }
+    if(!nickGet()){ box.innerHTML='<div class="pf-empty">닉네임을 먼저 설정하면 순위에 이름이 올라갑니다</div>'; return; }
+    box.innerHTML='<div class="pf-empty">불러오는 중…</div>';
+    try{
+      await rankPush();
+      var snap=await CLOUD.db.collection('ranks').orderBy('cap','desc').limit(20).get();
+      var rows=[], mine=false;
+      function addRow(d){
+        var v=d.data()||{};
+        var me=(d.id===CLOUD.user.uid); if(me) mine=true;
+        rows.push({id:d.id, nick:v.nick, cap:v.cap||0, day:v.day||1, me:me,
+          trust:(v.trust!=null?Math.round(v.trust):null), g:(v.g!=null?v.g:null), wl:(v.wl!=null?v.wl:null),
+          galVal:(v.galVal!=null?Math.round(v.galVal):0), pres:(v.pres!=null?v.pres:null)});
+      }
+      snap.forEach(addRow);
+      if(!mine){ var meD=await CLOUD.db.collection('ranks').doc(CLOUD.user.uid).get(); if(meD.exists) addRow(meD); }
+      if(!rows.length){ box.innerHTML='<div class="pf-empty">아직 기록이 없습니다 · 첫 기록을 남겨보세요</div>'; return; }
+      /* 새 Firestore 인덱스 없이 — 받은 결과를 클라이언트에서 전시관 가치 내림차순으로 정렬(동점이면 자본순) */
+      rows.sort(function(a,b){ return ((b.galVal||0)-(a.galVal||0)) || ((b.cap||0)-(a.cap||0)); });
+      var h=''; rows.forEach(function(r,i){ h+=window.pfRowHtml(i+1,r,r.me); });
+      box.innerHTML=h;
+      try{ box.setAttribute('data-sort','galVal'); window.__rankSort='galVal'; }catch(e){}
+    }catch(e){
+      var msg=fbErrMsg(e); if(!/^[가-힣]/.test(msg)) msg='연결을 확인한 뒤 다시 시도해 주세요';
+      box.innerHTML='<div class="pf-empty">순위를 불러오지 못했습니다<br>'+msg+'</div>';
+    }
+  };
+  var _pfBase=window.pfBase;
+  window.pfBase=function(){
+    var r=_pfBase.apply(this, arguments);
+    try{ var el=$('rkbGal'); if(el) el.textContent=galValNow()+'점'; }catch(e){}
+    return r;
+  };
+})();
+
+/* =====================================================================
+   D-3. 이미 본 NPC 대화 — 1탭 스킵 (state.seenNpc · 탭하면 타이핑 완료 + 기본 행동/선택)
+   · vnOpen 은 v13.5 IIFE 내부 함수라 전역이 아님 → #vnLayer.open 변화와 #vnChar(인물 이미지)로 감지
+   ===================================================================== */
+(function(){
+  function seenArr(){
+    try{ if(!state.seenNpc || !Array.isArray(state.seenNpc)) state.seenNpc=[]; return state.seenNpc; }catch(e){ return []; }
+  }
+  function npcKey(){
+    var ch=document.getElementById('vnChar');
+    var src=ch?String(ch.getAttribute('src')||''):'';
+    var m=/([A-Za-z0-9_]+)\.webp/.exec(src);
+    return m?m[1]:'';
+  }
+  var curNpc='', curSeen=false;
+  function showChip(on){
+    var layer=document.getElementById('vnLayer'); if(!layer) return;
+    var c=document.getElementById('vnSkipChip');
+    if(on){
+      if(!c){ c=document.createElement('div'); c.id='vnSkipChip'; c.className='vn-skipchip'; layer.appendChild(c); }
+      c.textContent='이미 본 손님 · 탭하면 바로 건너뛰기'; c.style.display='';
+    } else if(c){ c.style.display='none'; }
+  }
+  function sync(){
+    var layer=document.getElementById('vnLayer'); if(!layer) return;
+    if(!layer.classList.contains('open')){ curNpc=''; curSeen=false; showChip(false); return; }
+    var k=npcKey(); if(!k || k===curNpc) return;
+    var arr=seenArr();
+    var was=(arr.indexOf(k)>=0);
+    curNpc=k; curSeen=was;
+    if(!was){ arr.push(k); try{ saveWorld(); }catch(e){} }
+    showChip(was);
+    try{ window.__vnSeenNow=was; window.__vnNpcNow=k; }catch(e){}
+  }
+  try{
+    var layer=document.getElementById('vnLayer');
+    if(layer && window.MutationObserver){ new MutationObserver(sync).observe(layer, {attributes:true, attributeFilter:['class']}); }
+  }catch(e){}
+  /* v13.5 IIFE 가 내보낸 qOpenDialogue / qCloseDialogue 를 감싸 '새로 열림'을 확실히 감지 */
+  try{
+    var _qo=window.qOpenDialogue;
+    if(typeof _qo==='function') window.qOpenDialogue=function(){ curNpc=''; curSeen=false; var r=_qo.apply(this, arguments); setTimeout(sync, 0); return r; };
+    var _qc=window.qCloseDialogue;
+    if(typeof _qc==='function') window.qCloseDialogue=function(){ var r=_qc.apply(this, arguments); curNpc=''; curSeen=false; showChip(false); return r; };
+  }catch(e){}
+  /* 창밖 손님 클릭(qOpenActive: 내부 vnOpen 직접 호출) 뒤에도 반드시 한 번 재계산 */
+  try{ document.addEventListener('click', function(){ setTimeout(sync, 30); }, true); }catch(e){}
+  setInterval(sync, 220);
+  /* 대화창 탭 → 이미 본 NPC면 즉시 스킵(기본 행동 버튼 클릭: 수락/완료하기/제출) */
+  document.addEventListener('click', function(e){
+    if(!curSeen) return;
+    var layer=document.getElementById('vnLayer'); if(!layer || !layer.classList.contains('open')) return;
+    var t=e.target; if(!t || !t.closest) return;
+    if(t.closest('#vnActions') || t.closest('button') || t.closest('#vnSkipChip')) return;
+    e.preventDefault(); e.stopPropagation();
+    try{ uiClick(); }catch(err){}
+    var pb=layer.querySelector('#vnActions .vn-btn.primary');
+    if(pb){ try{ pb.click(); }catch(err){} }
+  }, true);
+  window.VNSKIP={sync:sync, seen:function(){ return seenArr().slice(); }, isSeenNow:function(){ return curSeen; }};
+})();
+
+/* =====================================================================
+   D-6. 안드로이드 뒤로가기(popstate) — 열린 오버레이만 닫기(앱 안 닫힘)
+   ===================================================================== */
+(function(){
+  function el(sel){ try{ return document.querySelector(sel); }catch(e){ return null; } }
+  function off(id){ var d=document.getElementById(id); if(d) d.classList.remove('on'); }
+  /* 위(z-index) → 아래 순서 : 먼저 닫을 것부터 */
+  var OVS=[
+    {sel:'#askDlg.on',     close:function(){ try{ askClose(false); }catch(e){ off('askDlg'); } }},
+    {sel:'#timeDlg.on',    close:function(){ try{ timeConfirmClose(); }catch(e){ off('timeDlg'); } }},
+    {sel:'#galModal.on',   close:function(){ off('galModal'); }},
+    {sel:'#galSheet.on',   close:function(){ try{ galSheetClose(); }catch(e){ off('galSheet'); } }},
+    {sel:'#wsSheet.on',    close:function(){ try{ wsSheetClose(); }catch(e){ off('wsSheet'); } }},
+    {sel:'#hModal.on',     close:function(){ off('hModal'); }},
+    {sel:'#stoneModal.on', close:function(){ try{ closeStone(); }catch(e){ off('stoneModal'); } }},
+    {sel:'#gearModal.on',  close:function(){ off('gearModal'); }},
+    {sel:'#kModal.on',     close:function(){ off('kModal'); }},
+    {sel:'#stallModal.on', close:function(){ try{ closeStall(); }catch(e){ off('stallModal'); } }},
+    {sel:'#lvgDlg.on',     close:function(){ try{ lvgClose(); }catch(e){ off('lvgDlg'); } }},
+    {sel:'#rankDlg.on',    close:function(){ off('rankDlg'); }},
+    {sel:'#rkBoard.on',    close:function(){ off('rkBoard'); }},
+    {sel:'#profDlg.on',    close:function(){ off('profDlg'); }},
+    {sel:'#scHelpModal.on',close:function(){ off('scHelpModal'); }},
+    {sel:'#scModal.on',    close:function(){ off('scModal'); }},
+    {sel:'#rcDlg.on',      close:function(){ try{ closeRedeem(); }catch(e){ off('rcDlg'); } }},
+    {sel:'#dayDlg.on',     close:function(){ off('dayDlg'); }},
+    {sel:'#questDlg.on',   close:function(){ try{ questClose(); }catch(e){ off('questDlg'); } }},
+    {sel:'#vnLayer.open',  close:function(){ try{ vnClose(); }catch(e){ var l=document.getElementById('vnLayer'); if(l) l.classList.remove('open'); } }},
+    {sel:'#galOverlay.on', close:function(){ try{ galBackToColl(); }catch(e){ try{ galShow(false); }catch(e2){} } }}
+  ];
+  function topIdx(){ for(var i=0;i<OVS.length;i++){ if(el(OVS[i].sel)) return i; } return -1; }
+  var sentOn=false, ignorePop=false;
+  function sync(){
+    var any=(topIdx()>=0);
+    if(any && !sentOn){
+      sentOn=true;
+      try{ history.pushState({doseokOv:1}, '', location.href); }catch(e){}
+    } else if(!any && sentOn){
+      sentOn=false; ignorePop=true;
+      try{ history.back(); }catch(e){ ignorePop=false; }
+    }
+  }
+  window.addEventListener('popstate', function(){
+    if(ignorePop){ ignorePop=false; return; }
+    sentOn=false;
+    var i=topIdx();
+    if(i<0) return;                      /* 열린 오버레이 없음 → 기본 뒤로가기(앱 닫힘) 허용 */
+    try{ uiClick(); }catch(e){}
+    try{ OVS[i].close(); }catch(e){}
+    try{ window.__ovPopClosed=(window.__ovPopClosed||0)+1; }catch(e){}
+    setTimeout(sync, 40);
+  });
+  try{ history.replaceState({doseokBase:1}, '', location.href); }catch(e){}
+  setInterval(sync, 180);
+  window.__ovDbg=function(){ return {top:topIdx(), sent:sentOn, closed:(window.__ovPopClosed||0)}; };
 })();
 </script>
 
