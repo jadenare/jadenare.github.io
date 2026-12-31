@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261231-dev-v1326-polish-quest
+  BUILD: 20261231-dev-v1327-quest-polish-core
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4913,8 +4913,8 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 </style>
 
 <style id="v1322-css">
-/* ===== [v13.22] 양손 개창(발판 스위치 + 돋보기 붉은 테두리) · 양손 절단(수평계) ===== */
-/* 개창 : 좌측 하단 발판 스위치 (원석·버튼·푸터와 겹침 0 — 스테이지 좌하단 모서리에만 얹는다) */
+/* ===== [v13.22] 양손 개창(개창 스위치 + 돋보기 붉은 테두리) · 양손 절단(수평계) ===== */
+/* 개창 : 좌측 하단 수동·자동 스위치 (원석·버튼·푸터와 겹침 0 — 스테이지 좌하단 모서리에만 얹는다) */
 #stage{--pd-s:1}
 #pedalSw{position:absolute;left:3px;bottom:3px;z-index:96;width:calc(46px*var(--pd-s));height:calc(62px*var(--pd-s));padding:0;border:0;background:transparent;
   display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent;
@@ -5049,7 +5049,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.26-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.27-개발판 · © 2026</span>
   </div>
 
 
@@ -5108,6 +5108,16 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="pano-ind" id="panoInd" aria-hidden="true"><i id="panoIndFill"></i></div>
   </div>
 
+  <!-- [v13.27] 밤 활동 메뉴 — 밤에만 표시 (기록 복기 · 예측 적중률 · 야간 품팔이) -->
+  <div class="night-menu" id="nightMenu" aria-label="밤 활동">
+    <div class="nm-h"><b>밤 공방</b><span>손님은 없지만 할 일은 있습니다</span></div>
+    <div class="nm-row">
+      <button type="button" class="nm-btn" data-nact="hist">기록 복기</button>
+      <button type="button" class="nm-btn" data-nact="rank">예측 적중률</button>
+      <button type="button" class="nm-btn" data-nact="alb">야간 품팔이<s>+15%</s></button>
+    </div>
+  </div>
+
   <!-- 기존 로직 유지를 위한 숨김 컨트롤 (순위 버튼 바인딩 · 홈 컨트롤러 기준점) -->
   <div class="sc-core" id="scCore" hidden>
     <button type="button" class="spot s-rank" id="btnRank" hidden aria-hidden="true">순위</button>
@@ -5131,7 +5141,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261231-dev-v1326-polish-quest</span>
+      <span class="sh-bid">판본 20261231-dev-v1327-quest-polish-core</span>
     </div>
   </div>
 </div>
@@ -5389,6 +5399,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="cf-title">원석 가공<span>옥 가공</span></div>
     <div class="cf-fee" id="jcFeeLb" style="display:none">가공비</div>
   </div>
+  <div class="q-chip q-chip-craft" id="jcQchip" style="display:none"></div>
   <div class="cf-path" id="jcPath"></div>
   <div class="cf-totalwrap">
     <div class="ph-total">
@@ -5444,6 +5455,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="cf-acts">
       <button class="cbtn g bu-sec" id="jcSwap">교체</button>
       <button class="cbtn p bu-pri" id="jcCraft">확인 · 제단 시작</button>
+      <button class="cbtn p bu-pri" id="jcAppraise" style="display:none">감정하기</button>
       <button class="cbtn g bu-sec" id="jcKeep" style="display:none">소장하기</button>
       <button class="cbtn p bu-pri" id="jcSell" style="display:none">판매하기</button>
     </div>
@@ -5510,6 +5522,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
     <div class="mkt-note" id="mktNote" style="display:none"></div>
   </div>
+  <div class="q-chip shop-qc" id="shopQchip" style="display:none"></div>
   <div id="shopList"></div>
   <div class="mkt-nav" id="mktNav">
     <button type="button" class="mn-arrow" id="mktPrev" aria-label="이전 상점"><img src="./assets/opt/arrow_l.webp" alt="" loading="lazy" decoding="async"></button>
@@ -5552,7 +5565,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="onote" id="oNote"></div>
   </div>
 
-  <div class="stage" id="stage"><canvas id="cv"></canvas><canvas id="fx" width="192" height="192"></canvas><div class="hint" id="hint">손가락으로 문질러 표피를 벗기세요</div><button id="pedalLock" type="button" aria-pressed="false" title="발판 고정 (한손·PC용)">발판 고정</button><button id="pedalSw" type="button" aria-label="발판 스위치 (누르고 있는 동안만 개창)"><img class="pd-off" src="./assets/twohand/pedal_off.webp?v=1322" alt="" draggable="false"><img class="pd-on" src="./assets/twohand/pedal_on.webp?v=1322" alt="" draggable="false"><span class="pd-cap">발판</span></button></div>
+  <div class="stage" id="stage"><canvas id="cv"></canvas><canvas id="fx" width="192" height="192"></canvas><div class="hint" id="hint">손가락으로 문질러 표피를 벗기세요</div><button id="pedalSw" type="button" aria-label="수동 개창 (누르고 있는 동안만 개창)"><img class="pd-off" src="./assets/twohand/pedal_off.webp?v=1322" alt="" draggable="false"><img class="pd-on" src="./assets/twohand/pedal_on.webp?v=1322" alt="" draggable="false"><span class="pd-cap">수동</span></button><button id="pedalAuto" type="button" aria-pressed="false" aria-label="자동 개창 (누르면 켜짐, 다시 누르면 꺼짐)"><img class="pd-off" src="./assets/twohand/pedal_off.webp?v=1322" alt="" draggable="false"><img class="pd-on" src="./assets/twohand/pedal_on.webp?v=1322" alt="" draggable="false"><span class="pd-cap">자동</span></button></div>
   <div id="magWrap"><canvas id="mag" width="352" height="352"></canvas><div id="magRed"></div><span id="magLb">확대 ×5</span></div>
 
   <div class="tools" id="toolsBar" style="display:none">
@@ -5616,6 +5629,10 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <button class="optbtn gold bu-pri" id="btnSellGo" style="display:none">판매 0</button>
     </div>
   </div>
+  <div class="qdlv-bar" id="collDeliver" style="display:none">
+    <span class="qdlv-t">납품할 작품 선택 · <b id="collDeliverT">—</b></span>
+    <button type="button" class="qdlv-x" id="collDeliverX">취소</button>
+  </div>
   <div class="ctabs" id="collTabs">
     <button class="ctab on" data-k="prod">작품</button>
     <button class="ctab" data-k="museum">박물관</button>
@@ -5624,6 +5641,14 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="st-sh"><b>소장품 · 作品</b><span id="collN">0</span></div>
     <p class="small sec-note" id="collCount">소장 중인 원석입니다. 눌러서 자세히 봅니다.</p>
     <div id="collGrid" class="hgrid"></div>
+  </div>
+  <div class="qdlv-res" id="collDeliverRes" style="display:none" role="dialog" aria-modal="true" aria-label="의뢰 완료">
+    <div class="qdlv-res-card">
+      <div class="qdlv-seal">完</div>
+      <b class="qdlv-res-t">의뢰 완료</b>
+      <span class="qdlv-res-s" id="collDeliverResS">—</span>
+      <button type="button" class="qdlv-res-ok" id="collDeliverOk">확인</button>
+    </div>
   </div>
 </section>
 
@@ -5745,6 +5770,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
     <div class="sm-chips" id="smChips"></div>
     <div class="sm-sheet" id="smSheet">
+    <div class="q-chip q-chip-sm" id="smQchip" style="display:none"></div>
     <div class="sm-light" id="smLightBox">
       <div class="sm-lh"><b>손전등 투광</b>
         <span class="sm-hud">
@@ -5853,7 +5879,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 <div id="askDlg">
   <div class="askcard">
     <div class="askt" id="askT">다음날 방문</div>
-    <div class="askb" id="askB">교통비 5만원 지출</div>
+    <div class="askb" id="askB"></div>
     <div class="askbtns">
       <button class="askno bu-cancel" id="askNo">취소</button>
       <button class="askyes bu-pri" id="askYes">확인</button>
@@ -5885,6 +5911,8 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <div class="rk-box"><span>감별사 등급</span><b id="rkGrade">1급</b><i id="rkXp">숙련 0</i></div>
       <div class="rk-box"><span>신뢰도</span><b id="rkTrust">50</b><i id="rkTrustLb">보통</i></div>
     </div>
+    <div class="rk-sec">적중률 무대</div>
+    <div class="rk-stage" id="rkStage"></div>
     <div class="rk-sec">등급 올리는 방법</div>
     <div class="rk-txt">원석 상세에서 개창 전 예측(종·색·균열)을 고르고 감정서를 발급하면 자동으로 채점됩니다. 정답마다 종 3 · 색 2 · 균열 3 숙련, 하루 최대 12 숙련.</div>
     <div class="rk-txt" style="margin-top:4px">수익 승률은 원석 운에 좌우되는 <b>참고 수치</b>이며 실력 지표가 아닙니다. 실력은 <b>예측 적중률</b>로만 봅니다.</div>
@@ -15151,18 +15179,18 @@ function magShow(e){
 }
 function magHide(){ magOn=false; var w=$('magWrap'); if(w) w.style.display='none'; }
 
-/* [v13.22] 양손 개창 — 왼손 발판 스위치(pointerId 분리). 발판 ON(pedalHeld || pedalLock)일 때만
+/* [v13.22] 양손 개창 — 왼손 수동/자동 스위치(pointerId 분리). 수동(누르는 동안) 또는 자동(토글) ON일 때만
    실제 깎임·개창음·공전음·돌튀김(fxSpawn)이 작동하고, OFF면 오른손 조준·돋보기 추적만 한다. */
-var PEDAL={held:false, lock:false, ptr:null, aimPtr:null};
-function pedalActive(){ return PEDAL.held || PEDAL.lock; }
+var PEDAL={held:false, auto:false, ptr:null, aimPtr:null};
+function pedalActive(){ return PEDAL.held || PEDAL.auto; }
 function pedalUI(){
-  var b=$('pedalSw'), l=$('pedalLock'); var on=pedalActive();
-  if(b) b.classList.toggle('on', on);
-  if(l){ l.classList.toggle('on', PEDAL.lock); l.setAttribute('aria-pressed', PEDAL.lock?'true':'false'); l.textContent=PEDAL.lock?'고정 중':'발판 고정'; }
+  var b=$('pedalSw'), a=$('pedalAuto');
+  if(b){ b.classList.toggle('on', PEDAL.held); b.setAttribute('aria-pressed', PEDAL.held?'true':'false'); }
+  if(a){ a.classList.toggle('on', PEDAL.auto); a.setAttribute('aria-pressed', PEDAL.auto?'true':'false'); }
 }
-function pedalReset(){ PEDAL.held=false; PEDAL.lock=false; PEDAL.ptr=null; PEDAL.aimPtr=null; pedalUI(); }
-/* [v13.22] 발판 스위치를 스테이지 좌하단에서 원석(캔버스 알파)과 겹치지 않는 크기로 맞춘다.
-   기본 scale 1(발판 46×62 + 위쪽 '발판 고정' 토글). 원석이 좌하단 모서리까지 차면 최소 0.625배까지 줄여 겹침을 피한다. */
+function pedalReset(){ PEDAL.held=false; PEDAL.auto=false; PEDAL.ptr=null; PEDAL.aimPtr=null; pedalUI(); }
+/* [v13.22] 수동·자동 스위치를 스테이지 좌하단에서 원석(캔버스 알파)과 겹치지 않는 크기로 맞춘다.
+   기본 scale 1(스위치 46×62 두 개 나란히). 원석이 좌하단 모서리까지 차면 최소 0.625배까지 줄여 겹침을 피한다. */
 function pedalFit(){
   var st=$('stage'), cv=$('cv'), ps=$('pedalSw');
   if(!st||!cv||!ps) return;
@@ -15193,7 +15221,7 @@ function pedalFit(){
     }
     var picked=0;
     for(var W=48; W>=30; W-=2){
-      var s2=W/48, need=29+62*s2, bw=Math.max(W,38);   /* +6px 여유 */
+      var s2=W/48, need=62*s2+4, bw=Math.max(W*2+6,46);   /* 수동+자동 두 스위치 + 여유 */
       if(roomH(bw)>=need){ picked=s2; break; }
     }
     sc=picked||0.625;
@@ -15211,7 +15239,7 @@ function pedalCutHere(strength){
   pump();
 }
 function bindPedal(){
-  var b=$('pedalSw'), l=$('pedalLock');
+  var b=$('pedalSw'), a=$('pedalAuto');
   if(b && !b._pBind){
     b._pBind=1;
     b.addEventListener('pointerdown',function(e){
@@ -15219,33 +15247,35 @@ function bindPedal(){
       PEDAL.ptr=e.pointerId; PEDAL.held=true;
       try{ b.setPointerCapture(e.pointerId); }catch(err){}
       pedalUI();
-      if(PEDAL.aimPtr!==null && G && G.lastPt) pedalCutHere(.2);   /* 조준 중에 발판을 밟으면 그 자리부터 개창 */
+      if(PEDAL.aimPtr!==null && G && G.lastPt) pedalCutHere(.2);   /* 조준 중에 수동 스위치를 밟으면 그 자리부터 개창 */
     });
     ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){
       b.addEventListener(ev,function(e){
         if(e.pointerId!==PEDAL.ptr) return;
         PEDAL.ptr=null; PEDAL.held=false; pedalUI();
-        if(!PEDAL.lock && G){ grindAudioStop(); pump(); }
+        if(!PEDAL.auto && G){ grindAudioStop(); pump(); }
       });
     });
     b.addEventListener('contextmenu',function(e){ e.preventDefault(); });
   }
-  if(l && !l._pBind){
-    l._pBind=1;
-    l.addEventListener('pointerdown',function(e){ e.stopPropagation(); });
-    l.addEventListener('click',function(e){
-      e.preventDefault();
-      PEDAL.lock=!PEDAL.lock; pedalUI();
-      if(PEDAL.lock && PEDAL.aimPtr!==null && G) pedalCutHere(.2);
-      if(!PEDAL.lock && !PEDAL.held && G) grindAudioStop();
+  if(a && !a._pBind){
+    a._pBind=1;
+    a.addEventListener('pointerdown',function(e){ e.preventDefault(); e.stopPropagation(); });
+    a.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      PEDAL.auto=!PEDAL.auto; pedalUI();
+      try{ uiClick(); }catch(errA){}
+      if(PEDAL.auto && PEDAL.aimPtr!==null && G) pedalCutHere(.2);
+      if(!PEDAL.auto && !PEDAL.held && G){ grindAudioStop(); pump(); }
     });
+    a.addEventListener('contextmenu',function(e){ e.preventDefault(); });
   }
 }
 
 function bindGrind(){
   var cv=$('cv');
   /* [v13.22] 양손 개창 — 오른손(조준·돋보기)은 PEDAL.aimPtr 한 손가락만 추적(pointerId 분리).
-     왼손 발판이 OFF면 조준·돋보기 추적만 하고 깎임·개창음·공전음·돌튀김은 모두 정지. */
+     왼손 스위치가 OFF면 조준·돋보기 추적만 하고 깎임·개창음·공전음·돌튀김은 모두 정지. */
   cv.addEventListener('pointerdown',function(e){
     e.preventDefault();
     if(!G) return;
@@ -15270,7 +15300,7 @@ function bindGrind(){
     e.preventDefault();
     var p=localPos(e);
     magShow(e);                        /* OFF여도 조준·돋보기 추적은 그대로 */
-    if(!pedalActive()){ G.lastPt=p; return; }   /* 발판 OFF : 깎임·소리·파편 정지 */
+    if(!pedalActive()){ G.lastPt=p; return; }   /* 수동·자동 OFF : 깎임·소리·파편 정지 */
     var mv=G.lastPt?Math.hypot(p.x-G.lastPt.x,p.y-G.lastPt.y):0;
     var sp=Math.min(1,mv/3.6);   /* 192좌표 기준 320 프로토타입 d/6 환산 */
     var onSkin=skinUnder(p.x,p.y);   /* [v13.20] */
@@ -15353,7 +15383,7 @@ var TALK={
     '아까운 건 아까운 거지.',
     '다음 원석에서 만회하자.',
     '이런 날도 있는 거지.',
-    '이거 팔면 교통비도 안 나오겠는데.',
+    '이거 팔면 저녁 한 상은 거뜬하겠는데.',
     '표피만 보고 덤벼든 게 화근이었어.',
     '하자 하나가 이렇게 비쌀 줄이야.',
     '그래도 원석은 남았으니...',
@@ -15991,21 +16021,11 @@ function sellValueOf(rec, settle){
   return Math.max(0,vv);
 }
 
-/* [v3.41] 날짜 진행을 모드(cfg)로 일반화
-   · cost : 교통비(0 또는 50,000)
-   · trustDelta : 신뢰 변화(걸어서 −10 / 교통편 0 / 대기 +2)
+/* [v3.41] 날짜 진행을 모드(cfg)로 일반화 · [v13.27] 옛 이동비 잔존 분기 정리(날짜 넘기기만 담당)
+   · trustDelta : 신뢰 변화(활동 여부에 따라 0 / −5)
    · restock : false면 원석 입고를 갱신하지 않고 시세 뉴스만 갱신(대기 모드) */
 function advanceDay(cfg){
   cfg=cfg||{};
-  var cost=cfg.cost||0;
-  /* [4.0] 첫 3일 유예 : 교통비 면제 */
-  var grace=(state.day||1)<=3;
-  if(grace&&cost>0) cost=0;
-  if(cost>0 && (state.cap||0)<cost){
-    try{ offerLoan(cost); }catch(e){}
-    errSound(); toast('교통비가 부족합니다'); return false;
-  }
-  state.cap=(state.cap||0)-cost; saveCap();
   state.day=(state.day||1)+1;
   state.news=newsTick(state.news);   /* [4.2] 뉴스는 며칠에 걸쳐 점진 반영 */
   if(cfg.restock!==false){
@@ -16032,7 +16052,7 @@ function advanceDay(cfg){
   try{ wsDayPass(); }catch(e){}
   try{ boardRefresh(); }catch(e){}
   try{ saveWorld(); }catch(e){}
-  if(cost) coinSound(); else keepSound();
+  keepSound();
   toast((state.day||1)+'일차'+(cfg.msg||''));
   return true;
 }
@@ -16083,7 +16103,7 @@ function nextDayVisit(){
     var td=dayTrustDelta();
     /* [v10.56] 로딩 카드 없이 즉시 진행 */
     var ok=false;
-    try{ ok=advanceDay({cost:0, trustDelta:td, restock:true,
+    try{ ok=advanceDay({trustDelta:td, restock:true,
       msg:' · 신뢰 '+(td>0?'+':'')+td+' ('+dayActivityText()+')'}); }catch(e){}
     if(!ok){ var d2=$('dayDlg'); if(d2) d2.classList.add('on'); }
   });
@@ -16186,9 +16206,14 @@ function tile(rec,onClick){
 function renderHist(){
   var g=$('histGrid'); if(!g) return;
   if($('histN')) $('histN').textContent=DEX.length;
-  $('histCount').textContent = DEX.length
+  var psH=(typeof predStage==='function')?predStage():null;
+  var psTxt='';
+  if(psH) psTxt = psH.n>0
+    ? (' · 감별 적중률 '+psH.acc+'% (표본 '+psH.n+'회'+(psH.unlocked?' · 무대 개방':' / '+psH.total)+')')
+    : (' · 적중률 무대 표본 0 / '+psH.total+'회');
+  $('histCount').textContent = (DEX.length
     ? '감정이 끝난 원석 '+DEX.length+'개 · 최근 순 · 눌러서 상세 보기'
-    : '아직 감정한 원석이 없습니다.';
+    : '아직 감정한 원석이 없습니다.') + psTxt;
   g.innerHTML='';
   if(!DEX.length){
     g.innerHTML='<div class="histempty" style="grid-column:1/-1">기록이 비어 있습니다.<br>원석을 사서 개창·감정하면 이곳에 쌓입니다.</div>';
@@ -22857,7 +22882,7 @@ function openCraft(cfg,cb){
     }
   }catch(eSM2){ stone._sandOn=false; stone._sandMask=null; }
   layouts=[]; selIdx=-1; selAddType=null; craftBusy=false; pathStage=1;
-  try{ clearDoneInfo(); window.__JCFEE=null; }catch(eCD2){}
+  try{ clearDoneInfo(); window.__JCFEE=null; window.__JCSCRAPMSG=''; }catch(eCD2){}
   try{ buildTplBtns(); }catch(e){}   /* 공방 등급이 오르면 형틀 잠금이 풀리도록 매번 갱신 */
   if(ID('Tbtns')) ID('Tbtns').querySelectorAll('.jtpl').forEach(function(b){ b.classList.remove('sel'); });
   renderAll();
@@ -23073,7 +23098,9 @@ function commitScrap(){
     if(typeof renderColl==='function') renderColl();
     if(typeof wsRender==='function') wsRender();
     if(typeof storeRender==='function'&&state&&state.view==='store') storeRender();
-    wt('짜투리 보관 · 남은 재료 '+Math.round(r.scrapRatio*100)+'% · '+fw(r.value));
+    var msgSC='짜투리 보관 · 남은 재료 '+Math.round(r.scrapRatio*100)+'% · '+fw(r.value);
+    if(W && W.mode==='done'){ try{ window.__JCSCRAPMSG=msgSC; }catch(eSM3){} }
+    else wt(msgSC);
   }catch(e){}
 }
 window.__JCCommitScrap=commitScrap;
@@ -23275,8 +23302,9 @@ function renderDoneInfo(){
 }
 function clearDoneInfo(){
   var vc=document.getElementById('v-craft');
-  if(vc) vc.classList.remove('craftdone');
+  if(vc){ vc.classList.remove('craftdone'); vc.classList.remove('craftdetail'); }
   var box=ID('DoneInfo'); if(box) box.innerHTML='';
+  try{ window.__JCSCRAPMSG=''; }catch(eSM2){}
 }
 
 /* ---------- 형틀줄(기존 버튼 재사용) ---------- */
@@ -23762,7 +23790,7 @@ function jcLampSync(){
 }
 function onMode(m){
   try{
-    if(m!=='done'){ try{ document.getElementById('v-craft').classList.remove('craftdone'); }catch(eCD){} }
+    if(m!=='done'){ try{ var vcCD=document.getElementById('v-craft'); vcCD.classList.remove('craftdone'); vcCD.classList.remove('craftdetail'); }catch(eCD){} }
     var gd=ID('Guide'); if(gd) gd.style.display=(m==='strip'?'block':'none');
     var fn=ID('FrameNote'); if(fn&&m!=='frame') fn.style.display='none';
     /* [v10.59] 연마 위탁 스위치 = 형틀 단계에서만 */
@@ -23831,11 +23859,34 @@ function onMode(m){
     actBtns(); showFee(); drawHandles(); renderSel();
   }
   else if(m==='cut'){ setPath(3); setHint('절단기가 형틀 테두리를 따라갑니다'); actBtns(); jcToolsSync(false); if(el.sel) el.sel.innerHTML=''; }
-  else if(m==='done'){ setPath(4); jcToolsSync(false); try{ if(typeof wsDoneActs==='function') wsDoneActs(prods); }catch(e){ setHint('연마 완료 · 소장하거나 판매하세요'); } if(el.sel) el.sel.innerHTML='<b>완성</b> 연마 완료 · 아래에서 소장 또는 판매'; try{ renderDoneInfo(); }catch(eDD){} }
+  else if(m==='done'){
+    setPath(4); jcToolsSync(false);
+    try{ var vcD0=document.getElementById('v-craft'); vcD0.classList.remove('craftdetail'); }catch(eCD0){}
+    try{ window.__JCSCRAPMSG=''; }catch(eSM0){}
+    try{ if(typeof wsDoneActs==='function') wsDoneActs(prods); }catch(e){ setHint('연마 완료 · 소장하거나 판매하세요'); }
+    var apD=ID('Appraise'); if(apD){ apD.style.display=''; apD.disabled=false; apD.classList.remove('dis'); }
+    var selD='<b>완성</b> 가공을 마쳤습니다 · 완성품을 확인하고 [감정하기]로 감정서 보기';
+    try{ if(window.__JCSCRAPMSG) selD+='<br>'+window.__JCSCRAPMSG; }catch(eSM1){}
+    if(el.sel) el.sel.innerHTML=selD;
+    try{ renderDoneInfo(); }catch(eDD){}
+    try{ var vcD1=document.getElementById('v-craft'); vcD1.classList.add('craftdone'); }catch(eCD1){}
+    setHint('가공 완료 · [감정하기]를 누르면 감정서와 소장·판매가 열립니다');
+    try{ requestAnimationFrame(fitCraftStage); setTimeout(fitCraftStage,90); }catch(eFD){}
+  }
   else if(m==='polish'){ setPath(4); actBtns(); jcToolsSync(true); picked=false;
     setHint('①번 사포를 그림에서 끌어와 제품 위를 문지르세요');
     if(el.sel) el.sel.innerHTML='<b>연마</b> ①→④ 사포 순서대로 · 그림에서 끌어와 문지르기'; }
   else if(m==='done'){ actBtns(); }
+}
+/* [v13.27] 완성 화면 2단계 — [감정하기] → 감정서(가공 완료 · 完工) + [소장하기]|[판매하기] */
+function jcShowDetail(){
+  var vc=document.getElementById('v-craft'); if(!vc) return;
+  if(!(W && W.mode==='done')) return;
+  vc.classList.add('craftdetail');
+  try{ renderDoneInfo(); }catch(eDD2){}
+  setHint('감정서를 확인하고 소장하거나 판매하세요');
+  if(el.sel) el.sel.innerHTML='<b>완성</b> 연마 완료 · 아래에서 소장 또는 판매';
+  try{ requestAnimationFrame(fitCraftStage); setTimeout(fitCraftStage,90); setTimeout(fitCraftStage,260); }catch(eFD2){}
 }
 function actBtns(){
   if(!el) return;
@@ -23952,7 +24003,10 @@ function finish(){
         if(typeof wsRender==='function') wsRender();
       }
     }catch(eCD){}
-    setHint('연마 완료 · 소장하거나 판매하세요');
+    try{
+      var vcF=document.getElementById('v-craft');
+      setHint((vcF&&vcF.classList.contains('craftdetail'))?'연마 완료 · 소장하거나 판매하세요':'가공 완료 · [감정하기]를 누르면 감정서와 소장·판매가 열립니다');
+    }catch(eF){}
     try{ if(typeof wsDoneActs==='function') wsDoneActs(prods); }catch(eD){}
     return;
   }
@@ -24196,6 +24250,8 @@ function bindOnce(){
       try{ wt('뒷조명 '+((window.JC_LIGHT_OV)?'켜짐':'꺼짐')); }catch(eLp1){}
     });
   }
+  var apb=ID('Appraise');
+  if(apb&&!apb._bd){ apb._bd=true; apb.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); try{ uiClick(); }catch(errAp){} jcShowDetail(); }); }
   var tb=ID('Tools');
   if(tb&&!tb._bd){
     tb._bd=true;
@@ -24724,6 +24780,10 @@ function albStateLoad(){
 function albStateSave(){
   try{ localStorage.setItem(ALBKEY, JSON.stringify({day:state.day,f:Math.round(ALB.fat||0)})); }catch(e){}
 }
+/* [v13.27] 야간 품팔이 — 밤에는 인건비 +15% (낮보다 소폭 높은 인건비) */
+var ALB_NIGHT_MUL=1.15;
+function albNightOn(){ try{ return (typeof todIsNight==='function') && todIsNight(); }catch(e){ return false; } }
+function albNightFee(f){ f=Math.round(f||0); if(!albNightOn()) return f; return Math.round(f*ALB_NIGHT_MUL/100)*100; }
 function albFatSync(){
   if(!ALB.loaded) albStateLoad();
   if(ALB.day!==state.day){ ALB.day=state.day; ALB.fat=0; albStateSave(); }
@@ -25371,7 +25431,7 @@ function albNewJob(){
       st=document.getElementById('albStart');
   if(nm) nm.textContent=j.n+' · '+j.cn;
   if(sb) sb.textContent=(j.k==='bangle'?'뱅글 · 內徑 20 / 外徑 33 · ':'')+'무광 400 → 사포 4회 → 가죽 광택';
-  if(fe) fe.textContent='인건비 '+won(j.f)+' · 피로도 '+Math.round(ALB.fat||0)+'%';
+  if(fe) fe.textContent='인건비 '+won(albNightFee(j.f))+(albNightOn()?' (야간 +15%)':'')+' · 피로도 '+Math.round(ALB.fat||0)+'%';
   if(hi) hi.textContent='사포를 골라 문지르면 바로 연마 · 문질러진 네모박스 안만 광택이 오릅니다';
   if(st){ st.classList.add('dis'); st.textContent='납품'; }
   albHud(); albRender();
@@ -25406,7 +25466,8 @@ function albDeliver(){
   if(!ALB.job) return;
   if(!ALB.done){ try{ errSound(); }catch(e){} toast('아직 마무리 단계가 남았습니다 · 사포로 끝까지 문지르세요'); return; }
   var cov=0.90; try{ cov=Math.max(cov, Math.min(1, albCellMin())); }catch(e){}
-  var fee=Math.round(5000+cov*3500);
+  var fee=albNightFee(Math.round(5000+cov*3500));
+  var nightTxt=albNightOn()?' · 야간 +15%':'';
   if(state.albQuestDay!==(state.day||1)){ state.albQuestDay=state.day||1; state.albQuestN=0; }
   state.albQuestN=(state.albQuestN||0)+1;
   var questTxt='';
@@ -25421,7 +25482,7 @@ function albDeliver(){
   try{ if(Math.random()<0.30){ rumorTxt=boardAddRumor(); } }catch(e){}
   try{ coinSound(); }catch(e){}
   var fat=Math.round(albFatSync());
-  toast('납품 완료 · 인건비 +'+won(fee)+questTxt+xpTxt+' · 피로도 '+fat+'%');
+  toast('납품 완료 · 인건비 +'+won(fee)+nightTxt+questTxt+xpTxt+' · 피로도 '+fat+'%');
   if(rumorTxt) setTimeout(function(){ toast('루머 입수 · 주문 게시판에 기록'); },1900);
   var st=document.getElementById('albStart'); if(st){ st.classList.add('dis'); st.textContent='납품'; }
   ALB.done=false; ALB.delivered=true;
@@ -25627,7 +25688,16 @@ function battEffPct(){ var g=gradeOf(); return g>=10?30:(g>=7?20:(g>=4?10:0)); }
 function battDrainRate(){ return 1 - battEffPct()/100; }
 function gradeMarketDiscount(){ var g=gradeOf(); return g>=10?0.08:(g>=8?0.05:(g>=6?0.03:0)); }
 function trustMarketPenalty(){ return (typeof APPR!=='undefined' && Math.round(APPR.trust||0) < 40) ? 0.10 : 0; }
-function marketPriceFactor(){ return Math.max(0.80, (1 - gradeMarketDiscount()) + trustMarketPenalty()); }
+/* [v13.27] 적중률 무대 — 표본 10회 달성 시 칭호「안목 감별사」· 원석 매입가 −1% 해금 */
+var PRED_STAGE_N=10;
+function predStage(){
+  var n=Math.max(0, Math.round(APPR.predN||0)), h=Math.max(0, Math.round(APPR.predHit||0));
+  var acc=n>0?Math.round(h/n*100):0;
+  var unlocked=n>=PRED_STAGE_N;
+  return { n:n, hit:h, acc:acc, unlocked:unlocked, need:Math.max(0,PRED_STAGE_N-n), total:PRED_STAGE_N,
+           title:unlocked?'안목 감별사':'' };
+}
+function marketPriceFactor(){ return Math.max(0.80, (1 - gradeMarketDiscount() - (predStage().unlocked?0.01:0)) + trustMarketPenalty()); }
 function buyPriceOf(st){
   if(!st) return 0;
   var f=marketPriceFactor();
@@ -25684,6 +25754,20 @@ function openRank(){
       +(lv===g?'<em>현재</em>':(lv<g?'<em>달성</em>':''))+'</div>';
   });
   $('rkList').innerHTML=h;
+  try{
+    var ps=predStage(), stg=$('rkStage');
+    if(stg){
+      if(ps.unlocked){
+        stg.innerHTML='<div class="rks-top"><b>무대 개방</b><span>표본 '+ps.n+'회 · 적중률 '+ps.acc+'%</span></div>'+
+          '<div class="rks-row"><b>칭호</b><span>「'+ps.title+'」</span><em>획득</em></div>'+
+          '<div class="rks-row"><b>시장 신뢰 보너스</b><span>원석 매입가 −1%</span><em>적용 중</em></div>';
+      } else {
+        stg.innerHTML='<div class="rks-top"><b>표본 '+ps.n+' / '+ps.total+'회</b><span>'+(ps.n?('적중률 '+ps.acc+'%'):'첫 예측을 골라 감정서를 발급해 보세요')+'</span></div>'+
+          '<div class="rks-bar"><i style="width:'+Math.round(ps.n/ps.total*100)+'%"></i></div>'+
+          '<div class="rks-row lock"><b>표본 '+ps.total+'회 달성 시</b><span>칭호「안목 감별사」 · 원석 매입가 −1% 해금</span><em>'+ps.need+'회 남음</em></div>';
+      }
+    }
+  }catch(eStg){}
   var h2='';
   TRUST_BAND.forEach(function(b){
     var t=Math.round(APPR.trust), cur=(t>=b[0]&&t<=b[1]);
@@ -26598,7 +26682,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261231-dev-v1326-polish-quest';
+var DOSE_BUILD='20261231-dev-v1327-quest-polish-core';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -27339,6 +27423,7 @@ function openStone(st){
   /* 문자 힌트 자리 제거 */
   renderPredBlock(st);
   smRefresh();
+  try{ if(typeof window.qRefreshChips==='function') window.qRefreshChips(); }catch(eQC1){}
   $('stoneModal').classList.add('on');
   /* 아틀라스 로드 지연·레이아웃 확정을 감안해 여러 번 재맞춤 */
   fitSmStage();
@@ -28720,7 +28805,7 @@ function museumRender(){
 
 /* ---- 5b. 긴급 대출 ---- */
 function offerLoan(cost){
-  askDialog('긴급 대출', '교통비가 부족합니다. 10만원을 빌릴까요? (상환 12만원 · 신뢰 −3)', function(ok){
+  askDialog('긴급 대출', '자본이 부족합니다. 10만원을 긴급 대출할까요? (상환 12만원 · 신뢰 −3)', function(ok){
     if(!ok) return;
     state.loan=(state.loan||0)+120000;
     state.cap=(state.cap||0)+100000; saveCap();
@@ -31721,6 +31806,7 @@ function updateTodUi(){
   var chip=document.getElementById('hTod');
   if(chip){ chip.textContent=night?'밤':'낮'; chip.setAttribute('data-tod', night?'night':'day'); }
   var tr=document.getElementById('panoTrack'); if(tr) tr.classList.toggle('night', night);
+  var homeN=document.getElementById('v-home'); if(homeN) homeN.classList.toggle('is-night', night);
   var b=document.querySelector('#panoTrack .pano-hot[data-pano="nb"]'); if(b) b.classList.toggle('q-ready', canSpawnQuest());
 }
 /* [v13.4-timeflow] 시간 떼우기 : 확인 안내 모달(#timeDlg) → 시간 흐름 오버레이(#timeFlowOverlay) → 전환
@@ -31790,7 +31876,7 @@ function timeFlowRun(){
       state.timeOfDay='day';
       try{ updateTodUi(); }catch(e){}
       ok=false;
-      try{ ok=advanceDay({cost:0, trustDelta:td, restock:true, msg:''}); }catch(e){ ok=false; }
+      try{ ok=advanceDay({trustDelta:td, restock:true, msg:''}); }catch(e){ ok=false; }
       if(!ok){
         state.timeOfDay='night';
         try{ saveWorld(); }catch(e){}
@@ -33005,50 +33091,10 @@ function qRenderDeliver(q, st){
   var el=vnEl('vnDeliver'); if(!el) return;
   var spec=qDeliverSpec(q);
   if(!spec || st!=='acc'){ el.style.display='none'; el.innerHTML=''; return; }
-  var all=qOwnedProducts(), match=[], i;
-  for(i=0;i<all.length;i++){ if(qProductMatches(all[i], spec)) match.push(all[i]); }
-  var h='<div class="vnd-h"><b>제출하기</b><span>'+spec.label+'</span></div>';
-  if(!match.length){
-    h+='<div class="vnd-none">조건에 맞는 완성품이 없어요. 공방에서 제작하거나 소장품·공방 완성품 자리를 확인해 보세요.</div>';
-    el.innerHTML=h; el.style.display='block';
-    return;
-  }
-  h+='<div class="vnd-list">';
-  for(i=0;i<match.length;i++){
-    var o=match[i];
-    h+='<button type="button" class="vnd-item" data-vnd="'+i+'">'+
-       (o.img ? '<img src="'+o.img+'" alt="">' : '')+
-       '<span class="vnd-nm">'+(o.name||'작품')+'</span>'+
-       '<span class="vnd-sub">'+(o.vg||'')+(o.colorTxt?(' · '+o.colorTxt):'')+'</span>'+
-       '<span class="vnd-val">'+won(o.value||0)+(o.owner==='slot'?' · 공방':'')+'</span></button>';
-  }
-  h+='</div><div class="vnd-foot"><span class="vnd-pick" id="vndPick">작품을 고르세요</span>'+
-     '<button type="button" class="vnd-go" id="vndGo" disabled>제출하기</button></div>';
-  el.innerHTML=h; el.style.display='block';
-  var sel=-1;
-  var items=el.querySelectorAll('.vnd-item');
-  function bindItem(b){
-    b.addEventListener('click', function(ev){
-      ev.preventDefault(); ev.stopPropagation();
-      try{ uiClick(); }catch(e){}
-      for(var x=0;x<items.length;x++) items[x].classList.remove('sel');
-      b.classList.add('sel');
-      sel=parseInt(b.getAttribute('data-vnd'),10)||0;
-      var pk=el.querySelector('#vndPick');
-      if(pk) pk.textContent='선택 · '+(match[sel].name||'작품')+' '+won(match[sel].value||0)+' ('+(match[sel].vg||'')+')';
-      var go=el.querySelector('#vndGo'); if(go) go.disabled=false;
-    });
-  }
-  for(i=0;i<items.length;i++) bindItem(items[i]);
-  var go=el.querySelector('#vndGo');
-  if(go) go.addEventListener('click', function(ev){
-    ev.preventDefault(); ev.stopPropagation();
-    if(sel<0) return;
-    try{ uiClick(); }catch(e){}
-    if(!qDeliver(match[sel], q)) return;
-    qComplete(q.id);
-    vnOpen(q.id);
-  });
+  /* [v13.27] 대화창에는 제출 조건 한 줄만 — 큰 카드 목록은 소장품 [납품 선택] 화면으로 이동 */
+  el.className='vn-deliver vnd-one';
+  el.innerHTML='<span class="vnd-cond-l">제출 조건</span><b class="vnd-cond">'+spec.label+'</b><s class="vnd-suf">(연마 100%)</s>';
+  el.style.display='block';
 }
 function vnOpen(qid){
   var q=qById(qid); if(!q||!QNPC[q.npc]) return;
@@ -33125,6 +33171,8 @@ function vnOpen(qid){
         if(!chk.ok){ try{ toast(chk.hint||'아직 조건이 맞지 않아요'); }catch(e){} return; }
         qComplete(qid); vnOpen(qid);
       });
+    } else {
+      addBtn('제출','primary',function(){ qDeliverStart(qid); });
     }
     addDevSkip();
   } else {
@@ -33167,6 +33215,8 @@ function questRenderV135(){
   if(!bd) return;
   var Q=qNormState();
   var h='', doneN=Q.doneIds.length, total=QDB.length;
+  var chipIn=qChipInner();
+  if(chipIn) h+='<div class="q-chip q-chip-ql" style="display:inline-flex">'+chipIn+'</div>';
   var pend=qPending(), cand=qCanArrive(), nextQ=qCandidate();
   var badgeOn = (!night && (pend||cand));
   h+='<div class="qbadge'+(badgeOn?'':' mute')+'"><i></i>'+
@@ -33270,6 +33320,162 @@ window.qQuestDbg = function(){
     canArrive:ca?ca.id:null, candidate:cd?cd.id:null };
 };
 window.qCanArrive=qCanArrive; window.qInvite=qInvite; window.qCandidate=qCandidate;
+/* ---- [v13.27] D1: 진행 의뢰 역산 칩 (수락 중인 제품 제출형 의뢰의 목표 요약) ---- */
+function qSpecShort(spec){
+  if(!spec) return '';
+  var out=[], SH={cab:'옥알',wushi:'무사패',pingan:'평안구',bangle:'뱅글팔찌',bead:'옥구슬',buddha:'포대화상',ruyi:'여의',pea:'완두콩',leaf:'나뭇잎'};
+  if(spec.type) out.push(SH[spec.type]||spec.type);
+  else if(spec.anyTypes) out.push(spec.anyTypes.map(function(t){ return SH[t]||t; }).join('·'));
+  if(spec.varMin!=null && typeof VARS!=='undefined' && VARS[spec.varMin]) out.push(VARS[spec.varMin].name+'↑');
+  if(spec.colorIn) out.push(spec.colorIn==='green'?'녹색':spec.colorIn==='purple'?'자색':spec.colorIn==='blue'?'청록':String(spec.colorIn));
+  if(spec.origin==='damakan') out.push('다마칸');
+  if(spec.scrapSrc) out.push('짜투리');
+  if(spec.needVein) out.push('색근');
+  if(spec.defectMax===0) out.push('무결');
+  else if(spec.defectMax===1) out.push('결함≤1');
+  if(spec.minValue) out.push(won(spec.minValue)+'↑');
+  return out.join(' · ');
+}
+function qActiveDeliverList(){
+  var Q=qNormState(), arr=[];
+  Q.acceptedIds.forEach(function(id){
+    var q=qById(id), sp=qDeliverSpec(q); if(!sp) return;
+    arr.push({ id:id, title:q.title, short:qSpecShort(sp), label:sp.label });
+  });
+  return arr;
+}
+function qChipInner(){
+  var arr=qActiveDeliverList(); if(!arr.length) return '';
+  var h='<span class="qc-k">진행 의뢰</span><b>'+arr[0].short+'</b>';
+  if(arr.length>1) h+='<span class="qc-more">+'+(arr.length-1)+'</span>';
+  return h;
+}
+function qRefreshChips(){
+  var inner=qChipInner();
+  var els=document.querySelectorAll('.q-chip');
+  for(var i=0;i<els.length;i++){
+    var e=els[i];
+    if(inner){ e.innerHTML=inner; e.style.display='inline-flex'; e.title='진행 의뢰: '+qActiveDeliverList().map(function(a){return a.label;}).join(' / '); }
+    else { e.style.display='none'; e.innerHTML=''; }
+  }
+}
+window.qSpecShort=qSpecShort; window.qRefreshChips=qRefreshChips; window.qActiveDeliverList=qActiveDeliverList;
+
+/* ---- [v13.27] A1: 대화창 [제출] → 소장품 [납품 선택] 모드 ---- */
+var QDELIV={ qid:null };
+function qDeliverStart(qid){
+  var q=qById(qid); if(!q||!qDeliverSpec(q)) return;
+  try{ uiClick(); }catch(e){}
+  try{ vnClose(); }catch(e){}
+  QDELIV.qid=qid;
+  try{ collSelOn=false; collSelSet={}; collTab='prod'; }catch(e){}
+  try{ show('coll'); }catch(e){}
+  try{ renderColl(); }catch(e){}
+}
+function qDeliverEnd(){
+  QDELIV.qid=null;
+  var vc=document.getElementById('v-coll'); if(vc) vc.classList.remove('qdeliver');
+  var bar=document.getElementById('collDeliver'); if(bar) bar.style.display='none';
+  try{ renderColl(); }catch(e){}
+}
+function qDeliverConfirm(o, q){
+  var nm=o.name||'작품', val=won(o.value||0);
+  askDialog('납품 확인', nm+' ('+val+')을(를) 의뢰 「'+q.title+'」에 납품할까요? 납품하면 보관함에서 빠져나갑니다.', function(){
+    if(!qDeliver(o, q)){ try{ toast('납품 처리에 실패했습니다'); }catch(e){} return; }
+    qComplete(q.id);
+    var res=document.getElementById('collDeliverRes'), rs=document.getElementById('collDeliverResS');
+    if(rs) rs.textContent='「'+q.title+'」 · '+nm+' 납품 완료 · 보상이 지급되었습니다';
+    if(res) res.style.display='flex';
+  }, null, '납품', '취소');
+}
+function qDeliverRender(){
+  var g=document.getElementById('collGrid'); if(!g) return;
+  var q=qById(QDELIV.qid);
+  if(!q){ qDeliverEnd(); return; }
+  var spec=qDeliverSpec(q); if(!spec){ qDeliverEnd(); return; }
+  collTab='prod';
+  var vc=document.getElementById('v-coll'); if(vc) vc.classList.add('qdeliver');
+  var bar=document.getElementById('collDeliver');
+  if(bar){ bar.style.display='flex'; var bt=document.getElementById('collDeliverT'); if(bt) bt.textContent=q.title; }
+  var all=qOwnedProducts(), match=[], i;
+  for(i=0;i<all.length;i++){ if(qProductMatches(all[i], spec)) match.push(all[i]); }
+  function isMatch(o){ for(var k=0;k<match.length;k++){ if(match[k].owner===o.owner && match[k].idx===o.idx) return true; } return false; }
+  var cn=document.getElementById('collN'); if(cn) cn.textContent=match.length+' / '+all.length;
+  var cc=document.getElementById('collCount');
+  if(cc) cc.textContent='제출 조건: '+spec.label+' (연마 100%) · 조건에 맞는 작품만 선택할 수 있습니다';
+  g.innerHTML='';
+  if(!all.length){
+    g.innerHTML='<div class="histempty" style="grid-column:1/-1">제출할 수 있는 완성품이 없습니다.<br>공방에서 제작하거나 [취소]로 돌아가세요.</div>';
+    return;
+  }
+  function bindPick(el, o, ok){
+    el.classList.add(ok?'qmatch':'qmiss');
+    el.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      try{ uiClick(); }catch(err){}
+      if(!ok){ try{ toast('제출 조건과 맞지 않습니다 · '+spec.label); }catch(err2){} return; }
+      qDeliverConfirm(o, q);
+    });
+  }
+  /* 공방 완성품 자리(WS.slots[].prod) 먼저 */
+  for(i=0;i<all.length;i++){
+    var o=all[i]; if(o.owner!=='slot') continue;
+    var it=document.createElement('div'); it.className='hitem qslot';
+    it.innerHTML=(o.img?('<img src="'+o.img+'" alt="">'):'')+'<div class="act">공방</div><div class="v up">'+won(o.value||0)+'</div>';
+    bindPick(it, o, isMatch(o));
+    g.appendChild(it);
+  }
+  /* 소장품(작품) */
+  for(var idx=COLL.length-1; idx>=0; idx--){
+    var rec=COLL[idx]; if(!rec || rec.kind!=='prod') continue;
+    var oo=null; for(i=0;i<all.length;i++){ if(all[i].owner==='coll' && all[i].idx===idx){ oo=all[i]; break; } }
+    if(!oo) continue;
+    (function(o2){
+      var it2=tile(COLL[o2.idx], function(){});
+      bindPick(it2, o2, isMatch(o2));
+      g.appendChild(it2);
+    })(oo);
+  }
+}
+(function(){
+  var rc=(typeof window.renderColl==='function')?window.renderColl:null;
+  if(rc){
+    window.renderColl=function(){
+      if(QDELIV.qid) return qDeliverRender();
+      var vc=document.getElementById('v-coll'); if(vc) vc.classList.remove('qdeliver');
+      var bar=document.getElementById('collDeliver'); if(bar) bar.style.display='none';
+      return rc.apply(this, arguments);
+    };
+  }
+  var sh=(typeof window.show==='function')?window.show:null;
+  if(sh){
+    window.show=function(v){
+      var r=sh.apply(this, arguments);
+      try{ qRefreshChips(); }catch(eChipS){}
+      if(QDELIV.qid && v!=='coll'){
+        QDELIV.qid=null;
+        var res=document.getElementById('collDeliverRes'); if(res) res.style.display='none';
+        var bar2=document.getElementById('collDeliver'); if(bar2) bar2.style.display='none';
+        var vc2=document.getElementById('v-coll'); if(vc2) vc2.classList.remove('qdeliver');
+      }
+      return r;
+    };
+  }
+  var xb=document.getElementById('collDeliverX');
+  if(xb) xb.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation(); try{ uiClick(); }catch(err){}
+    QDELIV.qid=null; qDeliverEnd();
+  });
+  var ob=document.getElementById('collDeliverOk');
+  if(ob) ob.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation(); try{ uiClick(); }catch(err){}
+    var res=document.getElementById('collDeliverRes'); if(res) res.style.display='none';
+    QDELIV.qid=null;
+    try{ show('home'); }catch(err){}
+    try{ renderColl(); }catch(err){}
+  });
+})();
+window.qDeliverStart=qDeliverStart; window.qDeliverEnd=qDeliverEnd;
 window.qDeliverSpec=qDeliverSpec; window.qOwnedProducts=qOwnedProducts; window.qProductMatches=qProductMatches;
 window.qTrustOf=qTrustOf; window.qRefreshNotebook=qRefreshNotebook;
 window.__QDB_TEST=QDB;
@@ -33307,6 +33513,7 @@ window.__QDB_TEST=QDB;
   window.updateHud=function(){
     var r=base.apply(this,arguments);
     try{ qRefreshNotebook(); }catch(e){}
+    try{ qRefreshChips(); }catch(e){}
     return r;
   };
 })();
@@ -35253,6 +35460,182 @@ body.paper-page #app#app #v-coll .ctabs .ctab.on, #app#app #v-coll .ctabs .ctab.
 #questDlg .qdlv{font-style:normal;color:#8c2f1c!important;font-weight:800}
 #questDlg .qrow2 span{word-break:keep-all}
 </style>
+
+<style id="v1327-polish">
+/* =====================================================================
+   [v13.27-quest-polish-core] 제출 UI 간소화 · 완성 사진 우선 · 수동/자동 개창 ·
+   진행 의뢰 역산 칩 · 적중률 무대 · 밤 활동
+   ===================================================================== */
+
+/* ── A1) 대화창 : 제출 조건 한 줄 ── */
+.vn-layer .vn-deliver.vnd-one{
+  margin-top:5px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+  display:flex!important;align-items:baseline;gap:5px;flex-wrap:wrap;line-height:1.35;min-height:0!important;
+}
+.vn-layer .vn-deliver.vnd-one .vnd-cond-l{font-family:"Noto Serif KR",serif;font-size:9.5px;font-weight:800;color:#8c2f1c;letter-spacing:.03em}
+.vn-layer .vn-deliver.vnd-one .vnd-cond{font-family:"Noto Serif KR",serif;font-size:11px;font-weight:800;color:#2b2013}
+.vn-layer .vn-deliver.vnd-one .vnd-suf{font-style:normal;font-size:9px;color:#6b5734;font-weight:600}
+
+/* ── A1) 소장품 : 납품 선택 모드 ── */
+#app#app #v-coll.qdeliver #btnSellSel, #app#app #v-coll.qdeliver #btnSellGo{display:none!important}
+.qdlv-bar{
+  display:flex;align-items:center;gap:8px;margin:3px 2px 4px;padding:6px 9px;box-sizing:border-box;
+  background:rgba(255,251,240,.90);border:1px solid rgba(74,52,26,.45);border-radius:2px;
+  font-family:"Noto Serif KR",serif;box-shadow:inset 0 0 14px rgba(120,86,44,.12);
+}
+.qdlv-bar .qdlv-t{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:#2b2013;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qdlv-bar .qdlv-t b{color:#8c2f1c}
+.qdlv-bar .qdlv-x{
+  flex:none;height:28px;padding:0 11px;border:1px solid rgba(74,52,26,.5);border-radius:2px;cursor:pointer;
+  background:rgba(120,86,44,.10);color:#3a2a17;font-family:"Noto Serif KR",serif;font-size:11px;font-weight:700;
+}
+#v-coll.qdeliver .hitem.qmatch{box-shadow:0 0 0 2px rgba(140,47,28,.78),0 0 12px rgba(140,47,28,.32)!important}
+#v-coll.qdeliver .hitem.qmatch::after{
+  content:"납품";position:absolute;right:3px;top:3px;z-index:3;
+  font-family:"Noto Serif KR",serif;font-size:8.5px;font-weight:800;color:#fbf3e2;background:rgba(140,47,28,.94);
+  padding:1px 5px;border-radius:2px;letter-spacing:.02em;
+}
+#v-coll.qdeliver .hitem.qmiss{opacity:.32;filter:grayscale(.78)}
+#v-coll.qdeliver .hitem.qmiss::after{
+  content:"제외";position:absolute;right:3px;top:3px;z-index:3;
+  font-family:"Noto Serif KR",serif;font-size:8.5px;font-weight:700;color:#5b4a33;background:rgba(240,232,214,.88);
+  padding:1px 5px;border-radius:2px;
+}
+#v-coll.qdeliver .hitem.qslot .act{background:rgba(46,107,88,.92)!important}
+.qdlv-res{position:fixed;inset:0;z-index:262;display:flex;align-items:center;justify-content:center;
+  background:rgba(10,7,4,.62);padding:18px}
+.qdlv-res-card{
+  width:min(88vw,300px);display:flex;flex-direction:column;align-items:center;gap:7px;padding:18px 16px 15px;
+  background:url("./assets/opt/paper_seam.webp") center/cover,linear-gradient(180deg,#f8f1e0,#e9dab9);
+  border:1px solid rgba(74,52,26,.48);border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.55);
+  font-family:"Noto Serif KR",serif;
+}
+.qdlv-res-card .qdlv-seal{
+  width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:3px;
+  border:2.5px solid rgba(176,44,30,.9);color:rgba(176,44,30,.94);font-size:28px;font-weight:900;line-height:1;
+  transform:rotate(-6deg);background:rgba(246,232,206,.4);box-shadow:inset 0 0 0 1px rgba(176,44,30,.35);
+}
+.qdlv-res-card .qdlv-res-t{font-size:14px;font-weight:800;color:#2b2013;letter-spacing:.04em}
+.qdlv-res-card .qdlv-res-s{font-size:11px;line-height:1.5;color:#5b4834;text-align:center;word-break:keep-all}
+.qdlv-res-card .qdlv-res-ok{
+  margin-top:3px;width:100%;height:42px;border:0;border-radius:3px;cursor:pointer;
+  font-family:"Noto Serif KR",serif;font-size:13.5px;font-weight:800;color:#f7e6c0;
+  background:linear-gradient(180deg,#5a2a1a,#7a3520);box-shadow:0 3px 10px rgba(30,18,6,.35);
+}
+
+/* ── A2) 가공 완료 : 완성품 사진 먼저 → [감정하기] → 감정서 + [소장하기]|[판매하기] ── */
+#app#app #v-craft.craftdone:not(.craftdetail) .cf-doneinfo{display:none!important}
+#app#app #v-craft.craftdone:not(.craftdetail) .cf-cost,
+#app#app #v-craft.craftdone:not(.craftdetail) #jcComm{display:none!important}
+#app#app #v-craft.craftdone:not(.craftdetail) #jcKeep,
+#app#app #v-craft.craftdone:not(.craftdetail) #jcSell{display:none!important}
+#app#app #v-craft.craftdone:not(.craftdetail) #jcAppraise{display:flex!important}
+#app#app #v-craft.craftdetail #jcAppraise,
+#app#app #v-craft:not(.craftdone) #jcAppraise{display:none!important}
+#app#app #v-craft.craftdetail #jcKeep,
+#app#app #v-craft.craftdetail #jcSell{display:flex!important}
+#app#app #v-craft.craftdone:not(.craftdetail) .cf-acts .cbtn{
+  height:56px!important;min-height:56px!important;max-height:56px!important;font-size:16px!important;letter-spacing:.06em!important;
+}
+#app#app #v-craft.craftdone:not(.craftdetail) #jcSel{font-size:10px!important;color:#5b4a33!important;line-height:1.45!important}
+#app#app #v-craft.craftdetail .cf-sw{flex:0 0 auto!important;height:150px!important;min-height:150px!important}
+#app#app #v-craft.craftdetail #jcBadge{display:none!important}
+#app#app #v-craft.craftdetail .cf-doneinfo{
+  flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;
+}
+
+/* ── B) 개창 : 수동(누르는 동안) · 자동(토글) 스위치 ── */
+#pedalLock{display:none!important}
+#pedalAuto{
+  position:absolute;left:calc(3px + 49px*var(--pd-s));bottom:3px;z-index:96;
+  width:calc(46px*var(--pd-s));height:calc(62px*var(--pd-s));padding:0;border:0;background:transparent;
+  display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent;
+  transition:transform .07s;cursor:pointer;
+}
+#pedalAuto img{width:calc(44px*var(--pd-s));height:auto;display:block;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(24,16,8,.38))}
+#pedalAuto .pd-on{display:none}
+#pedalAuto.on{transform:translateY(2px) scale(.97)}
+#pedalAuto.on .pd-off{display:none}
+#pedalAuto.on .pd-on{display:block}
+#pedalAuto .pd-cap{
+  position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);font-family:"Noto Serif KR",serif;
+  font-size:7.5px;font-weight:700;line-height:1.3;color:#2b2013;background:rgba(246,236,214,.88);
+  border:1px solid rgba(44,34,22,.35);border-radius:99px;padding:0 4px;white-space:nowrap;pointer-events:none;
+}
+#pedalAuto.on .pd-cap{background:rgba(40,30,18,.9);color:#f6ecd6;border-color:#2b2013}
+
+/* ── D1) 진행 의뢰 역산 칩 ── */
+.q-chip{
+  display:none;align-items:center;gap:5px;max-width:100%;box-sizing:border-box;
+  font-family:"Noto Serif KR",serif;font-size:10.5px;font-weight:700;color:#3a2a17;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding:3px 9px;border-radius:999px;background:rgba(250,243,226,.93);
+  border:1px solid rgba(140,47,28,.5);box-shadow:0 2px 6px rgba(24,16,8,.24);letter-spacing:.01em;
+}
+.q-chip .qc-k{flex:none;font-size:9px;font-weight:800;color:#7a5a2c;letter-spacing:.06em}
+.q-chip b{color:#8c2f1c;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.q-chip .qc-more{flex:none;color:#6b5734;font-weight:700}
+.q-chip.q-chip-craft{align-self:center;margin:-1px auto 0;max-width:96%}
+.q-chip.q-chip-sm{align-self:center;margin:0 auto 1px;max-width:100%}
+#v-shop .q-chip.shop-qc{position:fixed;right:10px;top:calc(var(--hdr,58px) + 62px);z-index:6;pointer-events:none;max-width:68vw}
+
+/* ── D2) 적중률 무대 ── */
+.rk-stage{
+  display:flex;flex-direction:column;gap:5px;margin-top:4px;padding:8px 10px;
+  border:1px solid rgba(90,64,34,.35);border-radius:3px;background:rgba(255,252,244,.5);
+  font-family:"Noto Serif KR",serif;
+}
+.rk-stage .rks-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.rk-stage .rks-top b{font-size:12px;color:#2b2013}
+.rk-stage .rks-top span{font-size:10px;color:#6b5334;font-weight:700}
+.rk-stage .rks-bar{height:9px;border-radius:99px;background:rgba(43,32,19,.18);overflow:hidden}
+.rk-stage .rks-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8a6a2c,#d3ae63)}
+.rk-stage .rks-row{display:flex;align-items:baseline;gap:6px;font-size:10px;color:#3a2a17;line-height:1.4}
+.rk-stage .rks-row b{flex:none;font-weight:800;color:#7a5a2c}
+.rk-stage .rks-row span{flex:1 1 auto;min-width:0}
+.rk-stage .rks-row em{flex:none;font-style:normal;font-weight:800;color:#2f6b4e}
+.rk-stage .rks-row.lock em{color:#8a7a5c}
+
+/* ── D3) 밤 활동 메뉴 (홈 파노라마) ── */
+#nightMenu{display:none}
+#v-home.is-night #nightMenu{
+  display:flex;position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 50px);
+  transform:translateX(-50%);z-index:9;flex-direction:column;align-items:center;gap:4px;
+  width:min(94%,356px);pointer-events:none;
+}
+#v-home.is-night #nightMenu .nm-h{
+  display:flex;align-items:baseline;gap:6px;padding:2px 10px;border-radius:999px;
+  background:rgba(16,20,32,.78);border:1px solid rgba(214,186,146,.42);color:#f0e6cc;
+  font-family:"Noto Serif KR",serif;font-size:9.5px;font-weight:700;letter-spacing:.02em;
+}
+#v-home.is-night #nightMenu .nm-h b{font-size:11px;color:#ffe6b8}
+#v-home.is-night #nightMenu .nm-h span{color:#c9b894;font-weight:600}
+#v-home.is-night #nightMenu .nm-row{display:flex;gap:5px;width:100%;pointer-events:auto}
+#v-home.is-night #nightMenu .nm-btn{
+  flex:1 1 0;min-width:0;height:38px;padding:0 2px;cursor:pointer;
+  border:8px solid transparent;border-image:url("./assets/opt/frame_wide.webp") 26% fill stretch;background:none;
+  font-family:"Noto Serif KR",serif;font-size:11.5px;font-weight:700;color:var(--ink2);
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;
+}
+#v-home.is-night #nightMenu .nm-btn s{text-decoration:none;font-size:9px;color:#8c2f1c;font-weight:800}
+#v-home.is-night #nightMenu .nm-btn:active{transform:translateY(1px);filter:brightness(.95)}
+#v-home.is-night .pano-hint{display:none!important}
+</style>
+<script id="v1327_js">
+/* [v13.27] 밤 활동 메뉴 — 기록 복기 · 예측 적중률(적중률 무대) · 야간 품팔이 */
+(function(){
+  var nm=document.getElementById('nightMenu'); if(!nm) return;
+  nm.addEventListener('click', function(e){
+    var b=(e.target&&e.target.closest)?e.target.closest('.nm-btn'):null; if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    try{ uiClick(); }catch(err){}
+    var act=b.getAttribute('data-nact');
+    if(act==='hist'){ try{ openHist(); }catch(err){} }
+    else if(act==='rank'){ try{ openRank(); }catch(err){} }
+    else if(act==='alb'){ try{ openAlb(); }catch(err){} }
+  });
+})();
+</script>
 
 </body>
 </html>
