@@ -35630,7 +35630,7 @@ body.gal-mode .sc-top{background:linear-gradient(180deg,rgba(5,8,7,.95),rgba(5,8
   color:#2b2013;box-sizing:border-box}
 .gs-h{flex:none;display:flex;align-items:baseline;gap:7px;padding:0 38px 7px 4px;position:relative;
   border-bottom:1px solid rgba(74,52,26,.28)}
-.gs-h b{font-family:"Noto Serif KR",serif;font-size:15px;font-weight:800;color:#241708;letter-spacing:.02em}
+.gs-h b{font-family:"Noto Serif KR",serif;font-size:15px;font-weight:800;color:#241708;letter-spacing:.02em;white-space:nowrap}
 .gs-h span{font-size:10px;color:#6b5734;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #gsX{position:absolute;right:-4px;top:-6px}
 .gs-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:9px 2px 2px;
@@ -36148,7 +36148,7 @@ function galOpenSlot(i){
     }
     h+='</div>';
   }
-  galSheetOpen(wantWall?'벽 선반 · 뱅글팔찌':'트레이 · 뱅글 이외 형틀',
+  galSheetOpen(wantWall?'벽 선반 · 뱅글팔찌':'트레이 · 뱅글 외',
     wantWall?'거치대에는 뱅글팔찌만':'트레이에는 뱅글팔찌 이외의 형틀만', h);
 }
 function galOpenInfo(i, rec){
