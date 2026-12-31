@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261231-dev-v1331-gallery-themes-certs
+  BUILD: 20261231-dev-v1332-cert-zen
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -5019,7 +5019,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.31-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.32-개발판 · © 2026</span>
   </div>
 
 
@@ -5111,7 +5111,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261231-dev-v1331-gallery-themes-certs</span>
+      <span class="sh-bid">판본 20261231-dev-v1332-cert-zen</span>
     </div>
   </div>
 </div>
@@ -15655,23 +15655,19 @@ function appraiseCore(){
     html+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
   });
   html+='<tr class="tot"><td>감정가</td><td>기본가 × 種 × 색(농도·노출) × 품질 − 하자</td><td>'+won(v.paid)+'</td></tr>';
-  /* [v13.31] 감정서 다이어트 — C5.card (사진 크게 · 제목 1줄 · 핵심 3칸 · 가격 1줄 · 계산 내역 ▾ 기본 접힘) */
+  /* [v13.32] 감정서 5종 초단정 가로 줄표 통일 — C5.card (사진 1 + 줄표 5행 + 감정가 + 손익) */
   try{
     if($('rCore') && window.C5 && C5.card){
       var _photoR=''; try{ _photoR=rcv.toDataURL('image/png'); }catch(ePhR){}
-      var _feeR=(BAL.feeRate>0? ('판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수 · 정산 '+won(sellValueOf({value:v.paid, valueFull:vFull?vFull.paid:null, seed:st.seed, originKey:st.chang&&st.chang.key, kind:'raw'}, true))) : '');
-      var _tblR='<div class="sheetwrap"><table class="sheet" id="rTable">'+html+'</table></div>';
+      var _c5r=C5.fromRows(rows);
       $('rCore').innerHTML=C5.card({
         photo:_photoR,
-        kick:'감정서 鑑定書 · 원석',
-        headline:verdict, headlineCls:cls, headlineColor:(cls==='v-up'?'#1f6b4a':(cls==='v-down'?'#a8462c':'#7a6a44')),
-        title:st.variety.name+' · '+colText,
-        sub:'#'+(state.deals+1)+' · T'+((st.tier||0)+1)+' · '+(ratio>0.28?'수익':(ratio>-0.12?'본전':'손실'))+' '+r1(ratio)+'배',
-        cells:[['크기 · 무게', st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight)],
-               ['산지', st.chang? (st.chang.name+(st.chang.cn?' '+st.chang.cn:'')) : '—'],
-               ['품질 · 하자', C5.qual(st.rawQ.name+' '+st.rawQ.cn+' '+st.rawQ.grade+'/5', hazItems.length?hazItems.join(' + '):'')]],
-        value:won(v.paid), pnl:((pnl>=0?'+':'')+won(pnl)), pnlCls:(pnl>=0?'wt':'tl'), pnlLabel:'손익',
-        note:_feeR, details:_tblR
+        origin: (st.chang? st.chang.name : (_c5r.origin||'')),
+        variety: _c5r.variety || (st.variety.name+' '+st.variety.cn),
+        color: _c5r.color || colText,
+        dim: st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight),
+        qual: C5.qual(st.rawQ.name+' '+st.rawQ.cn, hazItems.length?hazItems.join(' + '):''),
+        value: won(v.paid), pnl: C5.pnlText(pnl), pnlCls: C5.pnlCls(pnl)
       });
     }
   }catch(eC5r){}
@@ -16352,45 +16348,29 @@ function openDetail(kind, i){
   var actTxt = rec.act==='소장' ? '소장 收藏' : (rec.act==='판매' ? '판매 賣出' : '미정');
   var galOn = (kind==='coll') && (typeof galIsExhibited==='function') && galIsExhibited(rec);   /* [v13.28] 전시 중 잠금 */
   if(galOn) actTxt='전시 중 展示中';
-  /* [v13.30] #10 감정서 5종 통일 — 상단 사진 → 핵심 항목(산지/형틀·종·색·크기/무게·품질/하자·감정가·손익/수수료) */
+  /* [v13.32] 감정서 5종 초단정 가로 줄표 통일 — 소장품/감정 기록 상세 */
   var isProd = rec.kind==='prod';
   var certRows5 = (rec.certCut&&rec.certCut.rows)||(rec.cert&&rec.cert.rows)||null;
   if(!certRows5 && kind==='coll'){ try{ for(var _dk=DEX.length-1;_dk>=0;_dk--){ var _dr=DEX[_dk]; if(_dr && (_dr.n||0)===(rec.n||0)){ certRows5=(_dr.certCut&&_dr.certCut.rows)||(_dr.cert&&_dr.cert.rows)||null; if(certRows5) break; } } }catch(eDR){} }
   var cr5 = (window.C5? C5.fromRows(certRows5):{origin:'',variety:'',color:'',quality:'',haz:''});
   var originTxt5 = isProd ? ((rec.pname||rec.name||'—')+((TCNAME&&TCNAME[rec.type])?(' '+TCNAME[rec.type]):''))
                           : ((cr5.origin)||((typeof wsOriginTxt==='function')?wsOriginTxt(rec.originKey):'—'));
-  var qualTxt5 = isProd ? C5.qual(rec.t||rec.verdict, (rec.hazTxt&&rec.hazTxt!=='없음')?rec.hazTxt:'')
+  var qualTxt5 = isProd ? C5.qual(String(rec.t||rec.verdict||'').replace(/^작품\s*/,''), (rec.hazTxt&&rec.hazTxt!=='없음')?rec.hazTxt:'')
                         : C5.qual(cr5.quality, (cr5.haz&&cr5.haz!=='무')?cr5.haz:(rec.hazTxt||''));
+  var colorTxt5 = isProd ? ((cr5.color||rec.colorTxt||'—')+(rec.areaPct!=null?(' · 사용면 '+rec.areaPct+'%'):''))
+                         : (cr5.color||rec.colorTxt||'—');
   var prodPnl = (rec.price&&rec.price>0)? ((rec.value||0)-(rec.price||0)) : null;
-  var nb5 = (typeof newsBonus==='function')? newsBonus(rec) : 0;
-  var fee5 = '';
-  try{ if(!isProd && BAL && BAL.feeRate>0) fee5='판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수 · 정산 '+won(sellValueOf(rec, true)); }catch(eFee5){}
-  var _detH='';
-  if(certRows5 && certRows5.length){
-    _detH+='<table class="rp-tbl"><tr><th style="width:22%">항목</th><th>판정</th><th style="width:22%">배율</th></tr>';
-    certRows5.forEach(function(rw){
-      if(!rw) return;
-      _detH+='<tr><td>'+String(rw[0]==null?'':rw[0])+'</td><td>'+String(rw[1]==null?'':rw[1])+'</td><td>'+String(rw[2]==null?'':rw[2])+'</td></tr>';
-    });
-    _detH+='</table>';
-  } else {
-    _detH+='<div class="gmv-hint">이 기록에는 상세 계산 내역이 저장되어 있지 않습니다</div>';
-  }
-  if(nb5) _detH+='<div class="hm-rows">'+row2('시세 적용가', won(sellValueOf(rec)))+'</div>';
-  var _titleH=(isProd?((rec.pname||rec.name||'—')+' · '):'')+(rec.vg||'—')+' · '+(rec.colorTxt||'—');
+  var pnl5 = isProd ? prodPnl : rec.pnl;
   b.innerHTML=C5.card({
     photo: rec.img||'',
-    kick:'감정서 鑑定書 · '+(isProd?'완성품':'원석'),
-    title:_titleH,
-    sub:'#'+(rec.n||0)+' · '+rec.verdict+(rec.t?' · '+rec.t:'')+' · '+actTxt,
-    cells:[['크기 · 무게', rec.sizeTxt||'—'],
-           [isProd?'형틀':'산지', originTxt5||'—'],
-           ['품질 · 하자', qualTxt5]],
-    value:won(rec.value),
-    pnl: (isProd? (prodPnl!=null? ((prodPnl>=0?'+':'')+won(prodPnl)) : null)
-                : ((rec.pnl!=null)? ((rec.pnl>=0?'+':'')+won(rec.pnl)) : null)),
-    pnlCls: (((isProd? prodPnl : rec.pnl)||0)>=0?'wt':'tl'), pnlLabel:'손익',
-    note: fee5, details:_detH
+    originLabel: isProd?'형틀':'산지',
+    origin: originTxt5||'—',
+    variety: (cr5.variety||rec.vg||'—'),
+    color: colorTxt5,
+    dim: rec.sizeTxt||'—',
+    qual: qualTxt5,
+    value: won(rec.value),
+    pnl: (pnl5!=null? C5.pnlText(pnl5) : null), pnlCls: C5.pnlCls(pnl5)
   })+
     (galOn?'<div class="hm-galnote">전시 중인 작품입니다 · 전시관에서 내려야 판매 · 납품할 수 있습니다</div>':'')+
     '<div class="hm-btns">'+
@@ -17192,38 +17172,18 @@ function wsPickInfo(rec, mode, idx){
   var originTxt=c5.origin || ((typeof wsOriginTxt==='function')?wsOriginTxt(rec.originKey):'');
   var varietyTxt=c5.variety || (rec.vg||'—');
   var colorTxt=c5.color || (rec.colorTxt||'—');
-  var qualTxt=C5.qual(c5.quality, c5.haz || ((rec.hazTxt&&rec.hazTxt!=='없음')?rec.hazTxt:''));
-  if(qualTxt==='—' && !c5.quality && !c5.haz) qualTxt='하자 없음 · 균열 '+((rec.crackIdx>0)?(rec.crackIdx+'단계'):'없음');
+  var qualTxt=C5.qual(c5.quality, (c5.haz&&c5.haz!=='무')?c5.haz:((rec.hazTxt&&rec.hazTxt!=='없음')?rec.hazTxt:''));
   var canSell = !crafted;
   var sellVal = canSell ? sellValueOf(rec, true) : 0;
-  /* [v13.31] 감정서 다이어트 — C5.card (계산 내역 ▾ 기본 접힘) · 하단 [판매하기]|[절단하기] 유지 */
-  var _detPi='';
-  if(rows){
-    _detPi='<table class="rp-tbl"><tr><th style="width:22%">항목</th><th>판정</th><th style="width:22%">배율</th></tr>';
-    rows.forEach(function(r){
-      if(!r) return;
-      _detPi+='<tr><td>'+String(r[0]||'')+'</td><td>'+String(r[1]||'')+'</td><td>'+String(r[2]||'')+'</td></tr>';
-    });
-    _detPi+='</table>';
-  }else{
-    _detPi='<table class="rp-tbl"><tr><th style="width:25%">항목</th><th>판정</th></tr>'+
-       '<tr><td>크기</td><td>'+(rec.sizeTxt||'—')+'</td></tr>'+
-       '<tr><td>색 · 등급</td><td>'+impHtml(rec.colorTxt||'—')+' · T'+((rec.tier||0)+1)+'</td></tr>'+
-       '<tr><td>하자</td><td>'+(rec.hazTxt||'없음')+'</td></tr>'+
-       '<tr><td>균열</td><td>'+((rec.crackIdx>0)?(rec.crackIdx+'단계'):'없음')+'</td></tr>'+
-       '<tr class="tot"><td>감정가</td><td>'+won(value)+'</td></tr></table>';
-  }
+  /* [v13.32] 감정서 5종 초단정 가로 줄표 통일 — 원석 정보 · 하단 [판매하기]|[절단하기/제단하기] 유지 */
   var h=C5.card({
     photo: rec.img||'',
-    kick:'원석 정보 · 감정서 鑑定書',
-    title: varietyTxt+' · '+colorTxt,
-    sub: verdict+' · 등급 T'+((rec.tier||0)+1)+' · 표피 '+skinTxt+' · '+(rec.cutDone?'절단 완료':'미절단'),
-    cells:[['크기 · 무게', rec.sizeTxt||'—'],
-           ['산지', originTxt||'—'],
-           ['품질 · 하자', qualTxt]],
-    value: won(value), pnl:(pnl>=0?'+':'')+won(pnl), pnlCls:(pnl>=0?'wt':'tl'), pnlLabel:'손익',
-    note: (canSell && BAL && BAL.feeRate>0? ('판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수 · 정산 '+won(sellVal)) : ''),
-    details: _detPi
+    origin: originTxt||'—',
+    variety: varietyTxt,
+    color: colorTxt,
+    dim: rec.sizeTxt||'—',
+    qual: qualTxt,
+    value: won(value), pnl: C5.pnlText(pnl), pnlCls: C5.pnlCls(pnl)
   });
   if(mode==='form'){
     if(rec.craftDone) h+='<div class="wtip"><b style="color:#a8402a">연마까지 완료된 원석입니다.</b> 완성품은 소장/판매로 정리해 주세요.</div>';
@@ -18337,24 +18297,23 @@ function wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasCo
     certHtml+='</div>';
   }
 
-  /* [v13.31] 감정서 다이어트 — C5.card (계산 내역 ▾ 기본 접힘 : 절단 변동 + 상세 영수증) */
+  /* [v13.32] 감정서 5종 초단정 가로 줄표 통일 — 절단 후 (사진 1 + 줄표 5행 + 감정가 + 손익 + 변화 1줄) */
   var coreHtml='';
   try{
     var _c5=C5.fromRows(certRows);
-    var _feeC=(BAL&&BAL.feeRate>0?('판매 수수료 '+Math.round(BAL.feeRate*100)+'% 원천징수 · 정산 '+won(sellValueOf(rec, true))):'');
     var _hazC=(_c5.haz&&_c5.haz!=='무')?_c5.haz:((rec.hazTxt&&rec.hazTxt!=='없음')?rec.hazTxt:'');
+    var _priceC=(rec.price!=null?rec.price:((rec.cert&&rec.cert.price)||0));
+    var _pnlC=val-_priceC;
+    var _diffC=val-prev;
     coreHtml=C5.card({
       photo: rec.img||'',
-      kick:'감정서 鑑定書 · 절단 후',
-      headline: (val>=prev?'재감정 상승 再鑑定':'재감정 하락 再鑑定'), headlineColor:(val>=prev?'#1f6b4a':'#a8402c'),
-      title: (_c5.variety||rec.vg||'—')+' · '+(_c5.color||rec.colorTxt||'—'),
-      sub:'절단 후 재감정 · '+(rec.sizeTxt||'—'),
-      cells:[['크기 · 무게', rec.sizeTxt||'—'],
-             ['산지', _c5.origin||((typeof wsOriginTxt==='function')?wsOriginTxt(rec.originKey):'')||'—'],
-             ['품질 · 하자', C5.qual(_c5.quality, _hazC)]],
-      value:won(val), pnl:((val-prev)>=0?'+':'')+won(val-prev), pnlCls:((val-prev)>=0?'wt':'tl'), pnlLabel:'절단 전 대비',
-      note:_feeC,
-      details: certHtml ? ('<div class="wcs-cmp-wrap">'+cmp+'</div>'+certHtml) : ('<div class="wcs-cmp-wrap">'+cmp+'</div>')
+      origin: _c5.origin||((typeof wsOriginTxt==='function')?wsOriginTxt(rec.originKey):''),
+      variety: _c5.variety||rec.vg||'—',
+      color: _c5.color||rec.colorTxt||'—',
+      dim: rec.sizeTxt||'—',
+      qual: C5.qual(_c5.quality, _hazC),
+      value: won(val), pnl: C5.pnlText(_pnlC), pnlCls: C5.pnlCls(_pnlC),
+      change: '절단 전 '+won(prev)+' → '+won(val)+' ('+((_diffC>=0?'+':'−')+won(Math.abs(_diffC)))+')'
     });
   }catch(eC5c){}
   bottom.innerHTML=coreHtml+
@@ -23450,42 +23409,26 @@ function renderDoneInfo(){
   var feeIn=(pr&&pr.feeIn!=null)?pr.feeIn:(feeCut+feePol);
   var val=(pr&&pr.value)||0;
   var rawVal=(cert&&cert.value)||r.value||0;
-  /* [v13.31] 감정서 다이어트 — C5.card (계산 내역 ▾ 기본 접힘 : 가공 상세) */
+  /* [v13.32] 감정서 5종 초단정 가로 줄표 통일 — 가공 완료 (사진 1 + 줄표 5행 + 감정가 + 손익 + 변화 1줄) */
   var h='';
   try{
     var dval=(pr&&pr.dimW!=null)?(pr.dimW+'×'+pr.dimH+'mm · '+pr.weight+'g'):(r.sizeTxt||'—');
     var qualTxt=(pr&&pr.gradeTxt?pr.gradeTxt:'');
-    if(pr&&pr.hazTxt&&pr.hazTxt!=='없음') qualTxt=C5.qual(qualTxt, pr.hazTxt);
-    if(!qualTxt) qualTxt=(r.peeled?'표피 제거':'표피 잔존')+' · '+(r.crackIdx>0?(r.crackIdx+'단계'):'균열 없음');
+    var hazTxt=(pr&&pr.hazTxt&&pr.hazTxt!=='없음')?pr.hazTxt:'';
+    if(!qualTxt && !hazTxt) qualTxt=(r.peeled?'표피 제거':'표피 잔존')+' · '+(r.crackIdx>0?(r.crackIdx+'단계'):'균열 없음');
     var dv=val-rawVal;
-    var _detD='<table class="di-tbl">';
-    _detD+='<tr><td>원석</td><td>'+((cert&&cert.verdict)||r.vg||r.name||'—')+'</td></tr>';
-    _detD+='<tr><td>크기 · 색</td><td>'+(r.sizeTxt||'—')+' · '+impHtml(r.colorTxt||'—')+' · T'+((r.tier||0)+1)+'</td></tr>';
-    _detD+='<tr><td>표피 · 균열</td><td>'+(r.peeled?'제거':'잔존')+' · '+(r.crackIdx>0?(r.crackIdx+'단계'):'없음')+'</td></tr>';
-    if(pr && pr.sandHas){
-      var _spct=(pr.sandPct!=null)?pr.sandPct:0, _spen=(pr.sandPen!=null)?pr.sandPen:0;
-      _detD+='<tr><td>불순물 겹침</td><td>'+( _spct>0
-          ? ((Math.round(_spct*100)/100)+'% · 감가 −'+Math.round(_spen*100)+'%')
-          : ('0% · 감가 없음'))+'</td></tr>';
-    }
-    _detD+='<tr><td>원석 감정가</td><td>'+won(rawVal)+'</td></tr>';
-    _detD+='<tr><td>가공비 제단</td><td>'+won(feeCut)+'</td></tr>';
-    _detD+='<tr><td>가공비 연마'+(feePol<0?' (위탁 차감)':'')+'</td><td>'+won(feePol)+'</td></tr>';
-    _detD+='<tr class="tot"><td>반영 가공비</td><td>'+won(feeIn)+'</td></tr>';
-    _detD+='<tr class="tot"><td>완성품 가치</td><td>'+won(val)+'</td></tr>';
-    _detD+='</table>';
+    var _nP=1, _pi=(pi||0), _left=1; try{ _nP=(prods&&prods.length)?prods.length:1; _left=0; (prods||[]).forEach(function(p){ if(p && !p._settled) _left++; }); }catch(eNP){ _left=1; }
+    var _chgD='가공비 '+won(feeIn)+' 포함 · '+(_left>1?('연속 가공 '+(_pi+1)+'/'+_nP):'연마 완료');
     h=C5.card({
       photo: (pr&&pr.img)||'',
-      kick:'감정서 鑑定書 · 완성품',
-      headline:'가공 완료 完工', headlineColor:'#231708',
-      title: ((pr&&pr.name)||sh)+' · '+((pr&&pr.vg)||(cert&&cert.verdict)||r.vg||'—')+' · '+((pr&&pr.colorTxt)||r.colorTxt||'—'),
-      sub: ((pr&&pr.gradeTxt)?pr.gradeTxt:'완성')+' · '+sh+((pr&&pr.areaPct!=null)?(' · 사용면 '+pr.areaPct+'%'):''),
-      cells:[['크기 · 무게', dval],
-             ['형틀', ((pr&&pr.name)||sh)+((pr&&pr.cn)?(' '+pr.cn):'')],
-             ['품질 · 하자', qualTxt]],
-      value:won(val), pnl:((dv>=0?'+':'−')+won(Math.abs(dv))), pnlCls:(dv>=0?'wt':'tl'), pnlLabel:'원석 대비',
-      note:'가공비 '+won(feeIn)+' (제단 '+won(feeCut)+' · 연마 '+won(feePol)+')',
-      details:_detD
+      originLabel:'형틀',
+      origin: ((pr&&pr.name)||sh)+((pr&&pr.cn)?(' '+pr.cn):''),
+      variety: (pr&&pr.vg)||(cert&&cert.verdict)||r.vg||'—',
+      color: ((pr&&pr.colorTxt)||r.colorTxt||'—')+((pr&&pr.areaPct!=null)?(' · 사용면 '+pr.areaPct+'%'):''),
+      dim: dval,
+      qual: C5.qual(qualTxt, hazTxt),
+      value:won(val), pnl: C5.pnlText(dv), pnlCls: C5.pnlCls(dv),
+      change: _chgD
     });
   }catch(eC5d){}
   box.innerHTML=h;
@@ -26895,7 +26838,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261231-dev-v1331-gallery-themes-certs';
+var DOSE_BUILD='20261231-dev-v1332-cert-zen';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -37313,14 +37256,30 @@ window.BL=(function(){
     openName:openName, cutName:cutName, craftName:craftName, toggleOpen:toggleOpen, toggleCut:toggleCut };
 })();
 
-/* ---- 감정서 5종 공통 규격 도우미 ---- */
+/* ---- 감정서 5종 공통 규격 도우미 (v13.32 초단정 가로 줄표 통일) ---- */
 window.C5=(function(){
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function row(k,v,cls){ return '<div class="c5-row'+(cls?' '+cls:'')+'"><span>'+esc(k)+'</span><b>'+(v==null||v===''?'—':v)+'</b></div>'; }
+  function tx(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }
+  /* 종 : '나화종 糯化種 · 배율 ×30' → '나화종 糯化種' (배율 수치 제거) */
+  function cleanVariety(v){
+    return tx(v).replace(/\s*·?\s*배율\s*×?\s*[\d.,]+/g,'').replace(/\s*×\s*[\d.,]+$/,'').trim();
+  }
+  /* 품질 : '중상급 中上級 · 등급 3/5 (1=50% / 5=100%)' → '중상급 中上級' */
+  function cleanQuality(q){
+    return tx(q).replace(/\s*·?\s*등급\s*\d+\s*\/\s*5(\s*\([^)]*\))?/g,'')
+                .replace(/\s*\(\s*1\s*=\s*50%\s*\/\s*5\s*=\s*100%\s*\)/g,'').trim();
+  }
+  /* 하자 : '무'/'없음' → '', '균열 2가닥 −25% + 표피 균열(23%) −3%' → '균열 2가닥 −25% · 표피 균열 −3%' */
+  function cleanHaz(h){
+    h=tx(h);
+    if(!h||h==='무'||h==='없음'||h==='없') return '';
+    h=h.replace(/\s+\+\s+/g,' · ');
+    return h.trim();
+  }
   function fromRows(rows){
     var o={origin:'',variety:'',color:'',quality:'',haz:''};
     (rows||[]).forEach(function(r){ if(!r) return; var k=String(r[0]||'');
-      if(k==='산지') o.origin=r[1]||'';
+      if(k==='산지'||k==='형틀') o.origin=r[1]||'';
       else if(k==='종') o.variety=r[1]||'';
       else if(k==='색') o.color=r[1]||'';
       else if(k==='품질') o.quality=r[1]||'';
@@ -37328,28 +37287,47 @@ window.C5=(function(){
     });
     return o;
   }
-  function core(o){
+  /* 품질 · 하자 한 줄 : '중상급 中上級 · 균열 2가닥 −25% · 표피 균열 −3%' / 없으면 '··· · 하자 없음' */
+  function qual(quality, haz){
+    var q=cleanQuality(quality), h=cleanHaz(haz);
+    if(q&&h) return q+' · '+h;
+    if(q) return q+' · 하자 없음';
+    return h||'하자 없음';
+  }
+  function pnlText(n){ n=Math.round(n||0); return (n>=0?'+':'−')+won(Math.abs(n)); }
+  function pnlCls(n){ return (Math.round(n||0)>=0)?'wt':'tl'; }
+  function row(k,v,cls){
+    return '<div class="c5z-row'+(cls?' '+cls:'')+'"><span class="c5z-k">'+esc(k)+'</span><b class="c5z-v">'+(v==null||v===''?'—':v)+'</b></div>';
+  }
+  /* 초단정 카드 : 사진 1장(236px 고정) + 가로 줄표 5행 + 얇은 실선 + 감정가 + 손익 + (변화 1줄) */
+  function card(o){
     o=o||{};
-    var h='<div class="c5-core">';
-    h+=row(o.originLabel||'산지', o.origin||'—');
-    h+=row('종', o.variety||'—');
-    h+=row('색', o.color||'—');
-    h+=row('크기 · 무게', o.dim||'—');
-    h+=row('품질 · 하자', o.qual||'—');
-    h+=row('감정가', o.value, 'c5-val');
-    if(o.pnl!=null && o.pnl!=='') h+='<div class="c5-row c5-pnl"><span>'+esc(o.pnlLabel||'손익')+'</span><b class="'+(o.pnlCls||'')+'">'+o.pnl+'</b></div>';
-    if(o.fee) h+=row(o.feeLabel||'수수료', o.fee, 'c5-fee');
+    var label=(o.originLabel||'산지');
+    var oTxt=tx(o.origin);
+    if(oTxt && label==='산지') oTxt=oTxt.replace(/\s*[\u4e00-\u9fff]+$/, '').trim();   /* 산지 = 한글 지명만 ('후쟝') */
+    var vTxt=cleanVariety(o.variety);
+    var h='<div class="c5z" data-c5card>';
+    if(o.photo) h+='<div class="c5z-photo"><img src="'+esc(o.photo)+'" alt="'+(o.photoAlt?esc(o.photoAlt):'')+'" draggable="false"></div>';
+    h+='<div class="c5z-list">';
+    h+=row(label, esc(oTxt||'—'));
+    h+=row('종', esc(vTxt||'—'));
+    h+=row('색', esc(tx(o.color)||'—'));
+    h+=row('크기 · 무게', esc(tx(o.dim)||'—'));
+    h+=row('품질 · 하자', esc(tx(o.qual)||'하자 없음'));
+    h+='</div>';
+    h+='<div class="c5z-sep"></div>';
+    h+='<div class="c5z-sum">';
+    h+=row('감정가', (o.value==null||o.value==='')?'—':o.value, 'c5z-val');
+    if(o.pnl!=null && o.pnl!=='') h+='<div class="c5z-row c5z-pnl '+(o.pnlCls||'')+'"><span class="c5z-k">'+esc(o.pnlLabel||'손익')+'</span><b class="c5z-v">'+esc(o.pnl)+'</b></div>';
+    h+='</div>';
+    if(o.change) h+='<div class="c5z-change">'+esc(o.change)+'</div>';
     h+='</div>';
     return h;
   }
-  function qual(quality, haz){
-    quality=String(quality||'').replace(/\s+/g,' ').trim();
-    haz=String(haz||'').replace(/\s+/g,' ').trim();
-    if(quality && haz) return quality+' · '+haz;
-    return quality||haz||'—';
-  }
-  return {row:row, core:core, fromRows:fromRows, qual:qual, esc:esc};
+  return {row:row, fromRows:fromRows, qual:qual, esc:esc, card:card, pnlText:pnlText, pnlCls:pnlCls,
+    cleanVariety:cleanVariety, cleanQuality:cleanQuality, cleanHaz:cleanHaz};
 })();
+
 </script>
 
 
@@ -37358,7 +37336,7 @@ window.C5=(function(){
    [v13.31-gallery-themes-certs]
    A. 전시관 v7 4테마(명성 1/3/6/9) · 상·하단 바 재배치 · 테마 HUD 톤 매칭
    B. 전시관 가치(galVal) 내역 · 순위 보드
-   C. 감정서 다이어트 — 공통 보석 감정서(c5-card) · 계산 내역 ▾ 접기
+   C. (v13.31 구 감정서 카드 CSS — v13.32 C5 초단정 카드가 대체, 미사용)
    D. 다듬기 — 대화 1탭 스킵 칩 · 기타
    ===================================================================== */
 
@@ -37570,56 +37548,11 @@ body.gal-mode.gal-th-dark #app#app .sc-top #scHapt svg{stroke:#2a1d10!important;
    [v13.31-gallery-themes-certs]
    A. 전시관 v7 4테마 · 반 높이 좌대 정합 · 상·하단 바
    B. 전시관 가치(galVal) — 가격 0% · 희소성 × 중복감쇠 × 큐레이션
-   C. 감정서 다이어트 — C5.card() + 계산 내역 ▾ 접기
+   C. 감정서 5종 초단정 가로 줄표(C5) — v13.32 적용
    D. 다듬기 — 이미 본 NPC 1탭 스킵 · 뒤로가기(popstate) 오버레이 닫기 · 순위표 galVal
    ===================================================================== */
 
-/* =====================================================================
-   C. 공통 보석 감정서 (C5.card) — 사진 크게 · 제목 1줄 · 핵심 3칸 · 가격 1줄 · 계산 내역 ▾
-   ===================================================================== */
-(function(){
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function card(o){
-    o=o||{};
-    var h='<div class="c5-card'+(o.open?' open':'')+'" data-c5card>';
-    if(o.photo) h+='<div class="c5-photo big"><img src="'+esc(o.photo)+'" alt="'+(o.photoAlt?esc(o.photoAlt):'')+'" draggable="false"></div>';
-    if(o.kick) h+='<div class="c5-kick">'+esc(o.kick)+'</div>';
-    if(o.headline) h+='<div class="c5-headline'+(o.headlineCls?(' '+o.headlineCls):'')+'"'+(o.headlineColor?(' style="color:'+o.headlineColor+'"'):'')+'>'+esc(o.headline)+'</div>';
-    if(o.title) h+='<div class="c5-title">'+(o.titleEsc===false?o.title:esc(o.title))+'</div>';
-    if(o.sub) h+='<div class="c5-sub">'+(o.subEsc===false?o.sub:esc(o.sub))+'</div>';
-    var cells=(o.cells||[]).filter(function(c){ return !!c; }).slice(0,3);
-    if(cells.length){
-      h+='<div class="c5-grid3">';
-      cells.forEach(function(c){
-        h+='<div class="c5-cell"><span>'+esc(c[0])+'</span><b>'+((c[1]==null||c[1]==='')?'—':c[1])+'</b></div>';
-      });
-      h+='</div>';
-    }
-    h+='<div class="c5-price"><div class="c5-pv"><span>'+esc(o.valueLabel||'감정가')+'</span><b>'+((o.value==null||o.value==='')?'—':o.value)+'</b></div>';
-    if(o.pnl!=null && o.pnl!=='') h+='<div class="c5-pnl '+(o.pnlCls||'')+'"><span>'+esc(o.pnlLabel||'손익')+'</span><b>'+o.pnl+'</b></div>';
-    h+='</div>';
-    if(o.note) h+='<div class="c5-note">'+o.note+'</div>';
-    h+='<button type="button" class="c5-toggle" data-c5toggle aria-expanded="'+(o.open?'true':'false')+'"><span>계산 내역</span><i>▾</i></button>';
-    h+='<div class="c5-details">'+(o.details||'')+'</div>';
-    h+='</div>';
-    return h;
-  }
-  window.C5=window.C5||{};
-  C5.card=card;
-  C5.toggle=function(btn){
-    var c=btn&&btn.closest?btn.closest('.c5-card'):null; if(!c) return false;
-    var on=c.classList.toggle('open');
-    btn.setAttribute('aria-expanded', on?'true':'false');
-    try{ uiClick(); }catch(e){}
-    return on;
-  };
-  /* 계산 내역 ▾ 토글 — 모든 화면 공통 위임(캡처 단계) */
-  document.addEventListener('click', function(e){
-    var t=e.target&&e.target.closest?e.target.closest('[data-c5toggle]'):null; if(!t) return;
-    e.preventDefault(); e.stopPropagation();
-    C5.toggle(t);
-  }, true);
-})();
+/* [v13.32] C. 감정서 5종 초단정 가로 줄표 카드 — 위 C5 모듈이 단일 정의(사진 1 + 줄표 5행 + 감정가 + 손익 + 변화 1줄) */
 
 /* =====================================================================
    A · B. 전시관 v7 4테마 + 전시관 가치(galVal)
@@ -38022,6 +37955,42 @@ body.gal-mode.gal-th-dark #app#app .sc-top #scHapt svg{stroke:#2a1d10!important;
 })();
 </script>
 
+<style id="v1332_css">
+/* =====================================================================
+   [v13.32-cert-zen] 감정서 5종 초단정 가로 줄표 통일
+   - C5.card(.c5z) : 사진 1장(236px 고정) + 가로 줄표 5행 + 얇은 실선 + 감정가 + 손익 + (변화 1줄)
+   - 5종(개창·절단 후·원석 정보·가공 완료·소장품/기록 상세) 모두 같은 폰트/행높이/패딩. 화면별 예외 0.
+   ===================================================================== */
+.c5z{display:flex;flex-direction:column;min-width:0;width:100%;max-width:284px;margin:0 auto;box-sizing:border-box;padding:0}
+.c5z *{box-sizing:border-box}
+.c5z .c5z-photo{flex:none;width:236px;height:236px;max-width:100%;margin:0 auto 10px;border-radius:12px;overflow:hidden;
+  background:rgba(255,252,244,.42);border:1px solid rgba(96,64,32,.14);display:flex;align-items:center;justify-content:center}
+.c5z .c5z-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.c5z .c5z-list{display:flex;flex-direction:column;padding:0}
+.c5z .c5z-row{display:flex;align-items:baseline;gap:8px;min-height:34px;padding:7px 2px 6px;
+  border-bottom:1px dashed rgba(96,64,32,.28);min-width:0}
+.c5z.c5z .c5z-list .c5z-row .c5z-k{flex:0 0 62px;font-size:10.5px;line-height:1.35;letter-spacing:.04em;color:#8a6a3a!important;font-weight:700;white-space:nowrap;margin:0}
+.c5z.c5z .c5z-list .c5z-row .c5z-v{flex:1 1 auto;min-width:0;margin:0;padding:0;font-family:inherit;font-size:11.5px;line-height:1.42;color:#231708!important;font-weight:700;
+  word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+.c5z .c5z-sep{flex:none;height:1px;background:rgba(70,45,20,.55);margin:0;padding:0}
+.c5z .c5z-sum{display:flex;flex-direction:column;padding:0}
+.c5z .c5z-sum .c5z-row{border-bottom:0;padding:6px 2px 2px;min-height:0}
+.c5z .c5z-sum .c5z-row.c5z-val{padding-top:7px;align-items:center}
+.c5z.c5z .c5z-sum .c5z-row .c5z-k{color:#7a4a1c!important}
+.c5z.c5z .c5z-sum .c5z-val .c5z-v{font-family:"Noto Serif KR",serif;font-size:22px;font-weight:900;color:#231708!important;letter-spacing:.01em;line-height:1.15}
+.c5z .c5z-sum .c5z-pnl{padding-top:1px}
+.c5z.c5z .c5z-sum .c5z-pnl .c5z-k{color:#8a6a3a!important}
+.c5z.c5z .c5z-sum .c5z-pnl .c5z-v{font-size:12.5px;font-weight:800;line-height:1.3}
+.c5z.c5z .c5z-sum .c5z-pnl.wt .c5z-v{color:#2f6b4e!important}
+.c5z.c5z .c5z-sum .c5z-pnl.tl .c5z-v{color:#a8402a!important}
+.c5z.c5z .c5z-change{margin:5px 2px 0;padding-top:6px;border-top:1px dashed rgba(96,64,32,.22);font-size:10px;line-height:1.45;color:#5a4a33!important;text-align:left}
+
+/* 절단 후 결과 : 상단 절단 캔버스와 사진 중복을 없애고, 5종 모두 같은 카드 사진 1장만 남긴다 */
+#wsCutStage.res .wcs-main{display:none!important}
+#wsCutStage.res .wcs-bottom{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:4px!important}
+#wsCutStage.res .wcs-bottom .wcs-btns{margin-top:10px}
+</style>
 </body>
 </html>
 
