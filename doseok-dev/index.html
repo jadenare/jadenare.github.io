@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261231-dev-v1327-quest-polish-core
+  BUILD: 20261231-dev-v1328-gallery-prestige
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -2323,19 +2323,6 @@ table.nb-tbl th{color:#d8b25c;font-weight:600;text-align:left;padding:3px 4px}
 table.nb-tbl td{padding:3px 4px;border-top:1px solid #2c2113}
 .nb-empty{padding:22px 6px;text-align:center;color:#b9a884;font-size:13px}
 .nb-tip{font-size:11px;color:#8f7f5e;margin-top:10px;line-height:1.5}
-.museum-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;
-  border-bottom:1px solid var(--line-gold);padding-bottom:8px;margin-bottom:10px}
-.museum-head b{color:#d8b25c;font-size:15px}
-.museum-head span{font-size:11px;color:#b9a884}
-.museum-grid{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:10px}
-.m-card{background:#171208;border:1px solid var(--line-gold);border-radius:10px;padding:12px}
-.m-card b{font-size:13.5px;color:#f2e7ce}
-.m-card span{display:block;font-size:11.5px;color:#b9a884;margin:6px 0 8px}
-.m-card.done{border-color:#7a5a28}
-.m-bar{height:7px;background:#241a0e;border-radius:4px;overflow:hidden;margin-top:8px}
-.m-bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2c,#e3c074)}
-.m-card button{width:100%;padding:9px;border-radius:8px;font-size:12.5px}
-.m-card button:disabled{opacity:.55}
 #dbgPanel{position:fixed;right:10px;bottom:10px;width:min(330px,88vw);z-index:260;
   background:#171208;border:1px solid #7a5a28;border-radius:12px;padding:12px;
   box-shadow:0 14px 34px rgba(0,0,0,.5);color:#f2e7ce;font-size:12px}
@@ -4077,24 +4064,6 @@ body.paper-page .ctab.on{border-color:#93372a!important;color:var(--danger)!impo
   border:1px solid rgba(74,52,26,.52)!important;box-shadow:0 1px 4px rgba(0,0,0,.45)!important;
   text-shadow:none!important}
 
-/* ---- ③ 박물관 : 화선지 카드(어두운 패널 제거) ---- */
-#v-coll .museum-head{border-bottom:1px solid rgba(96,64,32,.28)!important}
-#v-coll .museum-head b{color:#231708!important}
-#v-coll .museum-head span{color:#6b5734!important}
-#v-coll .mcard2,#v-coll .m-card{
-  background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#f4ead6!important;
-  border:1px solid rgba(74,52,26,.28)!important;border-radius:3px!important;
-  box-shadow:inset 0 0 26px rgba(120,86,44,.14),0 3px 10px rgba(74,52,26,.12)!important;
-  color:#2b2013!important}
-#v-coll .mcard2 b,#v-coll .m-card b{color:#231708!important;font-size:13.5px!important}
-#v-coll .mcard2 span,#v-coll .m-card span{color:#5a4630!important}
-#v-coll .mcard2 .nb-low,#v-coll .nb-low{color:#7c6a49!important}
-#v-coll .m-bar{background:rgba(96,64,32,.16)!important;border-radius:3px!important}
-#v-coll .m-bar i{background:linear-gradient(90deg,#8a6a2c,#b9853a)!important}
-#v-coll .m-card.done{border-color:rgba(96,64,32,.46)!important}
-#v-coll .mcard2 button[disabled],#v-coll .m-card button[disabled]{
-  color:#8b7a5c!important;background:rgba(96,64,32,.10)!important;box-shadow:none!important}
-
 /* ---- ④ 감별 수첩 : 화선지 표 ---- */
 .wsheet .nb-org{border-bottom:1px solid rgba(96,64,32,.22)!important;padding-bottom:3px}
 .wsheet .nb-org b{color:#231708!important}
@@ -4334,7 +4303,7 @@ body:not(.home-mode) #navWs{display:none!important}
 #btnNextDayHome{top:max(8px,calc(var(--hdr,50px) - 33px))!important}
 /* ---- [v10.58] ③ 하루 쉬기 : 오른쪽 1cm · 위로 5mm (순위 V 마커 가림 해소) ---- */
 #btnNextDayHome{left:47px!important;top:max(4px,calc(var(--hdr,50px) - 52px))!important}
-/* ---- [v10.58] ④ 소장품·박물관 썸네일 : 먹 배경 제거 → 다른 칸과 동일한 화선지 톤 ---- */
+/* ---- [v10.58] ④ 소장품·전시관 썸네일 : 먹 배경 제거 → 다른 칸과 동일한 화선지 톤 ---- */
 #v-coll .hitem{background:rgba(255,252,244,.45)!important;border:0!important;
   border-bottom:1px solid rgba(96,64,32,.18)!important;border-radius:0!important;box-shadow:none!important}
 #v-coll .hitem .v{background:rgba(253,249,238,.94)!important;color:#241a0d!important;
@@ -5049,7 +5018,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.27-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.28-개발판 · © 2026</span>
   </div>
 
 
@@ -5141,7 +5110,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261231-dev-v1327-quest-polish-core</span>
+      <span class="sh-bid">판본 20261231-dev-v1328-gallery-prestige</span>
     </div>
   </div>
 </div>
@@ -5635,7 +5604,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
   </div>
   <div class="ctabs" id="collTabs">
     <button class="ctab on" data-k="prod">작품</button>
-    <button class="ctab" data-k="museum">박물관</button>
+    <button class="ctab" data-k="gallery">전시관</button>
   </div>
   <div class="st-sec" id="collSec">
     <div class="st-sh"><b>소장품 · 作品</b><span id="collN">0</span></div>
@@ -5960,6 +5929,46 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 </div>
 
 </main>
+<!-- ===== [v13.28-gallery-prestige] 전시관 풀스크린 — gallery_room_v5.webp (672×1456 · 9:19.5) ===== -->
+<div id="galOverlay" role="dialog" aria-modal="true" aria-label="전시관">
+  <div class="gal-blur" aria-hidden="true"></div>
+  <div class="gal-wrap">
+    <div class="gal-stage" id="galStage">
+      <img class="gal-room" id="galRoom" src="./assets/gallery/gallery_room_v5.webp" alt="전시관 방 · 벽 선반 7개와 하단 트레이 8칸" draggable="false">
+      <div class="gal-slots" id="galSlots"></div>
+    </div>
+  </div>
+  <div class="gal-barrow" id="galBarRow">
+    <button type="button" class="gal-back bu-sec" id="galBack" aria-label="소장품으로 돌아가기">← 전시관</button>
+    <div class="gal-inc" id="galInc">
+      <span class="gi-k">관람수입</span><b id="galWon">0원</b><em>/ 100만원</em>
+      <button type="button" class="gal-claim bu-dis" id="galClaim" disabled>수령</button>
+      <i class="gi-fill" id="galFill" aria-hidden="true"></i>
+    </div>
+    <button type="button" class="gal-pres" id="galPres" aria-label="명성 상세 보기"><span>명성</span><b id="galPresT">1등급</b></button>
+  </div>
+</div>
+
+<!-- 전시관 슬롯 선택 · 작품 정보 팝업 -->
+<div id="galSheet" role="dialog" aria-modal="true" aria-label="전시 선택">
+  <div class="gs-card">
+    <div class="gs-h"><b id="gsTitle">—</b><span id="gsSub"></span><button type="button" class="bu-x" id="gsX" aria-label="닫기">✕</button></div>
+    <div class="gs-body" id="gsBody"></div>
+  </div>
+</div>
+
+<!-- 명성 상세 모달 -->
+<div id="galModal" role="dialog" aria-modal="true" aria-label="명성 상세">
+  <div class="gm-card">
+    <button type="button" class="bu-x" id="gmX" aria-label="닫기">✕</button>
+    <div class="gm-h"><span>명성</span><b id="gmGrade">1등급</b><em id="gmTitle"></em></div>
+    <div class="gm-mul" id="gmMul">관람수입 배수 ×1.00</div>
+    <div class="gm-axes" id="gmAxes"></div>
+    <div class="gm-next" id="gmNext"></div>
+    <div class="gm-titles" id="gmTitles"></div>
+    <div class="gm-note">명성은 감별 · 신뢰 · 공방 · 전시 네 축(각 2.5점 · 합산 10점)으로 오릅니다.<br>관람수입은 실제 시간 기준으로만 쌓입니다(게임 날짜 넘기기로는 오르지 않음) · 시간당 최대 80,000원 · 1회 수령 상한 1,000,000원.</div>
+  </div>
+</div>
 <audio id="bgm" loop playsinline preload="none" webkit-playsinline autoplay muted></audio>
 <div class="toast" id="toast"></div>
 
@@ -7371,7 +7380,8 @@ function saveWorld(){
       pool:(state.pool||[]).map(pk),
       blind:(state.blindPool||[]).map(pk),
       p3:(state.pool3||[]).map(pk),
-      quests:(state.quests||null)   /* [v13.5] 창밖 손님 의뢰 진행(구 세이브는 null → 기본값 보정) */
+      quests:(state.quests||null),  /* [v13.5] 창밖 손님 의뢰 진행(구 세이브는 null → 기본값 보정) */
+      gallery:(state.gallery||null) /* [v13.28] 전시관 배치·관람수입(실제 시간 기준) */
     }));
   }catch(e){}
   touchSave();
@@ -7408,6 +7418,9 @@ function loadWorld(){
     state.trustGainToday=d.tg||0;
     if(typeof d.deals==='number' && d.deals>(state.deals||0)) state.deals=d.deals;
     if(d.quests && typeof d.quests==='object') state.quests=d.quests; else state.quests=null;   /* [v13.5] 의뢰 진행 */
+    /* [v13.28] 전시관 상태 — 구 세이브에 없으면 null → galEnsure 가 slots(15)·lastTs·accruedWon 자동 초기화 */
+    if(d.gallery && typeof d.gallery==='object') state.gallery=d.gallery; else state.gallery=null;
+    try{ if(typeof galEnsure==='function') galEnsure(); }catch(eG){}
     return true;
   }catch(e){ return false; }
 }
@@ -15346,7 +15359,7 @@ var TALK={
     '방금 뭐가 지나갔지... 황금색이었는데.',
     '오늘 운세 미리 알았더라면.',
     '집에 가서 한참 웃을 것 같아.',
-    '이 돌은 박물관에 넣어두자.'
+    '이 돌은 전시관에 넣어두자.'
   ],
   up1:[  /* 소창 */
     '이정도면 오늘 밥값은 나오겠군.',
@@ -16037,16 +16050,8 @@ function advanceDay(cfg){
     var td=cfg.trustDelta;
     APPR.trust=clampNum((APPR.trust||0)+td,0,100); apprSave();
   }
-  /* 박물관 전시 수입 · 대출 자동 상환 */
-  try{
-    var ex=museumDaily();
-    if(ex>0){ state.cap=(state.cap||0)+ex; saveCap(); }
-    if(Math.random()<0.30){
-      var vg=Math.round((5000+Math.random()*10000)/1000)*1000;
-      state.cap=(state.cap||0)+vg; saveCap();
-      setTimeout(function(){ toast('방문객 행사 · 특별 관람료 +'+won(vg)); },500);
-    }
-  }catch(e){}
+  /* [v13.28] 옛 박물관 일일 수입·방문객 행사 제거.
+     전시관 관람수입은 실제 시간(Date.now) 기준으로만 누적되며 게임 날짜 넘기기로는 1원도 오르지 않는다. */
   try{ loanRepay(); }catch(e){}
   updateHud(); renderShop();
   try{ wsDayPass(); }catch(e){}
@@ -16153,7 +16158,9 @@ function saveCOLL(){
         /* [v11.5] 짜투리(殘料) : 남은 면적 비율·원석 스냅샷을 함께 저장 */
         scrapRatio:(r.scrapRatio==null?0:r.scrapRatio),scrapOf:(r.scrapOf||0),
         scrapMolds:(r.scrapMolds||0),
-        crafted:r.crafted?1:0,craftDone:r.craftDone?1:0};
+        crafted:r.crafted?1:0,craftDone:r.craftDone?1:0,
+        /* [v13.28] 전시관 거치 식별자 · 관람수입 계수용 */
+        gid:r.gid||'',bonus:r.bonus||'',craftScore:(r.craftScore||0)};
     });
     localStorage.setItem(COLLKEY, JSON.stringify(arr));
   }catch(e){}
@@ -16225,43 +16232,7 @@ function renderHist(){
 }
 function renderColl(){
   var g=$('collGrid'); if(!g) return;
-  if(collTab==='museum'){
-    $('collCount').textContent='소장 작품을 모아 한 벌 보상과 시즌 전시를 진행합니다';
-    g.innerHTML=museumRender();
-    g.querySelectorAll('[data-mc]').forEach(function(b){
-      b.addEventListener('click',function(){
-        var id=b.getAttribute('data-mc'), goals=museumGoals(),
-          goal=goals.filter(function(x){return x.id===id;})[0], st=museumState();
-        st.claimed=st.claimed||[];
-        if(!goal||goal.have<goal.need||st.claimed.indexOf(id)>=0) return;
-        st.claimed.push(id); museumSave(st);
-        state.cap=(state.cap||0)+goal.reward; saveCap();
-        if(APPR){ APPR.trust=clampNum((APPR.trust||0)+goal.trust,0,100); apprSave(); }
-        updateHud(); toast('박물관 보상 +'+won(goal.reward)+' · 신뢰 +'+goal.trust);
-        renderColl();
-      });
-    });
-    g.querySelectorAll('[data-mt]').forEach(function(b){
-      b.addEventListener('click',function(){
-        var key=b.getAttribute('data-mt'), st=museumState(), theme=museumTheme(), tp=themeProgress(theme);
-        st.claimed=st.claimed||[];
-        if(tp.have<tp.need||st.claimed.indexOf(key)>=0) return;
-        st.claimed.push(key); museumSave(st);
-        state.cap=(state.cap||0)+tp.reward; saveCap(); updateHud();
-        toast('시즌 전시 보상 +'+won(tp.reward)); renderColl();
-      });
-    });
-    g.querySelectorAll('[data-mu]').forEach(function(b){
-      b.addEventListener('click',function(){
-        var cost=museumUpgradeCost();
-        if((state.cap||0)<cost){ errSound(); toast('자본이 부족합니다'); return; }
-        var st=museumState(); st.lv=(st.lv||0)+1; museumSave(st);
-        state.cap-=cost; saveCap(); updateHud();
-        coinSound(); toast('전시관 증축 · '+(st.lv)+'단계'); renderColl();
-      });
-    });
-    return;
-  }
+  /* [v13.28] 박물관 → 전시관 : 글·수치 위주 박물관 본문/기능 제거. 전시관은 풀스크린 오버레이 #galOverlay 로 표시한다. */
   var prN=0;
   for(var i0=0;i0<COLL.length;i0++){ if(COLL[i0] && COLL[i0].kind==='prod') prN++; }
   if($('collN')) $('collN').textContent=prN;
@@ -16280,17 +16251,24 @@ function renderColl(){
     return;
   }
   list.forEach(function(idx){
-    var it=tile(COLL[idx], function(){
+    var recX=COLL[idx];
+    var onExh=(typeof galIsExhibited==='function') && galIsExhibited(recX);
+    var it=tile(recX, function(){
       if(collSelOn){
+        if(onExh){ try{ toast('전시 중인 작품입니다 · 전시관에서 내려야 합니다'); }catch(eGL){} return; }
         if(collSelSet[idx]) delete collSelSet[idx]; else collSelSet[idx]=1;
         uiClick(); renderColl(); return;
       }
       openDetail('coll',idx);
     });
+    if(onExh && !collSelOn){
+      var gb=document.createElement('div'); gb.className='galbadge'; gb.textContent='전시 중'; it.appendChild(gb);
+    }
     if(collSelOn){
-      if(collSelSet[idx]) it.classList.add('selp');
+      if(onExh){ it.classList.add('gal-locked'); }
+      else if(collSelSet[idx]) it.classList.add('selp');
       var mk=document.createElement('div'); mk.className='selmark';
-      mk.textContent=collSelSet[idx]?'✓':'';
+      mk.textContent=onExh?'✕':(collSelSet[idx]?'✓':'');
       it.appendChild(mk);
     }
     g.appendChild(it);
@@ -16303,6 +16281,8 @@ function openDetail(kind, i){
   if(!rec) return;
   var b=$('hBody');
   var actTxt = rec.act==='소장' ? '소장 收藏' : (rec.act==='판매' ? '판매 賣出' : '미정');
+  var galOn = (kind==='coll') && (typeof galIsExhibited==='function') && galIsExhibited(rec);   /* [v13.28] 전시 중 잠금 */
+  if(galOn) actTxt='전시 중 展示中';
   b.innerHTML='<img class="hm-img" src="'+(rec.img||'')+'" alt="">'+
     '<div class="hm-t">'+rec.name+' '+rec.cn+' · '+(rec.vg||'')+'</div>'+
     '<div class="hm-s">#'+(rec.n||0)+' · '+rec.verdict+(rec.t?' · '+rec.t:'')+' · '+actTxt+'</div>'+
@@ -16317,9 +16297,10 @@ function openDetail(kind, i){
       (rec.kind==='prod'?'':row2('하자 瑕疵', rec.hazTxt||'—'))+
       row2('크기 · 무게', rec.sizeTxt||'—')+
     '</div>'+
+    (galOn?'<div class="hm-galnote">전시 중인 작품입니다 · 전시관에서 내려야 판매 · 납품할 수 있습니다</div>':'')+
     '<div class="hm-btns">'+
-      (kind==='coll'?'<button class="btn bu-pri" id="btnSellOne">감정가로 판매</button>':'')+
-      (kind==='coll' && rec.kind==='prod'?'<button class="btn bu-sec" id="btnNegotiate">협상 판매</button>':'')+
+      (kind==='coll' && !galOn?'<button class="btn bu-pri" id="btnSellOne">감정가로 판매</button>':'')+
+      (kind==='coll' && rec.kind==='prod' && !galOn?'<button class="btn bu-sec" id="btnNegotiate">협상 판매</button>':'')+
       (kind==='coll' && rec.kind!=='prod' && rec.seed && !rec.cutDone ? '<button class="btn bu-sec" id="btnCutOne">절단 切割</button>' : '')+
       '<button class="btn danger bu-cancel" id="btnDelOne">삭제</button>'+
       '<button class="btn ghost bu-sec" id="btnCloseOne">닫기</button></div>';
@@ -16350,7 +16331,7 @@ function openDetail(kind, i){
   }
   $('btnDelOne').addEventListener('click',function(){
     askDialog('삭제 확인','이 기록을 삭제할까요?',function(){
-      if(kind==='coll'){ COLL.splice(i,1); saveCOLL(); }
+      if(kind==='coll'){ if(typeof galUnmountRec==='function') galUnmountRec(rec); COLL.splice(i,1); saveCOLL(); }
       else { DEX.splice(i,1); saveDEX(); if(state.pendingIdx>i) state.pendingIdx--; }
       $('hModal').classList.remove('on');
       delSound();
@@ -16487,7 +16468,7 @@ function collSelSync(){
   var b1=$('btnSellSel'), b2=$('btnSellGo'), cnt=Object.keys(collSelSet).length;
   if(b1) b1.textContent = collSelOn ? '취소' : '선택 판매';
   if(b2){
-    if(collSelOn && collTab!=='museum'){ b2.style.display=''; b2.textContent='판매 '+cnt; }
+    if(collSelOn && collTab!=='gallery'){ b2.style.display=''; b2.textContent='판매 '+cnt; }
     else b2.style.display='none';
   }
 }
@@ -18540,6 +18521,7 @@ function wsDoneHandlers(){
         savedAt:Date.now(), seed:0, tier:0, blind:0, revFrac:1, act:'소장', kind:'prod', pname:p.name,
         type:p.type, cutDone:1, crackIdx:-1, colorKey:p.colorKey||'', originKey:src.originKey||'', cov:0,
         certNo:p.certNo, areaPct:p.areaPct, defect:p.defect||0,
+        bonus:p.bonus||'', craftScore:p.craftScore||0,
         scrapSrc:((src&&(src.kind==='scrap'||(src.scrapRatio||0)>0))?1:0)});
     });
     consumeSrc();
@@ -18705,6 +18687,7 @@ function wsCert(i){
       type:p.type,
       cutDone:1, crackIdx:-1, colorKey:p.colorKey||'', originKey:src.originKey||'', cov:0,
       certNo:p.certNo, areaPct:p.areaPct, defect:p.defect||0,
+      bonus:p.bonus||'', craftScore:p.craftScore||0,
       scrapSrc:((src&&(src.kind==='scrap'||(src.scrapRatio||0)>0))?1:0)});
     saveCOLL(); renderColl();
     WS.slots[i]=null; wsSave(); wsRender();
@@ -22581,6 +22564,11 @@ function makeProduct(L,area,colAvg,crackFrac,failed,defect,defectName,craftScore
     dimW:dimW, dimH:dimH, weight:weight, img:img, slotImg:slotImg, value:value, failed:failed?1:0,
     defect:defect, defectName:defectName, gradeTxt:gradeTxt, days:TDAYS[L.type]||2,
     craftScore:Math.round(craftScore*100), certNo:no,
+    /* [v13.28] 전시관 관람수입 보너스 계수용 — 보너스 4종 중 가장 높은 것(설화면>금사녹>표화>쇄금) */
+    bonus:(function(){ try{ var sB=stone&&stone.surf; if(!sB||!sB.length) return '';
+      var ord=['seolhwa','jinsi','piaohua','feijin'], ksB=[];
+      for(var oi=0;oi<sB.length;oi++){ if(sB[oi]&&sB[oi].key) ksB.push(sB[oi].key); }
+      for(var oj=0;oj<ord.length;oj++){ if(ksB.indexOf(ord[oj])>=0) return ord[oj]; } }catch(eB){} return ''; })(),
     vg:(rec&&rec.vg)||'', colorTxt:(rec&&rec.colorTxt)||'',
     hazTxt:(failed?'파손 破損':(defect?defectName:'없음')),
     srcNo:(rec&&rec.n)||0, srcImg:(rec&&rec.img)||'', colorKey:(rec&&rec.colorKey)||'',
@@ -24407,6 +24395,7 @@ function orderMatches(order){
   for(var i=0;i<COLL.length;i++){
     var r=COLL[i];
     if(!r||r.kind!=='prod') continue;
+    if(typeof galIsExhibited==='function' && galIsExhibited(r)) continue;   /* [v13.28] 전시 중 작품은 납품 잠금 */
     if(prodTypeOf(r)!==order.type) continue;
     if(prodClassOf(r)<order.cls) continue;
     out.push(i);
@@ -24587,7 +24576,7 @@ $('btnSellSel').addEventListener('click',function(){
   var n=0; for(var i0=0;i0<COLL.length;i0++){ if(COLL[i0]&&COLL[i0].kind==='prod') n++; }
   if(!collSelOn && !n){ toast('판매할 완성 작품이 없습니다'); return; }
   collSelOn=!collSelOn; collSelSet={};
-  if(!collSelOn && collTab==='museum'){ collTab='prod'; }
+  if(!collSelOn && collTab==='gallery'){ collTab='prod'; }
   uiClick(); renderColl(); toast(collSelOn?'작품을 눌러 선택하세요':'선택을 취소했습니다');
 });
 $('btnSellGo').addEventListener('click',function(){
@@ -25918,6 +25907,7 @@ function openStall(){
 function openProductStall(ci){
   var rec=COLL[ci];
   if(!rec||rec.kind!=='prod') return;
+  if(typeof galIsExhibited==='function' && galIsExhibited(rec)){ try{ toast('전시 중인 작품입니다 · 전시관에서 내려야 합니다'); }catch(eGP){} return; }
   try{ uiClick(); }catch(e){}
   if($('hModal')) $('hModal').classList.remove('on');
   stallSetup(rec,'prod',ci);
@@ -25959,6 +25949,9 @@ function refreshStall(){
 }
 function doStallSell(){
   var rec=STALL.rec; if(!rec) return;
+  if(STALL.kind==='prod' && typeof galIsExhibited==='function' && galIsExhibited(rec)){
+    closeStall(); try{ toast('전시 중인 작품입니다 · 전시관에서 내려야 합니다'); }catch(eGS){} return;
+  }
   if(STALL.forge){
     APPR.forgeN++;
     if(Math.random()<0.35){
@@ -26312,7 +26305,8 @@ function cloudSig(){
     return [Math.round(state.cap||0), state.day||0, COLL.length, cs, DEX.length,
             WS.xp||0, WS.slots.filter(Boolean).length, APPR.xp||0, APPR.trust||0,
             (GEAR&&GEAR.v)||0,
-            (state.quests?((state.quests.activeId||'')+','+(state.quests.acceptedIds||[]).length+','+(state.quests.doneIds||[]).length+','+(state.quests.unlockedMolds||[]).length):'')].join('|');
+            (state.quests?((state.quests.activeId||'')+','+(state.quests.acceptedIds||[]).length+','+(state.quests.doneIds||[]).length+','+(state.quests.unlockedMolds||[]).length):''),
+            (state.gallery?(((state.gallery.slots||[]).join(','))+'|'+Math.round(state.gallery.totalClaimed||0)):'')].join('|');
   }catch(e){ return ''; }
 }
 function hhmm(ts){
@@ -26682,7 +26676,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261231-dev-v1327-quest-polish-core';
+var DOSE_BUILD='20261231-dev-v1328-gallery-prestige';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -28751,58 +28745,6 @@ function nbOpen(){
   wsSheetOpen(h);
 }
 
-/* ---- 9. 박물관 ---- */
-function museumState(){ try{ return JSON.parse(localStorage.getItem('doseok_museum_v1')||'{}'); }catch(e){ return {}; } }
-function museumSave(o){ try{ localStorage.setItem('doseok_museum_v1',JSON.stringify(o)); }catch(e){} }
-function colorFamilyOf(k){
-  if(['green','yanglu','lalu','bocai','pingguo','qingshui','doulu','molu'].indexOf(k)>=0) return 'green';
-  if(['sky','hushui','blue','laoqing'].indexOf(k)>=0) return 'blue';
-  if(['diwangzi','qiezi','fenzi','lavender'].indexOf(k)>=0) return 'purple';
-  if(['red','chenghong','yellow','juhuang'].indexOf(k)>=0) return 'warm';
-  if(['wuji','baibing'].indexOf(k)>=0) return 'mono';
-  return null;
-}
-function museumGoals(){
-  var changKeys={}, families={}, varNames={};
-  COLL.forEach(function(r){
-    if(r.originKey) changKeys[r.originKey]=1;
-    var fam=colorFamilyOf(r.colorKey); if(fam) families[fam]=1;
-    var vn=(r.vg||'').split(' ')[0]; if(vn) varNames[vn]=1;
-  });
-  return [
-    {id:'origin', name:'8대 광장 수집', have:Object.keys(changKeys).length, need:CHANG.length, reward:120000, trust:5},
-    {id:'color',  name:'5대 색 계열 수집', have:Object.keys(families).length, need:5, reward:80000, trust:3},
-    {id:'var',    name:'8종 품종 수집', have:Object.keys(varNames).length, need:VARS.length, reward:150000, trust:5}
-  ];
-}
-function museumRender(){
-  var goals=museumGoals(), st=museumState(), claimed=st.claimed||[];
-  var lv=st.lv||0, theme=museumTheme(), tp=themeProgress(theme);
-  var cycle=museumCycle(), themeKey='theme_'+cycle, themeClaimed=claimed.indexOf(themeKey)>=0;
-  var h='<div class="museum-head"><b>박물관 · 博物館</b><span>소장품 '+COLL.length+
-    '점 · 전시 '+lv+'단계 · 일일 수입 '+won(museumDaily())+'</span></div>';
-  h+='<div class="mcard2"><b>'+theme.name+' <span class="nb-low">(시즌 '+cycle+' · 14일 순환)</span></b>'+
-    '<div class="m-bar"><i style="width:'+Math.min(100,100*tp.have/tp.need)+'%"></i></div><span>'+tp.have+' / '+tp.need+
-    '</span><button class="wb2 '+(themeClaimed?'':'gold')+'" data-mt="'+themeKey+'" '+
-    ((tp.have>=tp.need&&!themeClaimed)?'':'disabled')+'>'+
-    (themeClaimed?'수령 완료':(tp.have>=tp.need)?('보상 '+won(tp.reward)):'진행 중')+'</button></div>';
-  h+='<div class="museum-grid">';
-  goals.forEach(function(g){
-    var done=g.have>=g.need, isClaim=claimed.indexOf(g.id)>=0;
-    h+='<div class="m-card '+(done?'done':'')+'"><b>'+g.name+'</b>'+
-      '<div class="m-bar"><i style="width:'+Math.min(100,100*g.have/g.need)+'%"></i></div>'+
-      '<span>'+g.have+' / '+g.need+'</span><button class="wb2 '+(isClaim?'':'gold')+
-      '" data-mc="'+g.id+'" '+(done&&!isClaim?'':'disabled')+'>'+
-      (isClaim?'수령 완료':done?('보상 '+won(g.reward)):'미달성')+'</button></div>';
-  });
-  h+='</div>';
-  h+='<div class="mcard2"><b>전시관 증축 · '+lv+'단계</b><span> 일일 수입 한도 '+
-      won(30000+lv*15000)+'</span><button class="wb2 gold" data-mu="1" style="margin-top:8px">기부 증축 '+
-      won(museumUpgradeCost())+'</button></div>';
-  return h;
-}
-
-
 /* ---- 5b. 긴급 대출 ---- */
 function offerLoan(cost){
   askDialog('긴급 대출', '자본이 부족합니다. 10만원을 긴급 대출할까요? (상환 12만원 · 신뢰 −3)', function(ok){
@@ -28956,37 +28898,6 @@ function newsTick(cur){
   }
   return kept;
 }
-
-/* ---- F6. 반복 박물관(시즌 테마) ---- */
-var M_THEMES=[
- {id:'spring', name:'봄의 색 전시', need:3, kind:'green', reward:90000},
- {id:'tour',   name:'8대 광장 순회', need:8, kind:'origin', reward:130000},
- {id:'warm',   name:'가을빛 수집', need:3, kind:'warm', reward:90000},
- {id:'mono',   name:'묵빙 전시', need:2, kind:'mono', reward:80000},
- {id:'high',   name:'고종 명품전', need:3, kind:'high', reward:120000}
-];
-function museumCycle(){ return Math.floor(((state.day||1)-1)/14); }
-function museumTheme(){ return M_THEMES[museumCycle()%M_THEMES.length]; }
-function themeProgress(t){
-  var set={};
-  COLL.forEach(function(r){
-    if(t.kind==='origin'){ if(r.originKey) set[r.originKey]=1; }
-    else if(t.kind==='high'){
-      var vn=(r.vg||'').split(' ')[0];
-      if(HIGH_VARS.indexOf(vn)>=0) set[vn]=1;
-    } else {
-      var fam=colorFamilyOf(r.colorKey);
-      if(fam===t.kind) set[(r.colorKey||'')+(r.n||0)]=1;
-    }
-  });
-  return {need:t.need, have:Math.min(t.need,Object.keys(set).length), reward:t.reward};
-}
-function museumDaily(){
-  var lv=museumState().lv||0;
-  return Math.min(30000+lv*15000, COLL.length*2000);
-}
-function museumUpgradeCost(){ return 80000*((museumState().lv||0)+1); }
-
 
 /* ---- F9. 거래 이벤트 로그 ---- */
 var LOGKEY='doseok_log_v1';
@@ -31786,6 +31697,7 @@ body.paper-page .sc-top .tod-chip{color:#4a3620!important;background:rgba(255,25
       <div class="qs"><span>시간대</span><b id="questTod" data-tod="day">낮</b></div>
       <div class="qs"><span>신뢰도</span><b id="questTrust">50</b></div>
       <div class="qs"><span>감별 등급</span><b id="questGrade">1급</b></div>
+      <div class="qs"><span>명성</span><b id="questPrestige">1등급</b></div>
     </div>
     <div id="questBody"></div>
   </div>
@@ -32905,7 +32817,8 @@ function qOwnedProducts(){
       out.push({ owner:'coll', idx:i, ref:c, name:c.name||c.pname||'작품', img:c.img||'',
         vg:c.vg||'', colorTxt:c.colorTxt||'', t:c.t||'', hazTxt:c.hazTxt||'',
         value:c.value||0, type:c.type||'', pname:c.pname||'', colorKey:c.colorKey||'',
-        originKey:c.originKey||'', scrapSrc:c.scrapSrc?1:0 });
+        originKey:c.originKey||'', scrapSrc:c.scrapSrc?1:0,
+        locked:((typeof galIsExhibited==='function' && galIsExhibited(c))?1:0) });
     }
   }catch(e){}
   try{
@@ -32926,6 +32839,7 @@ function qOwnedProducts(){
 function qDeliver(o, q){
   try{
     if(!o) return false;
+    if(o.locked){ try{ toast('전시 중인 작품입니다 · 전시관에서 내려야 합니다'); }catch(eQL){} return false; }
     if(o.owner==='coll'){
       var i=COLL.indexOf(o.ref); if(i<0) return false;
       COLL.splice(i,1); saveCOLL(); try{ renderColl(); }catch(e){}
@@ -33398,7 +33312,7 @@ function qDeliverRender(){
   var bar=document.getElementById('collDeliver');
   if(bar){ bar.style.display='flex'; var bt=document.getElementById('collDeliverT'); if(bt) bt.textContent=q.title; }
   var all=qOwnedProducts(), match=[], i;
-  for(i=0;i<all.length;i++){ if(qProductMatches(all[i], spec)) match.push(all[i]); }
+  for(i=0;i<all.length;i++){ if(!all[i].locked && qProductMatches(all[i], spec)) match.push(all[i]); }
   function isMatch(o){ for(var k=0;k<match.length;k++){ if(match[k].owner===o.owner && match[k].idx===o.idx) return true; } return false; }
   var cn=document.getElementById('collN'); if(cn) cn.textContent=match.length+' / '+all.length;
   var cc=document.getElementById('collCount');
@@ -33409,10 +33323,11 @@ function qDeliverRender(){
     return;
   }
   function bindPick(el, o, ok){
-    el.classList.add(ok?'qmatch':'qmiss');
+    if(o.locked){ el.classList.add('qmiss','gal-locked'); } else { el.classList.add(ok?'qmatch':'qmiss'); }
     el.addEventListener('click', function(e){
       e.preventDefault(); e.stopPropagation();
       try{ uiClick(); }catch(err){}
+      if(o.locked){ try{ toast('전시 중인 작품입니다 · 전시관에서 내려야 합니다'); }catch(err3){} return; }
       if(!ok){ try{ toast('제출 조건과 맞지 않습니다 · '+spec.label); }catch(err2){} return; }
       qDeliverConfirm(o, q);
     });
@@ -33637,7 +33552,6 @@ window.lvgOpen=function(kind){
        '<div class="rk-row"><b>+3</b><span>매대 판매 · 호가 101~110% (110% 이하 무조건 구매 · 상한 없음)</span></div>'+
        '<div class="rk-row"><b>−1</b><span>매대 판매 · 호가 111~125% (110% 초과 시 이탈 확률 · 이탈 시에도 −1)</span></div>'+
        '<div class="rk-row"><b>+2~20</b><span>의뢰수첩 의뢰 완료 (의뢰마다 다름)</span></div>'+
-       '<div class="rk-row"><b>+3~5</b><span>박물관 소장 목표 달성</span></div>'+
        '<div class="rk-row"><b>+3</b><span>의뢰 게시판 주문 납품</span></div>'+
        '<div class="rk-row"><b>−15</b><span>가짜 감정서 적발 · 벌금(가치의 20%)</span></div>'+
        '<div class="rk-row"><b>−3</b><span>긴급 대출</span></div>'+
@@ -35635,6 +35549,802 @@ body.paper-page #app#app #v-coll .ctabs .ctab.on, #app#app #v-coll .ctabs .ctab.
     else if(act==='alb'){ try{ openAlb(); }catch(err){} }
   });
 })();
+</script>
+
+<style id="v1328_gallery_css">
+/* =====================================================================
+   [v13.28-gallery-prestige] 전시관 v5 · 관람수입 · 명성 등급
+   · 방 이미지 gallery_room_v5.webp (672×1456 · 9:19.5) — 좌우 트레이 잘림 없이 contain
+   · 상단 여백(y 0~18%) : 공통 HUD 아래 1줄 관람수입 바 + 명성 ○등급 배지
+   · 슬롯 15칸(벽 선반 7 · 하단 트레이 8) 좌표는 gallery_room_v5.png 실측값
+   ===================================================================== */
+#galOverlay{position:fixed;inset:0;z-index:56;display:none;background:#0b0806;overflow:hidden;
+  font-family:"Noto Serif KR",serif;color:#f3e6c8;-webkit-tap-highlight-color:transparent}
+#galOverlay.on{display:block}
+body.gal-mode .sc-bottom{display:none!important}
+body.gal-mode .sc-top{background:linear-gradient(180deg,rgba(5,8,7,.95),rgba(5,8,7,.68) 62%,rgba(5,8,7,0))!important}
+.gal-blur{position:absolute;inset:-46px;background:url("./assets/gallery/gallery_room_v5.webp") center/cover no-repeat;
+  filter:blur(26px) brightness(.30) saturate(.82);transform:scale(1.08);pointer-events:none}
+.gal-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.gal-stage{position:relative;height:min(100dvh,calc(100vw*1456/672));aspect-ratio:672/1456;width:auto;max-width:100vw;flex:none;pointer-events:auto}
+.gal-room{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;
+  user-select:none;-webkit-user-drag:none;pointer-events:none}
+
+/* ---- 배치 슬롯 15칸 ---- */
+.gal-slots{position:absolute;inset:0}
+.gslot{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;z-index:2;-webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease}
+.gslot.wall{width:14.4%;aspect-ratio:1}
+.gslot.tray{width:15.2%;aspect-ratio:1}
+.gslot:active{transform:translate(-50%,-50%) scale(.93)}
+.gslot .gplus{width:46%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Serif KR",serif;font-weight:700;font-size:clamp(13px,3.9vw,19px);line-height:1;padding-bottom:2px;
+  color:rgba(255,238,205,.92);background:rgba(18,12,8,.46);border:1px dashed rgba(246,220,168,.62);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  box-shadow:0 2px 8px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.22);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.gslot.tray .gplus{background:rgba(96,68,38,.30);border-color:rgba(74,48,24,.72);color:rgba(58,38,16,.9);
+  text-shadow:none;box-shadow:0 1px 5px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,246,224,.25)}
+.gslot.filled img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;
+  filter:drop-shadow(0 4px 5px rgba(0,0,0,.6))}
+.gslot.wall.filled img{width:104%;height:104%}
+.gslot.tray.filled img{width:92%;height:92%}
+.gslot.wall.filled::after{content:"";position:absolute;left:16%;right:16%;bottom:6%;height:12%;border-radius:50%;
+  background:rgba(0,0,0,.42);filter:blur(3px);z-index:-1}
+
+/* ---- 상단 1줄 바 (공통 HUD 바로 아래) ---- */
+.gal-barrow{position:fixed;left:50%;transform:translateX(-50%);top:var(--gal-top,80px);width:calc(100% - 18px);max-width:382px;
+  display:flex;align-items:center;gap:5px;z-index:58;pointer-events:none}
+.gal-barrow>*{pointer-events:auto}
+#app#app #galOverlay .gal-back{flex:none;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;padding:0 10px 0 8px!important;
+  font-size:11.5px!important;letter-spacing:.02em!important;border-image-width:9px 12px!important;border-image-slice:38 48 fill!important;
+  white-space:nowrap!important}
+.gal-inc{position:relative;flex:1 1 auto;min-width:0;height:32px;display:flex;align-items:center;gap:5px;
+  padding:0 3px 0 10px;border-radius:999px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(28,20,12,.88),rgba(12,9,6,.88));
+  border:1px solid rgba(226,190,124,.52);box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,226,160,.18)}
+.gal-inc .gi-k{flex:none;font-size:8.5px;letter-spacing:.12em;color:#c39a5c;font-weight:700}
+.gal-inc b{flex:none;font-size:12.5px;font-weight:700;color:#ffe2a6;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.gal-inc em{flex:none;font-style:normal;font-size:9.5px;color:#b8a279;letter-spacing:.01em;white-space:nowrap}
+.gal-inc .gi-fill{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#b7843e,#f4d795);opacity:.92}
+#app#app #galOverlay .gal-claim{flex:none;margin-left:auto;height:24px!important;min-height:24px!important;
+  padding:0 11px!important;font-size:10.5px!important;letter-spacing:.04em!important;border-image-width:7px 9px!important;
+  border-image-slice:36 46 fill!important}
+.gal-pres{flex:none;height:32px;padding:0 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;
+  background:linear-gradient(180deg,rgba(48,33,18,.92),rgba(16,11,7,.92));border:1px solid rgba(226,190,124,.55);
+  box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,226,160,.2);cursor:pointer;white-space:nowrap;
+  font-family:"Noto Serif KR",serif}
+.gal-pres:active{transform:translateY(1px)}
+.gal-pres span{font-size:8.5px;letter-spacing:.12em;color:#c39a5c;font-weight:700}
+.gal-pres b{font-size:11.5px;font-weight:700;color:#ffe2a6}
+
+/* ---- 슬롯 선택 · 작품 정보 팝업 (#galSheet) ---- */
+#galSheet{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;
+  background:rgba(4,3,2,.68)}
+#galSheet.on{display:flex}
+#app#app #galSheet .gs-card{position:relative;width:100%;max-width:378px;max-height:80dvh;display:flex;flex-direction:column;
+  padding:16px 14px 14px!important;background:none!important;border-style:solid!important;border-color:transparent!important;
+  border-width:0!important;border-image-source:var(--su-cardlg)!important;border-image-slice:74 78 fill!important;
+  border-image-width:22px 22px!important;border-radius:14px!important;box-shadow:0 14px 40px rgba(0,0,0,.55)!important;
+  color:#2b2013;box-sizing:border-box}
+.gs-h{flex:none;display:flex;align-items:baseline;gap:7px;padding:0 38px 7px 4px;position:relative;
+  border-bottom:1px solid rgba(74,52,26,.28)}
+.gs-h b{font-family:"Noto Serif KR",serif;font-size:15px;font-weight:800;color:#241708;letter-spacing:.02em}
+.gs-h span{font-size:10px;color:#6b5734;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gsX{position:absolute;right:-4px;top:-6px}
+.gs-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:9px 2px 2px;
+  scrollbar-width:thin;scrollbar-color:rgba(120,86,44,.5) transparent}
+.gs-list{display:flex;flex-direction:column;gap:6px}
+.gs-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:7px 8px;border-radius:3px;cursor:pointer;
+  background:rgba(255,252,244,.58);border:1px solid rgba(96,64,32,.22);box-shadow:inset 0 0 10px rgba(120,86,44,.08);
+  font-family:"Noto Serif KR",serif}
+.gs-row:active{background:rgba(244,232,208,.95)}
+.gs-row img{flex:none;width:44px;height:44px;object-fit:contain;border-radius:8px;background:#efe6d2;
+  border:1px solid rgba(96,64,32,.18)}
+.gsr-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.gsr-t b{font-size:12.5px;font-weight:800;color:#241708}
+.gsr-t em{font-style:normal;font-size:9.5px;color:#6b5734;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsr-r{flex:none;text-align:right;font-size:8.5px;color:#7a5f3c;line-height:1.25;display:flex;flex-direction:column;white-space:nowrap}
+.gsr-r strong{font-size:11.5px;color:#8c2f1c;font-weight:800}
+.gs-empty{padding:16px 8px 20px;text-align:center;font-size:11.5px;line-height:1.75;color:#5b4630}
+.gs-empty b{color:#8c2f1c}
+.gs-info{display:flex;gap:10px;align-items:center;padding:2px 2px 8px}
+.gs-info img{flex:none;width:74px;height:74px;object-fit:contain;border-radius:10px;background:#efe6d2;
+  border:1px solid rgba(96,64,32,.2)}
+.gsi-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gsi-t b{font-family:"Noto Serif KR",serif;font-size:14px;font-weight:800;color:#241708}
+.gsi-t span{font-size:10px;color:#5b4630;line-height:1.35}
+.gs-rows{border-top:1px dashed rgba(74,52,26,.3);padding-top:2px}
+.gs-rrow{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px dashed rgba(74,52,26,.16);
+  font-size:11px;color:#5b4630}
+.gs-rrow b{color:#241708;font-weight:800;font-family:"Noto Serif KR",serif}
+.gs-btns{display:flex;gap:8px;margin-top:12px}
+#app#app #galSheet .gs-btns button{flex:1;height:42px!important;min-height:42px!important;padding:0 10px!important;font-size:12.5px!important}
+
+/* ---- 명성 상세 모달 (#galModal) ---- */
+#galModal{position:fixed;inset:0;z-index:125;display:none;align-items:center;justify-content:center;padding:14px;
+  background:rgba(4,3,2,.74)}
+#galModal.on{display:flex}
+#app#app #galModal .gm-card{position:relative;width:100%;max-width:378px;max-height:88dvh;overflow-y:auto;
+  padding:18px 18px 18px!important;background:none!important;border-style:solid!important;border-color:transparent!important;
+  border-width:0!important;border-image-source:var(--su-cardlg)!important;border-image-slice:74 78 fill!important;
+  border-image-width:22px 22px!important;border-radius:14px!important;box-shadow:0 14px 40px rgba(0,0,0,.55)!important;
+  color:#2b2013;box-sizing:border-box;scrollbar-width:thin}
+#gmX{position:absolute;right:10px;top:10px}
+.gm-h{display:flex;align-items:baseline;gap:7px;padding-right:40px}
+.gm-h span{font-size:10.5px;letter-spacing:.18em;color:#7a5f3c;font-weight:700}
+.gm-h b{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:800;color:#241708;letter-spacing:.02em}
+.gm-h em{font-style:normal;font-size:11px;color:#8c2f1c;font-weight:800}
+.gm-mul{margin:6px 0 10px;padding:7px 9px;border-radius:3px;background:rgba(255,252,244,.6);
+  border:1px solid rgba(96,64,32,.2);font-size:10.5px;color:#3d2c18;line-height:1.55}
+.gm-mul b{color:#8c2f1c;font-size:12.5px;font-family:"Noto Serif KR",serif}
+.gm-axis{margin-bottom:8px}
+.gma-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:#3d2c18}
+.gma-top b{font-weight:800;font-size:12px;color:#241708;font-family:"Noto Serif KR",serif}
+.gma-top span{font-size:10.5px;color:#7a5f3c;font-weight:700}
+.gma-bar{height:7px;margin:3px 0 2px;border-radius:4px;background:rgba(96,64,32,.16);overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+.gma-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8a5a22,#d9a44e 70%,#f2d38c)}
+.gm-axis em{font-style:normal;font-size:9.5px;color:#6b5734;line-height:1.35;display:block}
+.gm-next{margin-top:8px;padding:7px 2px;border-top:1px dashed rgba(74,52,26,.3);border-bottom:1px dashed rgba(74,52,26,.3);
+  font-size:11px;color:#3d2c18;line-height:1.55}
+.gm-next b{color:#8c2f1c}
+.gm-titles{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.gm-tline{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#6b5734;padding:5px 8px;border-radius:3px;
+  background:rgba(255,252,244,.45);border:1px solid rgba(96,64,32,.16)}
+.gm-tline b{font-size:10px;color:#7a5f3c;font-weight:800;flex:none;min-width:42px}
+.gm-tline span{flex:1;font-weight:800;color:#3d2c18;font-family:"Noto Serif KR",serif}
+.gm-tline i{font-style:normal;font-size:9.5px;font-weight:700;flex:none}
+.gm-tline.done{border-color:rgba(140,47,28,.45);background:rgba(255,248,236,.7)}
+.gm-tline.done i{color:#8c2f1c}
+.gm-tline.lock i{color:#8b7a5f}
+.gm-note{margin-top:9px;padding:0 6px 4px;font-size:9px;line-height:1.6;color:#7a6748}
+
+/* ---- 소장품(작품) 탭 : 전시 중 배지 · 잠금 ---- */
+#v-coll .hitem .galbadge{position:absolute;top:4px;right:4px;z-index:4;
+  font-family:"Noto Serif KR",serif;font-size:8.5px;font-weight:800;letter-spacing:.02em;
+  padding:2px 5px;border-radius:4px;background:rgba(38,70,60,.96);color:#eef6e4;border:1px solid rgba(20,44,36,.8);
+  box-shadow:0 1px 4px rgba(0,0,0,.4)}
+#v-coll .hitem.gal-locked{opacity:.6;filter:grayscale(.25)}
+#v-coll .hitem.gal-locked .selmark{background:#e9dfc8;border-color:rgba(96,62,26,.5);color:#6b5734}
+#hModal .hm-galnote{margin:8px 0 0;padding:7px 9px;border-radius:3px;background:rgba(38,70,60,.10);
+  border:1px solid rgba(38,70,60,.35);font-size:10.5px;font-weight:700;color:#274a3e;text-align:center}
+#v-coll.qdeliver .hitem.qmiss.gal-locked{opacity:.5}
+#v-coll.qdeliver .hitem.qmiss.gal-locked::after{content:"전시 중";background:rgba(38,70,60,.92);color:#eef6e4}
+</style>
+<script id="v1328_js">
+/* =====================================================================
+   [v13.28-gallery-prestige] 전시관 v5 · 관람수입 · 명성 등급 (1~10)
+   ─────────────────────────────────────────────────────────────────────
+   · 전시관 슬롯 15칸 — 좌표는 gallery_room_v5.png(672×1456) 픽셀 실측
+       벽 선반 7칸(뱅글팔찌 전용)  : x 50.5 / 15.7 / 83.7% · y 30.2 / 46.9 / 63.4%
+       하단 트레이 8칸(뱅글 외)    : x 14.2·37.6·61.9·85.9 / 11.5·35.7·63.2·88.0% · y 76.8 / 87.6%
+   · 관람수입은 실제 시간(Date.now) 기준으로만 누적 — 게임 날짜(advanceDay)와 완전 분리
+       시간당 = (Σ 작품별 시간당) ≤ 62,000 → × 명성 배수(1.00~1.30) → 최대 80,600원/시간
+       누적 상한 1,000,000원 고정 · 1회 경과 캡 24시간 · 최소 수령 1,000원 · 시간 역행 0원
+   · 명성 4축 (각 0~2.5 · 합산 0~10 → 등급 1~10)
+       감별 · 신뢰 · 공방 · 전시
+   ===================================================================== */
+var GAL_N=15, GAL_MAX=1000000, GAL_MIN_CLAIM=1000, GAL_MAX_SEC=86400, GAL_RATE_CAP=62000, GAL_BASE_RATE=1200;
+var GAL_SLOTS=[
+  /* 벽 선반 7칸 — 거치대 안장 중심 (뱅글팔찌 전용) */
+  {k:'wall', cx:50.5, cy:30.2},
+  {k:'wall', cx:15.7, cy:46.9},
+  {k:'wall', cx:50.5, cy:46.9},
+  {k:'wall', cx:83.7, cy:46.9},
+  {k:'wall', cx:15.7, cy:63.4},
+  {k:'wall', cx:50.5, cy:63.4},
+  {k:'wall', cx:83.7, cy:63.4},
+  /* 하단 트레이 8칸 — 트레이 바닥 중심 (뱅글팔찌 이외 형틀) */
+  {k:'tray', cx:14.2, cy:76.8},
+  {k:'tray', cx:37.6, cy:76.8},
+  {k:'tray', cx:61.9, cy:76.8},
+  {k:'tray', cx:85.9, cy:76.8},
+  {k:'tray', cx:11.5, cy:87.6},
+  {k:'tray', cx:35.7, cy:87.6},
+  {k:'tray', cx:63.2, cy:87.6},
+  {k:'tray', cx:88.0, cy:87.6}
+];
+/* 종(種) 등급 계수 — VARS 인덱스 순(두종→유리종) */
+var GAL_VAR_COEF=[0.80,1.00,1.25,1.50,1.80,2.15,2.60,3.20];
+/* 보너스 4종 계수 */
+var GAL_BONUS={
+  piaohua:{n:'표화',c:1.25},
+  feijin:{n:'쇄금',c:1.20},
+  jinsi:{n:'금사녹',c:1.30},
+  seolhwa:{n:'설화면',c:1.50}
+};
+/* 형틀 가중치 — 뱅글 소폭 우대 */
+var GAL_MOLD_W={bangle:1.30, cab:0.90, bead:1.00, wushi:1.05, pingan:1.10, ruyi:1.15, pea:1.05, leaf:1.05, buddha:1.20};
+/* 명성 칭호 — [등급, 칭호] */
+var GAL_TITLES=[[10,'천하제일 명가'],[8,'이름난 옥공방'],[5,'입소문 공방']];
+var GAL_SHEET={slot:-1};
+var GAL_OPEN=false, _galTimer=null;
+
+function galWonTxt(n){ return Math.round(n||0).toLocaleString('ko-KR')+'원'; }
+function galRound1(x){ return Math.round((x||0)*10)/10; }
+function galIsProd(rec){ return !!(rec && rec.kind==='prod'); }
+function galTypeOf(rec){
+  if(!rec) return '';
+  try{ if(typeof prodTypeOf==='function'){ var t=prodTypeOf(rec); if(t) return t; } }catch(e){}
+  return rec.type||'';
+}
+function galVarIdx(rec){
+  /* vg = '종이름 漢字' — VARS(두종→유리종) 인덱스 */
+  try{
+    var sp=String((rec&&rec.vg)||'').trim().split(/\s+/), nm=sp[0]||'', cn=sp[1]||'';
+    if(typeof VARS!=='undefined' && VARS){
+      for(var i=0;i<VARS.length;i++){ if(VARS[i].name===nm || (cn && VARS[i].cn===cn)) return i; }
+    }
+  }catch(e){}
+  return 0;
+}
+function galBonusKey(rec){
+  if(!rec) return '';
+  if(rec.bonus && GAL_BONUS[rec.bonus]) return rec.bonus;
+  /* 구 세이브(보너스 필드 없음) : 문구에서 보너스 4종을 읽어 낸다 */
+  var txt=[rec.vg||'',rec.colorTxt||'',rec.t||'',rec.name||'',rec.pname||'',rec.hazTxt||'',rec.verdict||''].join(' ');
+  var ks=['seolhwa','jinsi','piaohua','feijin'];
+  for(var i=0;i<ks.length;i++){ if(txt.indexOf(GAL_BONUS[ks[i]].n)>=0) return ks[i]; }
+  return '';
+}
+function galPolishPct(rec){
+  if(rec && typeof rec.craftScore==='number' && isFinite(rec.craftScore) && rec.craftScore>0) return rec.craftScore;
+  var t=String((rec&&rec.t)||'');
+  if(t.indexOf('파손')>=0) return 60;
+  if(t.indexOf('심한')>=0) return 80;
+  if(t.indexOf('경미')>=0) return 90;
+  if(t.indexOf('미세')>=0) return 100;
+  if(t.indexOf('우수')>=0) return 112;
+  return 100;
+}
+function galPolishCoef(rec){ return Math.max(0.75, Math.min(1.25, galPolishPct(rec)/100)); }
+function galItemRate(rec){
+  if(!rec) return 0;
+  var vi=Math.max(0,Math.min(7,galVarIdx(rec)));
+  var vc=GAL_VAR_COEF[vi];
+  var bk=galBonusKey(rec); var bc=bk?GAL_BONUS[bk].c:1;
+  var pc=galPolishCoef(rec);
+  var mw=GAL_MOLD_W[galTypeOf(rec)]||1.0;
+  return GAL_BASE_RATE*vc*bc*pc*mw;
+}
+function galRarity(rec){
+  var vi=Math.max(0,Math.min(7,galVarIdx(rec)));
+  var r=0.70*(vi/7);
+  if(galBonusKey(rec)) r+=0.30;
+  return Math.min(1,r);
+}
+
+/* ---------- 상태 (state.gallery · 기존 세이브 자동 초기화) ---------- */
+function galEnsure(){
+  if(!state.gallery || typeof state.gallery!=='object') state.gallery={};
+  var g=state.gallery;
+  if(!Array.isArray(g.slots)) g.slots=[];
+  while(g.slots.length<GAL_N) g.slots.push(null);
+  if(g.slots.length>GAL_N) g.slots.length=GAL_N;
+  var now=Date.now();
+  if(typeof g.lastTs!=='number' || !isFinite(g.lastTs) || g.lastTs<=0) g.lastTs=now;
+  if(typeof g.accruedWon!=='number' || !isFinite(g.accruedWon) || g.accruedWon<0) g.accruedWon=0;
+  if(typeof g.totalClaimed!=='number' || !isFinite(g.totalClaimed) || g.totalClaimed<0) g.totalClaimed=0;
+  if(g.accruedWon>GAL_MAX) g.accruedWon=GAL_MAX;
+  for(var i=0;i<GAL_N;i++){
+    var s=g.slots[i]; if(!s) continue;
+    var gid=(typeof s==='string')?s:(s.gid||'');
+    g.slots[i]=gid||null;
+  }
+  return g;
+}
+function galEnsureGids(){
+  var changed=false;
+  if(typeof COLL==='undefined' || !COLL) return;
+  for(var i=0;i<COLL.length;i++){
+    var r=COLL[i]; if(!r || r.kind!=='prod') continue;
+    if(!r.gid){
+      r.gid='p'+(r.n||0)+'_'+(r.savedAt||0)+'_'+i+'_'+Math.random().toString(36).slice(2,7);
+      changed=true;
+    }
+  }
+  if(changed){ try{ saveCOLL(); }catch(e){} }
+}
+function galFindByGid(gid){
+  if(!gid || typeof COLL==='undefined' || !COLL) return null;
+  for(var i=0;i<COLL.length;i++){ var r=COLL[i]; if(r && r.kind==='prod' && r.gid===gid) return r; }
+  return null;
+}
+function galRecAt(i){
+  var g=galEnsure(); var gid=g.slots[i]; if(!gid) return null;
+  galEnsureGids();
+  return galFindByGid(gid);
+}
+function galSlotOf(rec){
+  if(!rec || rec.kind!=='prod') return -1;
+  var g=galEnsure(); galEnsureGids();
+  if(!rec.gid) return -1;
+  for(var i=0;i<GAL_N;i++){ if(g.slots[i]===rec.gid) return i; }
+  return -1;
+}
+function galIsExhibited(rec){ return galSlotOf(rec)>=0; }
+function galSlotAccepts(slotIdx, rec){
+  if(!rec || rec.kind!=='prod') return false;
+  var t=galTypeOf(rec);
+  var wall=(slotIdx>=0 && slotIdx<7);
+  if(wall) return t==='bangle';     /* 벽 선반 = 뱅글팔찌만 */
+  return t!=='bangle';              /* 하단 트레이 = 뱅글 이외 형틀만 */
+}
+function galSlotName(i){
+  var d=GAL_SLOTS[i]; if(!d) return '칸';
+  return d.k==='wall' ? ('벽 선반 '+(i+1)) : ('트레이 '+(i-7+1));
+}
+function galPersist(){ try{ saveWorld(); }catch(e){} }
+
+/* ---------- 명성 등급 (4축 · 각 0~2.5 · 합산 0~10 → 1~10등급) ---------- */
+function galPrestigeMul(grade){ return 1 + 0.30*(Math.max(1,Math.min(10,grade))-1)/9; }
+function galTitleOf(grade){ for(var i=0;i<GAL_TITLES.length;i++){ if(grade>=GAL_TITLES[i][0]) return GAL_TITLES[i][1]; } return ''; }
+function galCraftTotal(){
+  var n=0,i;
+  try{ for(i=0;i<COLL.length;i++){ if(COLL[i] && COLL[i].kind==='prod') n++; } }catch(e){}
+  try{ for(i=0;i<DEX.length;i++){ var r=DEX[i]; if(r && String(r.verdict||'').indexOf('작품')>=0) n++; } }catch(e){}
+  try{
+    if(window.WS && WS.slots){
+      for(i=0;i<WS.slots.length;i++){
+        var s=WS.slots[i]; if(s && !s.gate && s.prod && (typeof wsSlotReady!=='function' || wsSlotReady(s))) n++;
+      }
+    }
+  }catch(e){}
+  return n;
+}
+function galPrestige(){
+  /* 1) 감별 축 (2.5) : 감별사 등급 1~10 → 최대 2.0 + 적중률 무대(표본 10회↑) 0.5 */
+  var g1=1; try{ g1=Math.max(1,Math.min(10,gradeOf())); }catch(e){}
+  var ps=null; try{ ps=predStage(); }catch(e){}
+  var stageOn=!!(ps && ps.unlocked);
+  var aAppr=Math.min(2.5, 2.0*((g1-1)/9) + (stageOn?0.5:0));
+  /* 2) 신뢰 축 (2.5) : 신뢰도 0~100 비례 */
+  var trust=0; try{ trust=Math.max(0,Math.min(100,Math.round(APPR.trust||0))); }catch(e){}
+  var aTrust=2.5*trust/100;
+  /* 3) 공방 축 (2.5) : 공방 숙련 1.0 (200) + 해금 형틀 0.5 (9종) + 완성 작품 누적 1.0 (20점) */
+  var xp=0; try{ xp=Math.max(0,WS.xp||0); }catch(e){}
+  var molds=0; try{ molds=(state.quests&&state.quests.unlockedMolds)?state.quests.unlockedMolds.length:0; }catch(e){}
+  var crafts=galCraftTotal();
+  var aCraft=Math.min(2.5, 1.0*Math.min(1,xp/200) + 0.5*Math.min(1,molds/9) + 1.0*Math.min(1,crafts/20));
+  /* 4) 전시 축 (2.5) : 거치 칸 수 1.5 (15칸) + 전시품 희귀도 평균 1.0 */
+  var occ=0, rar=0, sumRate=0;
+  for(var i=0;i<GAL_N;i++){
+    var rec=galRecAt(i); if(!rec) continue;
+    occ++; rar+=galRarity(rec); sumRate+=galItemRate(rec);
+  }
+  var aExh=Math.min(2.5, 1.5*(occ/GAL_N) + (occ ? (rar/occ) : 0)*1.0);
+  var total=aAppr+aTrust+aCraft+aExh;
+  var grade=Math.max(1, Math.min(10, Math.floor(total)+1));
+  var mul=galPrestigeMul(grade);
+  var rate=(sumRate>0) ? Math.round(Math.min(sumRate, GAL_RATE_CAP)*mul) : 0;
+  var title=galTitleOf(grade);
+  var nextNeed=(grade<10) ? Math.max(0, grade - total) : 0;
+  var nextTitle=null;
+  for(var t=GAL_TITLES.length-1;t>=0;t--){ if(grade<GAL_TITLES[t][0]){ nextTitle={grade:GAL_TITLES[t][0], name:GAL_TITLES[t][1]}; break; } }
+  return {
+    grade:grade, total:total, mul:mul, rate:rate, title:title, occ:occ, rawRate:sumRate,
+    axes:{appr:aAppr, trust:aTrust, craft:aCraft, exhibit:aExh},
+    det:{
+      appr:'감별 '+g1+'급'+(stageOn?' · 적중률 무대 해금':(ps?(' · 적중률 무대 표본 '+(ps.n||0)+'/'+ps.total+'회'):'')),
+      trust:'신뢰도 '+trust+' / 100'+(typeof trustBandName==='function'?(' · '+trustBandName()):''),
+      craft:'숙련 '+xp+' · 해금 형틀 '+molds+'/9 · 완성 '+crafts+'점',
+      exhibit:occ?('거치 '+occ+'/15칸 · 평균 희귀도 '+galRound1(occ?(rar/occ):0).toFixed(2)):'거치 0/15칸 · 희귀도 0.00'
+    },
+    nextNeed:nextNeed, nextTitle:nextTitle
+  };
+}
+
+/* ---------- 관람수입 정산 (실제 시간 기준) ---------- */
+function galRatePerHour(){ var p=galPrestige(); return p.rate; }
+function galSettle(nowOpt){
+  var g=galEnsure();
+  var now=(typeof nowOpt==='number' && isFinite(nowOpt))?nowOpt:Date.now();
+  /* 시간 역행 방지 : 되돌아간 시각이면 구간 수입 0원 + lastTs 재동기화 */
+  if(now < g.lastTs){ g.lastTs=now; return 0; }
+  var dt=(now - g.lastTs)/1000;
+  if(!(dt>0)) return 0;
+  /* 한 번에 정산되는 경과 캡 = 24시간 */
+  if(dt>GAL_MAX_SEC) dt=GAL_MAX_SEC;
+  var rate=galRatePerHour();
+  var before=g.accruedWon;
+  if(rate>0){
+    g.accruedWon=Math.min(GAL_MAX, g.accruedWon + rate*dt/3600);
+  }
+  g.lastTs=now;
+  return g.accruedWon - before;
+}
+function galClean(){
+  var g=galEnsure(); galEnsureGids();
+  var changed=false;
+  for(var i=0;i<GAL_N;i++){
+    var gid=g.slots[i];
+    if(gid && !galFindByGid(gid)){ g.slots[i]=null; changed=true; }
+  }
+  if(changed){ try{ galSettle(); }catch(e){} g.lastTs=Date.now(); galPersist(); }
+  return changed;
+}
+
+/* ---------- 거치 / 내리기 / 수령 ---------- */
+function galMount(i, rec){
+  i=+i; if(!(i>=0 && i<GAL_N)) return false;
+  var g=galEnsure(); galEnsureGids();
+  if(!rec || rec.kind!=='prod') return false;
+  if(g.slots[i]) return false;
+  if(!galSlotAccepts(i, rec)) return false;
+  if(!rec.gid) return false;
+  if(galIsExhibited(rec)) return false;
+  /* 탈부착 타이머 꼼수 방지 — 바꾸기 전 시점까지 기존 배치 기준으로 정산해 고정, lastTs만 갱신 */
+  galSettle();
+  g.slots[i]=rec.gid;
+  g.lastTs=Date.now();
+  galPersist();
+  return true;
+}
+function galUnmount(i){
+  i=+i; if(!(i>=0 && i<GAL_N)) return false;
+  var g=galEnsure();
+  if(!g.slots[i]) return false;
+  galSettle();
+  g.slots[i]=null;
+  g.lastTs=Date.now();
+  galPersist();
+  return true;
+}
+function galUnmountRec(rec){
+  var idx=galSlotOf(rec);
+  if(idx<0) return false;
+  /* 삭제 등으로 소장품이 사라질 때 — 정산·해제만 (saveCOLL은 호출부가 처리) */
+  var g=galEnsure(); galSettle();
+  g.slots[idx]=null; g.lastTs=Date.now();
+  return true;
+}
+function galDoClaim(){
+  var g=galEnsure(); galSettle();
+  var amt=Math.floor(g.accruedWon);
+  if(amt<GAL_MIN_CLAIM){
+    try{ toast('관람수입은 '+galWonTxt(GAL_MIN_CLAIM)+' 이상 모이면 수령할 수 있습니다'); }catch(e){}
+    return 0;
+  }
+  g.accruedWon=Math.max(0, g.accruedWon - amt);
+  g.totalClaimed=(g.totalClaimed||0)+amt;
+  g.lastTs=Date.now();
+  state.cap=(state.cap||0)+amt;
+  try{ saveCap(); }catch(e){}
+  try{ updateHud(); }catch(e){}
+  try{ coinSound(); }catch(e){}
+  try{ toast('관람수입 수령 · +'+galWonTxt(amt)); }catch(e){}
+  galPersist();
+  galBar();
+  return amt;
+}
+
+/* ---------- 화면 ---------- */
+function galImgOf(rec){
+  if(rec && rec.img) return rec.img;
+  var t=galTypeOf(rec);
+  return './assets/opt/jt_ic_'+(t||'bead')+'.webp';
+}
+function galLayoutTop(){
+  var ov=document.getElementById('galOverlay'); if(!ov) return;
+  var b=74;
+  try{
+    var t=document.querySelector('.sc-top');
+    if(t && getComputedStyle(t).display!=='none'){
+      var r=t.getBoundingClientRect();
+      if(r.height>0) b=Math.round(r.bottom);
+    }
+  }catch(e){}
+  ov.style.setProperty('--gal-top', Math.max(64, b+4)+'px');
+}
+function galRenderSlots(){
+  var host=document.getElementById('galSlots'); if(!host) return;
+  var h='';
+  for(var i=0;i<GAL_N;i++){
+    var d=GAL_SLOTS[i], rec=galRecAt(i);
+    var style='left:'+d.cx+'%;top:'+d.cy+'%;';
+    if(rec){
+      h+='<button type="button" class="gslot '+d.k+' filled" data-slot="'+i+'" style="'+style+'" aria-label="'+galSlotName(i)+' · '+(rec.pname||rec.name||'작품')+'">'+
+         '<img src="'+galImgOf(rec)+'" alt="" draggable="false"></button>';
+    }else{
+      h+='<button type="button" class="gslot '+d.k+' empty" data-slot="'+i+'" style="'+style+'" aria-label="'+galSlotName(i)+' 빈 칸">'+
+         '<span class="gplus" aria-hidden="true">+</span></button>';
+    }
+  }
+  host.innerHTML=h;
+}
+function galBar(){
+  var g=galEnsure();
+  var amt=Math.max(0, Math.floor(g.accruedWon));
+  var wk=document.getElementById('galWon'); if(wk) wk.textContent=amt.toLocaleString('ko-KR')+'원';
+  var fl=document.getElementById('galFill'); if(fl) fl.style.width=Math.max(0,Math.min(100, g.accruedWon/GAL_MAX*100))+'%';
+  var cl=document.getElementById('galClaim');
+  var can=(amt>=GAL_MIN_CLAIM);
+  if(cl){
+    cl.disabled=!can;
+    cl.classList.toggle('bu-pri', can);
+    cl.classList.toggle('bu-dis', !can);
+  }
+  var p=galPrestige();
+  var pt=document.getElementById('galPresT'); if(pt) pt.textContent=p.grade+'등급';
+  var inc=document.getElementById('galInc');
+  if(inc) inc.title='시간당 '+p.rate.toLocaleString('ko-KR')+'원 · 누적 상한 1,000,000원';
+}
+function galRenderAll(){ try{ galClean(); }catch(e){} galRenderSlots(); galBar(); }
+function galShow(on){
+  var ov=document.getElementById('galOverlay'); if(!ov) return;
+  on=!!on;
+  if(on===GAL_OPEN && ov.classList.contains('on')===on) return;
+  GAL_OPEN=on;
+  ov.classList.toggle('on', on);
+  try{ document.body.classList.toggle('gal-mode', on); }catch(e){}
+  if(on){
+    try{ galEnsureGids(); }catch(e){}
+    galLayoutTop();
+    galRenderAll();
+    galSettle(); galBar();
+    if(!_galTimer) _galTimer=setInterval(function(){
+      if(!GAL_OPEN){ clearInterval(_galTimer); _galTimer=null; return; }
+      galSettle(); galBar();
+    }, 1000);
+  }else{
+    if(_galTimer){ clearInterval(_galTimer); _galTimer=null; }
+    galClosePopups();
+    try{ galSettle(); galPersist(); }catch(e){}
+  }
+}
+function galClosePopups(){
+  var s=document.getElementById('galSheet'); if(s) s.classList.remove('on');
+  var m=document.getElementById('galModal'); if(m) m.classList.remove('on');
+  GAL_SHEET.slot=-1;
+}
+function galBackToColl(){
+  galShow(false);
+  try{ collTab='prod'; }catch(e){}
+  try{ renderColl(); }catch(e){}
+}
+function galSheetOpen(title, sub, html){
+  var s=document.getElementById('galSheet'); if(!s) return;
+  var t=document.getElementById('gsTitle'), u=document.getElementById('gsSub'), b=document.getElementById('gsBody');
+  if(t) t.textContent=title||'';
+  if(u) u.textContent=sub||'';
+  if(b) b.innerHTML=html||'';
+  s.classList.add('on');
+  if(b) try{ b.scrollTop=0; }catch(e){}
+}
+function galSheetClose(){ var s=document.getElementById('galSheet'); if(s) s.classList.remove('on'); }
+
+function galOpenSlot(i){
+  i=+i; if(!(i>=0 && i<GAL_N)) return;
+  var d=GAL_SLOTS[i], rec=galRecAt(i);
+  if(rec){ galOpenInfo(i, rec); return; }
+  GAL_SHEET.slot=i;
+  var wantWall=(d.k==='wall');
+  var list=[]; galEnsureGids();
+  for(var k=0;k<COLL.length;k++){
+    var r=COLL[k];
+    if(!r || r.kind!=='prod') continue;
+    if(galIsExhibited(r)) continue;
+    if(!galSlotAccepts(i, r)) continue;
+    list.push(r);
+  }
+  var mul=galPrestige().mul;
+  var h='';
+  if(!list.length){
+    h='<div class="gs-empty">'+(wantWall
+      ? '거치할 수 있는 <b>뱅글팔찌</b> 소장품이 없습니다.<br>공방에서 뱅글팔찌를 가공해 소장하면 이 벽 선반에 올릴 수 있습니다.'
+      : '거치할 수 있는 <b>뱅글 이외 형틀</b> 소장품이 없습니다.<br>옥구슬 · 옥알 · 무사패 · 평안구 · 여의 · 완두콩 · 나뭇잎 · 포대화상 중<br>아직 전시하지 않은 작품이 필요합니다.')+'</div>';
+  }else{
+    h='<div class="gs-list">';
+    for(var j=0;j<list.length;j++){
+      var x=list[j];
+      var rate=Math.round(galItemRate(x)*mul);
+      h+='<button type="button" class="gs-row" data-mount="'+x.gid+'">'+
+         '<img src="'+galImgOf(x)+'" alt="" draggable="false">'+
+         '<span class="gsr-t"><b>'+(x.pname||x.name||'작품')+'</b><em>'+(x.vg||'—')+' · '+galWonTxt(x.value||0)+'</em></span>'+
+         '<span class="gsr-r">시간당<strong>+'+rate.toLocaleString('ko-KR')+'원</strong></span>'+
+         '</button>';
+    }
+    h+='</div>';
+  }
+  galSheetOpen(wantWall?'벽 선반 · 뱅글팔찌':'트레이 · 뱅글 이외 형틀',
+    wantWall?'거치대에는 뱅글팔찌만':'트레이에는 뱅글팔찌 이외의 형틀만', h);
+}
+function galOpenInfo(i, rec){
+  GAL_SHEET.slot=i;
+  var mul=galPrestige().mul, rate=galItemRate(rec);
+  var bk=galBonusKey(rec), t=galTypeOf(rec);
+  var h='<div class="gs-info">'+
+    '<img src="'+galImgOf(rec)+'" alt="" draggable="false">'+
+    '<div class="gsi-t"><b>'+(rec.pname||rec.name||'작품')+'</b>'+
+      '<span>'+(rec.vg||'—')+' · '+(rec.colorTxt||'—')+'</span>'+
+      '<span>'+(rec.t||'작품')+(rec.hazTxt && rec.hazTxt!=='없음'?(' · '+rec.hazTxt):'')+'</span>'+
+      '<span>감정가 '+galWonTxt(rec.value||0)+'</span>'+
+    '</div></div>'+
+    '<div class="gs-rows">'+
+      galRowHtml('시간당 관람수입','+'+Math.round(rate*mul).toLocaleString('ko-KR')+'원')+
+      galRowHtml('종 계수','×'+GAL_VAR_COEF[Math.max(0,Math.min(7,galVarIdx(rec)))].toFixed(2))+
+      (bk?galRowHtml('보너스',GAL_BONUS[bk].n+' ×'+GAL_BONUS[bk].c.toFixed(2)):'')+
+      galRowHtml('연마 계수','×'+galPolishCoef(rec).toFixed(2))+
+      galRowHtml('형틀 가중치','×'+(GAL_MOLD_W[t]||1).toFixed(2))+
+      galRowHtml('명성 배수','×'+mul.toFixed(2)+' ('+galPrestige().grade+'등급)')+
+    '</div>'+
+    '<div class="gs-btns"><button type="button" class="bu-cancel" data-unmount="'+i+'">내리기 (회수)</button>'+
+    '<button type="button" class="bu-sec gs-close">닫기</button></div>';
+  galSheetOpen('전시 중 · '+(rec.pname||rec.name||'작품'), galSlotName(i), h);
+}
+function galRowHtml(k,v){ return '<div class="gs-rrow"><span>'+k+'</span><b>'+v+'</b></div>'; }
+
+function galOpenPrestige(){
+  var p=galPrestige(), m=document.getElementById('galModal'); if(!m) return;
+  var gEl=document.getElementById('gmGrade'); if(gEl) gEl.textContent=p.grade+'등급';
+  var tEl=document.getElementById('gmTitle'); if(tEl) tEl.textContent=p.title?('「'+p.title+'」'):'';
+  var mEl=document.getElementById('gmMul');
+  if(mEl) mEl.innerHTML='관람수입 배수 <b>×'+p.mul.toFixed(2)+'</b> · 현재 시간당 <b>'+(p.rate>0?('+'+p.rate.toLocaleString('ko-KR')+'원'):'0원')+'</b><br>'+
+    '<span style="font-size:9.5px;color:#6b5734">작품 시간당 합 '+Math.round(p.rawRate).toLocaleString('ko-KR')+'원 → 상한 62,000원 → 명성 ×'+p.mul.toFixed(2)+'</span>';
+  var ax=[['감별',p.axes.appr,p.det.appr],['신뢰',p.axes.trust,p.det.trust],['공방',p.axes.craft,p.det.craft],['전시',p.axes.exhibit,p.det.exhibit]];
+  var h='';
+  for(var i=0;i<ax.length;i++){
+    var a=ax[i], pct=Math.max(0,Math.min(100,a[1]/2.5*100));
+    h+='<div class="gm-axis"><div class="gma-top"><b>'+a[0]+'</b><span>'+galRound1(a[1]).toFixed(1)+' / 2.5</span></div>'+
+       '<div class="gma-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><em>'+a[2]+'</em></div>';
+  }
+  var axEl=document.getElementById('gmAxes'); if(axEl) axEl.innerHTML=h;
+  var nEl=document.getElementById('gmNext');
+  if(nEl){
+    if(p.grade>=10) nEl.innerHTML='총점 <b>'+galRound1(p.total).toFixed(1)+' / 10</b> · <b>최고 등급 달성</b>';
+    else nEl.innerHTML='총점 <b>'+galRound1(p.total).toFixed(1)+' / 10</b> · 다음 등급(명성 '+(p.grade+1)+'등급)까지 <b>'+galRound1(Math.max(0.1,p.nextNeed)).toFixed(1)+'점</b> 남음'+
+      (p.nextTitle?('<br>다음 칭호 「'+p.nextTitle.name+'」 — 명성 '+p.nextTitle.grade+'등급에서 해금'):'');
+  }
+  var tlEl=document.getElementById('gmTitles');
+  if(tlEl){
+    var rows='';
+    for(var j=0;j<GAL_TITLES.length;j++){
+      var tt=GAL_TITLES[j], got=(p.grade>=tt[0]);
+      rows+='<div class="gm-tline '+(got?'done':'lock')+'"><b>명성 '+tt[0]+'</b><span>「'+tt[1]+'」</span>'+
+        '<i>'+(got?'달성':'명성 '+tt[0]+'등급')+'</i></div>';
+    }
+    tlEl.innerHTML=rows;
+  }
+  m.classList.add('on');
+}
+
+/* ---------- 바인딩 ---------- */
+(function(){
+  var ov=document.getElementById('galOverlay');
+  if(ov){
+    ov.addEventListener('click', function(e){
+      var t=e.target;
+      if(!t || !t.closest) return;
+      if(t.closest('#galBack')){ try{ uiClick(); }catch(err){} galBackToColl(); return; }
+      if(t.closest('#galClaim')){ try{ uiClick(); }catch(err){} galDoClaim(); return; }
+      if(t.closest('#galPres')){ try{ uiClick(); }catch(err){} galOpenPrestige(); return; }
+      var sl=t.closest('.gslot');
+      if(sl){ try{ uiClick(); }catch(err){} galOpenSlot(sl.getAttribute('data-slot')); return; }
+    });
+  }
+  var sh=document.getElementById('galSheet');
+  if(sh){
+    sh.addEventListener('click', function(e){
+      if(e.target===sh){ galSheetClose(); return; }
+      var t=e.target; if(!t || !t.closest) return;
+      if(t.closest('#gsX') || t.closest('.gs-close')){ try{ uiClick(); }catch(err){} galSheetClose(); return; }
+      var mt=t.closest('[data-mount]');
+      if(mt){
+        var rec=galFindByGid(mt.getAttribute('data-mount'));
+        var slot=GAL_SHEET.slot;
+        if(rec && slot>=0 && galMount(slot, rec)){
+          try{ coinSound(); }catch(err){}
+          try{ toast((rec.pname||rec.name||'작품')+' 거치 · '+galSlotName(slot)); }catch(err){}
+          galSheetClose(); galRenderAll();
+        }else{
+          try{ toast('거치할 수 없습니다'); }catch(err){}
+        }
+        return;
+      }
+      var um=t.closest('[data-unmount]');
+      if(um){
+        var i=+um.getAttribute('data-unmount');
+        var r2=galRecAt(i);
+        if(r2 && galUnmount(i)){
+          try{ uiClick(); }catch(err){}
+          try{ toast((r2.pname||r2.name||'작품')+' 내리기 · 회수했습니다'); }catch(err){}
+          galSheetClose(); galRenderAll();
+        }
+        return;
+      }
+    });
+  }
+  var md=document.getElementById('galModal');
+  if(md){
+    md.addEventListener('click', function(e){
+      if(e.target===md){ md.classList.remove('on'); return; }
+      var t=e.target;
+      if(t && t.closest && t.closest('#gmX')){ try{ uiClick(); }catch(err){} md.classList.remove('on'); }
+    });
+  }
+  window.addEventListener('resize', function(){
+    if(GAL_OPEN) galLayoutTop();
+  });
+  window.addEventListener('orientationchange', function(){
+    setTimeout(function(){ if(GAL_OPEN) galLayoutTop(); }, 120);
+  });
+})();
+
+/* ---------- 기존 화면과의 연결 (renderColl · show · updateHud · 의뢰수첩) ---------- */
+function galSyncNugget(){
+  var el=document.getElementById('questPrestige');
+  if(el){ try{ el.textContent=galPrestige().grade+'등급'; }catch(e){} }
+}
+(function(){
+  var rc=window.renderColl;
+  if(typeof rc==='function'){
+    window.renderColl=function(){
+      try{
+        if(typeof QDELIV!=='undefined' && QDELIV && QDELIV.qid){
+          if(GAL_OPEN) galShow(false);
+          return rc.apply(this, arguments);
+        }
+        if(typeof collTab!=='undefined' && collTab==='gallery'){ galShow(true); return; }
+        if(GAL_OPEN) galShow(false);
+      }catch(e){}
+      return rc.apply(this, arguments);
+    };
+  }
+  var sh=window.show;
+  if(typeof sh==='function'){
+    window.show=function(v){
+      try{
+        if(v!=='coll' && GAL_OPEN){ galShow(false); try{ collTab='prod'; }catch(e){} }
+      }catch(e){}
+      var r=sh.apply(this, arguments);
+      try{
+        if(v==='coll' && collTab==='gallery' && !(typeof QDELIV!=='undefined' && QDELIV && QDELIV.qid)) galShow(true);
+      }catch(e){}
+      return r;
+    };
+  }
+  var uh=window.updateHud;
+  if(typeof uh==='function'){
+    window.updateHud=function(){
+      var r=uh.apply(this, arguments);
+      try{ galSyncNugget(); }catch(e){}
+      try{ if(GAL_OPEN) galBar(); }catch(e){}
+      return r;
+    };
+  }
+  var qn=window.qRefreshNotebook;
+  if(typeof qn==='function'){
+    window.qRefreshNotebook=function(){
+      var r=qn.apply(this, arguments);
+      try{ galSyncNugget(); }catch(e){}
+      return r;
+    };
+  }
+  var qr=window.questRender;
+  if(typeof qr==='function'){
+    window.questRender=function(){
+      var r=qr.apply(this, arguments);
+      try{ galSyncNugget(); }catch(e){}
+      return r;
+    };
+  }
+})();
+
+window.GAL={
+  SLOTS:GAL_SLOTS, N:GAL_N, MAX:GAL_MAX, MIN_CLAIM:GAL_MIN_CLAIM, MAX_SEC:GAL_MAX_SEC, RATE_CAP:GAL_RATE_CAP,
+  BASE_RATE:GAL_BASE_RATE, VAR_COEF:GAL_VAR_COEF, BONUS:GAL_BONUS, MOLD_W:GAL_MOLD_W, TITLES:GAL_TITLES,
+  ensure:galEnsure, gids:galEnsureGids, slots:function(){ return galEnsure().slots.slice(); },
+  recAt:galRecAt, isExhibited:galIsExhibited, slotOf:galSlotOf,
+  typeOf:galTypeOf, varIdx:galVarIdx, bonusOf:galBonusKey, polishOf:galPolishCoef,
+  itemRate:galItemRate, rarity:galRarity, ratePerHour:galRatePerHour, settle:galSettle, claim:galDoClaim,
+  mount:galMount, unmount:galUnmount, accepts:galSlotAccepts, prestige:galPrestige,
+  mulOf:galPrestigeMul, titleOf:galTitleOf, state:function(){ return galEnsure(); },
+  open:function(){ galShow(true); }, close:function(){ galShow(false); },
+  render:function(){ galRenderAll(); }, bar:galBar, openPrestige:galOpenPrestige, back:galBackToColl
+};
+try{ galEnsure(); galEnsureGids(); galSyncNugget(); }catch(e){}
 </script>
 
 </body>
