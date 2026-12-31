@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261231-dev-v1328-gallery-prestige
+  BUILD: 20261231-dev-v1329-polish-sweep
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4983,7 +4983,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <div class="st-cap" id="stCap" role="button" title="내 정보 · 순위" tabindex="0">
         <span class="st-k">자본</span>
         <div class="st-caprow"><b id="hCap">—</b><span class="st-day" id="hDay">1일차</span><span class="tod-chip" id="hTod" data-tod="day" aria-label="시간대">낮</span></div>
-        <div class="rankbar" id="rankBar"><span class="rg" id="rankLev">감별 1급</span><i></i><span class="rg2" id="rankTrust">신뢰 50</span><i></i><span class="rg3" id="rankWs">공방 입문자</span></div>
+        
       </div>
       <div class="st-ico">
         <button class="sic" id="scBgm" aria-label="배경음악" title="배경음악">
@@ -5013,12 +5013,13 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
         </button>
       </div>
     </div>
+    <div class="rankbar" id="rankBar"><span class="rg" id="rankPres">명성 1등급</span><i></i><span class="rg" id="rankLev">감별 1급</span><i></i><span class="rg3" id="rankWs">조예 입문자</span><i></i><span class="rg2" id="rankTrust">신뢰 50</span></div>
     <div class="sc-title">
       <div class="sct-box"><img class="sct-logo" src="./assets/opt/logo_jaderoad.webp" alt="도석의 길" draggable="false" loading="lazy" decoding="async"></div>
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.28-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.29-개발판 · © 2026</span>
   </div>
 
 
@@ -5110,7 +5111,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261231-dev-v1328-gallery-prestige</span>
+      <span class="sh-bid">판본 20261231-dev-v1329-polish-sweep</span>
     </div>
   </div>
 </div>
@@ -5462,7 +5463,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="alb-foot">
       <div class="alb-info"><b id="albName">—</b><span id="albSub">—</span></div>
       <div class="alb-g2"><span class="gl">피로도</span><div class="alb-gauge"><i id="albFill3" class="g3"></i></div><b class="gv" id="albPct3">0%</b></div>
-      <div class="alb-note">피로도 100% → 오늘 마감 · 다음날 회복 · 공방 숙련 +2</div>
+      <div class="alb-note">피로도 100% → 오늘 마감 · 다음날 회복 · 조예 숙련 +2</div>
     </div>
     <div class="alb-acts">
       <button class="cbtn g bu-cancel" id="albCancel" type="button">취소</button>
@@ -5739,7 +5740,6 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
     <div class="sm-chips" id="smChips"></div>
     <div class="sm-sheet" id="smSheet">
-    <div class="q-chip q-chip-sm" id="smQchip" style="display:none"></div>
     <div class="sm-light" id="smLightBox">
       <div class="sm-lh"><b>손전등 투광</b>
         <span class="sm-hud">
@@ -5759,8 +5759,8 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <p class="spr-note">선택 사항 · 감정서 발급 시 자동 채점 (종 3 · 색 2 · 균열 3 숙련) · 밀봉 원석은 예측 불가</p>
     </div>
     <div class="sm-acts">
+      <button class="btn bu-sec" id="smOther" type="button">다른 원석</button>
       <button class="btn bu-pri" id="smBuy">구매</button>
-      <button id="smClose" type="button" class="bu-x" aria-label="닫기">✕</button>
     </div>
     </div>
   </div>
@@ -5830,15 +5830,16 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <input id="pfNickIn" maxlength="12" placeholder="닉네임 입력" autocomplete="off">
       <button id="pfNickSave">저장</button>
     </div>
-    <div class="rk-sec" style="margin-top:13px">감정 · 신뢰 · 공방 <span style="color:#7f7059;letter-spacing:0">눌러서 등급별 안내 보기</span></div>
-    <div class="rk-top pf-lv3">
-      <button type="button" class="rk-box link" id="pfGAppr" aria-label="감정 등급 안내"><span>감정</span><b id="pfgGrade">1급</b><i id="pfgXp">숙련 0</i></button>
-      <button type="button" class="rk-box link" id="pfGTrust" aria-label="신뢰 등급 안내"><span>신뢰</span><b id="pfgTrust">50</b><i id="pfgTrustLb">보통</i></button>
-      <button type="button" class="rk-box link" id="pfGWs" aria-label="공방 등급 안내"><span>공방</span><b id="pfgWs">입문자</b><i id="pfgWsXp">0 숙련</i></button>
+    <div class="rk-sec" style="margin-top:13px">명성 · 감별 · 조예 · 신뢰 <span style="color:#7f7059;letter-spacing:0">눌러서 등급별 안내 보기</span></div>
+    <div class="pf-grid4">
+      <button type="button" class="rk-box link" id="pfGPres" aria-label="명성 상세 보기"><span>명성</span><b id="pfgPres">1등급</b><i id="pfgPresLb">배수 ×1.00</i></button>
+      <button type="button" class="rk-box link" id="pfGAppr" aria-label="감별사 등급표 보기"><span>감별</span><b id="pfgGrade">1급</b><i id="pfgXp">숙련 0</i></button>
+      <button type="button" class="rk-box link" id="pfGWs" aria-label="조예 등급 안내"><span>조예</span><b id="pfgWs">입문자</b><i id="pfgWsXp">0 숙련</i></button>
+      <button type="button" class="rk-box link" id="pfGTrust" aria-label="신뢰도 안내"><span>신뢰</span><b id="pfgTrust">50</b><i id="pfgTrustLb">×1.00 · 보통</i></button>
     </div>
   </div>
 </div>
-<!-- [v13.1] 감정 · 신뢰 · 공방 등급별 안내 (내 정보 카드 클릭 → 플로팅 모달) -->
+<!-- [v13.1] 감정 · 신뢰 · 조예 등급별 안내 (내 정보 카드 클릭 → 플로팅 모달) -->
 <div id="lvgDlg" role="dialog" aria-modal="true" aria-labelledby="lvgTitle">
   <div class="rkwrap lvg-wrap">
     <div class="rk-h"><b id="lvgTitle">등급 안내</b><button type="button" class="bu-x" id="lvgClose" aria-label="닫기">✕</button></div>
@@ -5886,7 +5887,6 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="rk-txt">원석 상세에서 개창 전 예측(종·색·균열)을 고르고 감정서를 발급하면 자동으로 채점됩니다. 정답마다 종 3 · 색 2 · 균열 3 숙련, 하루 최대 12 숙련.</div>
     <div class="rk-txt" style="margin-top:4px">수익 승률은 원석 운에 좌우되는 <b>참고 수치</b>이며 실력 지표가 아닙니다. 실력은 <b>예측 적중률</b>로만 봅니다.</div>
     <div class="rk-sec">등급별 혜택</div>
-    <div class="rk-txt" style="margin-bottom:5px">「다」는 균열(균열)이 많은 상태를 말합니다. 등급이 오르면 이 보기가 예측 목록에서 미리 지워져 정답을 고르기 쉬워집니다.</div>
     <div id="rkList" class="rk-list"></div>
     <div class="rk-sec">신뢰도 올리는 방법</div>
     <div class="rk-txt">감정서대로 정직하게 팔면 오르고, 호가를 과하게 부르면 조금 내려갑니다. 가짜 감정서가 적발되면 크게 잃습니다. 신뢰도가 높으면 구매자가 더 비싸게 삽니다. 낮이고 신뢰도 70 이상이면 의뢰수첩이 열립니다.</div>
@@ -5966,7 +5966,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="gm-axes" id="gmAxes"></div>
     <div class="gm-next" id="gmNext"></div>
     <div class="gm-titles" id="gmTitles"></div>
-    <div class="gm-note">명성은 감별 · 신뢰 · 공방 · 전시 네 축(각 2.5점 · 합산 10점)으로 오릅니다.<br>관람수입은 실제 시간 기준으로만 쌓입니다(게임 날짜 넘기기로는 오르지 않음) · 시간당 최대 80,000원 · 1회 수령 상한 1,000,000원.</div>
+    <div class="gm-note">명성은 감별 · 신뢰 · 조예 · 전시 네 축(각 2.5점 · 합산 10점)으로 오릅니다.<br>관람수입은 실제 시간 기준으로만 쌓입니다(게임 날짜 넘기기로는 오르지 않음) · 시간당 최대 80,000원 · 1회 수령 상한 1,000,000원.</div>
   </div>
 </div>
 <audio id="bgm" loop playsinline preload="none" webkit-playsinline autoplay muted></audio>
@@ -12558,6 +12558,7 @@ function show(v){
   state.view=v;
   try{ if(window.MERCHANT) window.MERCHANT.onView(v); }catch(e){}
   try{ document.body.classList.toggle('paper-page',(v==='gear'||v==='hist'||v==='coll'||v==='report'||v==='store')); }catch(e){}
+  try{ document.body.classList.toggle('open-page', v==='open'); }catch(e){}
   try{ document.body.classList.toggle('store-mode', v==='store');
     document.body.classList.toggle('sub-mode', v==='store'||v==='craft'||v==='alb'||v==='cut'); }catch(e){}
   if(v==='home') setTimeout(syncDockH,30);
@@ -15676,7 +15677,7 @@ function appraiseCore(){
 function resetCapPenalty(){
   var parts=[];
   try{
-    if(WS.xp>0){ WS.xp=Math.floor(WS.xp*0.6); wsSave(); parts.push('공방 숙련 −40%'); }
+    if(WS.xp>0){ WS.xp=Math.floor(WS.xp*0.6); wsSave(); parts.push('조예 숙련 −40%'); }
   }catch(e){}
   try{
     if(APPR.xp>0){ APPR.xp=Math.floor(APPR.xp*0.6); parts.push('감별 숙련 −40%'); }
@@ -16302,8 +16303,7 @@ function openDetail(kind, i){
       (kind==='coll' && !galOn?'<button class="btn bu-pri" id="btnSellOne">감정가로 판매</button>':'')+
       (kind==='coll' && rec.kind==='prod' && !galOn?'<button class="btn bu-sec" id="btnNegotiate">협상 판매</button>':'')+
       (kind==='coll' && rec.kind!=='prod' && rec.seed && !rec.cutDone ? '<button class="btn bu-sec" id="btnCutOne">절단 切割</button>' : '')+
-      '<button class="btn danger bu-cancel" id="btnDelOne">삭제</button>'+
-      '<button class="btn ghost bu-sec" id="btnCloseOne">닫기</button></div>';
+      '<button class="btn danger bu-cancel" id="btnDelOne">삭제</button></div>';
   $('hModal').classList.add('on');
   if(kind==='coll' && $('btnSellOne')){
     $('btnSellOne').addEventListener('click',function(){
@@ -16338,7 +16338,7 @@ function openDetail(kind, i){
       if(kind==='coll') renderColl(); else renderHist();
     });
   });
-  $('btnCloseOne').addEventListener('click',function(){ $('hModal').classList.remove('on'); });
+  if($('btnCloseOne')) $('btnCloseOne').addEventListener('click',function(){ $('hModal').classList.remove('on'); });
 }
 
 /* =========================================================
@@ -16476,7 +16476,7 @@ function wsClamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 function wsHex(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
 function wsRGB(c){ if(typeof c==='string') return wsHex(c); if(c&&c.length>=3) return [c[0],c[1],c[2]]; return [110,150,120]; }
 
-/* [3.20] 공방 등급 6단계 · 가공비 전 등급 동일 · 제작은 실제 시간 카운트다운 */
+/* [3.20] 조예 등급 6단계 · 가공비 전 등급 동일 · 제작은 실제 시간 카운트다운 */
 var WLVS=[
   /* [v11.0] 등급별 동시 형틀 수 = 입문자 1 · 교육생 2 · 숙련자 3 · 전문가 4 · 장인 5 · 명인 6
      각 등급에서 새로 열리는 품목을 함께 표기한다. */
@@ -16782,7 +16782,7 @@ function wsOpenLv(){
   var li=wsLvIdx(), nx=WLVS[li+1], h='';
   var L0=WLVS[li], nxp=(nx?nx.xp:L0.xp);
   var pct=(nx?Math.max(0,Math.min(100,Math.round((WS.xp-L0.xp)/Math.max(1,(nx.xp-L0.xp))*100))):100);
-  h+='<h3>공방 등급</h3><div class="sub">공방 숙련</div>';
+  h+='<h3>조예 등급</h3><div class="sub">조예 숙련</div>';
   h+='<div class="lvg"><div class="lvg-row"><b>'+L0.n+'<i>'+L0.cn+'</i></b>'+
      '<span>'+WS.xp+' / '+nxp+' 숙련</span></div>'+
      '<div class="lvg-bar"><i style="width:'+pct+'%"></i></div></div>';
@@ -18548,7 +18548,7 @@ function wsDoneHandlers(){
     wsLeaveDone();
   }); }
 }
-/* 완성품 공방 숙련 : 제품 1개당 2 (소장·판매로 완성을 확정한 시점에 정산) */
+/* 완성품 조예 숙련 : 제품 1개당 2 (소장·판매로 완성을 확정한 시점에 정산) */
 function wsProductXP(n){
   n=Math.max(0, n|0); if(!n) return;
   try{ state.craftedToday=(Number(state.craftedToday)||0)+n; saveWorld(); }catch(eC){}
@@ -18557,7 +18557,7 @@ function wsProductXP(n){
   wsSave(); wsRender();
   var after=wsLvIdx();
   setTimeout(function(){ toast('작품 완성 · 숙련 +'+(2*n)); },900);
-  if(after>before) setTimeout(function(){ toast('공방 등급 상승 · '+WLVS[after].n+' · 새 혜택이 열렸습니다'); },2500);
+  if(after>before) setTimeout(function(){ toast('조예 등급 상승 · '+WLVS[after].n+' · 새 혜택이 열렸습니다'); },2500);
 }
 /* 가공이 끝난 원석은 소장함에서 소모(재가공 방지) */
 function consumeSrc(){
@@ -18601,7 +18601,7 @@ function wsScrap(i){
   if(!sl||!sl.prod) return;
   var v=wsSemiVal(sl);
   askDialog('반제품으로 판매',
-    '가공을 중단하고 반제품으로 넘깁니다.\n가공비를 제외한 제품가 '+won(Math.max(0,(sl.prod.value||0)-(sl.prod.feeIn||0)))+'의 1/'+WSEMI_N+' → '+won(v)+' 정산 · 공방 숙련 없음 (자리이 비워집니다).',
+    '가공을 중단하고 반제품으로 넘깁니다.\n가공비를 제외한 제품가 '+won(Math.max(0,(sl.prod.value||0)-(sl.prod.feeIn||0)))+'의 1/'+WSEMI_N+' → '+won(v)+' 정산 · 조예 숙련 없음 (자리이 비워집니다).',
     function(){
       state.cap=(state.cap||0)+v; saveCap(); updateHud();
       WS.slots[i]=null; wsSave();
@@ -18721,7 +18721,7 @@ function wsCheckDone(){
   if(after>before) up=WLVS[after].n;
   if(n){ wsSave(); wsRender();
     setTimeout(function(){ toast('제작 완성 · 숙련 +'+(2*n)+' · 자리 '+n+'개'); },60);
-    if(up) setTimeout(function(){ toast('공방 등급 상승 · '+up+' · 새 혜택이 열렸습니다'); },2200);
+    if(up) setTimeout(function(){ toast('조예 등급 상승 · '+up+' · 새 혜택이 열렸습니다'); },2200);
   } else wsRender();
 }
 function wsDayPass(){ wsCheckDone(); }   /* 호환 : 날짜 진행 훅에서도 완성 판정 */
@@ -22542,7 +22542,7 @@ function makeProduct(L,area,colAvg,crackFrac,failed,defect,defectName,craftScore
   var lf=layoutFee(L);
   /* 가공비는 이제 선불(runCraft 진입 시 자본에서 차감). 완성가에 더해 판매로 회수하던 무위험 구조 폐지. */
   var feeIn=Math.round((lf.cut+lf.pol)*(feeMul==null?1:feeMul));   /* 재단+연마 가공비(레벨 할인 반영) */
-  var wsb=(typeof window.WSBONUS==='function')?window.WSBONUS():0;   /* [3.19] 공방 등급 완성가 우대 */
+  var wsb=(typeof window.WSBONUS==='function')?window.WSBONUS():0;   /* [3.19] 조예 등급 완성가 우대 */
   var value=Math.max(1000, Math.round(matShare*itemM*cutF*defF*sandF*(1+wsb)/1000)*1000);
   var gradeTxt=failed?'파손':(defect?(['미세 하자','경미 하자','심한 하자'][Math.min(2,defect-1)]):'우수');
   var cv=clippedBase(L);
@@ -22871,7 +22871,7 @@ function openCraft(cfg,cb){
   }catch(eSM2){ stone._sandOn=false; stone._sandMask=null; }
   layouts=[]; selIdx=-1; selAddType=null; craftBusy=false; pathStage=1;
   try{ clearDoneInfo(); window.__JCFEE=null; window.__JCSCRAPMSG=''; }catch(eCD2){}
-  try{ buildTplBtns(); }catch(e){}   /* 공방 등급이 오르면 형틀 잠금이 풀리도록 매번 갱신 */
+  try{ buildTplBtns(); }catch(e){}   /* 조예 등급이 오르면 형틀 잠금이 풀리도록 매번 갱신 */
   if(ID('Tbtns')) ID('Tbtns').querySelectorAll('.jtpl').forEach(function(b){ b.classList.remove('sel'); });
   renderAll();
   craftNarr('enter');
@@ -25466,7 +25466,7 @@ function albDeliver(){
   try{
     if(APPR && (APPR.xpToday||0)<12){ APPR.xp=(APPR.xp||0)+1; APPR.xpToday=(APPR.xpToday||0)+1; apprSave(); xpTxt+=' · 감별 숙련 +1'; }
   }catch(e){}
-  try{ WS.xp=(WS.xp||0)+2; wsSave(); wsRender(); xpTxt+=' · 공방 숙련 +2'; }catch(e){}
+  try{ WS.xp=(WS.xp||0)+2; wsSave(); wsRender(); xpTxt+=' · 조예 숙련 +2'; }catch(e){}
   var rumorTxt='';
   try{ if(Math.random()<0.30){ rumorTxt=boardAddRumor(); } }catch(e){}
   try{ coinSound(); }catch(e){}
@@ -25645,11 +25645,11 @@ var GRADE_XP=[0,10,25,45,70,100,135,175,220,270];
 var GRADE_BENEFIT=[
   '개창 전 예측(종·색·균열) · 감정료 3,000원 · 시장가 오차 ±18%',
   '감정료 4,000원 · 3단계 의뢰 입장(감별 2급)',
-  '감정료 5,000원 · 균열 예측 「다」 제외',
+  '감정료 5,000원',
   '감정료 6,000원 · 전지 소모 −10% · 완전 적중 +2 숙련 · 4단계 의뢰 입장',
   '감정료 8,000원 · 시장가 오차 ±12%',
   '감정료 10,000원 · 원석 매입 우대 −3% · 5단계 의뢰 입장',
-  '감정료 12,000원 · 전지 소모 −20% · 균열 예측 「다·소」 제외',
+  '감정료 12,000원 · 전지 소모 −20%',
   '감정료 14,000원 · 원석 매입 우대 −5% · 완전 적중 +4 숙련',
   '감정료 16,000원 · 시장가 오차 ±6%',
   '감정료 20,000원 · 원석 매입 우대 −8% · 전지 소모 −30% · 매대 협상 수용 +5%'
@@ -25717,7 +25717,8 @@ function marketBandOf(){
 function syncRankBar(){
   var g=gradeOf();
   if($('rankLev')) $('rankLev').textContent='감별 '+g+'급';
-  if($('rankWs')){ try{ $('rankWs').textContent='공방 '+wsLv().n; }catch(e){} }
+  if($('rankPres')){ try{ $('rankPres').textContent='명성 '+galPrestige().grade+'등급'; }catch(e){} }
+  if($('rankWs')){ try{ $('rankWs').textContent='조예 '+wsLv().n; }catch(e){} }
   if($('rankTrust')) $('rankTrust').textContent='신뢰 '+Math.round(APPR.trust);
   if($('rankXp')){
     var n=gradeNextInfo();
@@ -25827,12 +25828,7 @@ function scorePrediction(st){
   if(lvTo>lvFrom) toast('감별사 '+lvTo+'급 승급! · 혜택이 열렸습니다');
   else toast('예측 '+hits+'/'+asked+' 정답 · +'+applied+'숙련'+(applied<gain?' (일일 상한)':''));
 }
-function crackExcluded(){
-  var g=gradeOf();
-  if(g>=7) return [3,1];
-  if(g>=3) return [3];
-  return [];
-}
+function crackExcluded(){ return []; }   /* [v13.29] 균열 힌트 전면 폐기 — 등급에 따른 제외 없음 */
 function renderPredBlock(st){
   var box=$('smPred'); if(!box) return;
   box.style.display = (st && !st.blind) ? '' : 'none';
@@ -25841,24 +25837,19 @@ function renderPredBlock(st){
   var n=gradeNextInfo();
   $('smPredHead').textContent='감별 '+gradeOf()+'급 · 숙련 '+APPR.xp+(n?(' / '+n.at):'')
     +' · 신뢰 '+Math.round(APPR.trust);
-  var ex=crackExcluded();
+  /* [v13.29] 균열 힌트 전면 폐기 — 등급과 무관하게 무/소/중/다 4개 모두 항상 선명·클릭 가능 */
   box.querySelectorAll('.spr-row').forEach(function(row){
     var k=row.getAttribute('data-k');
     row.querySelectorAll('button').forEach(function(b){
       var v=Number(b.getAttribute('data-v'));
-      var dead=(k==='crack'&&ex.indexOf(v)>=0);
-      b.classList.toggle('off',dead);
-      b.classList.toggle('sel', !dead && st.pred[k]===v);
+      b.classList.remove('off');
+      b.disabled=false;
+      b.removeAttribute('aria-disabled');
+      b.classList.toggle('sel', st.pred[k]===v);
     });
   });
   var note=$('sprHint');
-  if(note){
-    if(ex.length){
-      var names=ex.map(function(v){return PRED_LABEL.crack[v+1];}).join('·');
-      note.textContent='감별 '+gradeOf()+'급 힌트 · 균열 '+names+' 은 확률이 낮습니다';
-      note.style.display='';
-    } else { note.style.display='none'; }
-  }
+  if(note){ note.textContent=''; note.style.display='none'; }
 }
 function bindPredClicks(){
   var box=$('smPred'); if(!box||box._bound) return;
@@ -25869,7 +25860,6 @@ function bindPredClicks(){
     var row=b.closest('.spr-row'); if(!row) return;
     var st=SM.st; if(!st) return;
     var k2=row.getAttribute('data-k'), v2=Number(b.getAttribute('data-v'));
-    if(k2==='crack'&&crackExcluded().indexOf(v2)>=0){ toast('감별 힌트로 제외된 선택지입니다'); return; }
     predSet(st,k2,v2);
     try{ uiClick(); }catch(err){}
     renderPredBlock(st);
@@ -26572,6 +26562,11 @@ async function rankLoad(boxId){
 function pfgRender(){
   var g=(typeof gradeOf==='function')?gradeOf():1;
   var n=(typeof gradeNextInfo==='function')?gradeNextInfo():null;
+  try{
+    var _pg=galPrestige();
+    if($('pfgPres')) $('pfgPres').textContent=_pg.grade+'등급';
+    if($('pfgPresLb')) $('pfgPresLb').textContent='배수 ×'+_pg.mul.toFixed(2)+(_pg.title?(' · '+_pg.title):'');
+  }catch(e){}
   if($('pfgGrade')) $('pfgGrade').textContent=g+'급';
   if($('pfgXp')) $('pfgXp').textContent=n?('숙련 '+APPR.xp+' / '+n.at):('숙련 '+APPR.xp+' · 최고급');
   if($('pfgTrust')) $('pfgTrust').textContent=Math.round(APPR.trust);
@@ -26658,12 +26653,16 @@ function profBind(){
       pfBase();
     });
   });
-  /* --- [v13.1] 감정 · 신뢰 · 공방 카드 → 등급별 안내 모달 --- */
-  ['pfGAppr','pfGTrust','pfGWs'].forEach(function(id){
+  /* --- [v13.29] 프로필 2×2 등급 버튼 → 각 상세 모달 (명성 상세 / 감별사 등급표 / 조예 등급 / 신뢰도 안내) --- */
+  var _pfDetail={pfGPres:'pres',pfGAppr:'appr',pfGWs:'ws',pfGTrust:'trust'};
+  ['pfGPres','pfGAppr','pfGTrust','pfGWs'].forEach(function(id){
     var el=$(id); if(!el) return;
     el.addEventListener('click',function(e){
       e.stopPropagation(); try{ uiClick(); }catch(err){}
-      lvgOpen(id==='pfGAppr'?'appr':(id==='pfGTrust'?'trust':'ws'));
+      var k=_pfDetail[id];
+      if(k==='pres'){ try{ galOpenPrestige(); }catch(err){} }
+      else if(k==='appr'){ try{ openRank(); }catch(err){ try{ lvgOpen('appr'); }catch(err2){} } }
+      else { try{ lvgOpen(k); }catch(err){} }
     });
   });
   var lc=$('lvgClose'); if(lc) lc.addEventListener('click',function(){ try{uiClick();}catch(e){} lvgClose(); });
@@ -26676,7 +26675,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261231-dev-v1328-gallery-prestige';
+var DOSE_BUILD='20261231-dev-v1329-polish-sweep';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -28384,7 +28383,7 @@ function renderSlab(st,p1,p2,prof){
     bd.addEventListener(ev,function(e){ pauseCut(); });
   });
 })();
-$('smClose').addEventListener('click',function(){ closeStone(); });
+$('smOther').addEventListener('click',function(){ try{ uiClick(); }catch(e){} closeStone(); });
 $('stoneModal').addEventListener('click',function(e){ if(e.target===$('stoneModal')) closeStone(); });
 $('smCv').addEventListener('pointerdown',function(e){
   e.preventDefault();
@@ -31433,7 +31432,7 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
 <style id="pano_v131_css">
 /* =====================================================================
    [v13.1] 파노라마 홈 버튼 통일 · HUD 등급 통일 · 보관함/짜투리 탭 ·
-           내 정보 상단 정렬 + 감정·신뢰·공방 등급 안내 모달
+           내 정보 상단 정렬 + 감정·신뢰·조예 등급 안내 모달
    ===================================================================== */
 
 /* ---------- 1) 하루 쉬기 : 전역 고정 → 파노라마 의자 등받이에 고정(스크롤과 함께 이동) ---------- */
@@ -31512,7 +31511,7 @@ window.__CUT_PORT={CutPlane:__sb.CutPlane,CutMotion:__sb.CutMotion};
 #lvgDlg .lvg-rows .rk-row span{line-height:1.55}
 </style>
 <script id="pano_v131_js">
-/* [v13.1] 내 정보 → 감정 · 신뢰 · 공방 등급별 안내 (실제 게임 데이터/규칙 그대로 정리) */
+/* [v13.1] 내 정보 → 감정 · 신뢰 · 조예 등급별 안내 (실제 게임 데이터/규칙 그대로 정리) */
 function lvgOpen(kind){
   var d=$('lvgDlg'); if(!d) return;
   var t=$('lvgTitle'), b=$('lvgBody'); if(!t||!b) return;
@@ -31546,7 +31545,7 @@ function lvgOpen(kind){
        '</div>';
   } else if(kind==='ws'){
     var li=wsLvIdx(), L0=WLVS[li], nx=WLVS[li+1];
-    t.textContent='공방 등급 안내';
+    t.textContent='조예 등급 안내';
     h+='<div class="rk-top"><div class="rk-box"><span>현재 공방</span><b>'+L0.n+'</b><i>숙련 '+WS.xp+'</i></div>'+
        '<div class="rk-box"><span>'+(nx?'다음 등급':'최고 등급')+'</span><b>'+(nx?nx.n:'명인')+'</b><i>'+
        (nx?('까지 '+(nx.xp-WS.xp)+' 숙련 · 기준 '+nx.xp+' 숙련'):'모든 혜택 개방')+'</i></div></div>';
@@ -31582,7 +31581,7 @@ function lvgOpen(kind){
        '· 4급부터 종·색·균열을 모두 맞히면 우대 +2 숙련, 8급부터 +4 숙련.<br>'+
        '· 표피를 30% 이상 개창한 뒤 감정하면 숙련 ×1.25 (감정 보정).<br>'+
        '· 감정서를 발급할 때마다 위 표의 감정료가 들어옵니다.<br>'+
-       '· 등급이 오르면 균열 예측에서 「다」·「소」 보기가 지워지고, 투광 시간·시장가 정확도가 올라갑니다.</div>';
+       '· 등급이 오르면 시장가 정확도·감정료·전지 효율이 올라갑니다.</div>';
   }
   b.innerHTML=h;
   d.classList.add('on');
@@ -32444,7 +32443,7 @@ var QDB = [
     acc:'진짜요? 저 여기서 숨 참으며 볼게요!',
     done:'돌 안에 저런 색이 숨어 있었다니… 엄청 신기해요!' },
   { id:'Q-103', trustReq:40, npc:'n12_02', role:'1단계 의뢰', cls:'',
-    title:'첫 옥알 반지알', goal:'옥알 1점 완성', reward:'+45,000원 · 공방 숙련 +3', gold:45000, wsXp:3,
+    title:'첫 옥알 반지알', goal:'옥알 1점 완성', reward:'+45,000원 · 조예 숙련 +3', gold:45000, wsXp:3,
     ask:'작은 은반지에 올릴 옥이 필요해서요. 소박해도 매끈했으면 좋겠어요.',
     acc:'편히 작업해 주세요. 기대하고 있겠습니다.',
     done:'빛이 참 곱네요. 정말 소중한 선물이 될 것 같아요.' },
@@ -32459,7 +32458,7 @@ var QDB = [
     acc:'시장 한 바퀴 돌고 다시 들를게요!',
     done:'꽃잎이랑 색이 너무 잘 어울려요. 자주 들를게요!' },
   { id:'Q-106', trustReq:40, npc:'n12_02', role:'1단계 의뢰', cls:'',
-    title:'공방의 첫 소장품', goal:'연마 100% 완성품 소장품 등록 1회', reward:'+40,000원 · 공방 숙련 +4', gold:40000, wsXp:4,
+    title:'공방의 첫 소장품', goal:'연마 100% 완성품 소장품 등록 1회', reward:'+40,000원 · 조예 숙련 +4', gold:40000, wsXp:4,
     ask:'판 물건 말고, 직접 아끼는 첫 작품도 하나 남겨 두시는 게 어때요?',
     acc:'값을 매기지 않는 작품이라니, 왠지 설레네요.',
     done:'잘 간직해 두세요. 언젠가 이 공방의 자랑이 될 거예요.' },
@@ -32476,12 +32475,12 @@ var QDB = [
     acc:'예쁘게만 나와 준다면 기꺼이 기다릴게요.',
     done:'빛이 맑아서 어르신들이 무척 기뻐하실 것 같아요!' },
   { id:'Q-203', trustReq:50, npc:'basket_old', role:'2단계 의뢰', cls:'',
-    title:'복을 부르는 완두콩', goal:'완두콩 · 녹색 계열 1점', reward:'+115,000원 · 공방 숙련 +5', gold:115000, wsXp:5,
+    title:'복을 부르는 완두콩', goal:'완두콩 · 녹색 계열 1점', reward:'+115,000원 · 조예 숙련 +5', gold:115000, wsXp:5,
     ask:'우리 딸 순산하라고 복콩 하나만 깎아 주렴. 연한 초록빛이면 딱 좋겠다.',
     acc:'아가가 복 받게 알을 굵고 통통하게 빚어 주렴.',
     done:'어여쁘구나. 핏줄이 복 받으라고 잘도 빚었어.' },
   { id:'Q-204', trustReq:50, npc:'n12_07', role:'2단계 의뢰', cls:'',
-    title:'잎사귀 책갈피 장식', goal:'나뭇잎 1점 (균열 최소)', reward:'+105,000원 · 공방 숙련 +4', gold:105000, wsXp:4,
+    title:'잎사귀 책갈피 장식', goal:'나뭇잎 1점 (균열 최소)', reward:'+105,000원 · 조예 숙련 +4', gold:105000, wsXp:4,
     ask:'손님이 잎사귀 모양 옥 장식을 꼭 찾으셔서요. 이번에도 부탁드려요.',
     acc:'잎맥이 고우면 책갈피 사이에서도 살아 움직일 것 같아요.',
     done:'와, 잎결이 너무 곱네요. 손님이 분명 반하실 거예요!' },
@@ -32498,7 +32497,7 @@ var QDB = [
 
   /* ===== 3단계 · 중급 전문 ===== */
   { id:'Q-301', trustReq:60, reqGrade:2, npc:'n12_08', role:'3단계 의뢰', cls:'',
-    title:'나화종의 여의', goal:'나화종 이상 · 여의 1점', reward:'+300,000원 · 공방 숙련 +10', gold:300000, wsXp:10,
+    title:'나화종의 여의', goal:'나화종 이상 · 여의 1점', reward:'+300,000원 · 조예 숙련 +10', gold:300000, wsXp:10,
     ask:'호호, 평범한 옥은 시시하답니다. 나화종으로 우아한 여의 하나 올려 보시죠.',
     acc:'우아함이 생명이에요. 기대하겠습니다.',
     done:'어머, 참 기품 있네요! 값도 두둑하게 챙겨 드릴게요.' },
@@ -32523,7 +32522,7 @@ var QDB = [
     acc:'패의 선이 곧으면 두 분의 앞날도 곧을 거예요.',
     done:'이렇게 고운 패는 처음이에요… 정말 감사합니다.' },
   { id:'Q-306', trustReq:60, reqGrade:2, npc:'n12_03', role:'3단계 의뢰', cls:'',
-    title:'색근(色根)을 살린 도매', goal:'색근이 선명한 원석 가공품 1점', reward:'+350,000원 · 공방 숙련 +12', gold:350000, wsXp:12,
+    title:'색근(色根)을 살린 도매', goal:'색근이 선명한 원석 가공품 1점', reward:'+350,000원 · 조예 숙련 +12', gold:350000, wsXp:12,
     ask:'색이 뿌리처럼 박힌 돌은 자르는 위치에 따라 값이 두 배야. 제대로 살려 봐.',
     acc:'색근을 한가운데로 모으려고 욕심내면 도리어 끊긴다.',
     done:'이거야! 이 색근 하나로 값이 두 배는 뛰겠어.' },
@@ -32535,7 +32534,7 @@ var QDB = [
     acc:'서두르지 말게. 좋은 돌은 기다릴 줄 알아야 하네.',
     done:'허허… 눈이 호강하는구먼. 참 고맙네.' },
   { id:'Q-402', trustReq:70, reqGrade:4, npc:'n12_04', role:'4단계 · 단서 둘', cls:'clue',
-    title:'백만 냥의 무사패', goal:'무사패 · 완성가 1,000,000원 이상', reward:'+1,200,000원 · 공방 숙련 +18', gold:1200000, wsXp:18, clue:'단서 둘',
+    title:'백만 냥의 무사패', goal:'무사패 · 완성가 1,000,000원 이상', reward:'+1,200,000원 · 조예 숙련 +18', gold:1200000, wsXp:18, clue:'단서 둘',
     ask:'으하하! 상단 간판에 걸 만한 백만 냥짜리 무사패 하나 제대로 뽑아 주게!',
     acc:'돈 걱정은 말고 제일 좋은 돌로 뽑아 보게!',
     done:'크하하! 이거지! 자네 스승님 얘기도 슬슬 들려줄 때가 됐군.' },
@@ -32550,7 +32549,7 @@ var QDB = [
     acc:'어두운 빛 뒤에 숨은 깊이를 읽어 내야 해요.',
     done:'…대단하군요. 발흑을 바르게 본 사람은 흔치 않습니다.' },
   { id:'Q-405', trustReq:70, reqGrade:4, npc:'n12_04', role:'4단계 의뢰', cls:'',
-    title:'웃는 포대화상 걸작', goal:'포대화상 · 무결점 · 화빙종 이상', reward:'+880,000원 · 공방 숙련 +16', gold:880000, wsXp:16,
+    title:'웃는 포대화상 걸작', goal:'포대화상 · 무결점 · 화빙종 이상', reward:'+880,000원 · 조예 숙련 +16', gold:880000, wsXp:16,
     ask:'장사 번창엔 웃는 부처가 최고지! 금 하나 없이 매끈하게 깎아 주게.',
     acc:'웃는 얼굴일수록 균열 하나에 다 망가지는 법이야. 신중하게!',
     done:'호탕하게 웃는구만! 이건 내가 직접 걸어 두겠네.' },
@@ -32572,7 +32571,7 @@ var QDB = [
     acc:'설화면은 기다림이 길수록 고운 꽃이 핀단다.',
     done:'…참으로 고요한 눈꽃이구나. 이제 두 번째 단서를 건네주마.' },
   { id:'Q-503', trustReq:80, reqGrade:6, npc:'n12_04', role:'5단계 의뢰', cls:'',
-    title:'오백만 원의 증명', goal:'단일 완성품 감정가 5,000,000원 이상', reward:'+3,500,000원 · 공방 숙련 +30', gold:3500000, wsXp:30,
+    title:'오백만 원의 증명', goal:'단일 완성품 감정가 5,000,000원 이상', reward:'+3,500,000원 · 조예 숙련 +30', gold:3500000, wsXp:30,
     ask:'이제 이 도시에서 자네 이름을 모르는 사람이 없게 해 주겠네!',
     acc:'자네 실력을 오백만 원으로 증명해 보이게!',
     done:'크하하! 이제 이 도시에 자네 이름을 모르는 이가 없겠구먼!' },
@@ -32885,7 +32884,7 @@ function qGrant(q){
   if(q.gold){ state.cap=(state.cap||0)+q.gold; try{ saveCap(); }catch(e){} parts.push('+'+won(q.gold)); }
   if(q.trust){ APPR.trust=clampNum((APPR.trust||0)+q.trust,0,100); try{ apprSave(); }catch(e){} parts.push('신뢰 +'+q.trust); }
   if(q.apprXp){ APPR.xp=(APPR.xp||0)+q.apprXp; try{ apprSave(); }catch(e){} parts.push('감정 숙련 +'+q.apprXp); }
-  if(q.wsXp){ WS.xp=(WS.xp||0)+q.wsXp; try{ wsSave(); wsRender(); }catch(e){} parts.push('공방 숙련 +'+q.wsXp); }
+  if(q.wsXp){ WS.xp=(WS.xp||0)+q.wsXp; try{ wsSave(); wsRender(); }catch(e){} parts.push('조예 숙련 +'+q.wsXp); }
   if(q.mold){
     if(Q.unlockedMolds.indexOf(q.mold)<0) Q.unlockedMolds.push(q.mold);
     parts.push((QMOLD_KO[q.mold]||q.mold)+' 형틀 해금');
@@ -33526,7 +33525,7 @@ window.openGearModal=function(id){
   $('gearModal').classList.add('on');
 };
 
-/* ---------- 12. 감정 등급 · 신뢰 · 공방 등급 안내 (현재 게임에 맞춤) ---------- */
+/* ---------- 12. 감정 등급 · 신뢰 · 조예 등급 안내 (현재 게임에 맞춤) ---------- */
 window.lvgOpen=function(kind){
   var d=$('lvgDlg'); if(!d) return;
   var t=$('lvgTitle'), b=$('lvgBody'); if(!t||!b) return;
@@ -33571,7 +33570,7 @@ window.lvgOpen=function(kind){
        '</div>';
   } else if(kind==='ws'){
     var li=wsLvIdx(), L0=WLVS[li], nx=WLVS[li+1];
-    t.textContent='공방 등급 안내';
+    t.textContent='조예 등급 안내';
     h+='<div class="rk-top"><div class="rk-box"><span>현재 공방</span><b>'+L0.n+'</b><i>숙련 '+WS.xp+'</i></div>'+
        '<div class="rk-box"><span>'+(nx?'다음 등급':'최고 등급')+'</span><b>'+(nx?nx.n:'명인')+'</b><i>'+
        (nx?('까지 '+(nx.xp-WS.xp)+' 숙련 · 기준 '+nx.xp+' 숙련'):'모든 혜택 개방')+'</i></div></div>';
@@ -33610,7 +33609,6 @@ window.lvgOpen=function(kind){
        '· 4급부터 종·색·균열을 모두 맞히면 우대 +2 숙련, 8급부터 +4 숙련.<br>'+
        '· 표피를 30% 이상 개창한 뒤 감정하면 숙련 ×1.25 (감정 보정).<br>'+
        '· 감정서를 발급할 때마다 위 표의 감정료가 들어옵니다.<br>'+
-       '· 3급부터 균열 예측에서 「다」, 7급부터 「다·소」 선택지가 미리 지워집니다.<br>'+
        '· 시장가 오차는 5급부터 ±12%, 9급부터 ±6%로 좁아집니다.<br>'+
        '· 4급부터 손전등 전지 소모 −10% (7급 −20%, 10급 −30%).<br>'+
        '· 6급부터 원석 시장 매입 우대 −3% (8급 −5%, 10급 −8%).<br>'+
@@ -35903,7 +35901,7 @@ function galPrestige(){
   /* 2) 신뢰 축 (2.5) : 신뢰도 0~100 비례 */
   var trust=0; try{ trust=Math.max(0,Math.min(100,Math.round(APPR.trust||0))); }catch(e){}
   var aTrust=2.5*trust/100;
-  /* 3) 공방 축 (2.5) : 공방 숙련 1.0 (200) + 해금 형틀 0.5 (9종) + 완성 작품 누적 1.0 (20점) */
+  /* 3) 공방 축 (2.5) : 조예 숙련 1.0 (200) + 해금 형틀 0.5 (9종) + 완성 작품 누적 1.0 (20점) */
   var xp=0; try{ xp=Math.max(0,WS.xp||0); }catch(e){}
   var molds=0; try{ molds=(state.quests&&state.quests.unlockedMolds)?state.quests.unlockedMolds.length:0; }catch(e){}
   var crafts=galCraftTotal();
@@ -36170,8 +36168,7 @@ function galOpenInfo(i, rec){
       galRowHtml('형틀 가중치','×'+(GAL_MOLD_W[t]||1).toFixed(2))+
       galRowHtml('명성 배수','×'+mul.toFixed(2)+' ('+galPrestige().grade+'등급)')+
     '</div>'+
-    '<div class="gs-btns"><button type="button" class="bu-cancel" data-unmount="'+i+'">내리기 (회수)</button>'+
-    '<button type="button" class="bu-sec gs-close">닫기</button></div>';
+    '<div class="gs-btns"><button type="button" class="bu-cancel" data-unmount="'+i+'">내리기 (회수)</button></div>';
   galSheetOpen('전시 중 · '+(rec.pname||rec.name||'작품'), galSlotName(i), h);
 }
 function galRowHtml(k,v){ return '<div class="gs-rrow"><span>'+k+'</span><b>'+v+'</b></div>'; }
@@ -36183,7 +36180,7 @@ function galOpenPrestige(){
   var mEl=document.getElementById('gmMul');
   if(mEl) mEl.innerHTML='관람수입 배수 <b>×'+p.mul.toFixed(2)+'</b> · 현재 시간당 <b>'+(p.rate>0?('+'+p.rate.toLocaleString('ko-KR')+'원'):'0원')+'</b><br>'+
     '<span style="font-size:9.5px;color:#6b5734">작품 시간당 합 '+Math.round(p.rawRate).toLocaleString('ko-KR')+'원 → 상한 62,000원 → 명성 ×'+p.mul.toFixed(2)+'</span>';
-  var ax=[['감별',p.axes.appr,p.det.appr],['신뢰',p.axes.trust,p.det.trust],['공방',p.axes.craft,p.det.craft],['전시',p.axes.exhibit,p.det.exhibit]];
+  var ax=[['감별',p.axes.appr,p.det.appr],['신뢰',p.axes.trust,p.det.trust],['조예',p.axes.craft,p.det.craft],['전시',p.axes.exhibit,p.det.exhibit]];
   var h='';
   for(var i=0;i<ax.length;i++){
     var a=ax[i], pct=Math.max(0,Math.min(100,a[1]/2.5*100));
@@ -36345,6 +36342,428 @@ window.GAL={
   render:function(){ galRenderAll(); }, bar:galBar, openPrestige:galOpenPrestige, back:galBackToColl
 };
 try{ galEnsure(); galEnsureGids(); galSyncNugget(); }catch(e){}
+</script>
+
+
+<style id="v1329_polish_css">
+/* =====================================================================
+   [v13.29-polish-sweep] 17건 일괄 수정 · 전시관 정합 · HUD · 버튼 통일
+   #1 원석 상세 하단 2버튼(다른 원석 | 구매·가격) · #2 우상단 ✕ 제거 ·
+   #3 진행 의뢰 배지 제거 · #4 개창 수동 좌하단/자동 우하단 대칭 ·
+   #5 개창 배경 화선지 · #6 의뢰 완료 팝업 = 납품 확인 스타일 ·
+   #7 소장품·도석 기록 무테두리 · #8 9자리 자본 겹침 0 · #9 도석 기록 하단 여백 ·
+   #10 팝업·시트 버튼 비율/중복 정리 · #15 예측 칩 얇은 담묵 먹선 ·
+   #17 HUD 한 줄(명성·감별·조예·신뢰) + 프로필 2×2 버튼
+   ===================================================================== */
+
+/* ---------- #1 ~ #3 · #15 · #16) 원석 상세 시트 ---------- */
+#app#app #stoneModal .sm-acts{
+  display:flex!important;align-items:stretch!important;gap:10px!important;
+  margin:2px 0 0!important;padding:0!important;
+}
+#app#app #stoneModal .sm-acts button#smOther,
+#app#app #stoneModal .sm-acts button#smBuy{
+  flex:1 1 0!important;width:auto!important;min-width:0!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  padding:2px 10px!important;font-size:14px!important;letter-spacing:.01em!important;
+  box-sizing:border-box!important;white-space:nowrap!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  font-family:"Noto Serif KR",serif!important;font-weight:800!important;
+  border-radius:10px!important;border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-image-slice:42 52 fill!important;border-image-width:11px 13px!important;
+  box-shadow:none!important;text-shadow:none!important;filter:none!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#app#app #stoneModal .sm-acts button#smOther{
+  background:none!important;background-color:transparent!important;
+  border-image-source:var(--su-sec)!important;color:#2b1f12!important;
+}
+#app#app #stoneModal .sm-acts button#smBuy{
+  background:none!important;background-color:transparent!important;
+  border-image-source:var(--su-pri)!important;color:#3a2009!important;
+}
+#app#app #stoneModal .sm-acts button#smOther:active,
+#app#app #stoneModal .sm-acts button#smBuy:active{transform:translateY(1px)!important;filter:brightness(.95)!important}
+/* #3 진행 의뢰 배지 제거 (상세 시트 안) */
+#app#app #stoneModal #smQchip{display:none!important}
+
+/* #15 개창 전 예측 칩 — 길쭉한 9-slice 두꺼운 테두리 제거 → 얇은 담묵 먹선 칩 */
+#app#app #stoneModal .spr-row{gap:5px!important;margin-top:5px!important;align-items:center!important}
+#app#app #stoneModal .spr-l{flex:none!important;width:28px!important;font-size:10.5px!important;font-weight:700!important;color:#5b4630!important}
+#app#app #stoneModal .spr-h{margin-bottom:5px!important}
+#app#app #stoneModal .spr-h b{font-family:"Noto Serif KR",serif!important;font-size:12.5px!important;font-weight:800!important;color:#241708!important}
+#app#app #stoneModal .spr-h span{font-size:10px!important;color:#6b5734!important}
+#app#app #stoneModal .spr-row button{
+  flex:1 1 0!important;min-width:0!important;
+  background:rgba(255,252,244,.55)!important;background-image:none!important;
+  border:1px solid rgba(74,52,26,.42)!important;border-image:none!important;border-radius:6px!important;
+  box-shadow:none!important;color:#3a2c1a!important;
+  font-family:"Noto Serif KR",serif!important;font-weight:700!important;font-size:11px!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;line-height:1!important;
+  padding:0 2px!important;letter-spacing:.01em!important;text-decoration:none!important;
+  opacity:1!important;filter:none!important;cursor:pointer;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  white-space:nowrap!important;
+}
+#app#app #stoneModal .spr-row button.sel{
+  background:linear-gradient(180deg,#eff8ec 0%,#cfe6d4 100%)!important;background-image:linear-gradient(180deg,#eff8ec 0%,#cfe6d4 100%)!important;
+  border:1.5px solid #3f7f63!important;color:#16402e!important;font-weight:800!important;
+  box-shadow:inset 0 0 0 1px rgba(197,152,66,.55),0 1px 3px rgba(40,60,40,.18)!important;
+}
+#app#app #stoneModal .spr-row button.sel::before{content:"✓ ";font-weight:800;color:#2c6a4e!important}
+#app#app #stoneModal .spr-row button.off,
+#app#app #stoneModal .spr-row button[disabled]{
+  opacity:1!important;filter:none!important;text-decoration:none!important;
+  color:#3a2c1a!important;background:rgba(255,252,244,.55)!important;pointer-events:auto!important;
+}
+#app#app #stoneModal .spr-note{font-size:8.5px!important;line-height:1.45!important;color:#7a6748!important;margin:5px 0 0!important}
+#app#app #stoneModal #sprHint{display:none!important}
+
+/* ---------- #4 개창 좌하단 수동 · 우하단 자동 ---------- */
+#pedalAuto{left:auto!important;right:calc(3px + env(safe-area-inset-right,0px));bottom:3px!important}
+#pedalSw{left:calc(3px + env(safe-area-inset-left,0px))!important;bottom:3px!important}
+#pedalAuto .pd-cap{bottom:2px!important}
+
+/* ---------- #5 개창(원석 개창 #v-open) 배경 — 베이지 화선지(paper_seam) ---------- */
+body.open-page{
+  background:
+    radial-gradient(130% 90% at 50% 38%,rgba(255,252,244,0) 52%,rgba(96,64,32,.20) 100%),
+    url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#efe2c9!important;
+  background-image:
+    radial-gradient(130% 90% at 50% 38%,rgba(255,252,244,0) 52%,rgba(96,64,32,.20) 100%),
+    url("./assets/opt/paper_seam.webp")!important;
+  background-repeat:no-repeat,repeat!important;
+  background-position:center,center!important;
+  background-size:auto,558px 324px!important;
+  background-color:#efe2c9!important;
+}
+body.open-page #app{
+  background:
+    radial-gradient(130% 90% at 50% 38%,rgba(255,252,244,0) 52%,rgba(96,64,32,.20) 100%),
+    url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#efe2c9!important;
+}
+body.open-page .sc-top{background:linear-gradient(180deg,rgba(74,50,26,.26),rgba(74,50,26,.10) 58%,rgba(74,50,26,0))!important;box-shadow:none!important}
+body.open-page .sc-top .st-k{color:#6b4a25!important;text-shadow:none!important}
+body.open-page .sc-top .st-cap b{color:#1f1409!important;text-shadow:none!important}
+body.open-page .sc-top .st-cap b em{color:#7a3510!important}
+body.open-page .sc-top .st-day{color:#3b2a16!important;background:rgba(255,252,244,.55)!important;border:0!important;box-shadow:none!important}
+body.open-page .sc-top .rankbar *{color:#4a3620!important;text-shadow:none!important}
+body.open-page .sc-top .rankbar i{background:rgba(74,50,26,.35)!important}
+body.open-page .sc-bottom .sb-ver,body.open-page .sc-bottom{color:#5b4630!important;text-shadow:0 1px 0 rgba(255,250,240,.55)!important;background:none!important}
+body.open-page #v-open .stage{border:0!important;box-shadow:none!important;background:url("./assets/opt/paper_seam.webp") center/558px 324px repeat,#f4ecd9!important}
+body.open-page #v-open .ocard{box-shadow:none!important}
+
+/* ---------- #6 의뢰 완료 팝업 = 납품 확인(askDlg · card_ornate + btn_pri) ---------- */
+.qdlv-res{background:rgba(4,3,2,.86)!important;padding:14px!important}
+.qdlv-res-card{
+  width:340px!important;max-width:95vw!important;
+  background:var(--su-ornate) center/100% 100% no-repeat!important;
+  border:0!important;border-radius:10px!important;box-shadow:0 14px 36px rgba(0,0,0,.55)!important;
+  padding:46px 30px 30px!important;gap:8px!important;box-sizing:border-box!important;
+}
+.qdlv-res-card .qdlv-res-t{font-family:"Noto Serif KR",serif!important;font-size:15px!important;font-weight:800!important;color:#2a1a08!important}
+.qdlv-res-card .qdlv-res-s{font-family:"Noto Serif KR",serif!important;font-size:12px!important;line-height:1.6!important;color:#4a3a24!important}
+#app#app .qdlv-res-card .qdlv-res-ok, .qdlv-res-card .qdlv-res-ok{
+  margin-top:6px!important;width:100%!important;height:46px!important;min-height:46px!important;max-height:46px!important;
+  box-sizing:border-box!important;padding:2px 14px!important;
+  background:none!important;background-color:transparent!important;
+  border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-pri)!important;border-image-slice:42 52 fill!important;
+  border-image-width:11px 13px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;
+  color:#3a2009!important;font-family:"Noto Serif KR",serif!important;font-size:14px!important;font-weight:800!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+.qdlv-res-card .qdlv-res-ok:active{transform:translateY(1px)!important;filter:brightness(.95)!important}
+
+/* ---------- #7 소장품 · 도석 기록 — 무테두리 통일 (원석 보관함과 동일) ---------- */
+#app#app #v-coll .hitem, #app#app #v-hist .hitem{
+  background:rgba(255,252,244,.42)!important;background-image:none!important;
+  border:0!important;border-image:none!important;border-radius:6px!important;box-shadow:none!important;
+}
+#app#app #v-coll .hitem:active, #app#app #v-hist .hitem:active{background:rgba(255,250,238,.72)!important}
+#app#app #v-coll .hitem img, #app#app #v-hist .hitem img{background:rgba(255,252,244,.55)!important;border-radius:5px!important}
+
+/* ---------- #9 도석 기록 하단 여백 (맨 아래 카드 ↔ 푸터 겹침 0) ---------- */
+#app#app #v-hist{padding-bottom:calc(var(--bb,24px) + 54px)!important}
+
+/* ---------- #10 팝업·시트 버튼 통일 ---------- */
+/* 중복 ✕ 정리 : 시간 떼우기 확인창(하단 취소 있음) · 감정기록 상세(하단 닫기 삭제) · 전시 선택 시트 */
+body > #timeDlg .tx{display:none!important}
+#app#app #timeDlg .tx{display:none!important}
+#app#app .hm-btns{flex-wrap:wrap!important;gap:10px!important}
+#app#app .hm-btns .btn{flex:1 1 calc(50% - 5px)!important;min-width:calc(50% - 5px)!important}
+/* 버튼 폭·높이 규칙 — 2개는 50:50 · 같은 높이 46px · 같은 간격 10px · 같은 글자 크기 */
+#app#app .askbtns, #app#app .tbtns, #app#app .cr-acts, #app#app #cutResult .cr-acts,
+#app#app .st-acts, #app#app .hm-btns, #app#app .gs-btns,
+body #wsCutStage .wcs-btns, body .vn-layer .vn-actions{gap:10px!important}
+#app#app .askbtns button, #app#app .tbtns button, #app#app .cr-acts .btn, #app#app #cutResult .cr-acts .btn,
+#app#app .st-acts .btn, #app#app .hm-btns .btn, #app#app .gs-btns button,
+body #wsCutStage .wcs-btns .btn{
+  flex:1 1 0!important;min-width:0!important;width:auto!important;
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  padding:2px 10px!important;box-sizing:border-box!important;
+  font-size:13.5px!important;line-height:1.1!important;white-space:nowrap!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+body > #timeDlg .tbtns{display:flex!important;gap:10px!important}
+body > #timeDlg .tbtns button{flex:1 1 0!important;min-width:0!important;height:46px!important;min-height:46px!important;max-height:46px!important;padding:2px 10px!important;box-sizing:border-box!important;font-size:13.5px!important}
+/* 전시관 시트 — 정보 팝업은 하단 [내리기(회수)] 1개(풀폭) + 우상단 ✕ (중복 닫기 제거) */
+#app#app #galSheet .gs-btns{margin-top:12px!important}
+#app#app #galSheet .gs-btns button{width:100%!important;flex:1 1 100%!important}
+/* VN 두루마리 대화 버튼 — 1개 풀폭 · 2개 50:50 · 3개 등분 (높이 46px) */
+body .vn-layer .vn-actions{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px!important}
+body .vn-layer .vn-actions .vn-btn{
+  flex:1 1 0!important;min-width:0!important;width:auto!important;
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  padding:2px 10px!important;font-size:13.5px!important;box-sizing:border-box!important;
+}
+body .vn-layer .vn-actions .vn-devskip{flex:0 0 auto!important;height:30px!important;min-height:30px!important}
+/* 순위 보드 새로고침 = 풀폭 1버튼 */
+#app#app #rkBoard .pf-btnrow button{width:100%!important;flex:1 1 100%!important}
+#app#app #rkBoard .pf-btnrow #rkbRefresh{height:44px!important;min-height:44px!important;border-image-width:11px 13px!important}
+
+/* ---------- #17 상단 HUD 한 줄 4항목 (명성 | 감별 | 조예 | 신뢰) ---------- */
+#app#app .sc-top #rankBar{
+  gap:6px!important;font-size:10.5px!important;letter-spacing:0!important;margin-top:1px!important;
+  white-space:nowrap!important;overflow:hidden!important;width:100%!important;max-width:100%!important;
+  display:flex!important;align-items:center!important;
+}
+#app#app .sc-top #rankBar span{font-family:"Noto Serif KR",serif!important;font-size:10.5px!important;line-height:1.2!important;white-space:nowrap!important}
+#app#app .sc-top #rankBar i{flex:none!important;width:1px!important;height:9px!important;margin:0!important}
+#app#app .sc-top #rankBar #rankPres{color:#ffe0a0!important}
+#app#app .sc-top #rankBar #rankLev{color:#ffe0a0!important}
+#app#app .sc-top #rankBar #rankWs{color:#f0d9a8!important}
+#app#app .sc-top #rankBar #rankTrust{color:#9fd8b9!important}
+/* 종이 페이지(소장품·기록·도구 등) · 개창 화면 = 밝은 한지 위에서는 먹색 글씨 */
+body.paper-page #app#app .sc-top #rankBar #rankPres, body.open-page #app#app .sc-top #rankBar #rankPres,
+body.paper-page #app#app .sc-top #rankBar #rankLev, body.open-page #app#app .sc-top #rankBar #rankLev,
+body.paper-page #app#app .sc-top #rankBar #rankWs, body.open-page #app#app .sc-top #rankBar #rankWs{color:#4a3620!important;text-shadow:none!important}
+body.paper-page #app#app .sc-top #rankBar #rankTrust, body.open-page #app#app .sc-top #rankBar #rankTrust{color:#1d5a44!important;text-shadow:none!important}
+/* #8 9~10자리 자본 + 일차 배지 겹침 0 */
+#app#app .sc-top .st-caprow{gap:5px!important;flex-wrap:nowrap!important;min-width:0!important;align-items:center!important}
+#app#app .sc-top .st-caprow b{flex:0 1 auto!important;min-width:0!important;white-space:nowrap!important}
+#app#app .sc-top .st-caprow .st-day{flex:none!important}
+#app#app .sc-top .st-caprow b em{font-size:8.5px!important;margin-left:2px!important}
+
+/* ---------- #17 프로필(내 정보) 2×2 등급 버튼 그리드 ---------- */
+#profDlg .pf-grid4{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:4px!important}
+#profDlg .pf-grid4 .rk-box.link{
+  display:block!important;width:100%!important;min-width:0!important;height:64px!important;box-sizing:border-box!important;
+  text-align:left!important;position:relative!important;padding:10px 18px 9px 12px!important;border-radius:9px!important;
+  font-family:inherit!important;font-size:inherit!important;line-height:1.25!important;cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;transition:transform .1s ease,filter .12s ease;
+}
+#app#app #profDlg .pf-grid4 .rk-box.link{padding:10px 18px 9px 12px!important}
+#profDlg .pf-grid4 .rk-box.link span{display:block!important;font-size:9.5px!important;letter-spacing:.12em!important;color:#6b5334!important;font-weight:700!important}
+#profDlg .pf-grid4 .rk-box.link b{display:block!important;font-family:"Noto Serif KR",serif!important;font-size:14px!important;font-weight:800!important;line-height:1.3!important}
+#profDlg .pf-grid4 .rk-box.link i{display:block!important;font-style:normal!important;font-size:9.5px!important;margin-top:1px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#profDlg .pf-grid4 .rk-box.link::after{content:'›'!important;position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;
+  font-family:"Noto Serif KR",serif!important;font-size:16px!important;font-weight:700!important;line-height:1!important;color:#8a5a2c!important;opacity:.7!important}
+#profDlg .pf-grid4 .rk-box.link:active{transform:scale(.97)!important;filter:brightness(.96)!important}
+/* 프로필에서 상세 모달을 열 때 프로필(z 133)보다 위에 표시 */
+#app#app #galModal{z-index:152!important}
+#app#app #rankDlg{z-index:150!important}
+
+/* ---------- #12 · #13 전시관 슬롯 — 앵커 기준 배치 ---------- */
+#galOverlay .gslot.filled{transform:translate(-50%,-100%)!important;display:block!important;aspect-ratio:1/1!important;height:auto!important}
+#galOverlay .gslot.filled:active{transform:translate(-50%,-100%) scale(.96)!important}
+#galOverlay .gslot.filled img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;pointer-events:none!important;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+#galOverlay .gslot.wall.filled::after{display:none!important;content:none!important}
+#galOverlay .gslot.tray.filled::after{display:none!important;content:none!important}
+#galOverlay .gslot.filled{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+/* 상단 바는 HUD bottom 기준 동적 배치 + 넉넉한 기본값 */
+#galOverlay .gal-barrow{top:var(--gal-top,112px)!important}
+</style>
+
+<script id="v1329_polish_js">
+/* =====================================================================
+   [v13.29-polish-sweep]
+   · #11 전시관 상단 바 — HUD 실제 높이 동적 측정 (ResizeObserver + 주기 재측정)
+   · #12 벽 선반 뱅글 +50% 확대 · 안장 곡선 안쪽 안착 (앵커 = 안장 곡선 최저점)
+   · #13 하단 트레이 8칸 — 하단 앵커(한지 중앙 안쪽) + 형틀별 비율
+   · #8 9~10자리 자본 ↔ 일차 배지 겹침 0 (폭 초과 시 글자 크기 자동 축소)
+   ===================================================================== */
+
+/* ---------- #11 전시관 상단 바 : HUD 실측 bottom 바로 아래 ---------- */
+window.galLayoutTop=function(){
+  var ov=document.getElementById('galOverlay'); if(!ov) return;
+  var b=0;
+  try{
+    var t=document.querySelector('.sc-top');
+    if(t && getComputedStyle(t).display!=='none'){
+      var r=t.getBoundingClientRect();
+      if(r.height>0) b=r.bottom;
+      /* 자식(자본 줄·등급 줄·아이콘)이 밖으로 넘치는 경우까지 방어 */
+      var kids=t.querySelectorAll('.st-row,.st-cap,.st-caprow,#rankBar,.st-ico');
+      for(var i=0;i<kids.length;i++){
+        var rr=kids[i].getBoundingClientRect();
+        if(rr.height>0 && rr.bottom>b) b=rr.bottom;
+      }
+    }
+  }catch(e){}
+  var top=Math.max(64, Math.ceil(b)+4);
+  ov.style.setProperty('--gal-top', top+'px');
+  try{ window.__galTop=top; }catch(e){}
+};
+(function(){
+  function kick(){ try{ if(typeof GAL_OPEN!=='undefined' && GAL_OPEN) galLayoutTop(); }catch(e){} }
+  try{
+    var t=document.querySelector('.sc-top');
+    if(t && window.ResizeObserver){ var ro=new ResizeObserver(kick); ro.observe(t); }
+  }catch(e){}
+  try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(kick,60); setTimeout(kick,400); }); }catch(e){}
+  window.addEventListener('resize', function(){ setTimeout(kick,60); });
+  window.addEventListener('orientationchange', function(){ setTimeout(kick,120); setTimeout(kick,400); });
+  setInterval(kick, 500);   /* 열려 있는 동안 0.5초마다 재측정 (폰트 지연 로드·높이 변화 대비) */
+})();
+
+/* ---------- #12 · #13 전시관 슬롯 좌표(실측) · 크기 비율 · 이미지 실루엣 bbox ---------- */
+(function(){
+  if(typeof GAL_SLOTS==='undefined' || !GAL_SLOTS || GAL_SLOTS.length!==15) return;
+  var GAL_AR=672/1456;                       /* %width → %height 환산 */
+  window.__GAL_WALL_BOX=22.5;                /* 뱅글 박스(가로 % of stage width) — v13.28 대비 +50% (14.4×1.04=14.98 → 22.5) */
+  window.__GAL_TRAY_BASE=15.0;               /* 트레이 기준 박스(비율 1.00 = 포대화상) */
+  window.__GAL_TRAY_RATIO={buddha:1.00,wushi:0.95,ruyi:0.82,pingan:0.80,pea:0.76,leaf:0.76,cab:0.58,bead:0.50,bangle:1.00};
+  /* 벽 선반 7칸 — [거치대 중심 x, 안장 곡선 안쪽 최저점 y] (gallery_room_v5.png 672×1456 실측) */
+  var WA=[[50.45,32.25],[14.95,48.45],[50.50,48.45],[83.30,48.45],[15.30,64.95],[50.50,64.95],[83.00,64.95]];
+  /* 하단 트레이 8칸 — 거치 앵커 [한지 중앙 안쪽 x, y] */
+  var TA=[[15.35,77.05],[38.02,77.05],[61.54,77.05],[84.52,77.05],[9.23,87.80],[36.38,87.80],[62.80,87.80],[89.51,87.80]];
+  /* 빈 칸 + 표시 중심 — 트레이 한지 중앙 */
+  var TE=[[15.85,76.65],[38.24,76.65],[61.31,76.65],[84.08,76.65],[10.00,87.15],[36.70,87.15],[62.72,87.15],[89.14,87.15]];
+  var i;
+  for(i=0;i<7;i++){
+    GAL_SLOTS[i].cx=WA[i][0]; GAL_SLOTS[i].ax=WA[i][0]; GAL_SLOTS[i].ay=WA[i][1];
+    GAL_SLOTS[i].cy=+(WA[i][1]-1.6).toFixed(2);
+  }
+  for(i=0;i<8;i++){
+    var d=GAL_SLOTS[7+i];
+    d.cx=TE[i][0]; d.cy=TE[i][1];            /* 빈 칸 + 표시 = 한지 중앙 */
+    d.ax=TA[i][0]; d.ay=TA[i][1];            /* 거치 앵커 = 한지 중앙 안쪽 */
+  }
+
+  /* 이미지 알파 실루엣 bbox (0~1 비율) — 캐시 */
+  var _BOX={};
+  function _def(){ return {bx0:.08,by0:.08,bx1:.92,by1:.92}; }
+  window.galImgInfo=function(src){
+    if(!src) return _def();
+    var c=_BOX[src];
+    if(c!==undefined) return c;             /* null = 로딩 중 */
+    _BOX[src]=null;
+    try{
+      var im=new Image(); var done=false;
+      function finish(){
+        if(done) return; done=true;
+        try{
+          var w=im.naturalWidth||0, h=im.naturalHeight||0;
+          if(!w||!h){ _BOX[src]=_def(); }
+          else{
+            var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+            var cx=cv.getContext('2d'); cx.drawImage(im,0,0);
+            var dd=cx.getImageData(0,0,w,h).data;
+            var x0=w, y0=h, x1=-1, y1=-1;
+            for(var y=0;y<h;y++){
+              var ro=y*w*4;
+              for(var x=0;x<w;x++){
+                if(dd[ro+x*4+3]>24){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+              }
+            }
+            if(x1<0) _BOX[src]=_def();
+            else _BOX[src]={bx0:x0/w, by0:y0/h, bx1:(x1+1)/w, by1:(y1+1)/h};
+          }
+        }catch(e){ _BOX[src]=_def(); }
+        try{ if(typeof GAL_OPEN!=='undefined' && GAL_OPEN && typeof window.galRenderSlotsNow==='function') window.galRenderSlotsNow(); }catch(e){}
+      }
+      im.onload=finish;
+      im.onerror=function(){ done=true; _BOX[src]=_def(); };
+      im.src=src;
+      /* 캐시 히트로 onload 가 동기 완료된 경우 방어 */
+      if(im.complete && im.naturalWidth>0) setTimeout(finish, 0);
+      else setTimeout(function(){ if(im.complete && im.naturalWidth>0) finish(); }, 120);
+    }catch(e){ _BOX[src]=_def(); }
+    return null;
+  };
+
+  window.galRenderSlots=function(){
+    var host=document.getElementById('galSlots'); if(!host) return;
+    var h='';
+    for(var i=0;i<GAL_N;i++){
+      var d=GAL_SLOTS[i], rec=galRecAt(i);
+      if(rec){
+        var src=galImgOf(rec), t=galTypeOf(rec);
+        var bb=galImgInfo(src)||_def();
+        var boxW=(d.k==='wall')?(window.__GAL_WALL_BOX):(window.__GAL_TRAY_BASE*(window.__GAL_TRAY_RATIO[t]||1));
+        var boxH=boxW*GAL_AR;
+        var cbx=(bb.bx0+bb.bx1)/2, cby1=bb.by1;
+        var ax=(d.ax!=null)?d.ax:d.cx, ay=(d.ay!=null)?d.ay:d.cy;
+        var left=ax-(cbx-0.5)*boxW;          /* 실루엣 가로 중심 → 앵커 x */
+        var top=ay+(1-cby1)*boxH;            /* 실루엣 하단 → 앵커 y (박스는 위로 솟는다) */
+        h+='<button type="button" class="gslot '+d.k+' filled" data-slot="'+i+'" data-type="'+(t||'')+'" style="left:'+left.toFixed(3)+'%;top:'+top.toFixed(3)+'%;width:'+boxW.toFixed(3)+'%;" aria-label="'+galSlotName(i)+' · '+(rec.pname||rec.name||'작품')+'">'+
+           '<img src="'+src+'" alt="" draggable="false"></button>';
+      }else{
+        h+='<button type="button" class="gslot '+d.k+' empty" data-slot="'+i+'" style="left:'+d.cx+'%;top:'+d.cy+'%;" aria-label="'+galSlotName(i)+' 빈 칸">'+
+           '<span class="gplus" aria-hidden="true">+</span></button>';
+      }
+    }
+    host.innerHTML=h;
+    try{ window.__galRenderCount=(window.__galRenderCount||0)+1; }catch(e){}
+  };
+  /* 알파 bbox 로드 완료 시 슬롯만 다시 그림 */
+  window.galRenderSlotsNow=function(){ try{ window.galRenderSlots(); }catch(e){} };
+})();
+
+/* ---------- #8 자본(9~10자리) ↔ 일차 배지 겹침 0 : 폭 넘치면 글자 크기 자동 축소 ---------- */
+function fitHudCap(){
+  try{
+    var row=document.querySelector('.sc-top .st-caprow'), cap=document.getElementById('hCap');
+    if(!row||!cap) return;
+    cap.style.fontSize='';
+    var base=parseFloat(getComputedStyle(cap).fontSize)||23;
+    var guard=0;
+    while(guard<32 && base>10.5){
+      var over = (row.scrollWidth>row.clientWidth+0.5) || (cap.scrollWidth>cap.clientWidth+0.5);
+      if(!over) break;
+      base-=0.5; cap.style.fontSize=base+'px'; guard++;
+    }
+  }catch(e){}
+}
+(function(){
+  var uh=window.updateHud;
+  if(typeof uh==='function'){
+    window.updateHud=function(){ var r=uh.apply(this, arguments); try{ fitHudCap(); }catch(e){} return r; };
+  }
+  window.addEventListener('resize', function(){ try{ fitHudCap(); }catch(e){} });
+  window.addEventListener('orientationchange', function(){ setTimeout(fitHudCap,150); });
+  setTimeout(fitHudCap, 260); setTimeout(fitHudCap, 1200);
+})();
+window.__fitHudCap=fitHudCap;
+
+/* ---------- #16 균열 힌트 폐기 — 제외 로직 무력화(방어) ---------- */
+try{ if(typeof crackExcluded==='function') window.crackExcluded=function(){ return []; }; }catch(e){}
+
+/* ---------- #17 프로필 2×2 버튼 값 갱신(hook) ---------- */
+(function(){
+  var pr=window.pfgRender;
+  if(typeof pr==='function'){
+    window.pfgRender=function(){
+      var r=pr.apply(this, arguments);
+      try{
+        var p=(typeof galPrestige==='function')?galPrestige():null;
+        if(p){
+          var a=document.getElementById('pfgPres'); if(a) a.textContent=p.grade+'등급';
+          var b=document.getElementById('pfgPresLb'); if(b) b.textContent='배수 ×'+p.mul.toFixed(2)+(p.title?(' · '+p.title):'');
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+  var po=window.profOpen;
+  if(typeof po==='function'){
+    window.profOpen=function(){ var r=po.apply(this, arguments); try{ if(typeof window.pfgRender==='function') window.pfgRender(); }catch(e){} return r; };
+  }
+})();
 </script>
 
 </body>
