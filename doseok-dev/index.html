@@ -39773,8 +39773,10 @@ AUC.dbg = function(){
       }
       var st = (cursor==null) ? (it.start || it.enq || now) : cursor;
       var en = st + Math.round(it.dur*1000);
-      if(it.start!==st || it.end!==en || it.state!=='run'){ it.start=st; it.end=en; it.state='run'; changed=true; }
-      if(now >= en){ it.state='ready'; changed=true; newly++; }
+      /* 대기열 맨 앞 1개만 카운트다운(run) · 아직 차례가 아닌 항목은 wait · 시간이 다 되면 ready */
+      var ns = (now >= en) ? 'ready' : ((now < st) ? 'wait' : 'run');
+      if(it.start!==st || it.end!==en || it.state!==ns){ it.start=st; it.end=en; it.state=ns; changed=true; }
+      if(ns==='ready') newly++;
       cursor=en;
     }
     if(changed){ try{ wsSave(); }catch(e){} }
