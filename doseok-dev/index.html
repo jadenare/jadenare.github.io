@@ -5596,6 +5596,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       </div>
     </div>
     <div id="rCore"></div>
+    <div id="rPredSum" class="rpredsum" style="display:none"></div>
     <div id="rBand" class="rband" style="display:none"></div>
     <div id="rComment" class="rcomment" style="display:none"></div>
     <div class="money">
@@ -15752,6 +15753,14 @@ function appraiseCore(){
     })
   };
 
+  /* [v13.36] 예측 채점 1줄 요약 (감별력 24 → 27 (+3 · 확신 적중 · 난이도 1.30 · 참신 100%)) */
+  try{
+    var _ps=$('rPredSum');
+    if(_ps){
+      if(st.predRes && st.predRes.summary){ _ps.textContent='예측 채점 · '+st.predRes.summary; _ps.style.display=''; }
+      else { _ps.textContent=''; _ps.style.display='none'; }
+    }
+  }catch(ePS){}
   $('rPrice').textContent=won(st.price);
   $('rValue').textContent=won(v.paid);
   if($('rApprFee')) $('rApprFee').textContent='+'+won(apprFee);
@@ -39639,6 +39648,9 @@ AUC.dbg = function(){
 
 
 <style id="v1336_css">
+/* [v13.36] 감정서 · 예측 채점 1줄 요약 */
+#v-report .rpredsum{margin:8px 2px 2px;padding:6px 8px;border-top:1px dashed rgba(96,64,32,.28);
+  font-size:10.5px;line-height:1.45;color:#5b4630!important;text-align:center;letter-spacing:.01em;word-break:keep-all}
 /* =====================================================================
    [v13.36-craft-calib] 감별력(0~100) · 확신 토글 · 제단 2칸(절단면 선택 | 제작 대기창 FIFO)
    ===================================================================== */
