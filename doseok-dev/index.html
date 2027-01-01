@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20261231-dev-v1332r-done-thumb
+  BUILD: 20270101-dev-v1333-npc-frontier
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -5019,7 +5019,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.32r-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.33-개발판 · © 2026</span>
   </div>
 
 
@@ -5111,7 +5111,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20261231-dev-v1332r-done-thumb</span>
+      <span class="sh-bid">판본 20270101-dev-v1333-npc-frontier</span>
     </div>
   </div>
 </div>
@@ -26842,7 +26842,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20261231-dev-v1332r-done-thumb';
+var DOSE_BUILD='20270101-dev-v1333-npc-frontier';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -33116,7 +33116,7 @@ var _qActorKey='';
 function qApplyActor(npc){
   var actor=document.getElementById('npcActor'), img=document.getElementById('npcImg');
   if(!actor||!img) return;
-  if(_qActorKey!==npc.img){ _qActorKey=npc.img; img.src='./assets/npc/'+npc.img+'.webp'; img.alt=npc.name; }
+  if(_qActorKey!==npc.img){ _qActorKey=npc.img; img.src='./assets/npc/'+npc.img+'.webp?v=1333'; img.alt=npc.name; }
   actor.style.bottom=npc.y+'%';
   actor.style.transform='translateX(calc(-50% + '+npc.x+'%)) scale('+npc.scale+')';
   var badge=document.getElementById('npcBadge');
@@ -33192,7 +33192,7 @@ function vnOpen(qid){
   var layer=vnEl('vnLayer'); if(!layer) return;
   VN.qid=qid;
   var st=qDone(qid)?'done':(qAccepted(qid)?'acc':'new');
-  var ch=vnEl('vnChar'); if(ch){ ch.src='./assets/npc/'+npc.img+'.webp'; ch.alt=npc.name; }
+  var ch=vnEl('vnChar'); if(ch){ ch.src='./assets/npc/'+npc.img+'.webp?v=1333'; ch.alt=npc.name; }
   var nm=vnEl('vnName'); if(nm) nm.textContent=npc.name;
   var tg=vnEl('vnTag'); if(tg){ tg.textContent=q.role||''; tg.className='tg'+(q.cls?(' '+q.cls):''); }
   var sk=vnEl('slipKicker'); if(sk) sk.textContent='의뢰서';
