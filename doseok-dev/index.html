@@ -39696,6 +39696,11 @@ function aucStartLight(){
   if(lf0 <= 0) return;
   A.lightLeft = lf0 - 1;
   try{ saveWorld(); }catch(e){}
+  /* [v13.40] 남은 투광 횟수에 따라 닫기 버튼 문구 — 남았으면 '투광 닫기 · N회 남음', 마지막이면 '투광 종료 · 입찰 시작' */
+  try{
+    var _ab=document.getElementById('smAucDone');
+    if(_ab) _ab.textContent = (A.lightLeft > 0) ? ('투광 닫기 · '+A.lightLeft+'회 남음') : '투광 종료 · 입찰 시작';
+  }catch(eAB){}
   AUC.lightActive = true; AUC.lightStart = performance.now(); AUC.lightSec = lt.sec; AUC.lightTierKey = lt.key;
   var modal = document.getElementById('stoneModal');
   if(modal) modal.classList.add('auc-mode');
