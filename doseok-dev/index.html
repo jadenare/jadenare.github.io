@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20270101-dev-v1334-npc-dialogue
+  BUILD: 20270101-dev-v1335-rand-auction
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -5019,7 +5019,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.34-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.35-개발판 · © 2026</span>
   </div>
 
 
@@ -5111,7 +5111,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20270101-dev-v1334-npc-dialogue</span>
+      <span class="sh-bid">판본 20270101-dev-v1335-rand-auction</span>
     </div>
   </div>
 </div>
@@ -5493,6 +5493,10 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="mkt-note" id="mktNote" style="display:none"></div>
   </div>
   <div class="q-chip shop-qc" id="shopQchip" style="display:none"></div>
+  <button type="button" class="auc-entry off" id="aucEntry" aria-label="비밀 경매장 입장">
+    <span class="auc-entry-bang" aria-hidden="true"></span>
+    <span class="auc-entry-t"><b>경매장</b><em>비밀 경매</em></span>
+  </button>
   <div id="shopList"></div>
   <div class="mkt-nav" id="mktNav">
     <button type="button" class="mn-arrow" id="mktPrev" aria-label="이전 상점"><img src="./assets/opt/arrow_l.webp" alt="" loading="lazy" decoding="async"></button>
@@ -5730,6 +5734,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <canvas id="smCv" width="192" height="192"></canvas>
       <div id="smDimLayer"></div>
       <canvas id="smGlow" width="192" height="192"></canvas>
+      <div class="sm-auc-timer" id="smAucTimer" aria-live="polite">손전등 10초 · 10초 남음</div>
       <button id="smDim" class="sm-dim" type="button" title="투광 화면 어둡게" aria-label="투광 화면 어둡게">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.3 1 2.5h6c0-1.2.3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
       </button>
@@ -5761,6 +5766,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="sm-acts">
       <button class="btn bu-sec" id="smOther" type="button">다른 원석</button>
       <button class="btn bu-pri" id="smBuy">구매</button>
+      <button class="btn bu-pri" id="smAucDone" type="button" style="display:none">투광 종료 · 입찰 시작</button>
     </div>
     </div>
   </div>
@@ -5975,6 +5981,48 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="gm-note">명성은 감별 · 신뢰 · 조예 · 전시 네 축(각 2.5점 · 합산 10점)으로 오릅니다.<br>관람수입은 실제 시간 기준으로만 쌓입니다(게임 날짜 넘기기로는 오르지 않음) · 시간당 최대 80,000원 · 1회 수령 상한 1,000,000원.</div>
   </div>
 </div>
+<!-- ===== [v13.35-rand-auction] 비밀 경매장 오버레이 (9:19.5 무대) ===== -->
+<div id="aucOverlay" role="dialog" aria-modal="true" aria-label="비밀 경매장">
+  <div class="auc-blur" aria-hidden="true"></div>
+  <div class="auc-wrap">
+    <div class="auc-stage" id="aucStage">
+      <img class="auc-bg" id="aucBg" src="./assets/auction/auction_stage_deep.webp" alt="" draggable="false">
+      <div class="auc-npcs" id="aucNpcs"></div>
+      <img class="auc-tablefg" id="aucTableFg" src="./assets/auction/auction_table_fg.webp" alt="" draggable="false">
+      <div class="auc-tags" id="aucTags"></div>
+      <button type="button" class="auc-stone" id="aucStone" aria-label="경매 원석 · 손전등 투광">
+        <canvas id="aucStoneCv" width="384" height="384"></canvas>
+        <span class="auc-stone-lb" id="aucStoneLb">눌러서 투광 · 10초</span>
+      </button>
+    </div>
+  </div>
+  <div class="auc-topbar" id="aucTopbar">
+    <button type="button" class="bu-back auc-back" id="aucBack" aria-label="경매장 나가기">←</button>
+    <div class="auc-head">
+      <span class="auc-k">비밀 경매 秘密競賣</span>
+      <b id="aucPrice">—</b>
+      <em id="aucHolder">—</em>
+    </div>
+  </div>
+  <div class="auc-bottom" id="aucBottom">
+    <div class="auc-note" id="aucNote"></div>
+    <div class="auc-acts" id="aucActs"></div>
+  </div>
+  <div class="auc-res" id="aucRes" role="dialog" aria-modal="true" aria-label="경매 결과">
+    <div class="auc-res-card" id="aucResCard">
+      <div class="auc-res-h"><b id="aucResTitle">낙찰</b><em id="aucResSub"></em></div>
+      <div class="auc-res-photo"><img id="aucResImg" alt="" draggable="false"></div>
+      <div class="auc-res-fl" id="aucResFlavor">—</div>
+      <div class="auc-res-rows" id="aucResRows"></div>
+      <div class="auc-res-note" id="aucResNote"></div>
+      <div class="auc-res-acts">
+        <button type="button" class="bu-sec" id="aucResStore" style="display:none">소장함 보기</button>
+        <button type="button" class="bu-pri" id="aucResOk">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <audio id="bgm" loop playsinline preload="none" webkit-playsinline autoplay muted></audio>
 <div class="toast" id="toast"></div>
 
@@ -7388,7 +7436,8 @@ function saveWorld(){
       p3:(state.pool3||[]).map(pk),
       quests:(state.quests||null),  /* [v13.5] 창밖 손님 의뢰 진행(구 세이브는 null → 기본값 보정) */
       gallery:(state.gallery||null), /* [v13.28] 전시관 배치·관람수입(실제 시간 기준) */
-      seenNpc:(state.seenNpc||null)  /* [v13.31] 이미 본 NPC — 대화 1탭 스킵 */
+      seenNpc:(state.seenNpc||null),  /* [v13.31] 이미 본 NPC — 대화 1탭 스킵 */
+      auction:(state.auction||null)  /* [v13.35] 랜덤 경매장 진행 상태(하루 1회) */
     }));
   }catch(e){}
   touchSave();
@@ -7428,6 +7477,8 @@ function loadWorld(){
     /* [v13.28] 전시관 상태 — 구 세이브에 없으면 null → galEnsure 가 slots(15)·lastTs·accruedWon 자동 초기화 */
     if(d.gallery && typeof d.gallery==='object') state.gallery=d.gallery; else state.gallery=null;
     if(d.seenNpc && typeof d.seenNpc==='object') state.seenNpc=d.seenNpc; else if(!Array.isArray(state.seenNpc)) state.seenNpc=[];
+    /* [v13.35] 랜덤 경매장 — 구 세이브는 null → 다음 날짜 진행부터 등장 */
+    if(d.auction && typeof d.auction==='object') state.auction=d.auction; else state.auction=null;
     try{ if(typeof galEnsure==='function') galEnsure(); }catch(eG){}
     return true;
   }catch(e){ return false; }
@@ -7436,7 +7487,8 @@ var state = {
   cap:loadCap(), deals:0, view:'home', pool:[], pool3:[], stone:null,
   brush:3, spent:0, hist:[], started:false, pendingIdx:-1,
   day:1, news:[], newsDay:0, soldPoolIdx:-1, timeOfDay:'day',
-  boughtToday:0, soldToday:0, craftedToday:0, trustGainToday:0
+  boughtToday:0, soldToday:0, craftedToday:0, trustGainToday:0,
+  auction:null
 };
 var G = null;      /* 개창 화면 상태 */
 var audioCtx = null;
@@ -16117,6 +16169,7 @@ function advanceDay(cfg){
   }
   /* [v13.28] 옛 박물관 일일 수입·방문객 행사 제거.
      전시관 관람수입은 실제 시간(Date.now) 기준으로만 누적되며 게임 날짜 넘기기로는 1원도 오르지 않는다. */
+  try{ if(typeof aucRollDay==='function') aucRollDay(); }catch(eA){}   /* [v13.35] 랜덤 경매장 25% 개방 */
   try{ loanRepay(); }catch(e){}
   updateHud(); renderShop();
   try{ wsDayPass(); }catch(e){}
@@ -17120,7 +17173,7 @@ function wsOpenPick(){
 /* 절단 선택 : 표피가 남아 있고 아직 자르지 않은 원석만 */
 function wsOpenCutPick(){
   uiClick();
-  var list=wsStoneList('cut');
+  var list=wsStoneList('cut').filter(function(o){ return !(o.rec && o.rec.auction); });   /* [v13.35] 경매 낙찰석은 개창 불가 */
   if(!list.length){
     wsSheetOpen('<h3>절단할 원석 선택</h3><div class="sub">절단할 원석 고르기</div>'+
       '<div class="wtip">절단 가능한 원석이 없습니다.<br>개창(감정)을 완료하고 아직 절단하지 않은 원석만 선택할 수 있습니다.</div>'+
@@ -17161,7 +17214,8 @@ function wsPickInfo(rec, mode, idx){
   var crafted=rec.crafted||rec.craftDone||rec.kind==='prod';
   var notCut=!rec.cutDone;
   var skinTxt=(rec.peeled||(rec.revFrac!=null&&rec.revFrac>=0.999))?'제거됨':'잔존';
-  var blocked = crafted || (mode==='form' ? notCut : rec.cutDone);
+  var acq = !!rec.auction;   /* [v13.35] 경매 낙찰석 · 개창 불가 */
+  var blocked = crafted || acq || (mode==='form' ? notCut : rec.cutDone);
   var cert=rec.cert||null;
   var verdict=(cert&&cert.verdict)?cert.verdict:(rec.vg||rec.name||'원석');
   var rows=(cert&&cert.rows&&cert.rows.length)?cert.rows:null;
@@ -17190,11 +17244,12 @@ function wsPickInfo(rec, mode, idx){
     else if(crafted) h+='<div class="wtip"><b style="color:#a8402a">이미 가공된 원석입니다.</b> 다른 원석을 고르세요.</div>';
     else if(notCut) h+='<div class="wtip"><b style="color:#a8402a">절단하지 않은 원석입니다.</b> 먼저 「절단」으로 단면을 만드세요.</div>';
   }else{
-    if(crafted) h+='<div class="wtip"><b style="color:#a8402a">이미 가공된 원석입니다.</b></div>';
+    if(acq) h+='<div class="wtip"><b style="color:#a8402a">경매 낙찰석 · 개창 불가</b><br>절단·제단·개창 없이 소장하거나 감정가로 판매할 수 있습니다.</div>';
+    else if(crafted) h+='<div class="wtip"><b style="color:#a8402a">이미 가공된 원석입니다.</b></div>';
     else if(rec.cutDone) h+='<div class="wtip"><b style="color:#a8402a">이미 절단한 원석입니다.</b></div>';
     else h+='<div class="wtip">아직 절단하지 않은 원석입니다. 표피 잔존·제거 여부와 무관하게 절단할 수 있습니다.</div>';
   }
-  var goLabel = mode==='cut' ? '절단하기' : '제단하기';
+  var goLabel = acq ? '개창 불가' : (mode==='cut' ? '절단하기' : '제단하기');
   h+='<div class="wbtns2">'+
      (canSell ? '<button class="wb2 bu-sec" id="wsPiSell">판매하기</button>' : '<button class="wb2 bu-cancel" id="wsPiBack">취소</button>')+
      '<button class="wb2 gold bu-pri" id="wsPiGo"'+(blocked?' disabled style="opacity:.45"':'')+'>'+goLabel+'</button></div>';
@@ -26842,7 +26897,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20270101-dev-v1334-npc-dialogue';
+var DOSE_BUILD='20270101-dev-v1335-rand-auction';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -27392,7 +27447,8 @@ function updateSmBatt(){
   }
   var hint=$('smLightHint');
   if(hint&&SM.st){
-    if(SM.st.blind) hint.textContent='테이프 밀봉 상태에서는 빛이 통하지 않습니다. 구매 후 개창해야 합니다.';
+    if(SM.auction) hint.textContent='경매 투광 · 남은 시간 '+Math.max(0,Math.ceil(((SM.lightEnd||0)-performance.now())/1000))+'초 (전지 소모 없음)';
+    else if(SM.st.blind) hint.textContent='테이프 밀봉 상태에서는 빛이 통하지 않습니다. 구매 후 개창해야 합니다.';
     else if(b<=0) hint.textContent='전지가 없습니다 · 도구에서 전지를 구입하세요.';
     else if(SM.lightOn) hint.textContent='빛이 켜져 있습니다 · 남은 시간 '+Math.max(0,Math.ceil((SM.lightEnd-performance.now())/1000))+'초';
     else hint.textContent='원석을 누르면 10초간 빛이 켜집니다. 켜진 시간만큼 전지가 차감됩니다.'+(battEffPct()>0?(' · 감별 '+gradeOf()+'급 전지 소모 −'+battEffPct()+'%'):'');
@@ -27400,14 +27456,15 @@ function updateSmBatt(){
 }
 
 function startLightSession(x,y){
-  var st=SM.st; if(!st||st.blind) return;
-  if((GEAR.batt||0)<=0){ errSound(); toast('전지가 없습니다 · 도구에서 구입하세요'); return; }
+  var st=SM.st; if(!st||(st.blind&&!SM.free)) return;
+  if(!SM.free && (GEAR.batt||0)<=0){ errSound(); toast('전지가 없습니다 · 도구에서 구입하세요'); return; }
   if(SM.lightOn){ SM.lx=x; SM.ly=y; return; }
   SM.lx=x; SM.ly=y;
   SM.lightOn=true;
   SM.lightEnd=performance.now()+LIGHT_SECONDS*1000;
   SM.battAcc=0;
-  SM.battTick=setInterval(function(){
+  if(SM.battTick){ try{ clearInterval(SM.battTick); }catch(eBT){} SM.battTick=null; }
+  if(!SM.free) SM.battTick=setInterval(function(){
     if(!SM.lightOn) return;
     SM.battAcc=(SM.battAcc||0)+battDrainRate();
     if(SM.battAcc>=1-1e-9){
@@ -27437,7 +27494,7 @@ function lightFrame(now){
   var st=SM.st, gl=$('smGlow');
   if(!st||!gl){ stopLightSession(); return; }
   var rem=Math.max(0,(SM.lightEnd-now)/1000);
-  if(rem<=0||(GEAR.batt||0)<=0){ stopLightSession(); return; }
+  if(rem<=0||(!SM.free&&(GEAR.batt||0)<=0)){ stopLightSession(); return; }
   var ctx=gl.getContext('2d');
   var _gk=(gl.width||W)/W;
   ctx.setTransform(_gk,0,0,_gk,0,0);
@@ -27657,7 +27714,8 @@ function fitSmStage(){
   applyStoneFit(stage,cv,bb,gl);
 }
 function closeStone(){ stopLightSession(); $('stoneModal').classList.remove('on');
-  var tp=$('smTip'); if(tp){ tp.style.display='none'; tp.innerHTML=''; } }
+  var tp=$('smTip'); if(tp){ tp.style.display='none'; tp.innerHTML=''; }
+  try{ if(typeof window.__aucOnStoneClose==='function') window.__aucOnStoneClose(); }catch(eAUC){} }
 
 /* ---------- 손전등 투광 ---------- */
 function drawLightGlow(x,y,rgb){
@@ -27686,8 +27744,8 @@ function drawLightGlow(x,y,rgb){
 }
 function lightTap(x,y){
   var st=SM.st;
-  if(!st||st.blind) return;
-  if((GEAR.batt||0)<=0){ errSound(); toast('전지가 없습니다 · 도구에서 구입하세요'); return; }
+  if(!st||(st.blind&&!SM.free)) return;
+  if(!SM.free&&(GEAR.batt||0)<=0){ errSound(); toast('전지가 없습니다 · 도구에서 구입하세요'); return; }
   var xi=Math.round(x), yi=Math.round(y);
   if(xi<0||yi<0||xi>=W||yi>=W) return;
   if(!st.shape||!st.shape.mask[yi*W+xi]) return;
@@ -32670,7 +32728,7 @@ function qNpcGreet(npcKey){
   return a[qNpcGreetStage(npcKey)];
 }
 window.qNpcDoneCount=qNpcDoneCount; window.qNpcTotal=qNpcTotal; window.qNpcGreetStage=qNpcGreetStage;
-window.qNpcGreet=qNpcGreet; window.NPC_GREET=NPC_GREET;
+window.qNpcGreet=qNpcGreet; window.NPC_GREET=NPC_GREET; window.QNPC=QNPC;
 
 /* ---------- 2. 의뢰 43종 (확정 순서 · 7 형틀 전수 + 6 도구 우대 + 30 단계 의뢰) ---------- */
 var QDB = [
@@ -38059,6 +38117,7 @@ body.gal-mode.gal-th-dark #app#app .sc-top #scHapt svg{stroke:#2a1d10!important;
     {sel:'#wsSheet.on',    close:function(){ try{ wsSheetClose(); }catch(e){ off('wsSheet'); } }},
     {sel:'#hModal.on',     close:function(){ off('hModal'); }},
     {sel:'#stoneModal.on', close:function(){ try{ closeStone(); }catch(e){ off('stoneModal'); } }},
+    {sel:'#aucOverlay.on', close:function(){ try{ aucBackTap(); }catch(e){ off('aucOverlay'); } }},
     {sel:'#gearModal.on',  close:function(){ off('gearModal'); }},
     {sel:'#kModal.on',     close:function(){ off('kModal'); }},
     {sel:'#stallModal.on', close:function(){ try{ closeStall(); }catch(e){ off('stallModal'); } }},
@@ -38229,6 +38288,1117 @@ body.gal-mode.gal-th-dark #app#app .sc-top #scHapt svg{stroke:#2a1d10!important;
   window.jcDonePhotoSpark=attach;
 })();
 </script>
+<style id="v1335_auction_css">
+/* =====================================================================
+   [v13.35-rand-auction] 랜덤 경매장 (doseok-dev 전용)
+   · 원석 시장 ! 입장 배지 · 9:19.5 무대(auction_stage_deep.webp · table fg)
+   · NPC 3명(QNPC 비율) · 구매력 3단계 배지 · 개별 수묵 말풍선
+   · 10초 확대 투광(#stoneModal.auc-mode) · [포기|+5%|+10%] 호가전 · 결과 카드
+   ===================================================================== */
+body.auc-mode .sc-bottom{display:none!important}
+body.auc-mode .sc-top{background:linear-gradient(180deg,rgba(5,6,6,.96),rgba(5,6,6,.70) 62%,rgba(5,6,6,0))!important}
+body.auc-mode #app#app .sc-top .st-k{color:#d9ba7b!important;text-shadow:none!important}
+body.auc-mode #app#app .sc-top .st-cap b{color:#f8eed8!important;text-shadow:0 1px 3px rgba(0,0,0,.7)!important}
+body.auc-mode #app#app .sc-top .st-day{color:#f3e6c8!important;background:rgba(255,240,205,.14)!important;border-color:rgba(226,190,124,.55)!important;box-shadow:none!important}
+body.auc-mode #app#app .sc-top #rankBar *{color:#efe1c2!important;text-shadow:none!important}
+body.auc-mode #app#app .sc-top #rankBar #rankTrust{color:#a9e0c4!important}
+body.auc-mode #app#app .sc-top .rankbar i{background:rgba(226,190,124,.5)!important}
+body.auc-mode #app#app .sc-top .pf-ava{background:radial-gradient(circle at 50% 40%,#4a4130,#221c12)!important;border-color:rgba(226,190,124,.7)!important}
+body.auc-mode #app#app .sc-top .pf-ava span{color:#f6e2b4!important}
+
+/* ---------- 원석 시장 ! 경매 입장 배지 ---------- */
+#app#app .auc-entry{position:fixed;right:10px;top:var(--auctop,138px);z-index:61;
+  display:flex;align-items:center;gap:6px;min-height:44px;padding:5px 11px 5px 6px;box-sizing:border-box;
+  background:none!important;background-color:transparent!important;
+  border-style:solid!important;border-color:transparent!important;
+  border-image-source:var(--su-cardrect)!important;border-image-slice:56 60 fill!important;
+  border-image-width:10px 11px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;box-shadow:0 5px 14px rgba(10,8,6,.42)!important;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  animation:aucBob 1.9s ease-in-out infinite;font-family:"Noto Serif KR",serif;
+}
+#app#app .auc-entry.off{display:none!important}
+body.auc-mode #app#app .auc-entry{display:none!important}
+#app#app .auc-entry:active{transform:translateY(1px);filter:brightness(.96)}
+#app#app .auc-entry .auc-entry-bang{flex:none;width:24px;height:27px;background:var(--su-bexcl) center/contain no-repeat}
+#app#app .auc-entry .auc-entry-t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.08;text-align:left}
+#app#app .auc-entry .auc-entry-t b{font-size:12.5px;font-weight:900;color:#231708;letter-spacing:.02em}
+#app#app .auc-entry .auc-entry-t em{font-style:normal;font-size:8.5px;font-weight:700;color:#8a5a22;letter-spacing:.06em}
+@keyframes aucBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* ---------- 풀스크린 오버레이 ---------- */
+#aucOverlay{--auc-w:min(100vw, calc(100dvh * 756 / 1638));
+  position:fixed;inset:0;z-index:60;display:none;background:#0a0806;overflow:hidden;
+  font-family:"Noto Serif KR",serif;color:#f3e6c8;-webkit-tap-highlight-color:transparent}
+#aucOverlay.on{display:block}
+.auc-blur{position:absolute;inset:-46px;background:url("./assets/auction/auction_stage_deep.webp") center/cover no-repeat;
+  filter:blur(26px) brightness(.32) saturate(.85);transform:scale(1.08);pointer-events:none}
+.auc-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.auc-stage{position:relative;height:min(100dvh,calc(100vw * 1638 / 756));aspect-ratio:756/1638;width:auto;max-width:100vw;flex:none;pointer-events:auto;overflow:hidden}
+.auc-bg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;z-index:1;
+  user-select:none;-webkit-user-drag:none;pointer-events:none}
+.auc-npcs{position:absolute;inset:0;z-index:2;pointer-events:none}
+.auc-tablefg{position:absolute;left:0;width:100%;top:54.335%;height:18.925%;display:block;object-fit:fill;z-index:3;
+  user-select:none;-webkit-user-drag:none;pointer-events:none}
+.auc-tags{position:absolute;inset:0;z-index:4;pointer-events:none}
+
+/* ---------- NPC 3명 ---------- */
+.auc-npc{position:absolute;bottom:42.2%;transform:translateX(-50%);display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.auc-npc img{height:100%;width:auto;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 4px 8px rgba(8,6,5,.4))}
+.auc-npc.out img{filter:grayscale(.92) brightness(.62) drop-shadow(0 2px 4px rgba(8,6,5,.3));opacity:.8}
+
+/* ---------- 말풍선 (한지 + 먹선) ---------- */
+.auc-bubble{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) scale(.88);transform-origin:50% 100%;
+  width:max-content;max-width:calc(var(--auc-w) * 0.29);
+  padding:5px 8px 6px;box-sizing:border-box;
+  font-family:"Noto Serif KR",serif;font-size:10px;line-height:1.34;font-weight:700;letter-spacing:0;
+  color:#2b1f12;text-align:center;word-break:keep-all;overflow-wrap:anywhere;
+  background:linear-gradient(180deg,#f8f1e0,#eadfc4);
+  border:1.3px solid rgba(38,28,17,.82);border-radius:9px;
+  box-shadow:0 3px 9px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:6}
+.auc-bubble.on{opacity:1;transform:translateX(-50%) scale(1)}
+.auc-bubble::after{content:"";position:absolute;left:50%;bottom:-5.5px;width:8px;height:8px;
+  background:#eadfc4;border-right:1.3px solid rgba(38,28,17,.82);border-bottom:1.3px solid rgba(38,28,17,.82);
+  transform:translateX(-50%) rotate(45deg)}
+.auc-bubble.bid{border-color:rgba(120,76,24,.9);background:linear-gradient(180deg,#fbf2dd,#f0e0bd)}
+.auc-bubble.bid::after{background:#f0e0bd;border-color:rgba(120,76,24,.9)}
+.auc-bubble.drop{color:#6a5a46;background:linear-gradient(180deg,#ece5d4,#d9cdb4)}
+.auc-bubble.drop::after{background:#d9cdb4}
+
+/* ---------- 이름표 + 구매력 3단계 배지 (무대 폭 비례 스케일) ---------- */
+.auc-tag{position:absolute;top:52.2%;transform:translateX(-50%);display:flex;align-items:center;gap:.33em;
+  font-size:calc(var(--auc-w) * 0.02308);   /* 390 → 9px · 320 → 7.4px */
+  padding:.22em .33em .22em .78em;box-sizing:border-box;white-space:nowrap;pointer-events:none;
+  background:rgba(246,239,222,.95);border:1.2px solid rgba(38,28,17,.72);border-radius:999px;
+  box-shadow:0 2px 6px rgba(0,0,0,.42);transition:opacity .3s ease,filter .3s ease,box-shadow .25s ease}
+.auc-tag .auc-nm{font-size:1em;font-weight:800;color:#231708;letter-spacing:.01em;line-height:1.05}
+.auc-tag .auc-pw{display:inline-flex;align-items:center;gap:.22em;padding:.25em .5em;border-radius:999px;line-height:1;
+  font-size:.88em;font-weight:800;letter-spacing:.01em}
+.auc-tag .auc-pw b{font-weight:800}
+.auc-tag .auc-pw i{display:inline-block;width:.46em;height:.46em;border-radius:50%;background:currentColor;opacity:.22}
+.auc-tag .auc-pw i.on{opacity:1}
+.auc-tag .auc-pw.rich{background:rgba(172,112,30,.16);color:#8a5310}
+.auc-tag .auc-pw.mid{background:rgba(58,102,62,.15);color:#2f5c38}
+.auc-tag .auc-pw.cau{background:rgba(84,72,58,.15);color:#54483a}
+.auc-tag.hot{box-shadow:0 0 0 2px rgba(214,164,86,.95),0 2px 9px rgba(0,0,0,.5)}
+.auc-tag.hot .auc-nm{color:#5a2a06}
+.auc-tag.out{opacity:.72;filter:grayscale(.55) brightness(.9)}
+.auc-tag .auc-outx{display:none;font-style:normal;font-size:.95em;font-weight:900;letter-spacing:.04em;color:#a33a2a;
+  border:1px solid rgba(163,58,42,.75);border-radius:4px;padding:.1em .4em;line-height:1.15;transform:rotate(-3deg)}
+.auc-tag.out .auc-outx{display:inline-block}
+.auc-tag.out .auc-pw{display:none}
+
+/* ---------- 매대 위 원석 ---------- */
+.auc-stone{position:absolute;left:50%;top:60.4%;transform:translate(-50%,-50%);width:29%;aspect-ratio:1/1;
+  padding:0;border:0;background:none;z-index:5;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.auc-stone canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));pointer-events:none}
+.auc-stone:active canvas{transform:scale(.97)}
+.auc-stone.off{pointer-events:none}
+.auc-stone-lb{position:absolute;left:50%;bottom:-10%;transform:translateX(-50%);white-space:nowrap;
+  font-size:9.5px;font-weight:800;letter-spacing:.02em;color:#f8eed6;
+  background:rgba(16,12,8,.72);border:1px solid rgba(226,190,124,.55);border-radius:999px;padding:2px 9px;
+  box-shadow:0 2px 6px rgba(0,0,0,.4);animation:aucBob 2.2s ease-in-out infinite}
+
+/* ---------- 상단 바 ---------- */
+.auc-topbar{position:fixed;left:50%;transform:translateX(-50%);top:var(--auc-top,84px);z-index:64;
+  width:calc(var(--auc-w) - 16px);max-width:374px;display:flex;align-items:stretch;gap:6px;pointer-events:none}
+.auc-topbar>*{pointer-events:auto}
+#app#app #aucOverlay .auc-back{width:34px!important;height:auto!important;min-height:46px!important;max-height:none!important;
+  flex:none!important;align-self:stretch!important;border-radius:9px!important}
+#app#app #aucOverlay .auc-head{flex:1 1 auto;min-width:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;padding:5px 12px 5px;box-sizing:border-box;min-height:46px;
+  background:none!important;background-color:transparent!important;
+  border-style:solid!important;border-color:transparent!important;
+  border-image-source:var(--su-cardrect)!important;border-image-slice:56 60 fill!important;
+  border-image-width:11px 12px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;box-shadow:0 5px 14px rgba(0,0,0,.45)!important}
+.auc-head .auc-k{font-size:8px;letter-spacing:.14em;color:#8a6a3a;font-weight:800;line-height:1.15}
+.auc-head b{font-family:"Noto Serif KR",serif;font-size:13px;font-weight:900;color:#231708;letter-spacing:.01em;line-height:1.25;white-space:nowrap}
+.auc-head em{font-style:normal;font-size:9.5px;color:#6b5327;font-weight:700;line-height:1.2;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 하단 조작 ---------- */
+.auc-bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:64;
+  width:calc(var(--auc-w) - 16px);max-width:374px;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.auc-bottom>*{pointer-events:auto}
+.auc-note{min-height:14px;font-size:10px;line-height:1.35;text-align:center;color:#f0e3c4;font-weight:700;letter-spacing:.01em;
+  text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.7)}
+.auc-acts{display:flex;gap:7px}
+#app#app #aucOverlay .auc-act{flex:1 1 0!important;min-width:0!important;height:54px!important;min-height:54px!important;
+  padding:4px 4px!important;box-sizing:border-box;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:2px!important;line-height:1.08!important;font-size:13px!important;white-space:normal!important}
+#app#app #aucOverlay .auc-act>span{display:block;white-space:nowrap;line-height:1.08}
+#app#app #aucOverlay .auc-act .s{font-size:9px;font-weight:700;opacity:.72;letter-spacing:0}
+#app#app #aucOverlay .auc-act .s.am{opacity:.82;font-weight:800;font-size:9.5px}
+#app#app #aucOverlay .auc-act:active{transform:translateY(1px)!important}
+#app#app #aucOverlay .auc-act[disabled]{pointer-events:none}
+
+/* ---------- 10초 확대 투광 (기존 #stoneModal 재사용) ---------- */
+#stoneModal .sm-auc-timer{display:none;position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:7;
+  padding:4px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;
+  background:rgba(16,12,8,.82);border:1px solid rgba(226,190,124,.6);box-shadow:0 2px 8px rgba(0,0,0,.5);
+  color:#ffe2a6;font-family:"Noto Serif KR",serif;font-size:11px;font-weight:800;letter-spacing:.02em}
+#app#app #stoneModal.auc-mode .sm-auc-timer{display:flex!important}
+#app#app #stoneModal.auc-mode .sm-chips,
+#app#app #stoneModal.auc-mode .sm-pred,
+#app#app #stoneModal.auc-mode .sm-light,
+#app#app #stoneModal.auc-mode .sm-deal,
+#app#app #stoneModal.auc-mode .sm-tag{display:none!important}
+#app#app #stoneModal.auc-mode .sm-acts button#smOther,
+#app#app #stoneModal.auc-mode .sm-acts button#smBuy{display:none!important}
+#app#app #stoneModal.auc-mode .sm-stage{flex:0 0 auto!important;height:min(62dvh,calc(100vw - 22px))!important;margin-top:6px!important}
+#app#app #stoneModal.auc-mode .sm-sheet{padding-top:0!important}
+#app#app #stoneModal.auc-mode .sm-acts{gap:0!important;margin-top:8px!important}
+#app#app #stoneModal.auc-mode #smAucDone{display:inline-flex!important;flex:1 1 auto!important;width:100%!important;
+  min-height:46px!important;height:46px!important;font-size:13.5px!important;padding:2px 14px!important}
+
+/* ---------- 결과 카드 ---------- */
+.auc-res{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:14px;
+  background:rgba(6,4,3,.66);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.auc-res.on{display:flex}
+#app#app .auc-res-card{width:min(332px,calc(100vw - 26px));max-height:calc(100dvh - 36px);overflow-y:auto;
+  padding:16px 16px 14px;box-sizing:border-box;text-align:center;color:#2b1f12;
+  background:none!important;background-color:transparent!important;
+  border-style:solid!important;border-color:transparent!important;
+  border-image-source:var(--su-cardlg)!important;border-image-slice:74 78 fill!important;
+  border-image-width:20px 20px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:14px!important;box-shadow:0 14px 40px rgba(0,0,0,.6)!important}
+.auc-res-h b{display:block;font-family:"Noto Serif KR",serif;font-size:16px;font-weight:900;color:#221607;letter-spacing:.06em;line-height:1.2}
+.auc-res-h em{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#6b5327;margin-top:2px;line-height:1.3}
+.auc-res-photo{width:116px;height:116px;margin:9px auto 3px;border-radius:11px;overflow:hidden;
+  background:rgba(255,252,244,.5);border:1px solid rgba(96,64,32,.16);display:flex;align-items:center;justify-content:center}
+.auc-res-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.auc-res-fl{font-family:"Noto Serif KR",serif;font-size:15px;font-weight:900;color:#7a3510;letter-spacing:.01em;line-height:1.3;margin:2px 0 6px}
+.auc-res-fl.ok{color:#1f6b4a}
+.auc-res-fl.dim{color:#5c4a2c}
+.auc-res-rows{display:flex;flex-direction:column;text-align:left}
+.auc-res-rows .r{display:flex;align-items:baseline;gap:8px;min-height:27px;padding:4px 2px 4px;border-bottom:1px dashed rgba(96,64,32,.26)}
+.auc-res-rows .r:last-child{border-bottom:0}
+.auc-res-rows .r span{flex:0 0 66px;font-size:10px;font-weight:700;color:#8a6a3a;letter-spacing:.03em;white-space:nowrap}
+.auc-res-rows .r b{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:#231708;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.auc-res-rows .r b.gold{font-size:13px;font-weight:900}
+.auc-res-rows .r b.wt{color:#1f6b4a}
+.auc-res-rows .r b.tl{color:#a8462c}
+.auc-res-note{font-size:9.5px;line-height:1.5;color:#5c4a2c;font-weight:700;margin:6px 2px 10px}
+.auc-res-acts{display:flex;gap:7px}
+#app#app #aucOverlay .auc-res-acts button{flex:1 1 0!important;min-height:42px!important;height:42px!important;font-size:13px!important;padding:0 10px!important}
+#aucOverlay.res-on .auc-bottom{display:none!important}
+</style>
+
+<script id="v1335_auction_js">
+/* =====================================================================
+   [v13.35-rand-auction] 랜덤 경매장 (doseok-dev 전용)
+   · 날짜 진행(밤→낮)마다 25% 확률로 당일 경매 개방 — state.auction 에 저장(하루 1회 · 중복 추첨 없음)
+   · 원석 시장 ! 배지 → 경매장 입장 → 10초 확대 투광(개창 불가) → NPC 3명 호가전 → 낙찰/패찰
+   ===================================================================== */
+var AUC_RATE = 0.25;
+var AUC_LIGHT_SEC = 10;
+var AUC_COLS = [18.5, 50, 81.5];
+var AUC_TIER = { rich:{name:'여유', dots:3}, mid:{name:'보통', dots:2}, cau:{name:'신중', dots:1} };
+
+var AUC = { open:false, busy:false, lightActive:false, lightT:null, specKey:'', st:null, V:0, gen:0, timers:[], res:null, _endGuard:false, lightStart:0 };
+
+/* ---------- NPC 18명 성격 대사 (관망 / 호가 / 망설임 / 포기 / 낙찰 / 축하) ---------- */
+var AUC_LINES = {
+  scholar:    { watch:['흠, 겉은 제법이군.','차분히 지켜보지.'], bid:['{p} 부르겠네.','{p}. 선을 보지.'], hes:['음, 한 번 더 볼까.','흠, 고민되는군.'], drop:['이 이상은 무리겠군.'], take:['내 패가 되었군.'], congrats:['제법 보는 눈이군.'] },
+  artisan:    { watch:['오, 쓸 만한 돌이네!','어디 한번 볼까!'], bid:['{p}! 내가 부르지!','{p} 부른다, 어이!'], hes:['음… 좀 세군.','흠, 아깝구만.'], drop:['이 이상은 무리겠군.'], take:['내 거다! 하하!'], congrats:['좋은 돌 건졌어!'] },
+  mason:      { watch:['갱에서 난 놈이구만.','묵직한 게 보이네.'], bid:['{p} 부른다.','{p}. 더 안 가나?'], hes:['갱도 물이… 음.','흠, 무겁군.'], drop:['이 이상은 무리겠군.'], take:['내 손맛이다.'], congrats:['제법 알지.'] },
+  basket_old: { watch:['어머, 곱디고운 돌이로구먼.','어서 보렴.'], bid:['{p}까지는 쓰겠어.','{p}. 아껴 온 돈이야.'], hes:['아이구, 아까워라.'], drop:['이 이상은 무리겠군.'], take:['할미가 가져가야지.'], congrats:['알뜰하게 잘 샀네.'] },
+  traveler:   { watch:['먼 곳의 기운이 도는군.','흥미로운 돌이야.'], bid:['{p}. 흥미롭군.','{p}를 부르지.'], hes:['…잠시 숨을 고르지.','음, 기다려 보나.'], drop:['이 이상은 무리겠군.'], take:['인연인가 보군.'], congrats:['좋은 인연이었네.'] },
+  scroll_old: { watch:['기록에 남을 돌이군.','허허, 볼 만하구려.'], bid:['{p} 적어 두겠소.','{p}. 역사가 되겠지.'], hes:['허허, 많이 올랐구려.'], drop:['이 이상은 무리겠군.'], take:['기록에 남기지.'], congrats:['좋은 기록이 되겠소.'] },
+  n12_01:     { watch:['흥, 눈은 있나 보죠.','어디 볼까요.'], bid:['{p} 부르겠습니다.','{p}. 제가 사야겠네요.'], hes:['흠, 별로네요.','고개가 갸웃거려지네요.'], drop:['이 이상은 무리겠군.'], take:['결국 제 겁니다.'], congrats:['…제법이시네요.'] },
+  n12_02:     { watch:['정말 곱군요…','조심스레 볼게요.'], bid:['{p}… 불러 보겠습니다.','{p}까지 드릴게요.'], hes:['죄송하지만, 음…','잠깐 생각할게요.'], drop:['이 이상은 무리겠군.'], take:['제 것이 되었습니다.'], congrats:['축하드려요.'] },
+  n12_03:     { watch:['오, 한 방 나오는 돌이네!','냄새가 좋은데?'], bid:['{p}! 시원하게 가시죠!','{p}! 못 참지!'], hes:['어… 이건 좀…','음, 세게 오네.'], drop:['이 이상은 무리겠군.'], take:['하! 역시 내 안목이지!'], congrats:['거래는 담에 하지!'] },
+  n12_04:     { watch:['호오, 상단 창고에 둘 만하군!','제법 큰놈이네!'], bid:['{p} 부르지!','{p}쯤이야, 하하!'], hes:['허허, 제법 오르는군.'], drop:['이 이상은 무리겠군.'], take:['장부에 적어 두지!'], congrats:['호탕하게 잘 쳤네!'] },
+  n12_05:     { watch:['허허, 오래 볼 돌이구먼.','천천히 보세.'], bid:['{p} 부르겠네.','{p}까지는 가세.'], hes:['음, 하나만 더 보지.','조금만 더 볼까.'], drop:['이 이상은 무리겠군.'], take:['평생 품을 돌이로구먼.'], congrats:['눈이 제법 밝군.'] },
+  n12_06:     { watch:['우와, 반짝이네!','저도 볼래요!'], bid:['{p}! 저, 저거요!','{p}… 부를래요!'], hes:['아… 아까워요…','으음, 어떡하죠.'], drop:['이 이상은 무리겠군.'], take:['제가 샀어요!'], congrats:['아저씨 멋져요!'] },
+  n12_07:     { watch:['어머, 꽃잎 같은 빛이네요.','예쁜 돌이에요.'], bid:['{p} 불러요.','{p}까지 드릴래요.'], hes:['음… 고민되네요.'], drop:['이 이상은 무리겠군.'], take:['제 것으로 할게요.'], congrats:['정말 잘 어울려요.'] },
+  n12_08:     { watch:['호호, 기품이 있군요.','제 눈에 드네요.'], bid:['{p} 부르겠어요.','{p}. 이 정도는 가볍죠.'], hes:['어머, 너무 많이 올랐어요.'], drop:['이 이상은 무리겠군.'], take:['제가 가질게요.'], congrats:['안목이 있으시네요.'] },
+  n12_09:     { watch:['어머, 반짝반짝하네요.','고운 빛이에요.'], bid:['{p}… 불러 볼게요.','{p}까지요.'], hes:['음, 조금 망설여져요.'], drop:['이 이상은 무리겠군.'], take:['제 것이 되었네요.'], congrats:['축하드려요!'] },
+  n12_10:     { watch:['어서 와요, 제법이네.','어디 볼까요.'], bid:['{p}까지만 해 볼게요.','{p}이면 될까요.'], hes:['아이구, 돈이…','이러다 혼나겠어요.'], drop:['이 이상은 무리겠군.'], take:['잘 키워 봐야지.'], congrats:['알뜰하게 잘 샀어요.'] },
+  n12_11:     { watch:['와! 저 반짝이는 거!','저거 저거!'], bid:['{p}! 저요, 저요!','{p}… 이 거요!'], hes:['으음… 아빠한테 혼나겠다…'], drop:['이 이상은 무리겠군.'], take:['내 거다!'], congrats:['아저씨 최고!'] },
+  n12_12:     { watch:['고요한 결이 보이는구려.','차분히 보세.'], bid:['{p} 부르겠소.','{p}. 조용하게 가세.'], hes:['음, 숨을 돌리겠소.'], drop:['이 이상은 무리겠군.'], take:['내 마지막이 되겠구령.'], congrats:['잘 보았소.'] },
+  _default:   { watch:['흠, 볼 만한 돌이군.'], bid:['{p} 부르겠소.','{p}!' ], hes:['음…'], drop:['이 이상은 무리겠군.'], take:['내 것이 되었군.'], congrats:['잘 샀군.'] }
+};
+
+/* ---------- 공용 유틸 ---------- */
+function aucHash(seed, key, n){
+  var h = ((seed>>>0) ^ 0x9e3779b9) >>> 0;
+  var s = String(key==null?'':key);
+  for(var i=0;i<s.length;i++){ h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; }
+  h = Math.imul(h ^ ((n>>>0)), 2654435761) >>> 0;
+  h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13;
+  return h >>> 0;
+}
+function aucUnit(p){ p=Math.abs(p||0); return p<100000 ? 1000 : (p<1000000 ? 10000 : (p<10000000 ? 50000 : 100000)); }
+function aucRound(p){ var u=aucUnit(p); return Math.max(u, Math.round((p||0)/u)*u); }
+function aucNext(cur, pct){
+  cur = Math.max(1, cur||0);
+  var raw = cur*(1+pct);
+  var u = aucUnit(raw);
+  var n = Math.round(raw/u)*u;
+  if(n <= cur) n = cur + Math.max(u, aucUnit(cur));
+  return n;
+}
+function aucBidPair(cur){
+  var p5 = aucNext(cur, 0.05);
+  var p10 = aucNext(cur, 0.10);
+  if(p10 <= p5) p10 = aucNext(p5, 0.05);
+  if(p10 <= p5) p10 = p5 + aucUnit(p5);
+  return [p5, p10];
+}
+function aucNpcNext(cur, npc, seed, seq){
+  var h = aucHash(seed, npc.key+':next', (seq||0)*131 + 17);
+  var pct = 0.045 + ((h % 1000)/1000) * 0.075;   /* 4.5% ~ 12% */
+  return aucNext(cur, pct);
+}
+function aucStartBid(price, cap, rng){
+  var lo = 20000;
+  var hi = Math.max(lo, cap*0.35);
+  var raw = Math.max((price||0)*0.9, cap*0.10);
+  var v = Math.max(lo, Math.min(raw, hi));
+  var n = aucRound(v);
+  if(n > hi && hi >= lo){
+    var u = aucUnit(hi);
+    n = Math.max(lo, Math.floor(hi/u)*u);
+  }
+  return Math.max(lo, n);
+}
+function aucBidWord(p){
+  p = Math.round(p||0);
+  if(p >= 100000000){ var e = p/100000000; return (e % 1 === 0 ? e : Math.round(e*10)/10).toLocaleString('ko-KR')+'억!'; }
+  if(p >= 10000){ var m = p/10000; return (m >= 100 ? Math.round(m) : Math.round(m*10)/10).toLocaleString('ko-KR')+'만!'; }
+  return p.toLocaleString('ko-KR')+'원!';
+}
+
+/* ---------- 날짜 진행 시 랜덤 개방 (하루 1회) ---------- */
+function aucRollDay(){
+  var day = Math.round(state.day||1);
+  var A = state.auction;
+  if(A && typeof A==='object' && Math.round(A.day||0) === day) return;   /* 같은 날 중복 추첨 금지 */
+  if(day <= 1){
+    state.auction = { day:day, open:false, seed:0, done:true, phase:'done', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+    try{ aucSyncEntry(); }catch(e){}
+    return;
+  }
+  var seed = ((Math.floor(Math.random()*1e9)+17)>>>0) || 1;
+  var r = rngFrom((seed*3+5)>>>0 || 1)();
+  var open = r < AUC_RATE;
+  state.auction = { day:day, open:open, seed:seed, done:!open, phase: open?'light':'done', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+  try{ AUC.st=null; AUC.V=0; AUC.specKey=''; }catch(e){}
+  try{ aucSyncEntry(); }catch(e){}
+  try{ window.__AUC_LAST={day:day, open:open, rate:AUC_RATE}; }catch(e){}
+}
+function aucToday(){
+  var A = state && state.auction;
+  if(!A || typeof A!=='object') return null;
+  if(Math.round(A.day||0) !== Math.round(state.day||1)) return null;
+  return A;
+}
+function aucAvailable(){
+  var A = aucToday();
+  return !!(A && A.open && !A.done);
+}
+
+/* ---------- 원석 시장 ! 입장 배지 ---------- */
+function aucSyncEntry(){
+  var el = document.getElementById('aucEntry'); if(!el) return;
+  var on = aucAvailable();
+  el.classList.toggle('off', !on);
+  if(on){
+    var head = document.getElementById('shopHead');
+    if(head && head.offsetParent !== null){
+      var r = head.getBoundingClientRect();
+      var top = Math.max(92, Math.round(r.bottom + 8));
+      el.style.setProperty('--auctop', top+'px');
+    }
+  }
+}
+
+/* ---------- 스펙 생성 (하루 고정 · 시드 결정론) ---------- */
+function aucGenStone(seed, cap){
+  var rng = rngFrom((((seed*31)+7)>>>0) || 1);
+  var TW = [0.03, 0.12, 0.31, 0.36, 0.18];   /* 고등급 가중: 시세 2~5배 85% */
+  /* 자본대에 맞춘 목표가 (2만~40만) — 무게·크기를 결정론적으로 맞춘다(시장 fitWeight와 같은 규칙) */
+  var target = Math.max(20000, Math.min(400000, (cap||100000)*(0.15 + rng()*0.23)));
+  var st = null;
+  for(var k=0;k<48 && !st;k++){
+    var r = rng(), acc = 0, tier = 3;
+    for(var i=0;i<5;i++){ acc += TW[i]; if(r < acc){ tier = i; break; } }
+    var sd = (((seed*37 + k*104729 + 11) % 999999937) + 17) >>> 0;
+    var cand = makeStone(false, sd, tier);
+    var m = cand.variety.mult;
+    var pAcc = m>=60 ? 1.0 : (m>=30 ? 0.85 : (m>=10 ? 0.50 : (m>=5 ? 0.22 : 0.06)));
+    if(rng() < pAcc) st = cand;
+  }
+  if(!st) st = makeStone(false, (((seed*37+11) % 999999937)+17)>>>0, 3);
+  return aucFitPrice(st, target);
+}
+function aucFitPrice(st, target){
+  if(!st) return st;
+  var curP = st.price || 0;
+  if(curP <= 0) return st;
+  var ratio = Math.max(10000, target) / curP;
+  var s = Math.cbrt(ratio);
+  var L0 = st.L || 40, W0 = st.Wd || 30, T0 = st.T || 22;
+  var L = Math.max(18, Math.min(112, Math.round(L0 * s)));
+  var Wd = Math.max(10, Math.min(94, Math.round(W0 * s)));
+  var T = Math.max(8, Math.min(70, Math.round(T0 * s)));
+  var mul = (L*Wd*T) / Math.max(1, L0*W0*T0);
+  st.L = L; st.Wd = Wd; st.T = T;
+  st.vol = Math.round(L*Wd*T*0.60);
+  st.weight = Math.round(L*Wd*T*3.3/10)/100;
+  if(st.baseV) st.baseV = Math.round(st.baseV * mul);
+  if(st.price) st.price = Math.max(10000, Math.round((st.price * mul)/500)*500);
+  if(st.price > MAX_PRICE) st.price = MAX_PRICE;
+  return st;
+}
+function aucEnsureSpec(){
+  var A = aucToday(); if(!A || !A.open) return null;
+  if(A.spec && A.spec.npcs && A.spec.npcs.length === 3 && A.spec.stoneSeed) return A.spec;
+  var seed = (A.seed>>>0) || 1;
+  var rng = rngFrom((((seed*7)+13)>>>0) || 1);
+  /* NPC 3명 (18종 풀 · 중복 없음 · 결정론 셔플) */
+  var keys = (window.QNPC && Object.keys(window.QNPC).length) ? Object.keys(window.QNPC) : ['scholar','artisan','mason'];
+  var pool = keys.slice();
+  for(var i=pool.length-1;i>0;i--){ var j=Math.floor(rng()*(i+1)); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  var nkeys = pool.slice(0,3);
+  /* 구매력 3단계 배분 (여유·보통·신중 각 1명) */
+  var tiers = ['rich','mid','cau'];
+  for(var i2=tiers.length-1;i2>0;i2--){ var j2=Math.floor(rng()*(i2+1)); var t2=tiers[i2]; tiers[i2]=tiers[j2]; tiers[j2]=t2; }
+  var cap = Math.max(10000, Math.round(state.cap||0));
+  /* 특수 원석 1점 (고등급 확률 상향) */
+  var st = aucGenStone(seed, cap);
+  var V = 0;
+  try{
+    ensureStoneBuilt(st);
+    var vv = evalStone(st, statsFull(st), 0.30);
+    V = Math.max(1000, Math.round(((vv&&vv.paid)||0)/1000)*1000);
+  }catch(e){ V = Math.max(10000, st.price||10000); }
+  var S = aucStartBid(st.price, cap, rng);
+  var bR = aucRound(Math.max(S*1.5,  Math.min(S*(2.8 + rng()*1.2), cap*0.92)));
+  var bM = aucRound(Math.max(S*1.25, Math.min(S*(1.9 + rng()*0.7), cap*0.62)));
+  var bC = aucRound(Math.max(S*1.05, Math.min(S*(1.3 + rng()*0.45), cap*0.42)));
+  if(bM >= bR) bM = Math.max(S, bR - aucUnit(bR));
+  if(bC >= bM) bC = Math.max(S, bM - aucUnit(bM));
+  var B = { rich:bR, mid:bM, cau:bC };
+  /* 입찰 성향(최대 응찰가): 여유 > 보통 > 신중 순서를 지키며, 원석 값(V)을 읽는 눈은 신중할수록 정확 */
+  var limR = Math.max(S, Math.round(Math.min(B.rich, V*(0.85 + rng()*0.65))/100)*100);
+  var limM = Math.min(Math.round(Math.min(B.mid, V*(0.65 + rng()*0.50))/100)*100, limR);
+  var limC = Math.min(Math.round(Math.min(B.cau, V*(0.45 + rng()*0.40))/100)*100, limM);
+  var LIM = { rich:limR, mid:limM, cau:limC };
+  var specs = [];
+  for(var k=0;k<3;k++){
+    var key = nkeys[k], tier = tiers[k];
+    specs.push({ key:key, tier:tier, budget:B[tier], limit:LIM[tier] });
+  }
+  A.spec = { S:S, stoneSeed:st.seed, stoneTier:(st.tier==null?1:st.tier), npcs:specs };
+  if(!A.cur) A.cur = S;
+  if(!Array.isArray(A.out) || A.out.length !== 3) A.out = [0,0,0];
+  A.seq = A.seq || 0;
+  AUC.st = st; AUC.V = V; AUC.specKey = A.day+':'+st.seed+':'+st.tier;
+  try{ saveWorld(); }catch(e){}
+  return A.spec;
+}
+function aucStone(){
+  var A = aucToday(); if(!A || !A.spec) return null;
+  var sp = A.spec, key = A.day+':'+sp.stoneSeed+':'+sp.stoneTier;
+  if(AUC.st && AUC.specKey === key) return AUC.st;
+  var st = makeStone(false, sp.stoneSeed, sp.stoneTier);
+  try{ ensureStoneBuilt(st); }catch(e){}
+  AUC.st = st; AUC.specKey = key; AUC.V = 0;
+  return st;
+}
+function aucV(){
+  if(AUC.V > 0) return AUC.V;
+  var st = aucStone(); if(!st) return 0;
+  try{
+    var vv = evalStone(st, statsFull(st), 0.30);
+    AUC.V = Math.max(1000, Math.round(((vv&&vv.paid)||0)/1000)*1000);
+  }catch(e){ AUC.V = 0; }
+  return AUC.V;
+}
+function aucNpcByKey(A, key){
+  if(!A || !A.spec) return null;
+  for(var i=0;i<3;i++){
+    if(A.spec.npcs[i].key === key){
+      var q = (window.QNPC && window.QNPC[key]) || { name:key, img:key, scale:1 };
+      return { idx:i, key:key, name:q.name, img:q.img||key, tier:A.spec.npcs[i].tier };
+    }
+  }
+  return null;
+}
+function aucNpcName(key){ var n = aucNpcByKey(aucToday(), key); return n ? n.name : ''; }
+function aucLine(n, kind, n2, price){
+  var P = AUC_LINES[n.key] || AUC_LINES._default;
+  var arr = P[kind] || AUC_LINES._default[kind] || ['…'];
+  var A = aucToday();
+  var seed = (A && A.seed) || 1;
+  var s = arr[aucHash(seed, n.key+':'+kind, (n2||0)+1) % arr.length];
+  s = String(s);
+  if(s.indexOf('{p}') >= 0) s = s.replace(/\{p\}/g, aucBidWord(price||0));
+  return s;
+}
+
+/* ---------- 열기 / 닫기 ---------- */
+function aucLater(fn, ms, g){
+  var t = setTimeout(function(){
+    var i = AUC.timers.indexOf(t); if(i>=0) AUC.timers.splice(i,1);
+    if(!AUC.open || AUC.gen !== g) return;
+    try{ fn(); }catch(e){ try{ console.warn('[auc]', e); }catch(e2){} }
+  }, ms);
+  AUC.timers.push(t);
+  return t;
+}
+function aucClearTimers(){
+  for(var i=0;i<AUC.timers.length;i++){ try{ clearTimeout(AUC.timers[i]); }catch(e){} }
+  AUC.timers = [];
+}
+function aucLayoutTop(){
+  var ov = document.getElementById('aucOverlay'); if(!ov) return;
+  var b = 78;
+  try{
+    var t = document.querySelector('.sc-top');
+    if(t && getComputedStyle(t).display !== 'none'){
+      var r = t.getBoundingClientRect();
+      if(r.height > 0) b = Math.round(r.bottom);
+    }
+  }catch(e){}
+  ov.style.setProperty('--auc-top', Math.max(62, b+2)+'px');
+}
+function aucOpen(){
+  var A = aucToday();
+  if(!A || !A.open || A.done){ try{ toast('오늘은 경매가 열리지 않았습니다'); }catch(e){} return; }
+  try{ uiClick(); }catch(e){}
+  if(AUC.open) return;
+  aucEnsureSpec();
+  AUC.open = true; AUC.busy = false; AUC.res = null; AUC.gen = (AUC.gen||0)+1;
+  aucClearTimers();
+  var ov = document.getElementById('aucOverlay');
+  if(ov){ ov.classList.add('on'); ov.classList.remove('res-on'); }
+  var res = document.getElementById('aucRes'); if(res) res.classList.remove('on');
+  document.body.classList.add('auc-mode');
+  aucRenderAll(true);
+  aucLayoutTop();
+  try{ aucRenderStone(); }catch(e){}
+  if(A.phase === 'light' && !A.lightUsed){
+    for(var i=0;i<3;i++){ aucBubble(i, aucLine(A.spec.npcs[i], 'watch', 0), 'watch'); }
+    aucRenderTags(); aucRenderTop(); aucRenderBottom();
+  } else {
+    A.phase = 'bid';
+    if(!A.cur) A.cur = A.spec.S;
+    if(A.done){ aucShowResult(); }
+    else if(!A.holder){ aucStartOpening(); }
+    else { aucRenderTags(); aucRenderTop(); aucRenderBottom(); }
+  }
+  try{ saveWorld(); }catch(e){}
+}
+function aucClose(silent){
+  if(AUC.lightActive){ aucEndLight(true); }
+  AUC.gen = (AUC.gen||0)+1;
+  aucClearTimers();
+  if(AUC.lightT){ clearInterval(AUC.lightT); AUC.lightT = null; }
+  AUC.open = false; AUC.busy = false; AUC.res = null;
+  var ov = document.getElementById('aucOverlay'); if(ov){ ov.classList.remove('on','res-on'); }
+  var res = document.getElementById('aucRes'); if(res) res.classList.remove('on');
+  document.body.classList.remove('auc-mode');
+  try{ aucSyncEntry(); }catch(e){}
+  try{ updateHud(); }catch(e){}
+  if(!silent){ try{ uiClick(); }catch(e){} }
+  var A = aucToday();
+  if(A && !A.done){ try{ toast('경매는 진행 중입니다 · 원석 시장의 ! 로 다시 입장'); }catch(e){} }
+  try{ saveWorld(); }catch(e){}
+}
+function aucBackTap(){
+  if(AUC.busy) return;   /* 호가 연출 중에는 닫기 잠금 */
+  var A = aucToday();
+  if(A && A.done && A.result && AUC.res){ try{ uiClick(); }catch(e){} aucResOk(); return; }
+  try{ uiClick(); }catch(e){}
+  aucClose();
+}
+
+/* ---------- 렌더 ---------- */
+function aucRenderAll(force){
+  var A = aucToday(); if(!A || !A.spec) return;
+  aucRenderNpcs(force);
+  aucRenderTags();
+  aucRenderTop();
+  aucRenderBottom();
+}
+function aucRenderNpcs(force){
+  var A = aucToday(); if(!A || !A.spec) return;
+  var host = document.getElementById('aucNpcs'), tags = document.getElementById('aucTags');
+  if(!host || !tags) return;
+  if(!force && host.querySelectorAll('.auc-npc').length === 3 && tags.querySelectorAll('.auc-tag').length === 3) return;
+  host.innerHTML = ''; tags.innerHTML = '';
+  var order = [0, 2, 1];
+  for(var oi=0; oi<order.length; oi++){
+    var i = order[oi];
+    var n = A.spec.npcs[i];
+    var q = (window.QNPC && window.QNPC[n.key]) || { name:n.key, img:n.key, scale:1 };
+    var sc = q.scale || 1;
+    var el = document.createElement('div');
+    el.className = 'auc-npc'; el.id = 'aucNpc'+i;
+    el.style.left = AUC_COLS[i]+'%';
+    el.style.height = (22.5 * sc).toFixed(2)+'%';
+    el.innerHTML = '<img src="./assets/npc/'+q.img+'.webp?v=1334h" alt="'+q.name+'" draggable="false">'+
+                   '<div class="auc-bubble" id="aucBub'+i+'"><span id="aucBubT'+i+'"></span></div>';
+    host.appendChild(el);
+  }
+  for(var t=0;t<3;t++){
+    var ns = A.spec.npcs[t];
+    var qt = (window.QNPC && window.QNPC[ns.key]) || { name:ns.key };
+    var tier = AUC_TIER[ns.tier] || AUC_TIER.mid;
+    var dots = tier.dots;
+    var tg = document.createElement('div');
+    tg.className = 'auc-tag' + (A.out[t] ? ' out' : '');
+    tg.id = 'aucTag'+t;
+    tg.style.left = AUC_COLS[t]+'%';
+    tg.innerHTML = '<span class="auc-nm">'+qt.name+'</span>'+
+      '<span class="auc-pw '+ns.tier+'"><b>'+tier.name+'</b>'+
+      '<i class="'+(dots>0?'on':'')+'"></i><i class="'+(dots>1?'on':'')+'"></i><i class="'+(dots>2?'on':'')+'"></i></span>'+
+      '<span class="auc-outx" id="aucOut'+t+'">포기</span>';
+    tags.appendChild(tg);
+  }
+}
+function aucRenderTags(){
+  var A = aucToday(); if(!A || !A.spec) return;
+  for(var i=0;i<3;i++){
+    var tg = document.getElementById('aucTag'+i); if(!tg) continue;
+    var out = !!A.out[i];
+    tg.classList.toggle('out', out);
+    tg.classList.toggle('hot', !out && !A.done && A.holder === A.spec.npcs[i].key);
+    var np = document.getElementById('aucNpc'+i); if(np) np.classList.toggle('out', out);
+    var ox = document.getElementById('aucOut'+i); if(ox) ox.style.display = out ? '' : 'none';
+  }
+}
+function aucRenderTop(){
+  var A = aucToday(); if(!A || !A.spec) return;
+  var pr = document.getElementById('aucPrice'), hl = document.getElementById('aucHolder');
+  var kick = document.querySelector('#aucTopbar .auc-k');
+  if(!pr || !hl) return;
+  if(A.done && A.result){
+    if(kick) kick.textContent = '비밀 경매 秘密競賣 · 종료';
+    pr.textContent = won(A.result.price);
+    hl.textContent = A.result.type==='win' ? ('낙찰 · '+won(A.result.price)) : ('낙찰자 '+(aucNpcName(A.result.winner)||'—'));
+    return;
+  }
+  if(kick) kick.textContent = '비밀 경매 秘密競賣';
+  if(A.holder === 'p'){
+    pr.textContent = '내 입찰 '+won(A.cur);
+    hl.textContent = '최고가 · '+won(A.cur);
+  } else if(A.holder){
+    var np = aucNpcByKey(A, A.holder);
+    pr.textContent = '현재 최고가 '+won(A.cur);
+    hl.textContent = (np ? np.name+' · '+AUC_TIER[np.tier].name : '—');
+  } else {
+    pr.textContent = '시작가 '+won(A.cur || A.spec.S);
+    hl.textContent = (A.phase==='light' && !A.lightUsed) ? '투광으로 먼저 살펴보세요' : '호가 시작 전';
+  }
+}
+function aucRenderStone(){
+  var A = aucToday(); if(!A || !A.spec) return;
+  var cv = document.getElementById('aucStoneCv'); if(!cv) return;
+  var st = aucStone(); if(!st) return;
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+  var sh = null;
+  try{ sh = ensureShellCvHD(st) || ensureShellCv(st); }catch(e){}
+  if(sh){
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(sh, 0, 0, sh.width||W, sh.height||W, 0, 0, cv.width, cv.height);
+  }
+  var canLight = (A.phase==='light' && !A.lightUsed && !A.done);
+  var btn = document.getElementById('aucStone');
+  if(btn) btn.classList.toggle('off', !canLight);
+  var lb = document.getElementById('aucStoneLb');
+  if(lb) lb.style.display = canLight ? '' : 'none';
+}
+function aucRenderBottom(){
+  var A = aucToday(); if(!A) return;
+  var acts = document.getElementById('aucActs'), note = document.getElementById('aucNote');
+  if(!acts) return;
+  if(A.done){ acts.innerHTML=''; if(note) note.textContent=''; return; }
+  if(A.phase === 'light' && !A.lightUsed){
+    if(note) note.textContent = '※ 개창 불가 · 손전등 투광은 10초간 1회';
+    acts.innerHTML =
+      '<button type="button" class="bu-sec auc-act" id="aucSkipLight"><span>입찰 시작</span><span class="s">투광 건너뛰기</span></button>'+
+      '<button type="button" class="bu-pri auc-act" id="aucDoLight"><span>투광 확인</span><span class="s">손전등 10초</span></button>';
+  } else {
+    var pr = aucBidPair(A.cur || A.spec.S);
+    var cap = state.cap || 0;
+    var busy = !!AUC.busy;
+    var can5 = !busy && pr[0] <= cap;
+    var can10 = !busy && pr[1] <= cap;
+    if(note) note.textContent = busy ? '호가를 부르는 중…'
+      : (A.holder==='p' ? '최고가 유지 중…' : '※ 개창 불가 · NPC 전원 포기 시 낙찰');
+    acts.innerHTML =
+      '<button type="button" class="bu-cancel auc-act" id="aucGive"'+(busy?' disabled':'')+'><span>포기</span><span class="s">패찰 · 정체 공개</span></button>'+
+      '<button type="button" class="'+(can5?'bu-sec':'bu-dis')+' auc-act" id="aucB5"'+(can5?'':' disabled')+'><span>+5%</span><span class="s am">'+won(pr[0])+'</span></button>'+
+      '<button type="button" class="'+(can10?'bu-pri':'bu-dis')+' auc-act" id="aucB10"'+(can10?'':' disabled')+'><span>+10%</span><span class="s am">'+won(pr[1])+'</span></button>';
+  }
+  var b;
+  if((b=document.getElementById('aucSkipLight'))) b.addEventListener('click', function(){ aucSkipLight(); });
+  if((b=document.getElementById('aucDoLight'))) b.addEventListener('click', function(){ aucStartLight(); });
+  if((b=document.getElementById('aucGive'))) b.addEventListener('click', function(){ aucGiveUp(); });
+  if((b=document.getElementById('aucB5'))) b.addEventListener('click', function(){ aucPlayerBid(0.05); });
+  if((b=document.getElementById('aucB10'))) b.addEventListener('click', function(){ aucPlayerBid(0.10); });
+}
+
+/* ---------- 말풍선 / 태그 ---------- */
+function aucBubble(i, text, kind){
+  var el = document.getElementById('aucBub'+i), t = document.getElementById('aucBubT'+i);
+  if(!el || !t) return;
+  t.textContent = text || '';
+  el.className = 'auc-bubble' + (text ? ' on' : '') + (kind ? ' '+kind : '');
+  if(!text) el.classList.remove('on');
+}
+function aucSetPriceDom(price, holderText, isPlayer){
+  var pr = document.getElementById('aucPrice'), hl = document.getElementById('aucHolder');
+  if(pr) pr.textContent = (isPlayer ? '내 입찰 ' : '현재 최고가 ') + won(price);
+  if(hl) hl.textContent = holderText || '';
+}
+
+/* ---------- 10초 확대 투광 ---------- */
+window.__aucOnStoneClose = function(){
+  if(AUC._endGuard) return;
+  if(AUC.lightActive) aucEndLight(true);
+};
+function aucStartLight(){
+  var A = aucToday(); if(!A || A.done || AUC.busy) return;
+  if(A.phase !== 'light' || A.lightUsed) return;
+  try{ uiClick(); }catch(e){}
+  var st = aucStone(); if(!st) return;
+  A.lightUsed = true; A.phase = 'bid'; A.cur = A.spec.S; A.holder = '';
+  try{ saveWorld(); }catch(e){}
+  AUC.lightActive = true; AUC.lightStart = performance.now();
+  var modal = document.getElementById('stoneModal');
+  if(modal) modal.classList.add('auc-mode');
+  try{ openStone(st); }catch(e){}
+  SM.free = true; SM.auction = true; SM.dim = false;
+  try{
+    var stg = document.querySelector('#stoneModal .sm-stage'); if(stg) stg.classList.remove('dim');
+    var db = document.getElementById('smDim'); if(db) db.classList.remove('on');
+  }catch(eD){}
+  var timer = document.getElementById('smAucTimer');
+  if(timer){ timer.textContent = '손전등 10초 · 10초 남음'; timer.style.display = ''; }
+  try{ startLightSession(Math.round(W/2), Math.round(W/2)); }catch(e){}
+  if(AUC.lightT){ clearInterval(AUC.lightT); AUC.lightT = null; }
+  AUC.lightT = setInterval(function(){
+    if(!AUC.lightActive) return;
+    var rem = Math.max(0, (SM.lightEnd||0) - performance.now());
+    var sec = Math.ceil(rem/1000);
+    var tm = document.getElementById('smAucTimer');
+    if(tm) tm.textContent = '손전등 10초 · '+sec+'초 남음';
+    if(rem <= 0) aucEndLight();
+  }, 80);
+  try{ aucRenderTop(); aucRenderBottom(); }catch(e){}
+}
+function aucEndLight(fromClose){
+  if(!AUC.lightActive) return;
+  AUC.lightActive = false;
+  if(AUC.lightT){ clearInterval(AUC.lightT); AUC.lightT = null; }
+  try{ stopLightSession(); }catch(e){}
+  try{ SM.free = false; SM.auction = false; }catch(e){}
+  var modal = document.getElementById('stoneModal');
+  if(modal && modal.classList.contains('on')){
+    AUC._endGuard = true;
+    try{ closeStone(); }catch(e){ try{ modal.classList.remove('on'); }catch(e2){} }
+    AUC._endGuard = false;
+  }
+  if(modal) modal.classList.remove('auc-mode');
+  if(!AUC.open) return;
+  var A = aucToday();
+  if(!A || A.done) return;
+  try{ aucRenderAll(); }catch(e){}
+  try{ aucRenderStone(); }catch(e){}
+  aucStartOpening();
+}
+function aucSkipLight(){
+  var A = aucToday(); if(!A || A.done || AUC.busy) return;
+  if(A.phase !== 'light' || A.lightUsed) return;
+  try{ uiClick(); }catch(e){}
+  A.lightUsed = true; A.phase = 'bid'; A.cur = A.spec.S; A.holder = '';
+  try{ saveWorld(); }catch(e){}
+  aucRenderAll();
+  aucRenderStone();
+  aucStartOpening();
+}
+
+/* ---------- 호가전 ---------- */
+function aucComputeSweep(seqId){
+  var A = aucToday(), sp = A.spec, evs = [];
+  for(var i=0;i<3;i++){
+    if(A.out[i]) continue;
+    var npc = sp.npcs[i];
+    if(A.holder === npc.key) continue;
+    var nxt = aucNpcNext(A.cur, npc, A.seed, seqId + i*7);
+    if(nxt > A.cur && nxt <= npc.limit){
+      if(nxt >= npc.limit*0.86) evs.push({ i:i, t:'hes' });
+      A.cur = nxt; A.holder = npc.key;
+      evs.push({ i:i, t:'bid', price:nxt });
+    } else {
+      if(nxt <= npc.limit*1.25) evs.push({ i:i, t:'hes' });
+      A.out[i] = 1;
+      evs.push({ i:i, t:'drop' });
+    }
+  }
+  return evs;
+}
+function aucStartOpening(){
+  var A = aucToday(), sp = A.spec, g = AUC.gen;
+  A.phase = 'bid';
+  if(A.holder){ aucRenderTags(); aucRenderTop(); aucRenderBottom(); return; }
+  if(!A.cur) A.cur = sp.S;
+  var starter = -1;
+  for(var i=0;i<3;i++){ if(!A.out[i] && sp.npcs[i].limit >= sp.S){ starter = i; break; } }
+  if(starter < 0){ for(var j=0;j<3;j++){ if(sp.npcs[j].tier === 'rich'){ starter = j; break; } } }
+  if(starter < 0) starter = 0;
+  A.holder = sp.npcs[starter].key;
+  A.cur = sp.S;
+  var events = aucComputeSweep(0);
+  try{ saveWorld(); }catch(e){}
+  AUC.busy = true;
+  aucRenderTags(); aucRenderBottom();
+  var evs = [{ i:starter, t:'open', price:sp.S }].concat(events);
+  aucPlayEvents(evs, g, function(){
+    AUC.busy = false;
+    aucRenderTags(); aucRenderTop(); aucRenderBottom();
+  });
+}
+function aucPlayEvents(evs, g, done){
+  var A = aucToday(), sp = A.spec;
+  var k = 0;
+  function next(){
+    if(!AUC.open || AUC.gen !== g) return;
+    while(k < evs.length){
+      var ev = evs[k++];
+      if(ev.t === 'open' || ev.t === 'bid'){
+        var np = sp.npcs[ev.i], q = (window.QNPC && window.QNPC[np.key]) || { name:np.key };
+        aucBubble(ev.i, aucLine(np, 'bid', ev.i + (A.seq||0)*10, ev.price), 'bid');
+        aucSetPriceDom(ev.price, q.name+' · '+AUC_TIER[np.tier].name, false);
+        aucMarkHot(ev.i);
+        return aucLater(next, ev.t==='open' ? 660 : 620, g);
+      }
+      if(ev.t === 'pbid'){
+        aucSetPriceDom(ev.price, '최고가 · '+won(ev.price), true);
+        aucMarkHot(-1);
+        aucRenderBottom();
+        return aucLater(next, 420, g);
+      }
+      if(ev.t === 'hes'){
+        var nh = sp.npcs[ev.i];
+        aucBubble(ev.i, aucLine(nh, 'hes', ev.i, 0), 'hes');
+        return aucLater(next, 460, g);
+      }
+      if(ev.t === 'drop'){
+        var nd = sp.npcs[ev.i];
+        aucTagOut(ev.i);
+        aucBubble(ev.i, aucLine(nd, 'drop', ev.i, 0), 'drop');
+        return aucLater(next, 540, g);
+      }
+    }
+    if(done) done();
+  }
+  next();
+}
+function aucMarkHot(i){
+  for(var k=0;k<3;k++){
+    var tg = document.getElementById('aucTag'+k); if(!tg) continue;
+    tg.classList.toggle('hot', k===i);
+  }
+}
+function aucTagOut(i){
+  var tg = document.getElementById('aucTag'+i); if(tg){ tg.classList.remove('hot'); tg.classList.add('out'); }
+  var np = document.getElementById('aucNpc'+i); if(np) np.classList.add('out');
+  var ox = document.getElementById('aucOut'+i); if(ox) ox.style.display = '';
+}
+function aucPlayerBid(pct){
+  var A = aucToday(); if(!A || A.done || A.phase !== 'bid' || AUC.busy) return;
+  var pr = aucBidPair(A.cur);
+  var nxt = pct >= 0.10 ? pr[1] : pr[0];
+  if(nxt > (state.cap||0)){ try{ errSound(); toast('자본이 부족합니다'); }catch(e){} return; }
+  try{ uiClick(); }catch(e){}
+  var g = AUC.gen;
+  A.seq = (A.seq||0) + 1;
+  A.cur = nxt; A.holder = 'p';
+  var events = aucComputeSweep(A.seq);
+  if(A.holder === 'p'){
+    aucResolveWin();
+  }
+  try{ saveWorld(); }catch(e){}
+  AUC.busy = true;
+  aucRenderBottom();
+  aucRenderTags();
+  var evs = [{ i:-1, t:'pbid', price:nxt }].concat(events);
+  aucPlayEvents(evs, g, function(){
+    if(A.done && A.result && A.result.type === 'win'){
+      aucRenderTags(); aucRenderTop(); aucRenderBottom();
+      var li = -1;
+      for(var q=2;q>=0;q--){ if(A.out[q]){ li = q; break; } }
+      if(li >= 0){
+        aucBubble(li, aucLine(A.spec.npcs[li], 'congrats', 0, 0), 'bid');
+        AUC.busy = true;
+        aucLater(function(){ AUC.busy = false; aucShowResult(); }, 700, g);
+        return;
+      }
+      AUC.busy = false; aucShowResult();
+      return;
+    }
+    AUC.busy = false;
+    if(A.done){ aucRenderAll(); aucShowResult(); }
+    else { aucRenderTags(); aucRenderTop(); aucRenderBottom(); }
+  });
+}
+function aucGiveUp(){
+  var A = aucToday(); if(!A || A.done || AUC.busy) return;
+  try{ uiClick(); }catch(e){}
+  var g = AUC.gen;
+  aucResolveLose();
+  try{ saveWorld(); }catch(e){}
+  var wi = -1;
+  for(var i=0;i<3;i++){ if(A.spec.npcs[i].key === A.result.winner) wi = i; }
+  if(wi >= 0){
+    aucBubble(wi, aucLine(A.spec.npcs[wi], 'take', 0, 0), 'bid');
+    aucMarkHot(wi);
+  }
+  AUC.busy = true;
+  aucRenderTop(); aucRenderBottom();
+  aucLater(function(){
+    AUC.busy = false;
+    aucShowResult();
+  }, 860, g);
+}
+
+/* ---------- 결과 처리 ---------- */
+function aucCertRows(st, V, price){
+  var rows = [];
+  rows.push(['기본가', BASE_PER_G+'원/g × '+fmtWeight(st.weight)+' · '+st.L+'×'+st.Wd+'×'+st.T+'mm', won(st.baseV||0)]);
+  rows.push(['산지', st.chang.name, '']);
+  rows.push(['종', st.variety.name+' '+st.variety.cn+' · 배율 ×'+st.variety.mult, '×'+st.variety.mult]);
+  var colParts = [];
+  if(st.color && st.color.key !== 'none') colParts.push(colorNameOf(st)+' '+st.color.cn);
+  if(st.color2) colParts.push(st.color2.name+' '+st.color2.cn);
+  if(st.color3) colParts.push(st.color3.name+' '+st.color3.cn);
+  (st.surf||[]).forEach(function(sf){ colParts.push(sf.name); });
+  rows.push(['색', colParts.length ? colParts.join(' + ') : '무색', '']);
+  rows.push(['품질', st.rawQ.name+' '+st.rawQ.cn+' · 등급 '+st.rawQ.grade+'/5', '×'+r1(qFactor(st.rawQ.grade))]);
+  rows.push(['하자', aucHazTxt(st), '']);
+  rows.push(['개창', '개창 불가 · 경매 낙찰석', '']);
+  rows.push(['감정가', '경매 낙찰석 추정 가치', won(V)]);
+  return rows;
+}
+function aucBuildCollRec(st, price, V){
+  var img = '';
+  try{
+    var cv = document.createElement('canvas'); cv.width = 192; cv.height = 192;
+    var ctx = cv.getContext('2d');
+    var sh = ensureShellCvHD(st) || ensureShellCv(st);
+    if(sh){
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(sh, 0, 0, sh.width||W, sh.height||W, 0, 0, 192, 192);
+      img = cv.toDataURL('image/png');
+    }
+  }catch(e){ img = ''; }
+  var colTxt = (st.color && st.color.key !== 'none') ? (colorNameOf(st)+' '+st.color.cn) : '없음';
+  var vg = st.variety.name+' '+st.variety.cn;
+  var cert = {
+    verdict:'경매 낙찰', price:price, value:V, pnl:V-price, conf:0, crackStrands:0, crackPen:0,
+    colorText:colTxt, hazText:aucHazTxt(st), rows:aucCertRows(st, V, price)
+  };
+  return {
+    n:0, name:st.chang.name, cn:st.chang.cn, value:V, price:price, pnl:V-price,
+    verdict:'경매 낙찰', act:'소장', img:img, vg:vg, t:st.variety.t, colorTxt:colTxt,
+    hazTxt:aucHazTxt(st), sizeTxt:st.L+'×'+st.Wd+'×'+st.T+'mm · '+st.weight+'g',
+    savedAt:Date.now(), seed:st.seed, tier:st.tier, blind:0, revFrac:0,
+    originKey:st.chang.key, colorKey:st.color.key, crackIdx:crackIdxOf(st), cov:st.cov||0,
+    cutDone:0, cutNote:'', sectNote:'', imgPeel:'', cert:cert, valueFull:V,
+    auction:1, noOpen:1
+  };
+}
+function aucResolveWin(){
+  var A = aucToday(); if(!A || A.done) return;
+  var price = A.cur;
+  var st = aucStone(), V = aucV();
+  state.cap = Math.max(0, (state.cap||0) - price);
+  try{ saveCap(); }catch(e){}
+  var rec = aucBuildCollRec(st, price, V);
+  COLL.push(rec);
+  try{ saveCOLL(); }catch(e){}
+  A.done = true; A.phase = 'done';
+  A.result = { type:'win', price:price, winner:'p', value:V, at:Date.now() };
+  try{ keepSound(); }catch(e){}
+  try{ updateHud(); }catch(e){}
+}
+function aucResolveLose(){
+  var A = aucToday(); if(!A || A.done) return;
+  var sp = A.spec, winner = A.holder || '';
+  if(!winner || winner === 'p'){
+    var bi = 0; for(var i=1;i<3;i++){ if(sp.npcs[i].limit > sp.npcs[bi].limit) bi = i; }
+    winner = sp.npcs[bi].key;
+  }
+  A.done = true; A.phase = 'done';
+  A.result = { type:'lose', price:A.cur, winner:winner, value:aucV(), at:Date.now() };
+  try{ errSound(); }catch(e){}
+}
+function aucHazTxt(st){
+  var t = '';
+  try{ t = hazText(st); }catch(e){ t = ''; }
+  if(!t || t === '없음') return '없음';
+  var seen = {}, out = [];
+  t.split(' · ').forEach(function(x){ x = String(x||'').trim(); if(!x || seen[x]) return; seen[x] = 1; out.push(x); });
+  return out.length ? out.join(' · ') : '없음';
+}
+function aucResRow(k, v, html){
+  return '<div class="r"><span>'+k+'</span><b>'+(html ? v : v)+'</b></div>';
+}
+function aucShowResult(){
+  var A = aucToday();
+  if(!A || !A.result) return;
+  var R = A.result, st = aucStone();
+  var V = (R.value != null && R.value > 0) ? R.value : aucV();
+  var win = (R.type === 'win');
+  var img = document.getElementById('aucResImg');
+  try{
+    var cv = document.createElement('canvas'); cv.width = 192; cv.height = 192;
+    var ctx = cv.getContext('2d');
+    try{ ensureStoneBuilt(st); }catch(eSB){}
+    var jd = st && st.jade;
+    if(jd){
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(jd, 0, 0, jd.width||W, jd.height||W, 0, 0, 192, 192);
+    } else {
+      var sh = ensureShellCvHD(st) || ensureShellCv(st);
+      if(sh) ctx.drawImage(sh, 0, 0, sh.width||W, sh.height||W, 0, 0, 192, 192);
+    }
+    img.src = cv.toDataURL('image/png');
+  }catch(e){ try{ img.src = ''; }catch(e2){} }
+  var wn = aucNpcName(R.winner);
+  var tEl = document.getElementById('aucResTitle'), sEl = document.getElementById('aucResSub');
+  var fl = document.getElementById('aucResFlavor');
+  var diff = V - R.price;
+  if(win){
+    tEl.textContent = '낙찰 落札';
+    sEl.textContent = won(R.price)+'에 낙찰받았습니다';
+    if(V > R.price*1.25){ fl.textContent = '제값 이상을 건졌습니다!'; fl.className = 'auc-res-fl'; }
+    else if(V >= R.price*0.90){ fl.textContent = '본전 근처, 무난한 승부.'; fl.className = 'auc-res-fl dim'; }
+    else { fl.textContent = '조금 비싸게 샀습니다…'; fl.className = 'auc-res-fl dim'; }
+  } else {
+    tEl.textContent = '패찰';
+    sEl.textContent = (wn ? wn+'님이 ' : '')+won(R.price)+'에 가져갔습니다';
+    if(V > R.price*1.10){ fl.textContent = '아, 살걸!'; fl.className = 'auc-res-fl'; }
+    else if(V < R.price*0.90){ fl.textContent = '휴, 피했다!'; fl.className = 'auc-res-fl ok'; }
+    else { fl.textContent = '아깝게 놓쳤다.'; fl.className = 'auc-res-fl dim'; }
+  }
+  var colTxt = (st.color && st.color.key !== 'none') ? (colorNameOf(st)+' '+st.color.cn) : '무색';
+  if(st.surf && st.surf.length) colTxt += ' + '+st.surf.map(function(s){ return s.name; }).join(' + ');
+  var cls = (diff >= 0) ? 'wt' : 'tl';
+  var diffTxt = (diff >= 0 ? '+' : '−')+won(Math.abs(diff));
+  var rows = '';
+  rows += aucResRow('종', st.variety.name+' '+st.variety.cn);
+  rows += aucResRow('색', colTxt);
+  rows += aucResRow('품질 등급', st.rawQ.name+' '+st.rawQ.cn+' ('+st.rawQ.grade+'/5)');
+  rows += aucResRow('하자', aucHazTxt(st));
+  rows += aucResRow('추정 가치', '<span class="gold">'+won(V)+'</span>', true);
+  rows += aucResRow(win ? '낙찰가' : '낙찰가', won(R.price));
+  rows += aucResRow(win ? '손익' : '가치 차이', '<span class="'+cls+'">'+diffTxt+'</span>', true);
+  document.getElementById('aucResRows').innerHTML = rows;
+  var note = document.getElementById('aucResNote');
+  note.innerHTML = win
+    ? '원석 보관함(소장함)에 보관했습니다.<br>개창 불가 · 소장함에서 감정가로 판매할 수 있습니다.'
+    : '이 원석은 오늘 다시 경매에 나오지 않습니다.';
+  var sb = document.getElementById('aucResStore');
+  if(sb) sb.style.display = win ? '' : 'none';
+  var ov = document.getElementById('aucOverlay');
+  if(ov){ ov.classList.add('res-on'); }
+  var res = document.getElementById('aucRes'); if(res) res.classList.add('on');
+  AUC.res = R; AUC.busy = false;
+  try{ aucRenderTags(); aucRenderTop(); aucRenderBottom(); }catch(e){}
+}
+function aucResOk(){
+  AUC.res = null;
+  var res = document.getElementById('aucRes'); if(res) res.classList.remove('on');
+  var ov = document.getElementById('aucOverlay'); if(ov) ov.classList.remove('res-on');
+  aucClose();
+}
+function aucResStore(){
+  AUC.res = null;
+  var res = document.getElementById('aucRes'); if(res) res.classList.remove('on');
+  aucClose(true);
+  try{ wsOpenStore('raw'); }catch(e){}
+}
+
+/* ---------- 첫 로드 보정 + 이벤트 바인딩 ---------- */
+(function(){
+  try{
+    if(!state.auction || typeof state.auction !== 'object'){
+      state.auction = { day:Math.round(state.day||1), open:false, seed:0, done:true, phase:'done', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+    }
+  }catch(e){}
+  function bind(){
+    var e;
+    if((e=document.getElementById('aucEntry'))) e.addEventListener('click', function(){ aucOpen(); });
+    if((e=document.getElementById('aucBack'))) e.addEventListener('click', function(){ aucBackTap(); });
+    if((e=document.getElementById('aucStone'))) e.addEventListener('click', function(){ aucStartLight(); });
+    if((e=document.getElementById('aucResOk'))) e.addEventListener('click', function(){ try{ uiClick(); }catch(err){} aucResOk(); });
+    if((e=document.getElementById('aucResStore'))) e.addEventListener('click', function(){ try{ uiClick(); }catch(err){} aucResStore(); });
+    if((e=document.getElementById('smAucDone'))) e.addEventListener('click', function(){ try{ uiClick(); }catch(err){} aucEndLight(); });
+    window.addEventListener('resize', function(){ try{ aucSyncEntry(); }catch(err){} });
+    window.addEventListener('orientationchange', function(){ setTimeout(function(){ try{ aucSyncEntry(); }catch(err){} }, 200); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+
+  /* renderShop / show 래핑 — 원석 시장 ! 배지 동기화 */
+  try{
+    var _renderShop = window.renderShop;
+    if(typeof _renderShop === 'function'){
+      window.renderShop = function(){ var r = _renderShop.apply(this, arguments); try{ aucSyncEntry(); }catch(e){} return r; };
+    }
+  }catch(e){}
+  try{
+    var _show = window.show;
+    if(typeof _show === 'function'){
+      window.show = function(v){ var r = _show.apply(this, arguments); if(v === 'shop'){ setTimeout(function(){ try{ aucSyncEntry(); }catch(e){} }, 60); } return r; };
+    }
+  }catch(e){}
+  try{ setTimeout(function(){ try{ aucSyncEntry(); }catch(e){} }, 300); }catch(e){}
+})();
+
+/* ---------- 콘솔 헬퍼 (개발 검증 전용 · 플레이어 UI 노출 없음) ---------- */
+window.AUC = AUC;
+AUC.devOpen = function(){
+  /* 오늘 날짜에 경매 강제 개방 + 새 스펙 (Playwright 검증용) */
+  try{
+    var day = Math.round(state.day||1);
+    var seed = ((Math.floor(Math.random()*1e9)+17)>>>0) || 1;
+    state.auction = { day:day, open:true, seed:seed, done:false, phase:'light', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+    AUC.st = null; AUC.V = 0; AUC.specKey = '';
+    aucEnsureSpec();
+    aucSyncEntry();
+    saveWorld();
+    return state.auction;
+  }catch(e){ return null; }
+};
+AUC.devOpenSeed = function(seed){
+  try{
+    var day = Math.round(state.day||1);
+    state.auction = { day:day, open:true, seed:(seed>>>0)||1, done:false, phase:'light', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+    AUC.st = null; AUC.V = 0; AUC.specKey = '';
+    aucEnsureSpec();
+    aucSyncEntry();
+    saveWorld();
+    return state.auction;
+  }catch(e){ return null; }
+};
+AUC.dbg = function(){
+  var A = aucToday();
+  return A ? { day:A.day, open:A.open, done:A.done, phase:A.phase, lightUsed:A.lightUsed, cur:A.cur, holder:A.holder, out:(A.out||[]).slice(), seq:A.seq, result:A.result, spec:A.spec, V:(AUC.V||null), busy:AUC.busy, lightActive:AUC.lightActive } : null;
+};
+</script>
+
 </body>
 </html>
 
