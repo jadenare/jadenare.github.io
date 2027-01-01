@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20270101-dev-v1337-queue-night
+  BUILD: 20270102-dev-v1338-auc-queue-polish
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -5019,7 +5019,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.37-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.38-개발판 · © 2026</span>
   </div>
 
 
@@ -5063,7 +5063,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
         <button type="button" class="pano-hot" data-pano="coll"  style="left:10%;top:69%"       aria-label="소장품"><span class="ph-t">소장품</span></button>
         <button type="button" class="pano-hot" data-pano="scrap" style="left:13%;top:88%"       aria-label="짜투리"><span class="ph-t">짜투리</span></button>
         <!-- 가운데 : 열린 창문 너머 원석 시장 (대나무 발 아래 하늘·산) · 의자 등받이의 시간 떼우기 -->
-        <button type="button" class="pano-hot pano-main" data-pano="shop" style="left:50%;top:25%" aria-label="원석 시장"><span class="ph-t">원석 시장</span></button>
+        <button type="button" class="pano-hot pano-main" data-pano="shop" style="left:50%;top:25%" aria-label="원석 시장"><span class="ph-t">원석 시장</span><span class="ph-bang" id="homeShopBang" aria-hidden="true">!</span></button>
         <button type="button" id="btnNextDayHome" class="pano-rest" style="--px:39%;--py:64.5%" aria-label="시간 떼우기">시간 떼우기</button>
         <!-- 오른쪽 : 공방 — 보관함(오른쪽 위 선반) · 도구 상점 · 절단 · 제단 · 연마 -->
         <button type="button" class="pano-hot" data-pano="store" style="left:88%;top:30%"         aria-label="보관함"><span class="ph-t">보관함</span></button>
@@ -5111,7 +5111,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20270101-dev-v1337-queue-night</span>
+      <span class="sh-bid">판본 20270102-dev-v1338-auc-queue-polish</span>
     </div>
   </div>
 </div>
@@ -5503,6 +5503,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="topRow">
       <button class="optbtn home bu-back" id="btnShopHome" aria-label="홈으로">←</button>
       <div class="t">원석 시장</div>
+      <button type="button" class="auc-entry off" id="aucEntry" aria-label="비밀 경매장 입장"><span class="auc-entry-bang" aria-hidden="true">!</span><b class="auc-entry-t">경매</b><em class="auc-entry-n" id="aucEntryN">1</em></button>
       <div class="optrow">
         <button class="optbtn gold bu-sec" id="btnKind">확률표</button>
         <button class="optbtn bu-sec" id="btnGear2">도구</button>
@@ -5516,10 +5517,6 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     <div class="mkt-note" id="mktNote" style="display:none"></div>
   </div>
   <div class="q-chip shop-qc" id="shopQchip" style="display:none"></div>
-  <button type="button" class="auc-entry off" id="aucEntry" aria-label="비밀 경매장 입장">
-    <span class="auc-entry-bang" aria-hidden="true"></span>
-    <span class="auc-entry-t"><b>경매장</b><em>비밀 경매</em></span>
-  </button>
   <div id="shopList"></div>
   <div class="mkt-nav" id="mktNav">
     <button type="button" class="mn-arrow" id="mktPrev" aria-label="이전 상점"><img src="./assets/opt/arrow_l.webp" alt="" loading="lazy" decoding="async"></button>
@@ -27007,7 +27004,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20270101-dev-v1337-queue-night';
+var DOSE_BUILD='20270102-dev-v1338-auc-queue-polish';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -38471,24 +38468,33 @@ body.auc-mode #app#app .sc-top .rankbar i{background:rgba(226,190,124,.5)!import
 body.auc-mode #app#app .sc-top .pf-ava{background:radial-gradient(circle at 50% 40%,#4a4130,#221c12)!important;border-color:rgba(226,190,124,.7)!important}
 body.auc-mode #app#app .sc-top .pf-ava span{color:#f6e2b4!important}
 
-/* ---------- 원석 시장 ! 경매 입장 배지 ---------- */
-#app#app .auc-entry{position:fixed;right:10px;top:var(--auctop,138px);z-index:61;
-  display:flex;align-items:center;gap:6px;min-height:44px;padding:5px 11px 5px 6px;box-sizing:border-box;
-  background:none!important;background-color:transparent!important;
-  border-style:solid!important;border-color:transparent!important;
-  border-image-source:var(--su-cardrect)!important;border-image-slice:56 60 fill!important;
-  border-image-width:10px 11px!important;border-image-outset:0!important;border-image-repeat:stretch!important;
-  border-radius:10px!important;box-shadow:0 5px 14px rgba(10,8,6,.42)!important;
-  cursor:pointer;-webkit-tap-highlight-color:transparent;
-  animation:aucBob 1.9s ease-in-out infinite;font-family:"Noto Serif KR",serif;
-}
-#app#app .auc-entry.off{display:none!important}
-body.auc-mode #app#app .auc-entry{display:none!important}
-#app#app .auc-entry:active{transform:translateY(1px);filter:brightness(.96)}
-#app#app .auc-entry .auc-entry-bang{flex:none;width:24px;height:27px;background:var(--su-bexcl) center/contain no-repeat}
-#app#app .auc-entry .auc-entry-t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.08;text-align:left}
-#app#app .auc-entry .auc-entry-t b{font-size:12.5px;font-weight:900;color:#231708;letter-spacing:.02em}
-#app#app .auc-entry .auc-entry-t em{font-style:normal;font-size:8.5px;font-weight:700;color:#8a5a22;letter-spacing:.06em}
+/* ---------- [v13.38] 원석 시장 타이틀 우측 경매 배지 (야간 경매 활성 시에만 · 기존 매대 위 고정 배지 폐기) ---------- */
+#app#app #v-shop #shopHead #aucEntry.auc-entry{position:static;flex:none;display:inline-flex;align-items:center;gap:3px;
+  min-height:34px;padding:5px 8px 5px 6px;margin:0 0 0 -3px;box-sizing:border-box;
+  background:url("./assets/opt/ink_tag.webp") center/100% 100% no-repeat!important;
+  border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;
+  font-family:"Noto Serif KR",serif;cursor:pointer;-webkit-tap-highlight-color:transparent;text-shadow:none;
+  transform:none;animation:none;-webkit-tap-highlight-color:transparent}
+#app#app #v-shop #shopHead #aucEntry.auc-entry.off{display:none!important}
+body.auc-mode #app#app #v-shop #shopHead #aucEntry{display:none!important}
+#app#app #v-shop #shopHead #aucEntry:active{transform:translateY(1px)}
+#app#app #v-shop #shopHead #aucEntry .auc-entry-bang{flex:none;width:16px;height:16px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;background:#b83b2a;color:#fff8ef;
+  font-family:"Noto Serif KR",serif;font-size:11px;font-weight:900;line-height:1;text-shadow:none;
+  box-shadow:0 0 0 1.3px rgba(255,246,228,.92),0 1px 3px rgba(0,0,0,.45);animation:aucBangPulse 1.35s ease-in-out infinite}
+#app#app #v-shop #shopHead #aucEntry .auc-entry-t{display:inline-block;font-size:11px;font-weight:900;color:#1f1409;letter-spacing:.02em;line-height:1;white-space:nowrap}
+#app#app #v-shop #shopHead #aucEntry .auc-entry-n{display:inline-block;margin-left:1px;font-style:normal;color:#8c2f1c;
+  font-family:"Noto Sans KR",sans-serif;font-size:10.5px;font-weight:900;line-height:1;letter-spacing:0}
+#app#app #v-shop #shopHead #aucEntry .auc-entry-n.one{display:none}
+@keyframes aucBangPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+/* ---------- [v13.38] 홈 '원석 시장' 버튼 ! 배지 — 밤이고 남은 경매 횟수(aucNightLeft) > 0 일 때만 ---------- */
+#v-home #panoTrack > .pano-hot.pano-main .ph-bang{position:absolute;right:-7px;top:-9px;z-index:8;width:20px;height:20px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;background:#b83b2a;color:#fff8ef;
+  font-family:"Noto Serif KR",serif;font-size:14px;font-weight:900;line-height:1;text-shadow:none;
+  box-shadow:0 0 0 1.6px rgba(255,246,228,.95),0 2px 6px rgba(0,0,0,.5);pointer-events:none}
+#v-home #panoTrack > .pano-hot.pano-main .ph-bang.on{display:flex;animation:aucHomeBang 1.35s ease-in-out infinite}
+@keyframes aucHomeBang{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 @keyframes aucBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 
 /* ---------- 풀스크린 오버레이 ---------- */
@@ -38700,7 +38706,17 @@ function aucHash(seed, key, n){
   h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13;
   return h >>> 0;
 }
-function aucUnit(p){ p=Math.abs(p||0); return p<100000 ? 1000 : (p<1000000 ? 10000 : (p<10000000 ? 50000 : 100000)); }
+/* [v13.38-auc-queue-polish] 호가 단위 — 금액대의 약 1% 수준으로 촘촘하게 (낮은 시작가에서도 +5~8% 스텝이 뭉개지지 않게) */
+function aucUnit(p){
+  p=Math.abs(p||0);
+  if(p<30000) return 100;
+  if(p<100000) return 500;
+  if(p<300000) return 1000;
+  if(p<1000000) return 5000;
+  if(p<3000000) return 10000;
+  if(p<10000000) return 50000;
+  return 100000;
+}
 function aucRound(p){ var u=aucUnit(p); return Math.max(u, Math.round((p||0)/u)*u); }
 function aucNext(cur, pct){
   cur = Math.max(1, cur||0);
@@ -38719,20 +38735,15 @@ function aucBidPair(cur){
 }
 function aucNpcNext(cur, npc, seed, seq){
   var h = aucHash(seed, npc.key+':next', (seq||0)*131 + 17);
-  var pct = 0.045 + ((h % 1000)/1000) * 0.075;   /* 4.5% ~ 12% */
+  /* [v13.38] NPC 호가 스텝 5~8% — 점진적 상승 (기존 4.5~12% 급발진 방지) */
+  var pct = 0.05 + ((h % 1000)/1000) * 0.03;
   return aucNext(cur, pct);
 }
 function aucStartBid(price, cap, rng){
-  var lo = 20000;
-  var hi = Math.max(lo, cap*0.35);
-  var raw = Math.max((price||0)*0.9, cap*0.10);
-  var v = Math.max(lo, Math.min(raw, hi));
-  var n = aucRound(v);
-  if(n > hi && hi >= lo){
-    var u = aucUnit(hi);
-    n = Math.max(lo, Math.floor(hi/u)*u);
-  }
-  return Math.max(lo, n);
+  /* [v13.38] 낮은 시작가 출발 — 기준가(원석 시세 price)의 28~32% (100원 단위 반올림 후에도 25~35% 밴드) */
+  var r0 = 0.28 + ((typeof rng === 'function') ? rng()*0.04 : 0.02);
+  var v = Math.max(100, (price||0) * r0);
+  return Math.max(1000, Math.round(v/100)*100);
 }
 function aucBidWord(p){
   p = Math.round(p||0);
@@ -38768,18 +38779,23 @@ function aucAvailable(){
   return true;
 }
 
-/* ---------- 원석 시장 ! 입장 배지 ---------- */
+/* ---------- [v13.38] 홈 '원석 시장' 버튼 ! 배지 — 밤 && 남은 경매 횟수 > 0 ---------- */
+function aucSyncHomeBang(){
+  var b = document.getElementById('homeShopBang'); if(!b) return;
+  var on = false;
+  try{ on = (typeof todIsNight === 'function') && todIsNight() && (state.aucNightLeft||0) > 0; }catch(e){ on = false; }
+  b.classList.toggle('on', on);
+}
+/* ---------- 원석 시장 타이틀 우측 경매 배지 ---------- */
 function aucSyncEntry(){
-  var el = document.getElementById('aucEntry'); if(!el) return;
   var on = aucAvailable();
+  aucSyncHomeBang();
+  var el = document.getElementById('aucEntry'); if(!el) return;
   el.classList.toggle('off', !on);
   if(on){
-    var head = document.getElementById('shopHead');
-    if(head && head.offsetParent !== null){
-      var r = head.getBoundingClientRect();
-      var top = Math.max(92, Math.round(r.bottom + 8));
-      el.style.setProperty('--auctop', top+'px');
-    }
+    var left = Math.max(0, Math.round(state.aucNightLeft||0));
+    var n = document.getElementById('aucEntryN');
+    if(n){ n.textContent = String(left); n.classList.toggle('one', left <= 1); }
   }
 }
 
@@ -38824,11 +38840,13 @@ function aucFitPrice(st, target){
 function aucEnsureSpec(){
   var A = aucToday(); if(!A || !A.open) return null;
   if(A.spec && A.spec.npcs && A.spec.npcs.length === 3 && A.spec.stoneSeed){
-    /* [v13.36] 구 세이브에 제외 대상 NPC가 들어 있으면 스펙을 다시 뽑는다 */
-    var _oldOk = true;
+    /* [v13.36] 구 세이브에 제외 대상 NPC가 들어 있으면 스펙을 다시 뽑는다
+       [v13.38] 구버전(ver!=1338) 호가 밸런스 스펙도 새 밸런스로 다시 뽑고 호가를 시작가로 되돌린다 */
+    var _oldOk = (A.spec.ver === 1338);
     for(var _oi=0;_oi<3;_oi++){ if(AUC_EXCLUDE.indexOf(A.spec.npcs[_oi].key)>=0) _oldOk=false; }
     if(_oldOk) return A.spec;
     A.spec = null;
+    A.cur = 0; A.holder = ''; A.out = [0,0,0]; A.seq = 0; A.result = null; A.done = false;
   }
   var seed = (A.seed>>>0) || 1;
   var rng = rngFrom((((seed*7)+13)>>>0) || 1);
@@ -38852,23 +38870,26 @@ function aucEnsureSpec(){
     V = Math.max(1000, Math.round(((vv&&vv.paid)||0)/1000)*1000);
   }catch(e){ V = Math.max(10000, st.price||10000); }
   var S = aucStartBid(st.price, cap, rng);
-  var bR = aucRound(Math.max(S*1.5,  Math.min(S*(2.8 + rng()*1.2), cap*0.92)));
-  var bM = aucRound(Math.max(S*1.25, Math.min(S*(1.9 + rng()*0.7), cap*0.62)));
-  var bC = aucRound(Math.max(S*1.05, Math.min(S*(1.3 + rng()*0.45), cap*0.42)));
-  if(bM >= bR) bM = Math.max(S, bR - aucUnit(bR));
-  if(bC >= bM) bC = Math.max(S, bM - aucUnit(bM));
-  var B = { rich:bR, mid:bM, cau:bC };
-  /* 입찰 성향(최대 응찰가): 여유 > 보통 > 신중 순서를 지키며, 원석 값(V)을 읽는 눈은 신중할수록 정확 */
-  var limR = Math.max(S, Math.round(Math.min(B.rich, V*(0.85 + rng()*0.65))/100)*100);
-  var limM = Math.min(Math.round(Math.min(B.mid, V*(0.65 + rng()*0.50))/100)*100, limR);
-  var limC = Math.min(Math.round(Math.min(B.cau, V*(0.45 + rng()*0.40))/100)*100, limM);
+  /* [v13.38-auc-queue-polish] 성격·구매력별 한도 재조율 — 기준가(원석 시세 st.price) 대비 배수로 설계해
+     시작가 28~32%에서 누구나 부담 없이 입찰 → 신중(●○○) → 균형(●●○) → 대담(●●●) 순으로 포기 타이밍이 차례로 온다.
+     · 신중 cau  기준가의 48~58%   · 보통 mid 기준가의 66~78%   · 여유 rich 기준가의 90~106%
+     · 자본 대비 구매력 한도(cap*0.92/0.62/0.42)는 안전 상한으로만 남긴다. */
+  var mR = 0.90 + rng()*0.16;
+  var mM = 0.66 + rng()*0.12;
+  var mC = 0.48 + rng()*0.10;
+  var limR = Math.max(S, Math.min(aucRound(st.price*mR), Math.round(cap*0.92)));
+  var limM = Math.max(S, Math.min(aucRound(st.price*mM), Math.round(cap*0.62)));
+  var limC = Math.max(S, Math.min(aucRound(st.price*mC), Math.round(cap*0.42)));
+  if(limM >= limR) limM = Math.max(S, limR - aucUnit(limR));
+  if(limC >= limM) limC = Math.max(S, limM - aucUnit(limM));
+  var B = { rich:limR, mid:limM, cau:limC };
   var LIM = { rich:limR, mid:limM, cau:limC };
   var specs = [];
   for(var k=0;k<3;k++){
     var key = nkeys[k], tier = tiers[k];
     specs.push({ key:key, tier:tier, budget:B[tier], limit:LIM[tier] });
   }
-  A.spec = { S:S, stoneSeed:st.seed, stoneTier:(st.tier==null?1:st.tier), npcs:specs };
+  A.spec = { ver:1338, ref:st.price, S:S, stoneSeed:st.seed, stoneTier:(st.tier==null?1:st.tier), npcs:specs };
   if(!A.cur) A.cur = S;
   if(!Array.isArray(A.out) || A.out.length !== 3) A.out = [0,0,0];
   A.seq = A.seq || 0;
@@ -39022,7 +39043,9 @@ function aucRenderNpcs(force){
     var el = document.createElement('div');
     el.className = 'auc-npc'; el.id = 'aucNpc'+i;
     el.style.left = AUC_COLS[i]+'%';
-    el.style.height = (22.5 * sc).toFixed(2)+'%';
+    /* [v13.38] 공방 창틀(.npc-win 높이 25.3% × QNPC.scale)과 같은 실제 캐릭터 비율/크기 기준 — 임의 22.5% 폐기 */
+    el.style.height = (25.3 * sc).toFixed(2)+'%';
+    el.setAttribute('data-scale', String(sc));
     el.innerHTML = '<img src="./assets/npc/'+q.img+'.webp?v=1334h" alt="'+q.name+'" draggable="false">'+
                    '<div class="auc-bubble" id="aucBub'+i+'"><span id="aucBubT'+i+'"></span></div>';
     host.appendChild(el);
@@ -39562,7 +39585,12 @@ function aucResStore(){
   try{
     var _show = window.show;
     if(typeof _show === 'function'){
-      window.show = function(v){ var r = _show.apply(this, arguments); if(v === 'shop'){ setTimeout(function(){ try{ aucSyncEntry(); }catch(e){} }, 60); } return r; };
+      window.show = function(v){
+        var r = _show.apply(this, arguments);
+        if(v === 'shop'){ setTimeout(function(){ try{ aucSyncEntry(); }catch(e){} }, 60); }
+        else if(v === 'home'){ setTimeout(function(){ try{ aucSyncHomeBang(); }catch(e){} }, 30); }
+        return r;
+      };
     }
   }catch(e){}
   try{ setTimeout(function(){ try{ aucSyncEntry(); }catch(e){} }, 300); }catch(e){}
@@ -39826,41 +39854,37 @@ AUC.dbg = function(){
         q.forEach(function(it,i){
           var rec=recOf(it);
           var nm=QNAME[it.type]||'작품';
-          var modeTxt=(it.mode==='consign')?'위탁 연마':'직접 연마';
           var cls=(it.state==='run')?'run':(it.state==='ready'?'ready':'wait');
           var stk=(it.state==='run')?'제작중':(it.state==='ready'?'완료':'대기중');
+          var modeTxt=(it.mode==='consign')?'위탁 연마':'직접 연마';
           var th=cutThumbOf(it, rec)||((rec&&rec.img)||'');
-          h+='<button type="button" class="cfq-tile '+cls+'" data-i="'+i+'" data-qid="'+it.id+'" aria-label="'+(i+1)+'번 '+nm+' '+stk+'">'+
+          /* [v13.38] 썸네일 위 회수/연마 오버레이·시계형 게이지·모드 칩 제거 — 하단에 시간만(제작중 남은 시간 · 대기중 예상 시간 · 완료) */
+          h+='<button type="button" class="cfq-tile '+cls+'" data-i="'+i+'" data-qid="'+it.id+'" aria-label="'+(i+1)+'번 '+nm+' '+stk+' '+modeTxt+'">'+
                '<span class="cfq-stk '+cls+'">'+stk+'</span>'+
                '<span class="cfq-th">'+
                  '<img class="cfq-img" src="'+th+'" alt="" draggable="false">'+
-                 '<span class="cfq-clock"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ck-bg" cx="22" cy="22" r="18"></circle><circle class="ck-fg" cx="22" cy="22" r="18"></circle></svg><b class="cfq-time">—</b></span>'+
                '</span>'+
                '<span class="cfq-nm">'+nm+'</span>'+
-               '<span class="cfq-md '+it.mode+'">'+modeTxt+'</span>'+
+               '<span class="cfq-tm '+cls+'">—</span>'+
              '</button>';
         });
         box.innerHTML=h;
       }
     }
-    /* 시계형 게이지 · 남은 시간 갱신 */
+    /* [v13.38] 하단 시간 줄 갱신 — 제작중 0:44 · 대기중 예상 1:19 · 완료 완료 */
     var tiles=box.querySelectorAll('.cfq-tile');
-    var RL=2*Math.PI*18;
     for(var k=0;k<tiles.length;k++){
       var el=tiles[k], it=q[+el.getAttribute('data-i')]; if(!it) continue;
-      var fg=el.querySelector('.ck-fg'), tm=el.querySelector('.cfq-time');
+      var tm=el.querySelector('.cfq-tm');
+      if(!tm) continue;
       if(it.state==='run'){
-        var tot=Math.max(1, Math.round(it.dur*1000));
-        var elps=Math.max(0, Math.min(tot, now-(it.start||now)));
-        var left=Math.max(0, (it.end||(now+tot-elps))-now)/1000;
-        if(fg) fg.style.strokeDashoffset=(RL*(1-elps/tot)).toFixed(2);
-        if(tm) tm.textContent=fmt(left);
+        var left=Math.max(0, (it.end||now)-now)/1000;
+        tm.textContent=fmt(left);
       } else if(it.state==='ready'){
-        if(fg) fg.style.strokeDashoffset='0';
-        if(tm) tm.textContent=(it.mode==='consign')?'회수':'연마';
+        tm.textContent='완료';
       } else {
-        if(fg) fg.style.strokeDashoffset=RL.toFixed(2);
-        if(tm) tm.textContent=fmt(it.dur||0);
+        var est=Math.max(0, (it.end||now)-now)/1000;
+        tm.textContent='예상 '+fmt(est);
       }
     }
     updateQFoot();
@@ -40236,26 +40260,15 @@ AUC.dbg = function(){
   box-shadow:0 0 0 1px rgba(70,50,25,.45),0 1px 3px rgba(0,0,0,.35)}
 .cfq-stk.ready{background:linear-gradient(180deg,#317350,#1c4a34);color:#f4fbf0;
   box-shadow:0 0 0 1px rgba(255,255,255,.4),0 1px 4px rgba(0,0,0,.5)}
-.cfq-clock{position:absolute;right:2px;bottom:2px;width:36px;height:36px;z-index:4;
-  display:flex;align-items:center;justify-content:center;pointer-events:none}
-.cfq-clock svg{position:absolute;left:0;top:0;width:100%;height:100%;transform:rotate(-90deg)}
-.cfq-clock .ck-bg{fill:rgba(16,11,6,.72);stroke:rgba(255,238,205,.30);stroke-width:4}
-.cfq-clock .ck-fg{fill:none;stroke:#ffd27a;stroke-width:4;stroke-linecap:round;
-  stroke-dasharray:113.1;stroke-dashoffset:113.1;transition:stroke-dashoffset .3s linear}
-.cfq-tile.ready .cfq-clock .ck-bg{fill:rgba(16,52,34,.86);stroke:rgba(180,240,206,.42)}
-.cfq-tile.ready .cfq-clock .ck-fg{stroke:#8fe6b6}
-.cfq-tile.wait .cfq-clock .ck-bg{fill:rgba(16,11,6,.58);stroke:rgba(255,238,205,.20)}
-.cfq-tile.wait .cfq-clock .ck-fg{stroke:rgba(255,226,160,.32)}
-.cfq-time{position:relative;z-index:1;font-size:9px;font-weight:800;color:#fff3d6;line-height:1;
-  font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.75);
-  font-family:"Noto Sans KR",sans-serif}
-.cfq-tile.wait .cfq-time{color:#e4d5b6;opacity:.82}
-.cfq-tile.ready .cfq-time{font-size:9px;color:#f0fff4}
 .cfq-nm{font-size:10px;font-weight:800;color:#241a0d;letter-spacing:.01em;line-height:1.15;
   white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.cfq-md{font-size:7.5px;font-weight:700;line-height:1.2;padding:1px 5px;border-radius:999px;letter-spacing:.01em;white-space:nowrap}
-.cfq-md.consign{background:rgba(38,84,120,.14);color:#1f4f73;box-shadow:inset 0 0 0 1px rgba(38,84,120,.36)}
-.cfq-md.direct{background:rgba(140,70,30,.12);color:#7a3510;box-shadow:inset 0 0 0 1px rgba(140,70,30,.32)}
+/* [v13.38] 하단 시간 줄 — 칩/게이지 없이 깔끔한 숫자만 */
+.cfq-tm{display:inline-flex;align-items:center;justify-content:center;min-height:13px;
+  font-family:"Noto Sans KR",sans-serif;font-size:9.5px;font-weight:800;line-height:1.1;
+  letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cfq-tm.run{color:#8a5310}
+.cfq-tm.wait{color:#6b5a3e}
+.cfq-tm.ready{color:#1f6b4a}
 
 /* 하단 [전부 수령] 버튼 */
 #app#app #v-craft .cfq-foot{flex:none!important;display:flex!important;flex-direction:column!important;gap:4px;
