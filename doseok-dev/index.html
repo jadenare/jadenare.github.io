@@ -38718,6 +38718,8 @@ function aucUnit(p){
   return 100000;
 }
 function aucRound(p){ var u=aucUnit(p); return Math.max(u, Math.round((p||0)/u)*u); }
+/* [v13.38] 경매 금액 표시 — 호가 단위가 100·500원까지 촘촘해져 1,000원 반올림 won()과 어긋난다 → 실제 금액 그대로 표기 */
+function aucWon(p){ return Math.round(p||0).toLocaleString('ko-KR')+'원'; }
 function aucNext(cur, pct){
   cur = Math.max(1, cur||0);
   var raw = cur*(1+pct);
@@ -39084,20 +39086,20 @@ function aucRenderTop(){
   if(!pr || !hl) return;
   if(A.done && A.result){
     if(kick) kick.textContent = '비밀 경매 秘密競賣 · 종료';
-    pr.textContent = won(A.result.price);
-    hl.textContent = A.result.type==='win' ? ('낙찰 · '+won(A.result.price)) : ('낙찰자 '+(aucNpcName(A.result.winner)||'—'));
+    pr.textContent = aucWon(A.result.price);
+    hl.textContent = A.result.type==='win' ? ('낙찰 · '+aucWon(A.result.price)) : ('낙찰자 '+(aucNpcName(A.result.winner)||'—'));
     return;
   }
   if(kick) kick.textContent = '비밀 경매 秘密競賣';
   if(A.holder === 'p'){
-    pr.textContent = '내 입찰 '+won(A.cur);
-    hl.textContent = '최고가 · '+won(A.cur);
+    pr.textContent = '내 입찰 '+aucWon(A.cur);
+    hl.textContent = '최고가 · '+aucWon(A.cur);
   } else if(A.holder){
     var np = aucNpcByKey(A, A.holder);
-    pr.textContent = '현재 최고가 '+won(A.cur);
+    pr.textContent = '현재 최고가 '+aucWon(A.cur);
     hl.textContent = (np ? np.name+' · '+AUC_TIER[np.tier].name : '—');
   } else {
-    pr.textContent = '시작가 '+won(A.cur || A.spec.S);
+    pr.textContent = '시작가 '+aucWon(A.cur || A.spec.S);
     hl.textContent = (A.phase==='light' && !A.lightUsed) ? '투광으로 먼저 살펴보세요' : '호가 시작 전';
   }
 }
@@ -39139,8 +39141,8 @@ function aucRenderBottom(){
       : (A.holder==='p' ? '최고가 유지 중…' : '※ 개창 불가 · NPC 전원 포기 시 낙찰');
     acts.innerHTML =
       '<button type="button" class="bu-cancel auc-act" id="aucGive"'+(busy?' disabled':'')+'><span>포기</span><span class="s">패찰 · 정체 공개</span></button>'+
-      '<button type="button" class="'+(can5?'bu-sec':'bu-dis')+' auc-act" id="aucB5"'+(can5?'':' disabled')+'><span>+5%</span><span class="s am">'+won(pr[0])+'</span></button>'+
-      '<button type="button" class="'+(can10?'bu-pri':'bu-dis')+' auc-act" id="aucB10"'+(can10?'':' disabled')+'><span>+10%</span><span class="s am">'+won(pr[1])+'</span></button>';
+      '<button type="button" class="'+(can5?'bu-sec':'bu-dis')+' auc-act" id="aucB5"'+(can5?'':' disabled')+'><span>+5%</span><span class="s am">'+aucWon(pr[0])+'</span></button>'+
+      '<button type="button" class="'+(can10?'bu-pri':'bu-dis')+' auc-act" id="aucB10"'+(can10?'':' disabled')+'><span>+10%</span><span class="s am">'+aucWon(pr[1])+'</span></button>';
   }
   var b;
   if((b=document.getElementById('aucSkipLight'))) b.addEventListener('click', function(){ aucSkipLight(); });
@@ -39160,7 +39162,7 @@ function aucBubble(i, text, kind){
 }
 function aucSetPriceDom(price, holderText, isPlayer){
   var pr = document.getElementById('aucPrice'), hl = document.getElementById('aucHolder');
-  if(pr) pr.textContent = (isPlayer ? '내 입찰 ' : '현재 최고가 ') + won(price);
+  if(pr) pr.textContent = (isPlayer ? '내 입찰 ' : '현재 최고가 ') + aucWon(price);
   if(hl) hl.textContent = holderText || '';
 }
 
@@ -39286,7 +39288,7 @@ function aucPlayEvents(evs, g, done){
         return aucLater(next, ev.t==='open' ? 660 : 620, g);
       }
       if(ev.t === 'pbid'){
-        aucSetPriceDom(ev.price, '최고가 · '+won(ev.price), true);
+        aucSetPriceDom(ev.price, '최고가 · '+aucWon(ev.price), true);
         aucMarkHot(-1);
         aucRenderBottom();
         return aucLater(next, 420, g);
@@ -39378,7 +39380,7 @@ function aucGiveUp(){
 /* ---------- 결과 처리 ---------- */
 function aucCertRows(st, V, price){
   var rows = [];
-  rows.push(['기본가', BASE_PER_G+'원/g × '+fmtWeight(st.weight)+' · '+st.L+'×'+st.Wd+'×'+st.T+'mm', won(st.baseV||0)]);
+  rows.push(['기본가', BASE_PER_G+'원/g × '+fmtWeight(st.weight)+' · '+st.L+'×'+st.Wd+'×'+st.T+'mm', aucWon(st.baseV||0)]);
   rows.push(['산지', st.chang.name, '']);
   rows.push(['종', st.variety.name+' '+st.variety.cn+' · 배율 ×'+st.variety.mult, '×'+st.variety.mult]);
   var colParts = [];
@@ -39390,7 +39392,7 @@ function aucCertRows(st, V, price){
   rows.push(['품질', st.rawQ.name+' '+st.rawQ.cn+' · 등급 '+st.rawQ.grade+'/5', '×'+r1(qFactor(st.rawQ.grade))]);
   rows.push(['하자', aucHazTxt(st), '']);
   rows.push(['개창', '개창 불가 · 경매 낙찰석', '']);
-  rows.push(['감정가', '경매 낙찰석 추정 가치', won(V)]);
+  rows.push(['감정가', '경매 낙찰석 추정 가치', aucWon(V)]);
   return rows;
 }
 function aucBuildCollRec(st, price, V){
@@ -39488,13 +39490,13 @@ function aucShowResult(){
   var diff = V - R.price;
   if(win){
     tEl.textContent = '낙찰 落札';
-    sEl.textContent = won(R.price)+'에 낙찰받았습니다';
+    sEl.textContent = aucWon(R.price)+'에 낙찰받았습니다';
     if(V > R.price*1.25){ fl.textContent = '제값 이상을 건졌습니다!'; fl.className = 'auc-res-fl'; }
     else if(V >= R.price*0.90){ fl.textContent = '본전 근처, 무난한 승부.'; fl.className = 'auc-res-fl dim'; }
     else { fl.textContent = '조금 비싸게 샀습니다…'; fl.className = 'auc-res-fl dim'; }
   } else {
     tEl.textContent = '패찰';
-    sEl.textContent = (wn ? wn+'님이 ' : '')+won(R.price)+'에 가져갔습니다';
+    sEl.textContent = (wn ? wn+'님이 ' : '')+aucWon(R.price)+'에 가져갔습니다';
     if(V > R.price*1.10){ fl.textContent = '아, 살걸!'; fl.className = 'auc-res-fl'; }
     else if(V < R.price*0.90){ fl.textContent = '휴, 피했다!'; fl.className = 'auc-res-fl ok'; }
     else { fl.textContent = '아깝게 놓쳤다.'; fl.className = 'auc-res-fl dim'; }
@@ -39502,14 +39504,14 @@ function aucShowResult(){
   var colTxt = (st.color && st.color.key !== 'none') ? (colorNameOf(st)+' '+st.color.cn) : '무색';
   if(st.surf && st.surf.length) colTxt += ' + '+st.surf.map(function(s){ return s.name; }).join(' + ');
   var cls = (diff >= 0) ? 'wt' : 'tl';
-  var diffTxt = (diff >= 0 ? '+' : '−')+won(Math.abs(diff));
+  var diffTxt = (diff >= 0 ? '+' : '−')+aucWon(Math.abs(diff));
   var rows = '';
   rows += aucResRow('종', st.variety.name+' '+st.variety.cn);
   rows += aucResRow('색', colTxt);
   rows += aucResRow('품질 등급', st.rawQ.name+' '+st.rawQ.cn+' ('+st.rawQ.grade+'/5)');
   rows += aucResRow('하자', aucHazTxt(st));
-  rows += aucResRow('추정 가치', '<span class="gold">'+won(V)+'</span>', true);
-  rows += aucResRow(win ? '낙찰가' : '낙찰가', won(R.price));
+  rows += aucResRow('추정 가치', '<span class="gold">'+aucWon(V)+'</span>', true);
+  rows += aucResRow(win ? '낙찰가' : '낙찰가', aucWon(R.price));
   rows += aucResRow(win ? '손익' : '가치 차이', '<span class="'+cls+'">'+diffTxt+'</span>', true);
   document.getElementById('aucResRows').innerHTML = rows;
   var note = document.getElementById('aucResNote');
