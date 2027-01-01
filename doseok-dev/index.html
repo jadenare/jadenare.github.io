@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20270102-dev-v1339-torch-seal-shop
+  BUILD: 20270102-dev-v1340-rank-info-notes
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -5019,7 +5019,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.39-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.40-개발판 · © 2026</span>
   </div>
 
 
@@ -5111,7 +5111,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20270102-dev-v1339-torch-seal-shop</span>
+      <span class="sh-bid">판본 20270102-dev-v1340-rank-info-notes</span>
     </div>
   </div>
 </div>
@@ -5821,7 +5821,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
 <!-- ===== [3.18] 자본 순위 (순위 전용 창) ===== -->
 <div id="rkBoard">
   <div class="rkwrap">
-    <div class="rk-h"><b>전시관 가치 순위 · 상위 20명</b><button type="button" class="bu-x" id="rkbClose" aria-label="닫기">✕</button></div>
+    <div class="rk-h"><b>전시관 가치 순위 · 상위 30명</b><button type="button" class="bu-x" id="rkbClose" aria-label="닫기">✕</button></div>
     <div class="rk-top">
       <div class="rk-box"><span>내 닉네임</span><b id="rkbNick">—</b><i id="rkbMail">접속 없음</i></div>
       <div class="rk-box"><span>내 전시관 가치</span><b id="rkbGal">—</b><i><span id="rkbCap">—</span> · <span id="rkbDay">1일차</span></i></div>
@@ -5911,6 +5911,8 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
     <div class="rk-sec">적중률 무대</div>
     <div class="rk-stage" id="rkStage"></div>
+    <div class="rk-sec">오답 노트</div>
+    <div class="rk-note" id="rkNote"><div class="rkn-empty">아직 감정 기록이 없어요</div></div>
     <div class="rk-sec">등급 올리는 방법</div>
     <div class="rk-txt">원석 상세에서 개창 전 예측(종·색·균열)을 고르고 감정서를 발급하면 자동으로 채점됩니다. 기저율 보정(찍기 기댓값 0) · 난이도 · 참신도 감쇠 · 확신 ×2, 하루 상한 없음.</div>
     <div class="rk-txt" style="margin-top:4px">수익 승률은 원석 운에 좌우되는 <b>참고 수치</b>이며 실력 지표가 아닙니다. 실력은 <b>예측 적중률</b>로만 봅니다.</div>
@@ -25963,6 +25965,16 @@ function apprLoad(){
   }
   if(typeof APPR.calib!=='number' || !isFinite(APPR.calib)) APPR.calib=20;
   APPR.calib=Math.max(0, Math.min(100, Math.round(APPR.calib)));
+  /* [v13.40-rank-info-notes] 감별 오답 노트 — APPR.calibNote (doseok_appr_v2 localStorage + 클라우드 세이브 keys.appr 그대로 동기화) */
+  if(!APPR.calibNote || typeof APPR.calibNote!=='object') APPR.calibNote={items:{}, pairs:{}, runs:0, at:0};
+  if(!APPR.calibNote.items || typeof APPR.calibNote.items!=='object') APPR.calibNote.items={};
+  if(!APPR.calibNote.pairs || typeof APPR.calibNote.pairs!=='object') APPR.calibNote.pairs={};
+  ['variety','color','crack'].forEach(function(k){
+    var _cn=APPR.calibNote.items[k];
+    if(!_cn || typeof _cn!=='object') _cn={hit:0,total:0};
+    _cn.hit=Math.max(0, Math.round(Number(_cn.hit)||0)); _cn.total=Math.max(0, Math.round(Number(_cn.total)||0));
+    APPR.calibNote.items[k]=_cn;
+  });
   APPR.xpToday=0; APPR.xpDay='';
 }
 function apprSave(){ try{ localStorage.setItem(APPRKEY,JSON.stringify(APPR)); }catch(e){} touchSave(); }
@@ -26108,6 +26120,7 @@ function openRank(){
       +'<em>×'+b[2].toFixed(2)+'</em></div>';
   });
   $('rkTrustList').innerHTML=h2;
+  try{ var _nk=$('rkNote'); if(_nk) _nk.innerHTML=calibNoteHtml(); }catch(eNK){}
   $('rankDlg').classList.add('on');
 }
 
@@ -26158,6 +26171,76 @@ function predNovFactor(st){
   return {key:key, n:n0, factor:PRED_NOV[Math.min(3,Math.max(0,n0))]};
 }
 function predConfOn(st){ return (st && st.predConf!=null) ? !!st.predConf : !!APPR.conf; }
+/* ===== [v13.40-rank-info-notes] 감별 오답 노트 =====
+   · 항목별(종/색/균열) 누적 적중/총계 · 자주 틀린 예측(선택→실제) · runs(채점 횟수)
+   · APPR.calibNote 에 쌓고 apprSave() 로 저장 → localStorage(doseok_appr_v2) + 클라우드 세이브(keys.appr)에 함께 실린다 */
+var CN_LABEL={variety:'종', color:'색', crack:'균열'};
+function calibNoteObj(){
+  if(!APPR.calibNote || typeof APPR.calibNote!=='object') APPR.calibNote={items:{},pairs:{},runs:0,at:0};
+  var c=APPR.calibNote;
+  if(!c.items || typeof c.items!=='object') c.items={};
+  if(!c.pairs || typeof c.pairs!=='object') c.pairs={};
+  ['variety','color','crack'].forEach(function(k){ if(!c.items[k] || typeof c.items[k]!=='object') c.items[k]={hit:0,total:0}; });
+  return c;
+}
+function calibNoteAdd(items, pred){
+  try{
+    var c=calibNoteObj();
+    (items||[]).forEach(function(it){
+      if(!it || !it.key) return;
+      var st=c.items[it.key]||(c.items[it.key]={hit:0,total:0});
+      st.total=Math.round(st.total||0)+1; if(it.ok) st.hit=Math.round(st.hit||0)+1;
+      if(!it.ok && pred && pred[it.key]!=null){
+        var pick=(typeof PRED_LABEL!=='undefined' && PRED_LABEL[it.key]) ? PRED_LABEL[it.key][(pred[it.key]|0)+1] : String(pred[it.key]);
+        var ans=it.ans||'';
+        var pk=it.key+'|'+pick+'|'+ans;
+        var pr=c.pairs[pk]||(c.pairs[pk]={n:0, key:it.key, pick:pick, ans:ans, at:0});
+        pr.n=Math.round(pr.n||0)+1; pr.at=Date.now();
+      }
+    });
+    c.runs=Math.round(c.runs||0)+1; c.at=Date.now();
+  }catch(e){}
+}
+function calibNoteReset(){ try{ APPR.calibNote={items:{},pairs:{},runs:0,at:0}; apprSave(); }catch(e){} }
+function calibNoteStat(){
+  var c=calibNoteObj();
+  var rows=['variety','color','crack'].map(function(k){
+    var it=c.items[k]||{hit:0,total:0};
+    var hit=Math.max(0,Math.round(it.hit||0)), total=Math.max(0,Math.round(it.total||0));
+    if(hit>total) hit=total;
+    return {k:k, label:CN_LABEL[k], hit:hit, total:total, miss:total-hit, pct:(total>0?Math.round(hit/total*100):0)};
+  });
+  var tot=0, hit=0; rows.forEach(function(r){ tot+=r.total; hit+=r.hit; });
+  var missed=rows.filter(function(r){ return r.total>0; }).slice().sort(function(a,b){ return (b.miss-a.miss) || (a.pct-b.pct); });
+  var topPair=null;
+  Object.keys(c.pairs||{}).forEach(function(k){ var pr=c.pairs[k]; if(!pr) return; if(!topPair || (pr.n||0)>(topPair.n||0) || ((pr.n||0)===(topPair.n||0) && (pr.at||0)>(topPair.at||0))) topPair=pr; });
+  return {rows:rows, total:tot, hit:hit, pct:(tot>0?Math.round(hit/tot*100):0), runs:Math.round(c.runs||0), missed:missed, topPair:topPair};
+}
+function calibNoteHtml(){
+  var s=calibNoteStat();
+  if(!s.total) return '<div class="rkn-empty">아직 감정 기록이 없어요</div>';
+  var h='<div class="rkn-head"><span>채점 '+s.runs+'회 · 적중 '+s.hit+' / '+s.total+'</span><b>'+s.pct+'%</b></div>';
+  h+='<div class="rkn-rows">';
+  s.rows.forEach(function(r){
+    h+='<div class="rkn-row"><b>'+r.label+'</b><span class="rkn-bar"><i style="width:'+r.pct+'%"></i></span><em>'+r.hit+' / '+r.total+(r.total?(' · '+r.pct+'%'):' · —')+'</em></div>';
+  });
+  h+='</div>';
+  var lines=[];
+  var m=s.missed.filter(function(r){ return r.miss>0; });
+  if(m.length){
+    lines.push('가장 자주 놓친 항목: <b>'+m[0].label+'</b> ('+m[0].hit+'/'+m[0].total+' 적중)');
+    if(m.length>1){ lines.push('그다음: <b>'+m[1].label+'</b> ('+m[1].hit+'/'+m[1].total+' 적중)'); }
+  } else {
+    lines.push('모든 항목을 맞혔어요 — 놓친 항목이 없습니다');
+  }
+  if(s.topPair && (s.topPair.n||0)>=2){
+    lines=lines.slice(0,1);
+    lines.push('자주 틀린 예측: <b>'+(CN_LABEL[s.topPair.key]||s.topPair.key)+'</b> '+s.topPair.pick+' → 실제 '+s.topPair.ans+' ('+s.topPair.n+'회)');
+  }
+  lines.forEach(function(t){ h+='<div class="rkn-sum">'+t+'</div>'; });
+  return h;
+}
+window.calibNoteAdd=calibNoteAdd; window.calibNoteReset=calibNoteReset; window.calibNoteStat=calibNoteStat; window.calibNoteHtml=calibNoteHtml;
 function scorePrediction(st){
   if(!st||st.predScored||!st.pred) return;
   st.predScored=true;
@@ -26186,6 +26269,7 @@ function scorePrediction(st){
   var applied=newC-c0;
   APPR.calib=newC;
   APPR.predN=(APPR.predN||0)+asked; APPR.predHit=(APPR.predHit||0)+hits;
+  try{ calibNoteAdd(items, p); }catch(eCN){}
   APPR.xpToday=0; APPR.xpDay='';
   apprSave(); syncRankBar();
   var tagTxt = conf ? (hits>0?'확신 적중':'확신 빗나감') : (hits>0?'적중':'빗나감');
@@ -26926,10 +27010,44 @@ function pfRowHtml(i,r,me){
     +'<span class="mta">'+meta+'</span></span></span>'
     +'<span class="rv">'+rv+(r.day?('<small>D'+r.day+'</small>'):'')+'</span></div>';
 }
+/* ===== [v13.40-rank-info-notes] 전시관 가치 순위 공용 헬퍼 (galVal 기준 · 상위 30 · 31위 이하 내 순위) ===== */
+var RANK_TOP_N = 30;
+function rankRowFromDoc(d){
+  var v=d.data()||{};
+  return {id:d.id, nick:v.nick, cap:v.cap||0, day:v.day||1,
+    trust:(v.trust!=null?Math.round(v.trust):null), g:(v.g!=null?v.g:null), calib:(v.calib!=null?v.calib:null), wl:(v.wl!=null?v.wl:null),
+    galVal:(v.galVal!=null?Math.round(v.galVal):0), pres:(v.pres!=null?v.pres:null)};
+}
+/* 나보다 전시관 가치가 높은 문서 수 — count() 우선, 미지원/실패 시 get() 전수 카운트, 그래도 실패하면 null(조용한 폴백) */
+async function rankCountAbove(gv){
+  try{
+    var q=CLOUD.db.collection('ranks').where('galVal','>',gv);
+    if(q && typeof q.count==='function'){
+      try{
+        var c=await q.count().get();
+        var d=(c && typeof c.data==='function')?c.data():null;
+        if(d && typeof d.count==='number' && isFinite(d.count)) return d.count;
+      }catch(eC){}
+    }
+  }catch(e0){}
+  try{
+    var snap=await CLOUD.db.collection('ranks').where('galVal','>',gv).get();
+    if(snap && typeof snap.size==='number') return snap.size;
+    var n=0; if(snap && typeof snap.forEach==='function'){ snap.forEach(function(){ n++; }); }
+    return n;
+  }catch(e1){ return null; }
+}
+function rankMyLineHtml(rank, gv, outside){
+  if(rank==null || !isFinite(rank)) return '';
+  var r=Math.round(rank);
+  var out=(outside!=null ? !!outside : r>RANK_TOP_N);
+  return '<div class="pf-myrank" id="rkbMyRank">내 순위: <b>'+r+'위</b><span>전시관 가치 '+Math.round(gv||0)+'점'+(out?(' · 상위 '+RANK_TOP_N+'명 밖'):'')+'</span></div>';
+}
+
 async function rankLoad(boxId){
   var box=$(boxId||'rkbList'); if(!box) return;
   if(!CLOUD.user){
-    box.innerHTML='<div class="pf-empty">접속하면 자본 순위이 표시됩니다<br>접속 없음는 기록되지 않습니다</div>';
+    box.innerHTML='<div class="pf-empty">접속하면 전시관 가치 순위가 표시됩니다<br>접속하지 않으면 기록되지 않습니다</div>';
     return;
   }
   if(!CLOUD.db){
@@ -26943,30 +27061,32 @@ async function rankLoad(boxId){
   box.innerHTML='<div class="pf-empty">불러오는 중…</div>';
   try{
     await rankPush();
-    var snap=await CLOUD.db.collection('ranks').orderBy('cap','desc').limit(20).get();
+    var snap=await CLOUD.db.collection('ranks').orderBy('galVal','desc').limit(30).get();
     var rows=[], mine=false;
     snap.forEach(function(d){
-      var v=d.data()||{};
-      var me=(d.id===CLOUD.user.uid);
-      if(me) mine=true;
-      rows.push({id:d.id,nick:v.nick,cap:v.cap||0,day:v.day||1,me:me,
-        trust:(v.trust!=null?Math.round(v.trust):null),g:(v.g!=null?v.g:null),calib:(v.calib!=null?v.calib:null),wl:(v.wl!=null?v.wl:null)});
+      var r=rankRowFromDoc(d); r.me=(d.id===CLOUD.user.uid); if(r.me) mine=true;
+      rows.push(r);
     });
-    if(!mine){
+    if(!rows.length){ box.innerHTML='<div class="pf-empty">아직 전시관 가치 기록이 없어요 · 소장품을 전시하고 저장해 보세요</div>'; return; }
+    rows.sort(function(a,b){ return ((b.galVal||0)-(a.galVal||0)) || ((b.cap||0)-(a.cap||0)); });
+    var myRank=null, myGv=0, meRow=null;
+    if(mine){ for(var mi=0;mi<rows.length;mi++){ if(rows[mi].me){ myRank=mi+1; myGv=rows[mi].galVal||0; meRow=rows[mi]; break; } } }
+    else {
       var meD=await CLOUD.db.collection('ranks').doc(CLOUD.user.uid).get();
-      if(meD.exists){
-        var mv=meD.data()||{};
-        rows.push({id:CLOUD.user.uid,nick:mv.nick,cap:mv.cap||0,day:mv.day||1,me:true,
-          trust:(mv.trust!=null?Math.round(mv.trust):null),g:(mv.g!=null?mv.g:null),wl:(mv.wl!=null?mv.wl:null)});
+      if(meD && meD.exists){
+        meRow=rankRowFromDoc(meD); meRow.me=true; myGv=meRow.galVal||0;
+        var above=await rankCountAbove(myGv); if(above!=null) myRank=above+1;
       }
     }
-    if(!rows.length){ box.innerHTML='<div class="pf-empty">아직 기록이 없습니다 · 첫 기록을 남겨보세요</div>'; return; }
     var h='';
     rows.forEach(function(r,i){ h+=pfRowHtml(i+1,r,r.me); });
+    if(!mine && meRow){ h+=pfRowHtml(myRank!=null?myRank:(rows.length+1), meRow, true); }
+    if(myRank!=null) h+=rankMyLineHtml(myRank, myGv, myRank>RANK_TOP_N);
     box.innerHTML=h;
+    try{ box.setAttribute('data-sort','galVal'); window.__rankSort='galVal'; window.__rankMine={rank:myRank, gv:myGv, top:rows.length}; }catch(e){}
   }catch(e){
     var msg=fbErrMsg(e); if(!/^[가-힣]/.test(msg)) msg='연결을 확인한 뒤 다시 시도해 주세요';
-    box.innerHTML='<div class="pf-empty">순위을 불러오지 못했습니다<br>'+msg+'</div>';
+    box.innerHTML='<div class="pf-empty">순위를 불러오지 못했습니다<br>'+msg+'</div>';
   }
 }
 function pfgRender(){
@@ -27085,7 +27205,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20270102-dev-v1339-torch-seal-shop';
+var DOSE_BUILD='20270102-dev-v1340-rank-info-notes';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -27650,20 +27770,21 @@ function updateSmBatt(){
   if(hint&&SM.st){
     /* [v13.39] 밀봉 원석 안내 최우선 — 다른 원석의 점등·경매 문구가 새어 나오지 않는다 */
     if(SM.st.blind && !SM.st.revealed) hint.textContent='테이프 밀봉 상태에서는 빛이 통하지 않습니다. 구매 후 개창해야 합니다.';
-    else if(SM.auction) hint.textContent='경매 투광 · 남은 시간 '+Math.max(0,Math.ceil(((SM.lightEnd||0)-performance.now())/1000))+'초 (전지 소모 없음)';
+    else if(SM.auction){ var _alcA=aucToday(), _alcL=_alcA?aucLightLeft(_alcA):0; hint.textContent='경매 투광 · 남은 시간 '+Math.max(0,Math.ceil(((SM.lightEnd||0)-performance.now())/1000))+'초 · 남은 투광 '+_alcL+'회 (전지 소모 없음)'; }
     else if(b<=0) hint.textContent='전지가 없습니다 · 도구에서 전지를 구입하세요.';
     else if(SM.lightOn) hint.textContent='빛이 켜져 있습니다 · 남은 시간 '+Math.max(0,Math.ceil((SM.lightEnd-performance.now())/1000))+'초';
     else hint.textContent='원석을 누르면 10초간 빛이 켜집니다. 켜진 시간만큼 전지가 차감됩니다.'+(battEffPct()>0?(' · 감별력 '+apprCalib()+' · 전지 소모 −'+battEffPct()+'%'):'');
   }
 }
 
-function startLightSession(x,y){
+function startLightSession(x,y,sec){
   var st=SM.st; if(!st||(st.blind&&!st.revealed&&!SM.free)) return;
   if(!SM.free && (GEAR.batt||0)<=0){ errSound(); toast('전지가 없습니다 · 도구에서 구입하세요'); return; }
   if(SM.lightOn){ SM.lx=x; SM.ly=y; return; }
   SM.lx=x; SM.ly=y;
   SM.lightOn=true;
-  SM.lightEnd=performance.now()+LIGHT_SECONDS*1000;
+  /* [v13.40] 경매 투광은 감별력 구간별 지속시간(sec)을 넘긴다 — 일반 투광은 기존 10초 */
+  SM.lightEnd=performance.now()+((sec||LIGHT_SECONDS)*1000);
   SM.battAcc=0;
   if(SM.battTick){ try{ clearInterval(SM.battTick); }catch(eBT){} SM.battTick=null; }
   if(!SM.free) SM.battTick=setInterval(function(){
@@ -38305,6 +38426,75 @@ body.gal-mode.gal-th-dark #app#app .sc-top #scHapt svg{stroke:#2a1d10!important;
   window.galValBreak=galValBreak;
   window.galValNow=galValNow;
 
+  /* ===== [v13.40-rank-info-notes] 색 × 종 빈 칸 도감 — 보유(옥빛) / 수집 기록(먹빛) / 미수집(빈 점선 칸) ===== */
+  function gvdCols(){
+    var arr=[]; try{ COLORS.forEach(function(c){ if(c && c.w>0) arr.push({key:c.key, name:c.name, mult:c.mult, fam:GV_FAM[c.key]||'other'}); }); }catch(e){}
+    arr.push({key:'none', name:'무색', mult:1, fam:'none'});
+    return arr;
+  }
+  function gvdRowVar(rec){
+    if(!rec) return -1;
+    var vg=String(rec.vg||rec.colorTxt&&''||''), nm=String(rec.name||'');
+    for(var i=0;i<VARS.length;i++){ if(vg.indexOf(VARS[i].name)===0 || nm.indexOf(VARS[i].name)===0) return i; }
+    return -1;
+  }
+  function gvdCellKey(rec, cols){
+    var vi=gvdRowVar(rec); if(vi<0) return '';
+    var ck=String(rec.colorKey||'');
+    var ci=-1;
+    if(ck==='none' || (!ck && (rec.colorTxt===''||rec.colorTxt==='없음'||rec.colorTxt==='무색'))) ci=-1;
+    if(ck && ck!=='none'){ for(var j=0;j<cols.length;j++){ if(cols[j].key===ck){ ci=j; break; } } }
+    if(ci<0){
+      if(ck==='none'){ ci=cols.length-1; }
+      else if(ck){ return ''; }   /* unknown/other color key — skip */
+      else {
+        try{ var k2=gvColorKey(rec); if(k2==='none') ci=cols.length-1; else { for(var j2=0;j2<cols.length;j2++){ if(cols[j2].key===k2){ ci=j2; break; } } } }catch(e){}
+      }
+    }
+    if(ci<0) return '';
+    return vi+'|'+ci;
+  }
+  function gvdDexStats(){
+    var cols=gvdCols(), own={}, dex={}, ownN=0, dexN=0;
+    try{
+      (typeof COLL!=='undefined'?COLL:[]).forEach(function(r){ var k=gvdCellKey(r, cols); if(k && !own[k]){ own[k]=1; ownN++; } });
+      (typeof DEX!=='undefined'?DEX:[]).forEach(function(r){ var k=gvdCellKey(r, cols); if(k && !dex[k]){ dex[k]=1; dexN++; } });
+      Object.keys(own).forEach(function(k){ dex[k]=1; });
+    }catch(e){}
+    var total=VARS.length*cols.length, got=Object.keys(dex).length;
+    var next=null;   /* 다음 목표 — 미수집 칸 중 가장 노리기 쉬운(희소성 곱 최소) 조합 */
+    for(var vi=0; vi<VARS.length; vi++){
+      for(var ci=0; ci<cols.length; ci++){
+        if(dex[vi+'|'+ci]) continue;
+        var rar=VARS[vi].mult*(cols[ci].mult||1);
+        if(!next || rar<next.rar) next={vi:vi, ci:ci, rar:rar};
+      }
+    }
+    return {cols:cols, own:own, dex:dex, ownN:Object.keys(own).length, dexN:dexN, got:got, total:total, next:next};
+  }
+  function gvdDexHtml(){
+    var st=gvdDexStats(), cols=st.cols;
+    var h='<div class="gvd-wrap"><div class="gvd-top"><b>색 × 종 도감</b><span>수집 <b>'+st.got+'</b> / '+st.total+'칸</span></div>';
+    h+='<div class="gvd-legend"><i class="own"></i>보유 <i class="dex"></i>수집 <i class="none"></i>미수집</div>';
+    var fams=[['green','녹',0],['blue','청',0],['purple','자',0],['warm','홍황',0],['mono','흑백',0],['none','무',0]];
+    cols.forEach(function(c){ for(var f=0;f<fams.length;f++){ if(fams[f][0]===c.fam) fams[f][2]++; } });
+    h+='<div class="gvd-grid">';
+    h+='<div class="gvd-h gvd-h0"></div>';
+    fams.forEach(function(f){ if(f[2]>0) h+='<div class="gvd-h" style="grid-column:span '+f[2]+'">'+f[1]+'</div>'; });
+    for(var vi=0; vi<VARS.length; vi++){
+      h+='<div class="gvd-rl">'+VARS[vi].name+'</div>';
+      for(var ci=0; ci<cols.length; ci++){
+        var k=vi+'|'+ci, cl=st.own[k]?'own':(st.dex[k]?'dex':'none');
+        h+='<i class="gvd-c '+cl+'" data-k="'+k+'" title="'+VARS[vi].name+' × '+cols[ci].name+'" aria-label="'+VARS[vi].name+' × '+cols[ci].name+(cl==='own'?' · 보유':(cl==='dex'?' · 수집':' · 미수집'))+'"></i>';
+      }
+    }
+    h+='</div>';
+    if(st.next){ h+='<div class="gvd-next">다음 목표: <b>'+VARS[st.next.vi].name+' × '+cols[st.next.ci].name+'</b><span>빈 칸 '+ (st.total-st.got) +'개</span></div>'; }
+    else { h+='<div class="gvd-next">모든 색×종 조합을 수집했습니다</div>'; }
+    h+='</div>';
+    return h;
+  }
+  window.gvdDexStats=gvdDexStats; window.gvdDexHtml=gvdDexHtml;
   function gmvHtml(b){
     var h='<div class="gmv-top"><span>전시관 가치 · 收藏 價值</span><b>'+b.total+'점</b></div>';
     h+='<div class="gmv-eq">희소성 합 <b>'+b.raw+'</b>점 → 중복 감쇠 후 <b>'+b.decayed+'</b>점 × 큐레이션 <b>×'+b.mul.toFixed(2)+'</b> = <b>'+b.total+'</b>점</div>';
@@ -38314,6 +38504,8 @@ body.gal-mode.gal-th-dark #app#app .sc-top #scHapt svg{stroke:#2a1d10!important;
       h+='<span class="gmv-chip'+(c.on?' on':'')+'">'+(c.on?'✓ ':'')+lbl+'</span>';
     });
     h+='</div>';
+    /* [v13.40] 색 × 종 빈 칸 도감 (미수집 목표 시각화) */
+    try{ h+=gvdDexHtml(); }catch(eGVD){}
     if(b.items.length){
       h+='<div class="gmv-sec">진열 작품 · 희소성 → 반영</div><div class="gmv-list">';
       b.items.slice().sort(function(a,c){ return c.score-a.score; }).forEach(function(it,idx){
@@ -38407,23 +38599,34 @@ body.gal-mode.gal-th-dark #app#app .sc-top #scHapt svg{stroke:#2a1d10!important;
     box.innerHTML='<div class="pf-empty">불러오는 중…</div>';
     try{
       await rankPush();
-      var snap=await CLOUD.db.collection('ranks').orderBy('cap','desc').limit(20).get();
+      /* [v13.40] 진짜 전시관 가치 순위 — orderBy('galVal','desc') · 상위 30명 */
+      var snap=await CLOUD.db.collection('ranks').orderBy('galVal','desc').limit(30).get();
       var rows=[], mine=false;
       function addRow(d){
-        var v=d.data()||{};
-        var me=(d.id===CLOUD.user.uid); if(me) mine=true;
-        rows.push({id:d.id, nick:v.nick, cap:v.cap||0, day:v.day||1, me:me,
-          trust:(v.trust!=null?Math.round(v.trust):null), g:(v.g!=null?v.g:null), calib:(v.calib!=null?v.calib:null), wl:(v.wl!=null?v.wl:null),
-          galVal:(v.galVal!=null?Math.round(v.galVal):0), pres:(v.pres!=null?v.pres:null)});
+        var r=rankRowFromDoc(d); r.me=(d.id===CLOUD.user.uid); if(r.me) mine=true;
+        rows.push(r);
       }
       snap.forEach(addRow);
-      if(!mine){ var meD=await CLOUD.db.collection('ranks').doc(CLOUD.user.uid).get(); if(meD.exists) addRow(meD); }
-      if(!rows.length){ box.innerHTML='<div class="pf-empty">아직 기록이 없습니다 · 첫 기록을 남겨보세요</div>'; return; }
-      /* 새 Firestore 인덱스 없이 — 받은 결과를 클라이언트에서 전시관 가치 내림차순으로 정렬(동점이면 자본순) */
+      /* [v13.40] 리스크① — galVal 없는 구 문서뿐이라 결과가 비었을 때 친절한 빈 상태 */
+      if(!rows.length){ box.innerHTML='<div class="pf-empty">아직 전시관 가치 기록이 없어요 · 소장품을 전시하고 저장해 보세요</div>'; return; }
       rows.sort(function(a,b){ return ((b.galVal||0)-(a.galVal||0)) || ((b.cap||0)-(a.cap||0)); });
-      var h=''; rows.forEach(function(r,i){ h+=window.pfRowHtml(i+1,r,r.me); });
+      var myRank=null, myGv=0, meRow=null;
+      if(mine){
+        for(var mi=0;mi<rows.length;mi++){ if(rows[mi].me){ myRank=mi+1; myGv=rows[mi].galVal||0; meRow=rows[mi]; break; } }
+      } else {
+        /* [v13.40] 리스크② — 상위 30위 밖이어도 galVal > 내 점수 카운트로 정확한 내 순위 표시 */
+        var meD=await CLOUD.db.collection('ranks').doc(CLOUD.user.uid).get();
+        if(meD && meD.exists){
+          meRow=rankRowFromDoc(meD); meRow.me=true; myGv=meRow.galVal||0;
+          var above=await rankCountAbove(myGv); if(above!=null) myRank=above+1;
+        }
+      }
+      var h='';
+      rows.forEach(function(r,i){ h+=window.pfRowHtml(i+1,r,r.me); });
+      if(!mine && meRow){ h+=window.pfRowHtml(myRank!=null?myRank:(rows.length+1), meRow, true); }
+      if(myRank!=null) h+=rankMyLineHtml(myRank, myGv, (!mine && myRank>RANK_TOP_N) || (mine && myRank>RANK_TOP_N));
       box.innerHTML=h;
-      try{ box.setAttribute('data-sort','galVal'); window.__rankSort='galVal'; }catch(e){}
+      try{ box.setAttribute('data-sort','galVal'); window.__rankSort='galVal'; window.__rankMine={rank:myRank, gv:myGv, top:rows.length}; }catch(e){}
     }catch(e){
       var msg=fbErrMsg(e); if(!/^[가-힣]/.test(msg)) msg='연결을 확인한 뒤 다시 시도해 주세요';
       box.innerHTML='<div class="pf-empty">순위를 불러오지 못했습니다<br>'+msg+'</div>';
@@ -38910,6 +39113,35 @@ var AUC_RATE = 0.25;
 var AUC_EXCLUDE = ['n12_11','n12_06','basket_old','n12_10','n12_07'];
 var AUC_POOL_N = 0;   /* 필터 후 풀 크기(검증용) */
 var AUC_LIGHT_SEC = 10;
+/* [v13.40-rank-info-notes] 감별력(0~100) → 경매 투광 횟수·시간 차등 (실력 = 정보)
+   · 0~39  : 1회 × 10초 (합계 10초)
+   · 40~69 : 2회 × 8초  (합계 16초)
+   · 70~100: 3회 × 6초  (합계 18초) + NPC 경쟁 한도 +6% (상위 유저 승률 100% 공짜 사기 방지) */
+var AUC_LIGHT_TIERS = [
+  {key:'low',  min:0,  max:39,  n:1, sec:10, buff:1.00},
+  {key:'mid',  min:40, max:69,  n:2, sec:8,  buff:1.00},
+  {key:'high', min:70, max:100, n:3, sec:6,  buff:1.06}
+];
+function aucLightTier(calib){
+  var c=(typeof calib==='number' && isFinite(calib)) ? calib : ((typeof apprCalib==='function') ? apprCalib() : 20);
+  c=Math.max(0, Math.min(100, Math.round(c)));
+  for(var i=0;i<AUC_LIGHT_TIERS.length;i++){ var t=AUC_LIGHT_TIERS[i]; if(c>=t.min && c<=t.max) return t; }
+  return AUC_LIGHT_TIERS[AUC_LIGHT_TIERS.length-1];
+}
+/* 남은 투광 횟수 — 구 세이브(lightLeft 없음)는 lightUsed 기준으로 안전 승계 */
+function aucLightLeft(A){
+  A=A||aucToday(); if(!A) return 0;
+  if(typeof A.lightLeft!=='number' || !isFinite(A.lightLeft)){
+    A.lightLeft = A.lightUsed ? 0 : aucLightTier().n;
+  }
+  A.lightLeft=Math.max(0, Math.round(A.lightLeft));
+  return A.lightLeft;
+}
+function aucCanLight(A){
+  A=A||aucToday();
+  if(!A || A.done) return false;
+  return A.phase==='light' && !A.lightUsed && aucLightLeft(A) > 0;
+}
 var AUC_COLS = [18.5, 50, 81.5];
 var AUC_TIER = { rich:{name:'여유', dots:3}, mid:{name:'보통', dots:2}, cau:{name:'신중', dots:1} };
 
@@ -38936,6 +39168,28 @@ var AUC_LINES = {
   n12_11:     { watch:['와! 저 반짝이는 거!','저거 저거!'], bid:['{p}! 저요, 저요!','{p}… 이 거요!'], hes:['으음… 아빠한테 혼나겠다…'], drop:['이 이상은 무리겠군.'], take:['내 거다!'], congrats:['아저씨 최고!'] },
   n12_12:     { watch:['고요한 결이 보이는구려.','차분히 보세.'], bid:['{p} 부르겠소.','{p}. 조용하게 가세.'], hes:['음, 숨을 돌리겠소.'], drop:['이 이상은 무리겠군.'], take:['내 마지막이 되겠구령.'], congrats:['잘 보았소.'] },
   _default:   { watch:['흠, 볼 만한 돌이군.'], bid:['{p} 부르겠소.','{p}!' ], hes:['음…'], drop:['이 이상은 무리겠군.'], take:['내 것이 되었군.'], congrats:['잘 샀군.'] }
+};
+/* [v13.40-rank-info-notes] 성격·구매력별(신중 cau / 보통 mid / 여유 rich) 경매 반응 대사 — 응찰·포기·낙찰(축하) 각 3~4줄
+   · 무국적 개화기 프론티어 말투 유지 · 기존 NPC 개별 대사 풀에 합쳐서 사용한다 */
+var AUC_TIER_LINES = {
+  cau: {
+    bid:  ['…{p} 이까지만 해 보겠네요.','{p} 부르겠습니다. 더는 못 올려요.','{p} 한 번만 더 적어 두지요.','{p}… 이 정도면 가까스로입니다.'],
+    drop: ['…제 눈엔 무리네요.','이 값이면 발을 빼야겠습니다.','흠, 지갑이 먼저 울더군요.','여기까지만 보겠습니다. 아깝군요.'],
+    take: ['간신히 제 품에 들어왔군요.','…제 것이 되었습니다.','이만큼 아껴 온 보람이 있네요.','소중히 다루겠습니다.'],
+    congrats: ['…안목이 보이시네요.','좋은 돌을 보셨습니다.','축하드립니다. 아껴 쓰세요.']
+  },
+  mid: {
+    bid:  ['{p} 부르겠소.','{p}까지는 가 보지.','어디, {p} 한번 불러 보세.','{p} 흐름이 좋군.'],
+    drop: ['흠, 이 선을 넘기면 무리지.','…여기서 물러나지요.','값이 제법 오르는군. 다음을 보지.','아깝지만 접겠소.'],
+    take: ['덕분에 좋은 돌을 얻었소.','내 품에 들어왔군.','역시 눈은 속이지 않는군.','잘 챙기겠소.'],
+    congrats: ['제법 보는 눈이군.','좋은 승부였소.','축하하오.','다음엔 내가 가져가겠소.']
+  },
+  rich: {
+    bid:  ['{p}! 호탕하게 가 보지!','{p} 부르겠네. 그깟 값이야!','{p}까지 부른다. 어이, 더 없나?','{p} 시원하게 가세.'],
+    drop: ['흥, 그 값이면 가져가시죠.','하! 오늘은 이 정도로 양보하지.','이 이상은 체면이 아깝군.','그 값이면 다른 돌을 보지.'],
+    take: ['하하, 결국 내 품이군!','역시 큰 손은 다르지.','장부에 올려 두게.','이 돌은 내가 챙기겠네!'],
+    congrats: ['제법이군! 오늘은 자네 판이야.','호탕하게 잘 불렀네!','안목이 제법인데?','다음 경매에선 두고 보세!']
+  }
 };
 
 /* ---------- 공용 유틸 ---------- */
@@ -39001,7 +39255,7 @@ function aucRollDay(){
   var A = state.auction;
   if(A && typeof A==='object' && Math.round(A.day||0) === day) return;   /* 같은 날 중복 리셋 금지 */
   state.aucNightLeft = 0;
-  state.auction = { day:day, night:0, open:false, seed:0, done:true, phase:'done', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+  state.auction = { day:day, night:0, open:false, seed:0, done:true, phase:'done', lightUsed:false, lightLeft:null, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
   state.night = null;   /* 낮에는 정상 재고 */
   try{ AUC.st=null; AUC.V=0; AUC.specKey=''; }catch(e){}
   try{ aucSyncEntry(); }catch(e){}
@@ -39085,11 +39339,12 @@ function aucEnsureSpec(){
   if(A.spec && A.spec.npcs && A.spec.npcs.length === 3 && A.spec.stoneSeed){
     /* [v13.36] 구 세이브에 제외 대상 NPC가 들어 있으면 스펙을 다시 뽑는다
        [v13.38] 구버전(ver!=1338) 호가 밸런스 스펙도 새 밸런스로 다시 뽑고 호가를 시작가로 되돌린다 */
-    var _oldOk = (A.spec.ver === 1338);
+    var _oldOk = (A.spec.ver === 1340);   /* [v13.40] 감별력 구간 투광·NPC 한도 +6% 스펙 반영 */
     for(var _oi=0;_oi<3;_oi++){ if(AUC_EXCLUDE.indexOf(A.spec.npcs[_oi].key)>=0) _oldOk=false; }
     if(_oldOk) return A.spec;
     A.spec = null;
     A.cur = 0; A.holder = ''; A.out = [0,0,0]; A.seq = 0; A.result = null; A.done = false;
+    A.lightUsed = false; A.phase = 'light'; A.lightLeft = null;
   }
   var seed = (A.seed>>>0) || 1;
   var rng = rngFrom((((seed*7)+13)>>>0) || 1);
@@ -39120,9 +39375,11 @@ function aucEnsureSpec(){
   var mR = 0.90 + rng()*0.16;
   var mM = 0.66 + rng()*0.12;
   var mC = 0.48 + rng()*0.10;
-  var limR = Math.max(S, Math.min(aucRound(st.price*mR), Math.round(cap*0.92)));
-  var limM = Math.max(S, Math.min(aucRound(st.price*mM), Math.round(cap*0.62)));
-  var limC = Math.max(S, Math.min(aucRound(st.price*mC), Math.round(cap*0.42)));
+  /* [v13.40] 감별력 70~100 구간은 NPC 경쟁 한도 +6% — 상위 감별사의 승률 100% 공짜 사기 방지 */
+  var _ltf = aucLightTier(), _lb = (_ltf && _ltf.buff) ? _ltf.buff : 1;
+  var limR = Math.max(S, Math.min(aucRound(st.price*mR*_lb), Math.round(cap*0.92)));
+  var limM = Math.max(S, Math.min(aucRound(st.price*mM*_lb), Math.round(cap*0.62)));
+  var limC = Math.max(S, Math.min(aucRound(st.price*mC*_lb), Math.round(cap*0.42)));
   if(limM >= limR) limM = Math.max(S, limR - aucUnit(limR));
   if(limC >= limM) limC = Math.max(S, limM - aucUnit(limM));
   var B = { rich:limR, mid:limM, cau:limC };
@@ -39132,7 +39389,8 @@ function aucEnsureSpec(){
     var key = nkeys[k], tier = tiers[k];
     specs.push({ key:key, tier:tier, budget:B[tier], limit:LIM[tier] });
   }
-  A.spec = { ver:1338, ref:st.price, S:S, stoneSeed:st.seed, stoneTier:(st.tier==null?1:st.tier), npcs:specs };
+  A.spec = { ver:1340, ref:st.price, S:S, stoneSeed:st.seed, stoneTier:(st.tier==null?1:st.tier), npcs:specs,
+    calib:((typeof apprCalib==='function')?apprCalib():20), lightTier:_ltf.key, lightN:_ltf.n, lightSec:_ltf.sec, calibBuff:_lb };
   if(!A.cur) A.cur = S;
   if(!Array.isArray(A.out) || A.out.length !== 3) A.out = [0,0,0];
   A.seq = A.seq || 0;
@@ -39171,7 +39429,12 @@ function aucNpcByKey(A, key){
 function aucNpcName(key){ var n = aucNpcByKey(aucToday(), key); return n ? n.name : ''; }
 function aucLine(n, kind, n2, price){
   var P = AUC_LINES[n.key] || AUC_LINES._default;
-  var arr = P[kind] || AUC_LINES._default[kind] || ['…'];
+  var arr = (P[kind] || AUC_LINES._default[kind] || ['…']).slice();
+  /* [v13.40] 성격(구매력)별 반응 대사(3~4줄)를 기존 NPC 대사 풀에 합친다 — 응찰·포기·낙찰 */
+  try{
+    var tl = (n && n.tier && AUC_TIER_LINES[n.tier]) ? AUC_TIER_LINES[n.tier][kind] : null;
+    if(tl && tl.length) arr = arr.concat(tl);
+  }catch(eTL){}
   var A = aucToday();
   var seed = (A && A.seed) || 1;
   var s = arr[aucHash(seed, n.key+':'+kind, (n2||0)+1) % arr.length];
@@ -39227,6 +39490,7 @@ function aucOpen(){
   aucRenderAll(true);
   aucLayoutTop();
   try{ aucRenderStone(); }catch(e){}
+  if(A.phase === 'light' && !A.lightUsed && aucLightLeft(A) <= 0){ A.lightUsed = true; A.phase = 'bid'; }
   if(A.phase === 'light' && !A.lightUsed){
     for(var i=0;i<3;i++){ aucBubble(i, aucLine(A.spec.npcs[i], 'watch', 0), 'watch'); }
     aucRenderTags(); aucRenderTop(); aucRenderBottom();
@@ -39356,11 +39620,14 @@ function aucRenderStone(){
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(sh, 0, 0, sh.width||W, sh.height||W, 0, 0, cv.width, cv.height);
   }
-  var canLight = (A.phase==='light' && !A.lightUsed && !A.done);
+  var canLight = aucCanLight(A);
   var btn = document.getElementById('aucStone');
   if(btn) btn.classList.toggle('off', !canLight);
   var lb = document.getElementById('aucStoneLb');
-  if(lb) lb.style.display = canLight ? '' : 'none';
+  if(lb){
+    lb.style.display = canLight ? '' : 'none';
+    if(canLight){ var _ltS=aucLightTier(); lb.textContent = '눌러서 투광 · '+aucLightLeft(A)+'회 남음 · '+_ltS.sec+'초'; }
+  }
 }
 function aucRenderBottom(){
   var A = aucToday(); if(!A) return;
@@ -39368,10 +39635,18 @@ function aucRenderBottom(){
   if(!acts) return;
   if(A.done){ acts.innerHTML=''; if(note) note.textContent=''; return; }
   if(A.phase === 'light' && !A.lightUsed){
-    if(note) note.textContent = '※ 개창 불가 · 손전등 투광은 10초간 1회';
-    acts.innerHTML =
-      '<button type="button" class="bu-sec auc-act" id="aucSkipLight"><span>입찰 시작</span><span class="s">투광 건너뛰기</span></button>'+
-      '<button type="button" class="bu-pri auc-act" id="aucDoLight"><span>투광 확인</span><span class="s">손전등 10초</span></button>';
+    /* [v13.40] 감별력 구간별 투광 횟수·시간 — 남은 횟수 표시 (전지 소모 없음) */
+    var _ltB = aucLightTier(), _lfB = aucLightLeft(A);
+    if(_lfB > 0){
+      if(note) note.textContent = '※ 개창 불가 · 투광 '+_lfB+'회 남음 · '+_ltB.sec+'초 (전지 소모 없음)';
+      acts.innerHTML =
+        '<button type="button" class="bu-sec auc-act" id="aucSkipLight"><span>입찰 시작</span><span class="s">투광 건너뛰기</span></button>'+
+        '<button type="button" class="bu-pri auc-act" id="aucDoLight"><span>투광 확인</span><span class="s">'+_lfB+'회 남음 · '+_ltB.sec+'초</span></button>';
+    } else {
+      if(note) note.textContent = '※ 개창 불가 · 투광 횟수를 모두 썼어요 · 입찰을 시작하세요';
+      acts.innerHTML =
+        '<button type="button" class="bu-pri auc-act" id="aucSkipLight"><span>입찰 시작</span><span class="s">호가 시작</span></button>';
+    }
   } else {
     var pr = aucBidPair(A.cur || A.spec.S);
     var cap = state.cap || 0;
@@ -39414,12 +39689,14 @@ window.__aucOnStoneClose = function(){
 };
 function aucStartLight(){
   var A = aucToday(); if(!A || A.done || AUC.busy) return;
-  if(A.phase !== 'light' || A.lightUsed) return;
+  if(!aucCanLight(A)) return;
   try{ uiClick(); }catch(e){}
   var st = aucStone(); if(!st) return;
-  A.lightUsed = true; A.phase = 'bid'; A.cur = A.spec.S; A.holder = '';
+  var lt = aucLightTier(), lf0 = aucLightLeft(A);
+  if(lf0 <= 0) return;
+  A.lightLeft = lf0 - 1;
   try{ saveWorld(); }catch(e){}
-  AUC.lightActive = true; AUC.lightStart = performance.now();
+  AUC.lightActive = true; AUC.lightStart = performance.now(); AUC.lightSec = lt.sec; AUC.lightTierKey = lt.key;
   var modal = document.getElementById('stoneModal');
   if(modal) modal.classList.add('auc-mode');
   try{ openStone(st); }catch(e){}
@@ -39429,15 +39706,15 @@ function aucStartLight(){
     var db = document.getElementById('smDim'); if(db) db.classList.remove('on');
   }catch(eD){}
   var timer = document.getElementById('smAucTimer');
-  if(timer){ timer.textContent = '손전등 10초 · 10초 남음'; timer.style.display = ''; }
-  try{ startLightSession(Math.round(W/2), Math.round(W/2)); }catch(e){}
+  if(timer){ timer.textContent = '손전등 '+lt.sec+'초 · '+lt.sec+'초 남음'; timer.style.display = ''; }
+  try{ startLightSession(Math.round(W/2), Math.round(W/2), lt.sec); }catch(e){}
   if(AUC.lightT){ clearInterval(AUC.lightT); AUC.lightT = null; }
   AUC.lightT = setInterval(function(){
     if(!AUC.lightActive) return;
     var rem = Math.max(0, (SM.lightEnd||0) - performance.now());
     var sec = Math.ceil(rem/1000);
     var tm = document.getElementById('smAucTimer');
-    if(tm) tm.textContent = '손전등 10초 · '+sec+'초 남음';
+    if(tm) tm.textContent = '손전등 '+lt.sec+'초 · '+sec+'초 남음';
     if(rem <= 0) aucEndLight();
   }, 80);
   try{ aucRenderTop(); aucRenderBottom(); }catch(e){}
@@ -39455,17 +39732,28 @@ function aucEndLight(fromClose){
     AUC._endGuard = false;
   }
   if(modal) modal.classList.remove('auc-mode');
-  if(!AUC.open) return;
   var A = aucToday();
   if(!A || A.done) return;
+  /* [v13.40] 남은 투광 횟수가 있으면 투광 단계 유지(재입찰·재입장에도 남은 횟수 유지)
+     0이 되면 기존처럼 투광 비활성 → 호가 시작 */
+  var left = aucLightLeft(A);
+  if(left <= 0){
+    A.lightUsed = true; A.phase = 'bid';
+    if(!A.cur) A.cur = A.spec ? A.spec.S : 0;
+    A.holder = '';
+    try{ saveWorld(); }catch(e){}
+  }
+  if(!AUC.open) return;
   try{ aucRenderAll(); }catch(e){}
   try{ aucRenderStone(); }catch(e){}
+  if(left > 0) return;
   aucStartOpening();
 }
 function aucSkipLight(){
   var A = aucToday(); if(!A || A.done || AUC.busy) return;
   if(A.phase !== 'light' || A.lightUsed) return;
   try{ uiClick(); }catch(e){}
+  A.lightLeft = 0;
   A.lightUsed = true; A.phase = 'bid'; A.cur = A.spec.S; A.holder = '';
   try{ saveWorld(); }catch(e){}
   aucRenderAll();
@@ -39772,7 +40060,7 @@ function aucAfterEnd(){
   var A = aucToday();
   if(A && A.night && A.open && (state.aucNightLeft||0) > 0){
     A.seed = ((Math.floor(Math.random()*1e9)+17)>>>0) || 1;
-    A.spec = null; A.done = false; A.phase = 'light'; A.lightUsed = false;
+    A.spec = null; A.done = false; A.phase = 'light'; A.lightUsed = false; A.lightLeft = null;
     A.cur = 0; A.holder = ''; A.out = [0,0,0]; A.seq = 0; A.result = null;
     try{ AUC.st=null; AUC.V=0; AUC.specKey=''; }catch(e){}
   } else {
@@ -39801,7 +40089,7 @@ function aucResStore(){
 (function(){
   try{
     if(!state.auction || typeof state.auction !== 'object'){
-      state.auction = { day:Math.round(state.day||1), open:false, seed:0, done:true, phase:'done', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+      state.auction = { day:Math.round(state.day||1), open:false, seed:0, done:true, phase:'done', lightUsed:false, lightLeft:null, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
     }
   }catch(e){}
   function bind(){
@@ -39847,7 +40135,7 @@ AUC.devOpen = function(){
     var day = Math.round(state.day||1);
     var seed = ((Math.floor(Math.random()*1e9)+17)>>>0) || 1;
     state.aucNightLeft = 1;
-    state.auction = { day:day, night:1, open:true, seed:seed, done:false, phase:'light', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+    state.auction = { day:day, night:1, open:true, seed:seed, done:false, phase:'light', lightUsed:false, lightLeft:null, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
     AUC.st = null; AUC.V = 0; AUC.specKey = '';
     aucEnsureSpec();
     aucSyncEntry();
@@ -39859,7 +40147,7 @@ AUC.devOpenSeed = function(seed){
   try{
     var day = Math.round(state.day||1);
     state.aucNightLeft = 1;
-    state.auction = { day:day, night:1, open:true, seed:(seed>>>0)||1, done:false, phase:'light', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+    state.auction = { day:day, night:1, open:true, seed:(seed>>>0)||1, done:false, phase:'light', lightUsed:false, lightLeft:null, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
     AUC.st = null; AUC.V = 0; AUC.specKey = '';
     aucEnsureSpec();
     aucSyncEntry();
@@ -39869,7 +40157,7 @@ AUC.devOpenSeed = function(seed){
 };
 AUC.dbg = function(){
   var A = aucToday();
-  return A ? { day:A.day, open:A.open, done:A.done, phase:A.phase, lightUsed:A.lightUsed, cur:A.cur, holder:A.holder, out:(A.out||[]).slice(), seq:A.seq, result:A.result, spec:A.spec, V:(AUC.V||null), busy:AUC.busy, lightActive:AUC.lightActive } : null;
+  return A ? { day:A.day, open:A.open, done:A.done, phase:A.phase, lightUsed:A.lightUsed, lightLeft:aucLightLeft(A), cur:A.cur, holder:A.holder, out:(A.out||[]).slice(), seq:A.seq, result:A.result, spec:A.spec, V:(AUC.V||null), busy:AUC.busy, lightActive:AUC.lightActive } : null;
 };
 </script>
 
@@ -40645,7 +40933,7 @@ AUC.dbg = function(){
     var left=1+Math.floor(Math.random()*3);          /* aucNightLeft = 1~3 */
     var seed=((Math.floor(Math.random()*1e9)+17)>>>0) || 1;
     state.aucNightLeft=left;
-    state.auction={ day:day, night:1, open:true, seed:seed, done:false, phase:'light', lightUsed:false,
+    state.auction={ day:day, night:1, open:true, seed:seed, done:false, phase:'light', lightUsed:false, lightLeft:null,
       spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
     try{ AUC.st=null; AUC.V=0; AUC.specKey=''; }catch(e){}
     try{ aucSyncEntry(); }catch(e){}
@@ -40702,6 +40990,61 @@ AUC.dbg = function(){
    (applyStoneFit 인라인 top/left는 CSS !important 크기와 어긋나 뷰포트·원석 경계에 따라 위아래로 밀리던 원인) */
 #app#app #stoneModal .sm-stage canvas{left:0!important;top:0!important}
 </style>
+<style id="v1340_css">
+/* =====================================================================
+   [v13.40-rank-info-notes] 오답 노트 · 내 순위 · 색×종 도감
+   ===================================================================== */
+/* ---- 순위표: 내 순위 요약 줄 (상위 30위 밖 포함) ---- */
+#app#app #rkBoard .pf-myrank{margin-top:6px;padding:7px 10px;border-radius:6px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  background:rgba(120,86,44,.13)!important;border:1px dashed rgba(122,74,29,.5)!important;
+  font-size:10.5px;font-weight:700;color:#3f2e1b!important;letter-spacing:.01em}
+#app#app #rkBoard .pf-myrank b{font-family:"Noto Serif KR",serif;font-size:12.5px;font-weight:900;color:#7a3510!important}
+#app#app #rkBoard .pf-myrank span{font-size:9px;font-weight:700;color:#6b5734!important}
+
+/* ---- 감별력 상세 팝업: 오답 노트 ---- */
+#app#app #rankDlg .rk-note{background:rgba(255,252,244,.55)!important;border:1px solid rgba(96,64,32,.22)!important;
+  border-radius:5px;padding:7px 9px 8px;color:#3f2e1b}
+#app#app #rankDlg .rk-note .rkn-empty{font-size:10.5px;font-weight:700;color:#6b5734;text-align:center;padding:3px 0}
+#app#app #rankDlg .rkn-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font-size:10px;font-weight:700;color:#5a4a33;margin-bottom:4px}
+#app#app #rankDlg .rkn-head b{font-family:"Noto Serif KR",serif;font-size:15px;font-weight:900;color:#8c2f1c}
+#app#app #rankDlg .rkn-rows{display:flex;flex-direction:column;gap:3px}
+#app#app #rankDlg .rkn-row{display:flex;align-items:center;gap:7px;font-size:10px;color:#3f2e1b}
+#app#app #rankDlg .rkn-row b{flex:0 0 26px;font-family:"Noto Serif KR",serif;font-size:10.5px;font-weight:800;color:#241708}
+#app#app #rankDlg .rkn-bar{flex:1 1 auto;height:6px;border-radius:3px;background:rgba(96,64,32,.16);overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.14)}
+#app#app #rankDlg .rkn-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#2f6b52,#6fb08c)}
+#app#app #rankDlg .rkn-row em{flex:0 0 auto;font-style:normal;font-size:9.5px;font-weight:700;color:#6b5734;white-space:nowrap;min-width:72px;text-align:right}
+#app#app #rankDlg .rkn-sum{margin-top:5px;font-size:10px;line-height:1.5;font-weight:700;color:#5a4a33;word-break:keep-all}
+#app#app #rankDlg .rkn-sum b{font-weight:900;color:#8c2f1c}
+#app#app #rankDlg .rkn-pair{color:#3f2e1b}
+
+/* ---- 전시관 가치 내역: 진열 작품 없음 안내 (기존 누락 스타일 보정 — v13.40 도감과 같은 판 안) ---- */
+#galModal .gmv-hint{margin-top:6px;font-size:9.5px;line-height:1.55;font-weight:700;color:#5a4a33;letter-spacing:0}
+/* ---- 전시관 가치 내역: 색 × 종 빈 칸 도감 ---- */
+#galModal .gvd-wrap{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(96,64,32,.28)}
+#galModal .gvd-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:9.5px;color:#5a4a33;font-weight:700}
+#galModal .gvd-top b{font-family:"Noto Serif KR",serif;font-size:11px;font-weight:900;color:#241708;letter-spacing:.02em}
+#galModal .gvd-top span b{color:#1f6b4a;font-size:11px}
+#galModal .gvd-legend{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:8.5px;font-weight:700;color:#7a5f3c}
+#galModal .gvd-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:5px}
+#galModal .gvd-legend i:first-child{margin-left:0}
+#galModal .gvd-legend i.own{background:linear-gradient(135deg,#1f6b52,#63ab8b)}
+#galModal .gvd-legend i.dex{background:linear-gradient(135deg,#3a332b,#6a6053)}
+#galModal .gvd-legend i.none{background:rgba(255,252,244,.4);border:1px dashed rgba(96,64,32,.5);box-sizing:border-box}
+#galModal .gvd-grid{display:grid;grid-template-columns:24px repeat(23,minmax(0,1fr));gap:2px;align-items:center;margin-top:4px;width:100%}
+#galModal .gvd-h{font-size:8px;font-weight:800;color:#7a5f3c;text-align:center;line-height:1.1;letter-spacing:0;white-space:nowrap;overflow:hidden}
+#galModal .gvd-h0{font-size:0}
+#galModal .gvd-rl{font-size:8px;font-weight:800;color:#3d2c18;line-height:1.1;white-space:nowrap;letter-spacing:-.02em}
+#galModal .gvd-c{display:block;width:100%;aspect-ratio:1/1;border-radius:2px;box-sizing:border-box}
+#galModal .gvd-c.own{background:linear-gradient(135deg,#1f6b52,#63ab8b);box-shadow:inset 0 0 0 1px rgba(18,56,42,.55)}
+#galModal .gvd-c.dex{background:linear-gradient(135deg,#3a332b,#6a6053);box-shadow:inset 0 0 0 1px rgba(24,20,16,.6)}
+#galModal .gvd-c.none{background:rgba(255,252,244,.35);border:1px dashed rgba(96,64,32,.42)}
+#galModal .gvd-next{margin-top:5px;font-size:9px;font-weight:700;color:#5a4a33;line-height:1.45}
+#galModal .gvd-next b{color:#8c2f1c;font-weight:900}
+#galModal .gvd-next span{float:right;color:#8a7a5c;font-weight:700}
+</style>
+
 </body>
 </html>
-
