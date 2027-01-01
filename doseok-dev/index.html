@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20270101-dev-v1336-craft-calib
+  BUILD: 20270101-dev-v1337-queue-night
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -5019,7 +5019,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.36-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.37-개발판 · © 2026</span>
   </div>
 
 
@@ -5111,7 +5111,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20270101-dev-v1336-craft-calib</span>
+      <span class="sh-bid">판본 20270101-dev-v1337-queue-night</span>
     </div>
   </div>
 </div>
@@ -5440,9 +5440,13 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
   <div class="cf-queue" id="cfQueue" role="tabpanel" aria-label="제작 대기창">
     <div class="cfq-head">
       <div class="cfq-cap"><b>제작 대기창</b><span id="cfQCap">0 / 1칸</span></div>
-      <div class="cfq-rule" id="cfQRule">대기열 맨 앞 1개만 진행 · 끝나면 다음 제품이 자동으로 시작됩니다</div>
+      <div class="cfq-rule" id="cfQRule">맨 앞 1개만 진행 · 완료 타일을 눌러 회수/연마 · 위탁 완료는 [전부 수령]</div>
     </div>
     <div class="cfq-list" id="cfQList"></div>
+    <div class="cfq-foot">
+      <span class="cfq-footn" id="cfQAllN">수령할 위탁 완료품이 없어요</span>
+      <button type="button" class="cbtn p bu-pri cfq-all" id="cfQAll">전부 수령</button>
+    </div>
   </div>
   <!-- [v13.36] 절단면 선택 (원석 미선택 시) -->
   <div class="cf-pick" id="cfPick" role="tabpanel" aria-label="절단면 선택">
@@ -7458,7 +7462,9 @@ function saveWorld(){
       quests:(state.quests||null),  /* [v13.5] 창밖 손님 의뢰 진행(구 세이브는 null → 기본값 보정) */
       gallery:(state.gallery||null), /* [v13.28] 전시관 배치·관람수입(실제 시간 기준) */
       seenNpc:(state.seenNpc||null),  /* [v13.31] 이미 본 NPC — 대화 1탭 스킵 */
-      auction:(state.auction||null)  /* [v13.35] 랜덤 경매장 진행 상태(하루 1회) */
+      auction:(state.auction||null),  /* [v13.35] 랜덤 경매장 진행 상태 · [v13.37] 야간 전용 */
+      night:(state.night||null),      /* [v13.37] 밤 원석 시장 절반 리롤 기록 */
+      aucNightLeft:(state.aucNightLeft||0)  /* [v13.37] 오늘 밤 남은 경매 횟수 */
     }));
   }catch(e){}
   touchSave();
@@ -7500,6 +7506,9 @@ function loadWorld(){
     if(d.seenNpc && typeof d.seenNpc==='object') state.seenNpc=d.seenNpc; else if(!Array.isArray(state.seenNpc)) state.seenNpc=[];
     /* [v13.35] 랜덤 경매장 — 구 세이브는 null → 다음 날짜 진행부터 등장 */
     if(d.auction && typeof d.auction==='object') state.auction=d.auction; else state.auction=null;
+    /* [v13.37] 밤 시장 리롤 기록 · 오늘 밤 남은 경매 횟수 */
+    state.night=(d.night && typeof d.night==='object')?d.night:null;
+    state.aucNightLeft=(typeof d.aucNightLeft==='number')?Math.max(0,d.aucNightLeft|0):0;
     try{ if(typeof galEnsure==='function') galEnsure(); }catch(eG){}
     return true;
   }catch(e){ return false; }
@@ -7509,7 +7518,7 @@ var state = {
   brush:3, spent:0, hist:[], started:false, pendingIdx:-1,
   day:1, news:[], newsDay:0, soldPoolIdx:-1, timeOfDay:'day',
   boughtToday:0, soldToday:0, craftedToday:0, trustGainToday:0,
-  auction:null
+  auction:null, night:null, aucNightLeft:0
 };
 var G = null;      /* 개창 화면 상태 */
 var audioCtx = null;
@@ -15737,7 +15746,7 @@ function appraiseCore(){
         color: _c5r.color || colText,
         dim: st.L+'×'+st.Wd+'×'+st.T+'mm · '+fmtWeight(st.weight),
         qual: C5.qual(st.rawQ.name+' '+st.rawQ.cn, hazItems.length?hazItems.join(' + '):''),
-        value: won(v.paid), pnl: C5.pnlText(pnl), pnlCls: C5.pnlCls(pnl)
+        value: won(v.paid)
       });
     }
   }catch(eC5r){}
@@ -16449,7 +16458,6 @@ function openDetail(kind, i){
     dim: rec.sizeTxt||'—',
     qual: qualTxt5,
     value: won(rec.value),
-    pnl: (pnl5!=null? C5.pnlText(pnl5) : null), pnlCls: C5.pnlCls(pnl5),
     seal: (isProd && rec.seal)?1:0
   })+
     (galOn?'<div class="hm-galnote">전시 중인 작품입니다 · 전시관에서 내려야 판매 · 납품할 수 있습니다</div>':'')+
@@ -16634,13 +16642,13 @@ function wsRGB(c){ if(typeof c==='string') return wsHex(c); if(c&&c.length>=3) r
    slots = 제작 대기창(제작 대기열) 칸 수 · bonus = 완성가 우대 · cur = 전시관 큐레이션 가산 · seal = 거장 인장 */
 var WLVS=[
   {k:'nov',n:'입문자',cn:'入門',xp:0,  slots:1,fee:1.00,spd:1.00,bonus:0,   bn:'대기창 1칸 · 시간 1.00배'},
-  {k:'stu',n:'교육생',cn:'學徒',xp:15, slots:2,fee:1.00,spd:0.90,bonus:0,   bn:'대기창 2칸 · 시간 0.90배'},
-  {k:'ski',n:'숙련자',cn:'熟練',xp:45, slots:3,fee:1.00,spd:0.80,bonus:0,   bn:'대기창 3칸 · 시간 0.80배'},
-  {k:'exp',n:'전문가',cn:'專家',xp:90, slots:4,fee:1.00,spd:0.72,bonus:.05, bn:'대기창 4칸 · 시간 0.72배 · 완성가 우대 +5%'},
-  {k:'mas',n:'장인',  cn:'匠人',xp:140,slots:5,fee:1.00,spd:0.64,bonus:.10, bn:'대기창 5칸 · 시간 0.64배 · 완성가 우대 +10%'},
-  {k:'grn',n:'명인',  cn:'名人',xp:200,slots:6,fee:1.00,spd:0.57,bonus:.20, bn:'대기창 6칸 · 시간 0.57배 · 완성가 우대 +20%'},
-  {k:'mst',n:'명장',  cn:'名匠',xp:290,slots:7,fee:1.00,spd:0.50,bonus:.28,cur:.05,      bn:'대기창 7칸 · 시간 0.50배 · 완성가 우대 +28% · 전시관 큐레이션 +5%'},
-  {k:'grd',n:'거장',  cn:'巨匠',xp:400,slots:8,fee:1.00,spd:0.40,bonus:.35,cur:.05,seal:1, bn:'대기창 8칸 · 시간 0.40배 · 완성가 우대 +35% · 거장 인장'}
+  {k:'stu',n:'교육생',cn:'學徒',xp:20, slots:2,fee:1.00,spd:0.90,bonus:0,   bn:'대기창 2칸 · 시간 0.90배'},
+  {k:'ski',n:'숙련자',cn:'熟練',xp:60, slots:3,fee:1.00,spd:0.80,bonus:0,   bn:'대기창 3칸 · 시간 0.80배'},
+  {k:'exp',n:'전문가',cn:'專家',xp:130,slots:4,fee:1.00,spd:0.72,bonus:.05, bn:'대기창 4칸 · 시간 0.72배 · 완성가 우대 +5%'},
+  {k:'mas',n:'장인',  cn:'匠人',xp:240,slots:5,fee:1.00,spd:0.64,bonus:.10, bn:'대기창 5칸 · 시간 0.64배 · 완성가 우대 +10%'},
+  {k:'grn',n:'명인',  cn:'名人',xp:390,slots:6,fee:1.00,spd:0.57,bonus:.20, bn:'대기창 6칸 · 시간 0.57배 · 완성가 우대 +20%'},
+  {k:'mst',n:'명장',  cn:'名匠',xp:600,slots:7,fee:1.00,spd:0.50,bonus:.28,cur:.05,      bn:'대기창 7칸 · 시간 0.50배 · 완성가 우대 +28% · 전시관 큐레이션 +5%'},
+  {k:'grd',n:'거장',  cn:'巨匠',xp:880,slots:8,fee:1.00,spd:0.40,bonus:.35,cur:.05,seal:1, bn:'대기창 8칸 · 시간 0.40배 · 완성가 우대 +35% · 거장 인장'}
 ];
 /* [v13.36] 공예 XP = 원석 1점당 최초 1회 · 한 원석에서 여러 형틀을 파도 가장 큰 치수(최상위 형틀) 1개만 */
 var WPROD_XP={bead:2,cab:2,pea:3,leaf:3,pingan:4,ruyi:4,wushi:4,buddha:6,bangle:8};
@@ -17285,7 +17293,7 @@ function wsPickInfo(rec, mode, idx){
     color: colorTxt,
     dim: rec.sizeTxt||'—',
     qual: qualTxt,
-    value: won(value), pnl: C5.pnlText(pnl), pnlCls: C5.pnlCls(pnl)
+    value: won(value)
   });
   if(mode==='form'){
     if(rec.craftDone) h+='<div class="wtip"><b style="color:#a8402a">연마까지 완료된 원석입니다.</b> 완성품은 소장/판매로 정리해 주세요.</div>';
@@ -18415,8 +18423,8 @@ function wsCutReveal(i,rec,prev,val,roll,colorF,crackF,crackInfo,crackMode,hasCo
       color: _c5.color||rec.colorTxt||'—',
       dim: rec.sizeTxt||'—',
       qual: C5.qual(_c5.quality, _hazC),
-      value: won(val), pnl: C5.pnlText(_pnlC), pnlCls: C5.pnlCls(_pnlC),
-      change: '절단 전 '+won(prev)+' → '+won(val)+' ('+((_diffC>=0?'+':'−')+won(Math.abs(_diffC)))+')'
+      value: won(val),
+      change: '절단 전 '+won(prev)+' → '+won(val)
     });
   }catch(eC5c){}
   bottom.innerHTML=coreHtml+
@@ -18760,8 +18768,8 @@ function _jcContinueNext(){
   try{ var vc=document.getElementById('v-craft'); vc.classList.remove('craftdone'); vc.classList.remove('craftdetail'); }catch(e3){}
   if(nxt<0) return;
   var total=WW.jobs.length;
-  try{ WW.claim(nxt); }catch(e4){ return; }
-  try{ if(typeof setHint==='function') setHint('형틀 '+(nxt+1)+' / '+total+' · 다음 형틀을 제단합니다'); }catch(e5){}
+  try{ WW.cutPiece(WW.jobs[nxt]); WW.startPolish(nxt); }catch(e4){ return; }
+  try{ if(typeof setHint==='function') setHint('형틀 '+(nxt+1)+' / '+total+' · 다음 형틀을 연마합니다'); }catch(e5){}
 }
 function wsDoneHandlers(){
   var keep=$('jcKeep'), sell=$('jcSell');
@@ -18826,7 +18834,7 @@ function wsProductXP(n){
   WS.xp=(WS.xp||0)+gain;
   wsSave(); wsRender();
   var after=wsLvIdx();
-  setTimeout(function(){ toast('원석 공예 완성 · 공예 숙련 +'+gain); },900);
+  if(!window.__CQ_BATCH) setTimeout(function(){ toast('원석 공예 완성 · 공예 숙련 +'+gain); },900);
   if(after>before) setTimeout(function(){ toast('공예 등급 상승 · '+WLVS[after].n+' · 새 혜택이 열렸습니다'); },2500);
 }
 /* 가공이 끝난 원석은 소장함에서 소모(재가공 방지) */
@@ -20377,64 +20385,14 @@ window.WS_PEEL=wsPeel;
     return c;
   };
 
-  /* ── 4.8 자동 제단 ── */
+  /* ── 4.8 제단(형틀로 잘라내기) ──
+     [v13.37] 재단 연출(테두리를 따라 잘려 나가는 모션·파편·대기) 단계 자체를 폐기.
+     형틀 모양으로 잘린 조각(pieceCv)만 즉시 만들고 바로 연마/완성 단계로 넘긴다. */
 
-  P.claim = function (i) {
-    var job = this.jobs[i];
-    if (!job || job.state !== 'ready') return false;
-    this.cur = i;
-    job.state = 'cutting';
-    this._cutDef = shapeDef(job.f);
-    this._cutTab = traceTable(this._cutDef);
-    this.cutP = 0; this.cutOn = true;
-    /* 형틀 테두리 추적 길이가 짧아도 '대기(절단) 시간'이 보이도록 최소 2.6초 */
-    this._cutDur = Math.max(2600, this._cutTab.total / CFG.CUT_SPEED * 1000);
-    this._cutStart = (global.performance ? performance.now() : Date.now());
-    this.setMode('cut');
-    this.sound.resume();
-    var self = this;
-    this._after(60, function () {
-      if (self.cutOn) self.sound.snd(0.55, null, self._cutDef.bbox.x + self._cutDef.bbox.w / 2);
-    });
-    if (this.hooks.onJobs) this.hooks.onJobs(this.jobs);
-    return true;
-  };
-
-  P._tickCut = function (t) {
-    if (!this.cutOn) return;
-    var def = this._cutDef, tab = this._cutTab;
-    if (!def) { this.cutOn = false; return; }
-    var dur = this._cutDur || (tab.total / CFG.CUT_SPEED * 1000);
-    var p = Math.min(1, (t - this._cutStart) / dur);
-    this.cutP = p;
-    var h = headAt(tab, p);
-    if (Math.random() < 0.85) this.spawn(h.x, h.y, 1, 1.4, 'cut');
-    this.sound.snd(0.50 + 0.25 * Math.random(), null, h.x);
-    if (p >= 1) { this.cutOn = false; this.sound.snd(0); this._afterCut(); }
-  };
-
-  P._afterCut = function () {
-    var job = this.jobs[this.cur];
-    if (!job) return;
-    var def = this._cutDef, path = pathOf(def), i, x, y;
-
-    /* 형틀 밖 파편 */
-    var mc = this.mk(S, S), mctx = mc.getContext('2d');
-    mctx.fillStyle = '#fff'; mctx.fill(path, 'evenodd');
-    var md = mctx.getImageData(0, 0, S, S).data;
-    var pal = this.stone.palette;
-    for (i = 0; i < 90; i++) {
-      x = Math.random() * S; y = Math.random() * S;
-      if (md[(((y | 0) * S + (x | 0)) * 4) + 3] > 128) continue;
-      var a = Math.atan2(y - def.bbox.y - def.bbox.h / 2, x - def.bbox.x - def.bbox.w / 2);
-      this.parts.push({
-        x: x, y: y,
-        vx: Math.cos(a) * (1.4 + Math.random() * 2.6), vy: Math.sin(a) * (1.4 + Math.random() * 2.6),
-        g: 0.06, life: 1, sz: 1.4 + Math.random() * 2.8,
-        c: pal[(Math.random() * pal.length) | 0],
-        rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4
-      });
-    }
+  P.cutPiece = function (job) {
+    if (!job) return null;
+    if (job.pieceCv) return job.pieceCv;
+    var def = shapeDef(job.f), path = pathOf(def), i;
 
     /* 조각 스냅샷 + 연마 베벨/광택 */
     var pcv = this.mk(S, S), pc = pcv.getContext('2d');
@@ -20451,23 +20409,6 @@ window.WS_PEEL=wsPeel;
     wall.addColorStop(1, 'rgba(70,76,58,.34)');
     pc.fillStyle = wall; pc.fillRect(0, 0, S, S);
 
-    var gp = glossOf(job.f);
-    var bevel = Math.max(2.6, Math.min(def.bbox.w, def.bbox.h) * 0.055 * gp.bevel);
-    var ip = insetPath(def, bevel);
-    pc.fillStyle = 'rgba(255,255,252,' + (0.34 * gp.spec).toFixed(2) + ')'; pc.fill(ip, 'evenodd');
-    pc.strokeStyle = 'rgba(255,255,252,' + (0.50 * gp.spec).toFixed(2) + ')';
-    pc.lineWidth = 1.1; pc.stroke(ip);
-    pc.restore();
-
-    var sg = pc.createLinearGradient(def.bbox.x, def.bbox.y + def.bbox.h, def.bbox.x + def.bbox.w, def.bbox.y);
-    sg.addColorStop(0, 'rgba(255,255,255,0)');
-    sg.addColorStop(0.30, 'rgba(255,255,255,.08)');
-    sg.addColorStop(0.44, 'rgba(255,255,255,' + (0.26 * gp.spec).toFixed(2) + ')');
-    sg.addColorStop(0.53, 'rgba(255,255,255,.04)');
-    sg.addColorStop(0.70, 'rgba(255,255,255,' + (0.09 * gp.spec).toFixed(2) + ')');
-    sg.addColorStop(1, 'rgba(255,255,255,0)');
-    pc.fillStyle = sg; pc.fillRect(0, 0, S, S);
-
     var vg = pc.createRadialGradient(
       def.bbox.x + def.bbox.w / 2, def.bbox.y + def.bbox.h * 0.42, def.bbox.w * 0.14,
       def.bbox.x + def.bbox.w / 2, def.bbox.y + def.bbox.h * 0.5, Math.max(def.bbox.w, def.bbox.h) * 0.74);
@@ -20475,32 +20416,31 @@ window.WS_PEEL=wsPeel;
     vg.addColorStop(0.74, 'rgba(206,212,192,.05)');
     vg.addColorStop(1, 'rgba(96,102,80,.22)');
     pc.fillStyle = vg; pc.fillRect(0, 0, S, S);
-
-    for (var si = 0; si < def.subs.length; si++) {
-      var sub = def.subs[si];
-      pc.beginPath(); pc.moveTo(sub[0].x, sub[0].y);
-      for (i = 1; i < sub.length; i++) pc.lineTo(sub[i].x, sub[i].y);
-      pc.closePath();
-      pc.strokeStyle = 'rgba(58,52,38,.55)'; pc.lineWidth = 1.5; pc.stroke();
-    }
+    /* [v13.37] 재단 테두리(밝은 인셋 가이드·외곽 먹선) 제거 — 은은한 음영만 남긴다 */
+    pc.restore();
 
     job.pieceCv = pcv;
     job.state = 'cutted';
     if (this.hooks.onJobs) this.hooks.onJobs(this.jobs);
-    /* 제품 단위로 마무리 : 방금 제단한 제품을 바로 연마한다.
-       (여러 형틀을 한 번에 제단해도 ①제단연출→①연마→②제단연출→②연마 순서로 하나씩 끝낸다) */
-    var self2 = this, cur2 = this.cur;
-    this._after(620, function () {
-      if (self2.dead) return;
-      /* [v10.59] 연마 위탁 : 제단 후 연마를 건너뛰고 광택 마감된 완성 상태로 */
-      if (self2.commission && self2.skipPolish(cur2)) return;
-      if (self2.startPolish(cur2)) return;
-      /* 조각 이미지가 없어 연마로 못 넘어가면 다음 형틀로 폴백 */
-      var nx = -1, k2;
-      for (k2 = 0; k2 < self2.jobs.length; k2++) { if (self2.jobs[k2].state === 'ready') { nx = k2; break; } }
-      if (nx >= 0) { self2.claim(nx); return; }
-      for (k2 = 0; k2 < self2.jobs.length; k2++) { if (self2.jobs[k2].state === 'cutted') { self2.startPolish(k2); return; } }
-    });
+    return pcv;
+  };
+
+  /* [v13.37] 위탁 연마 완료 — 재단 연출 없이 바로 완성(사진 → [감정하기] → 감정서) 단계로 */
+  P.finishConsignNow = function () {
+    var job = this.jobs[this.cur];
+    if (!job) return false;
+    this.cutPiece(job);
+    job.state = 'polish';
+    this._buildPolish(job);
+    var pol = this.pol;
+    pol.stage = P_STAGE; pol.tool = P_STAGE; pol.box = null; pol.down = false;
+    try { pol.cov.fill(1); pol.covered = pol.total; } catch (eCov) {}
+    job.state = 'done';
+    this.setMode('done');
+    this._hint('연마 완료 · 광택 마감까지 끝났습니다');
+    if (this.hooks.onJobs) this.hooks.onJobs(this.jobs);
+    if (this.hooks.onDone) this.hooks.onDone(job);
+    return true;
   };
 
   /* [v11.7] 위탁 연마 로딩 덮개 */
@@ -21176,7 +21116,7 @@ window.WS_PEEL=wsPeel;
       /* 다음 제품으로 : 아직 제단 전(ready)이면 제단부터, 이미 제단함(cutted)이면 연마부터 */
       var nx = -1, k;
       for (k = 0; k < self.jobs.length; k++) { if (self.jobs[k].state === 'ready') { nx = k; break; } }
-      if (nx >= 0) { self.claim(nx); return; }
+      if (nx >= 0) { self.cutPiece(self.jobs[nx]); self.startPolish(nx); return; }
       for (k = 0; k < self.jobs.length; k++) { if (self.jobs[k].state === 'cutted') { self.startPolish(k); return; } }
       var allDone = self.jobs.every(function (j) { return j.state === 'done'; });
       if (allDone) {
@@ -21205,8 +21145,8 @@ window.WS_PEEL=wsPeel;
 
     var job, def, path, i;
 
-    /* 제단 / 완성 — 해당 제품만 확대 */
-    if (this.mode === 'cut' || this.mode === 'done') {
+    /* 완성 — 해당 제품만 확대 */
+    if (this.mode === 'done') {
       job = this.jobs[this.cur];
       var f = job ? job.f : this.frames[this.active];
       if (!f) return;
@@ -21214,12 +21154,7 @@ window.WS_PEEL=wsPeel;
       ctx.save();
       /* [v11.2] 완성 화면을 연마 뷰와 같은 70% 배율로 — 1.0으로 확대해 그리면서
          저해상도 조각을 업스케일해 '화질 저하'처럼 보이던 문제 수정 */
-      this.applyView(def, ctx, this.mode === 'done' ? CFG.POLISH_ZOOM : 1);
-      /* 제단 중에는 표피 원석 몸체를 그대로 보여준다(연마 단계에서 사라짐) */
-      if (this.mode === 'cut') {
-        try{ this.drawStone(ctx, 'skin'); }
-        catch(eSK){ this.drawStone(ctx, 'comp'); }
-      }
+      this.applyView(def, ctx, CFG.POLISH_ZOOM);
       /* [v11.3] 완성품 뒤 그림자(먹 그림자) — 클립 전에 실루엣을 흐려 깔아 바닥에 앉힌다 */
       if (this.mode === 'done') {
         try {
@@ -21257,39 +21192,8 @@ window.WS_PEEL=wsPeel;
         ctx.restore();
       }
       ctx.restore();
-      /* [v11.3] 완성 테두리 복원 — 클립 안에서 절반이 잘려 사라지던 외곽선을 다시 긋는다 */
-      if (this.mode === 'done') {
-        try {
-          ctx.save();
-          ctx.lineJoin = 'round';
-          ctx.strokeStyle = 'rgba(20,26,18,0.62)'; ctx.lineWidth = 2.2;
-          ctx.stroke(path, 'evenodd');
-          ctx.strokeStyle = 'rgba(255,252,238,0.34)'; ctx.lineWidth = 0.7;
-          ctx.stroke(path, 'evenodd');
-          ctx.restore();
-        } catch (eBdD) {}
-      }
-
-      if (this.mode === 'cut') {
-        this.drawFrameBand(ctx, def, false, false);
-        var tab = this._cutTab || traceTable(def);
-        if (this.cutP > 0) {
-          strokeProgress(ctx, def, tab, this.cutP, 'rgba(255,246,214,.55)', 5.8);
-          strokeProgress(ctx, def, tab, this.cutP, 'rgba(22,18,11,.96)', 2.4);
-          ctx.save(); ctx.clip(path, 'evenodd');
-          strokeProgress(ctx, def, tab, this.cutP, 'rgba(52,42,26,.55)', 4.0);
-          strokeProgress(ctx, def, tab, this.cutP, 'rgba(255,250,232,.42)', 1.1);
-          ctx.restore();
-          var h = headAt(tab, this.cutP);
-          var gg = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, 9);
-          gg.addColorStop(0, 'rgba(255,246,210,.9)');
-          gg.addColorStop(0.4, 'rgba(255,224,150,.35)');
-          gg.addColorStop(1, 'rgba(255,210,120,0)');
-          ctx.save(); ctx.globalCompositeOperation = 'lighter';
-          ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(h.x, h.y, 9, 0, 7); ctx.fill(); ctx.restore();
-        }
-        if (this.hooks.onProgress) this.hooks.onProgress(this.cutP);
-      } else if (this.hooks.onProgress) this.hooks.onProgress(0);
+      /* [v13.37] 재단 테두리(가이드 외곽선) 제거 — 제품 자체만 깔끔하게 그린다 */
+      if (this.hooks.onProgress) this.hooks.onProgress(0);
 
       this.drawParts(ctx);
       ctx.restore();
@@ -21519,7 +21423,6 @@ window.WS_PEEL=wsPeel;
     now = now || (global.performance ? performance.now() : Date.now());
     var dt = this._lastT ? Math.min(0.05, (now - this._lastT) / 1000) : 1 / 60;
     this._lastT = now;
-    if (this.cutOn) this._tickCut(now);
     this.stepParts(dt);
   };
 
@@ -23308,9 +23211,11 @@ function updatePolHud(){
   }catch(e){}
 }
 function setPath(n){ stage=n; var el2=el.path; if(!el2) return; el2.innerHTML='';
-  ['원석','형틀','절단','연마'].forEach(function(s,i){
+  /* [v13.37] 재단 연출 폐기 — 경로 바도 원석 → 형틀 → 연마 3단계 */
+  var k=(n>=4)?3:n;
+  ['원석','형틀','연마'].forEach(function(s,i){
     var d=document.createElement('div');
-    d.className='ps'+(i===n-1?' act':(i<n-1?' done':''));
+    d.className='ps'+(i===k-1?' act':(i<k-1?' done':''));
     d.innerHTML='<i></i>'+s; el2.appendChild(d);
   });
 }
@@ -23547,7 +23452,7 @@ function renderDoneInfo(){
       color: ((pr&&pr.colorTxt)||r.colorTxt||'—')+((pr&&pr.areaPct!=null)?(' · 사용면 '+pr.areaPct+'%'):''),
       dim: dval,
       qual: C5.qual(qualTxt, hazTxt),
-      value:won(val), pnl: C5.pnlText(dv), pnlCls: C5.pnlCls(dv),
+      value:won(val),
       change: _chgD, seal:(pr&&pr.seal)?1:0
     });
   }catch(eC5d){}
@@ -24120,7 +24025,6 @@ function onMode(m){
     setHint('형틀을 배치하고 크기를 맞춘 뒤 [확인]');
     actBtns(); showFee(); drawHandles(); renderSel();
   }
-  else if(m==='cut'){ setPath(3); setHint('절단기가 형틀 테두리를 따라갑니다'); actBtns(); jcToolsSync(false); if(el.sel) el.sel.innerHTML=''; }
   else if(m==='done'){
     setPath(4); jcToolsSync(false);
     try{ var vcD0=document.getElementById('v-craft'); vcD0.classList.remove('craftdetail'); }catch(eCD0){}
@@ -24224,11 +24128,13 @@ function startCut(){
   try{ cfg._stayOpen=true; }catch(eSO){}
   window.__WSLASTSRC=cfg&&cfg.rec;
   window.__WSLASTSLOT=-1;
-  setPath(2);
-  setHint('형틀 '+W.jobs.length+'개 · 배치 순서대로 제단합니다');
+  setPath(4);
+  setHint('형틀 '+W.jobs.length+'개 · 바로 연마로 이어집니다');
   try{ W.sound.resume(); }catch(eSR){}
   try{ JC.bridge.setBusy(true); }catch(eSB){}
-  W.claim(0);
+  /* [v13.37] 재단 연출 폐기 — 바로 완성(위탁) 또는 연마(직접) */
+  if(W.commission){ W.finishConsignNow(); }
+  else { W.cutPiece(W.jobs[0]); W.startPolish(0); }
 }
 /* 절단면 썸네일 : 표피를 벗긴 옥면을 128px로 */
 function cutThumb(){
@@ -24254,6 +24160,8 @@ function onJobDone(job){
   try{W.pol.box=null;}catch(e){}
   polishPiece(job);
   jcToolsSync(false);
+  /* [v13.37] 중복 [감정하기] 단계 제거 — 완성(위탁 연마·직접 연마) 즉시 감정서 1장 화면으로 직행 */
+  try{ if(W && W.mode==='done' && cfg && cfg._stayOpen) jcShowDetail(); }catch(eSD0){}
   var n=W.jobs.length, next=-1;
   for(var q=0;q<n;q++){ if(W.jobs[q].state==='cutted'){ next=q; break; } }
   if(next>=0){
@@ -24479,11 +24387,30 @@ function open(cfgIn,cb){
         return {f:{shape:fj.shape,s:fj.s,a:fj.a||0,cx:fj.cx,cy:fj.cy,sx:fj.sx==null?1:fj.sx,sy:fj.sy==null?1:fj.sy}, need:1, elapsed:1, state:'ready', pieceCv:null, _prev:null};
       });
       W.cur=0;
-      W._cutDur=Math.max(2600, 1000);
-      setPath(3);
+      /* [v13.37] 재단 연출 폐기 — 재단 모션 없이 바로 완성(위탁) 또는 연마(직접) 단계로 */
+      if(cfgIn._silent){
+        /* [v13.37] [전부 수령] 일괄 입고용 — UI 없이 형틀 조각·연마 마감까지 즉석 처리 */
+        try{
+          W.jobs.forEach(function(jb){
+            W.cutPiece(jb);
+            jb.state='polish';
+            W._buildPolish(jb);
+            var polW=W.pol; polW.stage=P_STAGE; polW.tool=P_STAGE; polW.box=null; polW.down=false;
+            try{ polW.cov.fill(1); polW.covered=polW.total; }catch(eCovS){}
+            jb.state='done';
+          });
+          W.cur=0; W.mode='done';
+          try{ polishPiece(W.jobs[0]); }catch(ePS){}
+        }catch(eSil){ try{ console.warn('[CQ.silent]',eSil); }catch(e2){} }
+        try{ JC.bridge.setBusy(false); }catch(eBS0){}
+        try{ if(CB) CB(prods); }catch(eCB){ try{ console.warn('[CQ.silent cb]',eCB); }catch(e3){} }
+        return;
+      }
+      setPath(4);
       try{ W.sound.resume(); }catch(eS){}
       actBtns();
-      W.claim(0);
+      if(W.commission){ W.finishConsignNow(); }
+      else { W.cutPiece(W.jobs[0]); W.startPolish(0); }
     }
   }catch(e){}
   try{
@@ -27080,7 +27007,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20270101-dev-v1336-craft-calib';
+var DOSE_BUILD='20270101-dev-v1337-queue-night';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -32193,6 +32120,8 @@ function timeFlowRun(){
     if(toNight){
       /* 낮 → 밤 : 하루 유지, 신뢰도 변동 없음 */
       state.timeOfDay='night';
+      /* [v13.37] 밤 진입 : 원석 시장 재고 절반 리롤 + 야간 경매 1~3회 생성 */
+      try{ if(typeof nightEnter==='function') nightEnter(); }catch(eN){}
       try{ saveWorld(); }catch(e){}
       try{ updateTodUi(); }catch(e){}
       try{ updateHud(); }catch(e){}
@@ -32234,7 +32163,7 @@ function timeFlowRun(){
       ov.setAttribute('aria-hidden','true');
       _timeBusy=false;
       if(toNight){
-        try{ toast('밤이 되었습니다. (밤에는 의뢰가 열리지 않아요)'); }catch(e){}
+        try{ toast('밤이 되었습니다 · 원석 시장 재입고 · 야간 경매 '+(state.aucNightLeft||0)+'회'); }catch(e){}
       } else if(ok){
         try{ toast('낮이 되었습니다 · '+Math.max(1,Math.round(state.day||1))+'일차 · 신뢰 '+(td>0?'+':'')+td+' ('+actTxt+')'); }catch(e){}
       } else {
@@ -37728,7 +37657,7 @@ window.C5=(function(){
   function row(k,v,cls){
     return '<div class="c5z-row'+(cls?' '+cls:'')+'"><span class="c5z-k">'+esc(k)+'</span><b class="c5z-v">'+(v==null||v===''?'—':v)+'</b></div>';
   }
-  /* 초단정 카드 : 사진 1장(236px 고정) + 가로 줄표 5행 + 얇은 실선 + 감정가 + 손익 + (변화 1줄) */
+  /* 초단정 카드 : 사진 1장(236px 고정) + 가로 줄표 5행 + 얇은 실선 + 감정가 + (변화 1줄) — [v13.37] 손익 줄 제거 */
   function card(o){
     o=o||{};
     var label=(o.originLabel||'산지');
@@ -37747,7 +37676,7 @@ window.C5=(function(){
     h+='<div class="c5z-sep"></div>';
     h+='<div class="c5z-sum">';
     h+=row('감정가', (o.value==null||o.value==='')?'—':o.value, 'c5z-val');
-    if(o.pnl!=null && o.pnl!=='') h+='<div class="c5z-row c5z-pnl '+(o.pnlCls||'')+'"><span class="c5z-k">'+esc(o.pnlLabel||'손익')+'</span><b class="c5z-v">'+esc(o.pnl)+'</b></div>';
+    /* [v13.37] 손익 줄 제거 — 감정서 5종 모두 제품 가격(감정가)만 표시 */
     h+='</div>';
     if(o.change) h+='<div class="c5z-change">'+esc(o.change)+'</div>';
     h+='</div>';
@@ -38812,23 +38741,17 @@ function aucBidWord(p){
   return p.toLocaleString('ko-KR')+'원!';
 }
 
-/* ---------- 날짜 진행 시 랜덤 개방 (하루 1회) ---------- */
+/* ---------- 아침 리셋 : [v13.37] 경매는 야간 전용 — 낮에는 열리지 않는다 ---------- */
 function aucRollDay(){
   var day = Math.round(state.day||1);
   var A = state.auction;
-  if(A && typeof A==='object' && Math.round(A.day||0) === day) return;   /* 같은 날 중복 추첨 금지 */
-  if(day <= 1){
-    state.auction = { day:day, open:false, seed:0, done:true, phase:'done', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
-    try{ aucSyncEntry(); }catch(e){}
-    return;
-  }
-  var seed = ((Math.floor(Math.random()*1e9)+17)>>>0) || 1;
-  var r = rngFrom((seed*3+5)>>>0 || 1)();
-  var open = r < AUC_RATE;
-  state.auction = { day:day, open:open, seed:seed, done:!open, phase: open?'light':'done', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+  if(A && typeof A==='object' && Math.round(A.day||0) === day) return;   /* 같은 날 중복 리셋 금지 */
+  state.aucNightLeft = 0;
+  state.auction = { day:day, night:0, open:false, seed:0, done:true, phase:'done', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+  state.night = null;   /* 낮에는 정상 재고 */
   try{ AUC.st=null; AUC.V=0; AUC.specKey=''; }catch(e){}
   try{ aucSyncEntry(); }catch(e){}
-  try{ window.__AUC_LAST={day:day, open:open, rate:AUC_RATE}; }catch(e){}
+  try{ window.__AUC_LAST={day:day, open:false, night:false}; }catch(e){}
 }
 function aucToday(){
   var A = state && state.auction;
@@ -38837,8 +38760,12 @@ function aucToday(){
   return A;
 }
 function aucAvailable(){
+  /* [v13.37] 경매는 야간 전용 — 밤에만, 오늘 밤 남은 횟수(aucNightLeft)가 있을 때만 ! 표시 */
   var A = aucToday();
-  return !!(A && A.open && !A.done);
+  if(!(A && A.night && A.open && !A.done)) return false;
+  if((state.aucNightLeft||0) <= 0) return false;
+  try{ if(typeof todIsNight==='function' && !todIsNight()) return false; }catch(e){ return false; }
+  return true;
 }
 
 /* ---------- 원석 시장 ! 입장 배지 ---------- */
@@ -39017,6 +38944,12 @@ function aucLayoutTop(){
 }
 function aucOpen(){
   var A = aucToday();
+  /* [v13.37] 낮에는 경매 입장 차단 · 밤 횟수를 다 쓰면 숨김 */
+  if(!aucAvailable()){
+    try{ toast((typeof todIsNight==='function' && !todIsNight()) ? '경매는 밤에만 열립니다' : '오늘 밤 경매는 모두 끝났습니다'); }catch(e){}
+    try{ aucSyncEntry(); }catch(e2){}
+    return;
+  }
   if(!A || !A.open || A.done){ try{ toast('오늘은 경매가 열리지 않았습니다'); }catch(e){} return; }
   try{ uiClick(); }catch(e){}
   if(AUC.open) return;
@@ -39476,6 +39409,8 @@ function aucResolveWin(){
   try{ saveCOLL(); }catch(e){}
   A.done = true; A.phase = 'done';
   A.result = { type:'win', price:price, winner:'p', value:V, at:Date.now() };
+  /* [v13.37] 경매 1회 완료 → 오늘 밤 남은 횟수 1 차감 */
+  state.aucNightLeft = Math.max(0, (state.aucNightLeft||0) - 1);
   try{ keepSound(); }catch(e){}
   try{ updateHud(); }catch(e){}
 }
@@ -39488,6 +39423,8 @@ function aucResolveLose(){
   }
   A.done = true; A.phase = 'done';
   A.result = { type:'lose', price:A.cur, winner:winner, value:aucV(), at:Date.now() };
+  /* [v13.37] 경매 1회 완료 → 오늘 밤 남은 횟수 1 차감 */
+  state.aucNightLeft = Math.max(0, (state.aucNightLeft||0) - 1);
   try{ errSound(); }catch(e){}
 }
 function aucHazTxt(st){
@@ -39564,16 +39501,33 @@ function aucShowResult(){
   AUC.res = R; AUC.busy = false;
   try{ aucRenderTags(); aucRenderTop(); aucRenderBottom(); }catch(e){}
 }
+/* [v13.37] 경매 1회 종료 후처리 — 남은 횟수가 있으면 새 원석·새 NPC 3명으로 다음 경매 준비, 0이면 ! 숨김 */
+function aucAfterEnd(){
+  var A = aucToday();
+  if(A && A.night && A.open && (state.aucNightLeft||0) > 0){
+    A.seed = ((Math.floor(Math.random()*1e9)+17)>>>0) || 1;
+    A.spec = null; A.done = false; A.phase = 'light'; A.lightUsed = false;
+    A.cur = 0; A.holder = ''; A.out = [0,0,0]; A.seq = 0; A.result = null;
+    try{ AUC.st=null; AUC.V=0; AUC.specKey=''; }catch(e){}
+  } else {
+    try{ AUC.st=null; AUC.V=0; AUC.specKey=''; }catch(e2){}
+  }
+  try{ saveWorld(); }catch(e3){}
+  try{ aucSyncEntry(); }catch(e4){}
+  try{ window.__AUC_AFTER={left:(state.aucNightLeft||0), avail:(typeof aucAvailable==='function'?aucAvailable():false)}; }catch(e5){}
+}
 function aucResOk(){
   AUC.res = null;
   var res = document.getElementById('aucRes'); if(res) res.classList.remove('on');
   var ov = document.getElementById('aucOverlay'); if(ov) ov.classList.remove('res-on');
   aucClose();
+  try{ aucAfterEnd(); }catch(e){}
 }
 function aucResStore(){
   AUC.res = null;
   var res = document.getElementById('aucRes'); if(res) res.classList.remove('on');
   aucClose(true);
+  try{ aucAfterEnd(); }catch(e){}
   try{ wsOpenStore('raw'); }catch(e){}
 }
 
@@ -39621,7 +39575,8 @@ AUC.devOpen = function(){
   try{
     var day = Math.round(state.day||1);
     var seed = ((Math.floor(Math.random()*1e9)+17)>>>0) || 1;
-    state.auction = { day:day, open:true, seed:seed, done:false, phase:'light', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+    state.aucNightLeft = 1;
+    state.auction = { day:day, night:1, open:true, seed:seed, done:false, phase:'light', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
     AUC.st = null; AUC.V = 0; AUC.specKey = '';
     aucEnsureSpec();
     aucSyncEntry();
@@ -39632,7 +39587,8 @@ AUC.devOpen = function(){
 AUC.devOpenSeed = function(seed){
   try{
     var day = Math.round(state.day||1);
-    state.auction = { day:day, open:true, seed:(seed>>>0)||1, done:false, phase:'light', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+    state.aucNightLeft = 1;
+    state.auction = { day:day, night:1, open:true, seed:(seed>>>0)||1, done:false, phase:'light', lightUsed:false, spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
     AUC.st = null; AUC.V = 0; AUC.specKey = '';
     aucEnsureSpec();
     aucSyncEntry();
@@ -39700,8 +39656,8 @@ AUC.dbg = function(){
 .cfq-cap b{font-family:"Noto Serif KR",serif;font-size:12px;color:#241a0d;letter-spacing:.04em}
 .cfq-cap span{font-size:9.5px;color:#6b5734}
 .cfq-rule{font-size:8.5px;color:#6b5734;letter-spacing:.02em}
-.cfq-list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding:2px 1px 10px}
-.cfq-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 12px;border:1px dashed rgba(196,160,96,.32);border-radius:10px;color:#9d8a66;font-size:10.5px;text-align:center}
+.cfq-list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:start;padding:2px 1px 8px}
+.cfq-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 12px;border:1px dashed rgba(196,160,96,.32);border-radius:10px;color:#9d8a66;font-size:10.5px;text-align:center}
 .cfq-empty b{font-family:"Noto Serif KR",serif;font-size:12px;color:#d9c39a}
 .cfq-item{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid rgba(196,160,96,.30);border-radius:10px;
   background:linear-gradient(165deg,rgba(30,22,13,.90),rgba(11,8,5,.94))}
@@ -39792,7 +39748,69 @@ AUC.dbg = function(){
     return changed;
   }
 
-  /* ---------- 제작 대기창 렌더 ---------- */
+  /* ---------- 형틀 잘린 썸네일 (v13.37 · 오프스크린 캔버스 생성 · 캐시) ---------- */
+  var _cqThumbImg={}, _cqThumbCache={};
+  function thumbKey(it){
+    var f=(it.frames&&it.frames[0])||{};
+    return (it.gid||it.id)+'|'+it.idx+'|'+[f.shape||'', (f.s==null?1:f.s), (f.a||0),
+      Math.round((f.cx||0)*10), Math.round((f.cy||0)*10), (f.sx==null?1:f.sx), (f.sy==null?1:f.sy)].join('|');
+  }
+  function buildCutThumb(im, f){
+    var CS=256, OUT=176;
+    var c=document.createElement('canvas'); c.width=CS; c.height=CS;
+    var x=c.getContext('2d');
+    x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+    try{ x.drawImage(im, 0, 0, CS, CS); }catch(eD){ return ''; }
+    var WC=window.WorkshopCore, WSb=window.Workshop;
+    if(!WC || !WC.shapeDef) return '';
+    var def=WC.shapeDef({shape:f.shape||'musa', s:(f.s==null?1:f.s), cx:(f.cx==null?128:f.cx), cy:(f.cy==null?128:f.cy),
+      a:(f.a||0), sx:(f.sx==null?1:f.sx), sy:(f.sy==null?1:f.sy)});
+    var path=WC.pathOf(def), bb=def.bbox;
+    /* 형틀 실루엣으로 잘라낸다 (안쪽 구멍 포함 evenodd) — 가이드 외곽선·점선은 그리지 않는다 */
+    x.globalCompositeOperation='destination-in';
+    x.fillStyle='#fff'; x.fill(path,'evenodd');
+    x.globalCompositeOperation='source-over';
+    /* 잘린 단면 — 은은한 입체 음영만 (밝은/어두운 외곽선 없이 깔끔하게) */
+    x.save();
+    x.clip(path,'evenodd');
+    var wall=x.createLinearGradient(bb.x, bb.y, bb.x+bb.w, bb.y+bb.h);
+    wall.addColorStop(0,'rgba(255,255,250,.09)');
+    wall.addColorStop(0.45,'rgba(150,158,134,.05)');
+    wall.addColorStop(1,'rgba(60,66,50,.20)');
+    x.fillStyle=wall; x.fillRect(0,0,CS,CS);
+    x.restore();
+    /* 형틀 bbox 기준 정사각 크롭 */
+    var side=Math.max(bb.w,bb.h)*1.16+6;
+    var cx=bb.x+bb.w/2, cy=bb.y+bb.h/2;
+    var out=document.createElement('canvas'); out.width=OUT; out.height=OUT;
+    var o=out.getContext('2d'); o.imageSmoothingEnabled=true; o.imageSmoothingQuality='high';
+    o.drawImage(c, cx-side/2, cy-side/2, side, side, 0, 0, OUT, OUT);
+    try{ return out.toDataURL('image/webp',0.9); }catch(eW){ return out.toDataURL('image/png'); }
+  }
+  function cutThumbOf(it, rec){
+    if(!rec || !rec.img) return '';
+    var key=thumbKey(it);
+    if(_cqThumbCache.hasOwnProperty(key)) return _cqThumbCache[key];
+    var st=_cqThumbImg[rec.img];
+    if(!st){
+      st=_cqThumbImg[rec.img]={ok:0, im:new Image()};
+      st.im.onload=function(){
+        st.ok=1; _cqThumbCache={}; _sig=null;
+        try{ var vc=$q('v-craft'); if(vc && vc.classList.contains('on') && vc.classList.contains('qtab')) render(true); }catch(e){}
+      };
+      st.im.onerror=function(){ st.ok=2; };
+      st.im.src=rec.img;
+      _cqThumbCache[key]='';
+      return '';
+    }
+    if(st.ok!==1){ if(st.ok===2) _cqThumbCache[key]=''; return ''; }
+    var url='';
+    try{ url=buildCutThumb(st.im, (it.frames&&it.frames[0])||{}); }catch(e){ url=''; }
+    _cqThumbCache[key]=url;
+    return url;
+  }
+
+  /* ---------- 제작 대기창 렌더 (v13.37 · 소장함과 동일한 4열 썸네일 그리드 · 시계형 게이지 · 스티커) ---------- */
   function render(force){
     var box=$q('cfQList'); if(!box) return;
     var q=qlist();
@@ -39808,49 +39826,66 @@ AUC.dbg = function(){
         q.forEach(function(it,i){
           var rec=recOf(it);
           var nm=QNAME[it.type]||'작품';
-          var modeTxt=(it.mode==='consign')?'연마 위탁':'직접 연마';
+          var modeTxt=(it.mode==='consign')?'위탁 연마':'직접 연마';
           var cls=(it.state==='run')?'run':(it.state==='ready'?'ready':'wait');
-          var stTxt=it.state==='run'?'<b>진행 중</b>':(it.state==='ready'?'<b>제작 완료</b>':('<b>대기</b> '+(i+1)+'번째'));
-          var act='';
-          if(it.state==='ready'){
-            act='<button type="button" class="cfq-act" data-qact="claim" data-qid="'+it.id+'">'+(it.mode==='consign'?'회수하기':'연마 후 회수')+'</button>';
-          }
-          h+='<div class="cfq-item '+cls+'" data-i="'+i+'">'+
-             '<div class="cfq-th"><img src="'+((rec&&rec.img)||'')+'" alt="" draggable="false"><span class="cfq-no">'+(i+1)+'</span></div>'+
-             '<div class="cfq-mid">'+
-               '<div class="cfq-nm"><b>'+nm+'</b><i>'+QCN[it.type]+'</i><em class="'+it.mode+'">'+modeTxt+'</em></div>'+
-               '<div class="cfq-bar"><i></i></div>'+
-               '<div class="cfq-sub"><span class="cfq-st">'+stTxt+'</span><span class="cfq-rem"></span></div>'+
-             '</div>'+
-             (act?('<div class="cfq-right">'+act+'</div>'):'')+
-             '</div>';
+          var stk=(it.state==='run')?'제작중':(it.state==='ready'?'완료':'대기중');
+          var th=cutThumbOf(it, rec)||((rec&&rec.img)||'');
+          h+='<button type="button" class="cfq-tile '+cls+'" data-i="'+i+'" data-qid="'+it.id+'" aria-label="'+(i+1)+'번 '+nm+' '+stk+'">'+
+               '<span class="cfq-stk '+cls+'">'+stk+'</span>'+
+               '<span class="cfq-th">'+
+                 '<img class="cfq-img" src="'+th+'" alt="" draggable="false">'+
+                 '<span class="cfq-clock"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ck-bg" cx="22" cy="22" r="18"></circle><circle class="ck-fg" cx="22" cy="22" r="18"></circle></svg><b class="cfq-time">—</b></span>'+
+               '</span>'+
+               '<span class="cfq-nm">'+nm+'</span>'+
+               '<span class="cfq-md '+it.mode+'">'+modeTxt+'</span>'+
+             '</button>';
         });
         box.innerHTML=h;
       }
     }
-    /* 카운트다운·진행률 갱신 */
-    var items=box.querySelectorAll('.cfq-item');
-    for(var k=0;k<items.length;k++){
-      var el=items[k], it=q[+el.getAttribute('data-i')]; if(!it) continue;
-      var rem=el.querySelector('.cfq-rem'), bar=el.querySelector('.cfq-bar>i');
+    /* 시계형 게이지 · 남은 시간 갱신 */
+    var tiles=box.querySelectorAll('.cfq-tile');
+    var RL=2*Math.PI*18;
+    for(var k=0;k<tiles.length;k++){
+      var el=tiles[k], it=q[+el.getAttribute('data-i')]; if(!it) continue;
+      var fg=el.querySelector('.ck-fg'), tm=el.querySelector('.cfq-time');
       if(it.state==='run'){
         var tot=Math.max(1, Math.round(it.dur*1000));
         var elps=Math.max(0, Math.min(tot, now-(it.start||now)));
         var left=Math.max(0, (it.end||(now+tot-elps))-now)/1000;
-        if(rem) rem.textContent='남은 '+fmt(left)+' / '+Math.round(it.dur)+'초';
-        if(bar) bar.style.width=Math.max(2, Math.min(100, elps/tot*100)).toFixed(0)+'%';
+        if(fg) fg.style.strokeDashoffset=(RL*(1-elps/tot)).toFixed(2);
+        if(tm) tm.textContent=fmt(left);
       } else if(it.state==='ready'){
-        if(bar) bar.style.width='100%';
-        if(rem) rem.textContent=(it.mode==='consign')?'연마 완료 · 회수할 수 있습니다':'탭해서 직접 연마하고 회수';
+        if(fg) fg.style.strokeDashoffset='0';
+        if(tm) tm.textContent=(it.mode==='consign')?'회수':'연마';
       } else {
-        if(bar) bar.style.width='0%';
-        if(rem) rem.textContent='예상 '+fmt(it.dur)+' · 앞 제품 완료 후 자동 시작';
+        if(fg) fg.style.strokeDashoffset=RL.toFixed(2);
+        if(tm) tm.textContent=fmt(it.dur||0);
       }
     }
+    updateQFoot();
     updateBadges();
     syncPick();
   }
+  function updateQFoot(){
+    var q=qlist(), cons=0, dir=0;
+    for(var i=0;i<q.length;i++){
+      if(q[i].state==='ready'){ if(q[i].mode==='consign') cons++; else dir++; }
+    }
+    var b=$q('cfQAll'), n=$q('cfQAllN');
+    if(b){
+      b.classList.toggle('bu-pri', cons>0);
+      b.classList.toggle('bu-dis', cons===0);
+      b.setAttribute('aria-disabled', cons?'false':'true');
+    }
+    if(n){
+      if(cons) n.textContent='위탁 완료 '+cons+'점'+(dir?(' · 직접 연마 '+dir+'점'):'');
+      else if(dir) n.textContent='직접 연마 완료 '+dir+'점 · 타일을 눌러 연마';
+      else n.textContent='수령할 위탁 완료품이 없어요';
+    }
+  }
   function updateBadges(){
+    try{ updateQFoot(); }catch(eF){}
     var q=qlist(); var n=q.length;
     var cap=(typeof wsSlotCap==='function')?wsSlotCap():1;
     var cn=$q('cfTabQn'); if(cn){ cn.textContent=String(n); cn.classList.toggle('zero', n===0); }
@@ -39972,6 +40007,82 @@ AUC.dbg = function(){
     try{ updateBadges(); }catch(eB){}
     runCraft(it);
   }
+  /* ---------- [v13.37] [전부 수령] · 완료된 위탁 연마 일괄 입고 ---------- */
+  function collectSilent(it, done){
+    var rec=recOf(it);
+    if(!rec || !it.frames || !it.frames.length){ done(false); return; }
+    it.rec=rec;
+    var go=function(cv){
+      var settled=0;
+      var cfg={ rec:rec, fee:(function(){ try{ return wsLv().fee==null?1:wsLv().fee; }catch(e){ return 1; } })(),
+        slots:1, stone:null, canPeel:false, onPeel:function(){ return null; },
+        _stayOpen:true, _resume:true, _jobsSpec:it.frames, _framesSpec:it.frames,
+        _comm:true, _queue:true, _silent:true };
+      try{ cfg.stone=jcStoneCfg(rec, cv); }catch(e){ cfg.stone=null; }
+      window.__WSLASTSRC=rec; window.__WSLASTSLOT=-1;
+      window.__WSCQITEM=it;
+      var okOne=function(prods){
+        try{
+          var p=(prods&&prods[0])||null;
+          if(!p) return;
+          try{ if(window.__JCCommitScrap) window.__JCCommitScrap(); }catch(eSc){}
+          COLL.push(_jcProdRec(p, rec)); p._settled='keep';
+          try{ consumeSrc(); }catch(eCs){}
+          try{ saveCOLL(); }catch(eSv){}
+          try{ if(typeof renderColl==='function') renderColl(); }catch(eRc){}
+          try{ wsProductXP(1); }catch(eXp){}
+          settled=1;
+        }catch(eSt){ try{ console.warn('[CQ.batch]', eSt); }catch(e2){} }
+      };
+      try{ if(window.WSNEW) WSNEW.open(cfg, okOne); }catch(eO){ try{ console.warn('[CQ.batch open]', eO); }catch(e2){} }
+      try{ if(window.WSNEW) WSNEW.close(); }catch(eCl){}
+      window.__WSCQITEM=null;
+      if(settled){
+        var q=qlist();
+        for(var i=0;i<q.length;i++){ if(q[i].id===it.id){ q.splice(i,1); break; } }
+        var more=false; for(var j=0;j<q.length;j++){ if(q[j].gid===it.gid){ more=true; break; } }
+        if(!more){ try{ delete WS.qrec[it.gid]; }catch(eD){} }
+        wsSave();
+      }
+      done(!!settled);
+    };
+    if(rec.img){
+      var im=new Image();
+      im.onload=function(){ var cv=null; try{ cv=wsImgCv(im); }catch(e){} go(cv); };
+      im.onerror=function(){ go(null); };
+      im.src=rec.img;
+    } else go(null);
+  }
+  function batchCollect(){
+    normalize(Date.now(), true);
+    var q=qlist(), cons=[], dirs=0;
+    for(var i=0;i<q.length;i++){
+      if(q[i].state!=='ready') continue;
+      if(q[i].mode==='consign') cons.push(q[i]); else dirs++;
+    }
+    if(!cons.length){
+      try{ toast(dirs ? ('수령할 위탁 완료품이 없어요 · 직접 연마 완료 '+dirs+'점은 타일을 눌러 연마 후 수령하세요') : '수령할 위탁 완료품이 없어요'); }catch(e){}
+      return 0;
+    }
+    var xp0=(WS.xp||0), n=0, k=0;
+    window.__CQ_BATCH=1;
+    var next=function(){
+      if(k>=cons.length){
+        window.__CQ_BATCH=0;
+        var gain=Math.max(0,(WS.xp||0)-xp0);
+        try{ render(true); }catch(eR){}
+        try{ updateBadges(); }catch(eU){}
+        try{ toast(n+'점 수령 완료'+(gain?(' · 공예 +'+gain+' XP'):'')); }catch(eT){}
+        if(dirs) setTimeout(function(){ try{ toast('직접 연마 완료 '+dirs+'점은 타일을 눌러 연마 후 수령하세요'); }catch(eT2){} }, 1700);
+        return;
+      }
+      var it=cons[k++];
+      collectSilent(it, function(ok){ if(ok) n++; next(); });
+    };
+    next();
+    return cons.length;
+  }
+
   function runCraft(it){
     var rec=it.rec||{};
     var cfg={ rec:rec, fee:(function(){ try{ return wsLv().fee==null?1:wsLv().fee; }catch(e){ return 1; } })(),
@@ -40035,9 +40146,24 @@ AUC.dbg = function(){
     });
     var list=$q('cfQList');
     if(list) list.addEventListener('click', function(e){
-      var b=e.target.closest?e.target.closest('.cfq-act'):null; if(!b) return;
+      var t=e.target.closest?e.target.closest('.cfq-tile'):null; if(!t) return;
       e.preventDefault();
-      if(b.getAttribute('data-qact')==='claim') collect(b.getAttribute('data-qid'));
+      try{ uiClick(); }catch(err){}
+      var id=t.getAttribute('data-qid');
+      var q=qlist(), it=null;
+      for(var i=0;i<q.length;i++){ if(q[i].id===id){ it=q[i]; break; } }
+      if(!it) return;
+      if(it.state!=='ready'){
+        try{ toast(it.state==='run' ? '아직 제작 중입니다 · 남은 시간을 기다려 주세요' : '앞 제품이 끝나면 자동으로 시작됩니다'); }catch(eT){}
+        return;
+      }
+      collect(id);
+    });
+    var allBtn=$q('cfQAll');
+    if(allBtn) allBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      try{ uiClick(); }catch(err){}
+      batchCollect();
     });
     var grid=$q('cfPickGrid');
     if(grid) grid.addEventListener('click', function(e){
@@ -40068,7 +40194,7 @@ AUC.dbg = function(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 
   window.CQ={ enqueue:enqueue, collect:collect, normalize:normalize, render:render, renderPick:renderPick,
-    tab:tab, openQueue:openQueue, afterSettle:afterSettle, tick:tick, updateBadges:updateBadges,
+    tab:tab, openQueue:openQueue, afterSettle:afterSettle, tick:tick, updateBadges:updateBadges, batchCollect:batchCollect,
     dbg:function(){
       return { cap:wsSlotCap(), len:qlist().length,
         queue:qlist().map(function(it){ return {id:it.id,gid:it.gid,type:it.type,mode:it.mode,dur:it.dur,state:it.state,start:it.start,end:it.end,xp:it.xp,given:it.given,success:it.success||0}; }),
@@ -40081,6 +40207,183 @@ AUC.dbg = function(){
 })();
 </script>
 
+
+<style id="v1337_css">
+/* =====================================================================
+   [v13.37-queue-night] 제작 대기창 — 소장함과 동일한 4열 썸네일 그리드
+   · 타일 = 한지 톤 카드 (소장함 .hitem 과 같은 결) · 상단 상태 스티커 · 우하단 시계형 게이지
+   ===================================================================== */
+.cfq-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:4px 3px 5px;margin:0;border:0;border-radius:8px;cursor:pointer;font-family:"Noto Serif KR",serif;
+  background:linear-gradient(180deg,rgba(253,249,238,.95),rgba(241,232,214,.93));
+  box-shadow:0 2px 7px rgba(12,8,4,.38);
+  -webkit-tap-highlight-color:transparent;transition:transform .1s,box-shadow .14s;text-align:center}
+.cfq-tile:active{transform:translateY(1px)}
+.cfq-tile.run{box-shadow:0 0 0 1.6px rgba(232,176,76,.98),0 0 10px rgba(255,196,96,.34),0 2px 8px rgba(12,8,4,.4)}
+.cfq-tile.ready{box-shadow:0 0 0 1.6px rgba(48,122,82,.98),0 0 10px rgba(96,196,140,.26),0 2px 8px rgba(12,8,4,.4)}
+.cfq-tile.wait{opacity:.9}
+.cfq-th{position:relative;width:100%;aspect-ratio:1/1;border-radius:6px;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#fdf9ef 0%,#ebe2cd 100%);
+  box-shadow:inset 0 0 0 1px rgba(96,64,32,.16);display:flex;align-items:center;justify-content:center}
+.cfq-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.cfq-tile.wait .cfq-img{filter:saturate(.86) brightness(.96)}
+.cfq-stk{position:absolute;left:-3px;top:-6px;z-index:5;padding:2px 6px;border-radius:5px;
+  font-family:"Noto Serif KR",serif;font-size:9.5px;font-weight:900;letter-spacing:.02em;line-height:1.2;
+  white-space:nowrap;pointer-events:none}
+.cfq-stk.run{background:linear-gradient(180deg,#ffe0a0,#e2a53c);color:#2a1904;
+  box-shadow:0 0 0 1px rgba(96,56,8,.7),0 1px 4px rgba(0,0,0,.45)}
+.cfq-stk.wait{background:#ece3cf;color:#5a4a30;
+  box-shadow:0 0 0 1px rgba(70,50,25,.45),0 1px 3px rgba(0,0,0,.35)}
+.cfq-stk.ready{background:linear-gradient(180deg,#317350,#1c4a34);color:#f4fbf0;
+  box-shadow:0 0 0 1px rgba(255,255,255,.4),0 1px 4px rgba(0,0,0,.5)}
+.cfq-clock{position:absolute;right:2px;bottom:2px;width:36px;height:36px;z-index:4;
+  display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cfq-clock svg{position:absolute;left:0;top:0;width:100%;height:100%;transform:rotate(-90deg)}
+.cfq-clock .ck-bg{fill:rgba(16,11,6,.72);stroke:rgba(255,238,205,.30);stroke-width:4}
+.cfq-clock .ck-fg{fill:none;stroke:#ffd27a;stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:113.1;stroke-dashoffset:113.1;transition:stroke-dashoffset .3s linear}
+.cfq-tile.ready .cfq-clock .ck-bg{fill:rgba(16,52,34,.86);stroke:rgba(180,240,206,.42)}
+.cfq-tile.ready .cfq-clock .ck-fg{stroke:#8fe6b6}
+.cfq-tile.wait .cfq-clock .ck-bg{fill:rgba(16,11,6,.58);stroke:rgba(255,238,205,.20)}
+.cfq-tile.wait .cfq-clock .ck-fg{stroke:rgba(255,226,160,.32)}
+.cfq-time{position:relative;z-index:1;font-size:9px;font-weight:800;color:#fff3d6;line-height:1;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.75);
+  font-family:"Noto Sans KR",sans-serif}
+.cfq-tile.wait .cfq-time{color:#e4d5b6;opacity:.82}
+.cfq-tile.ready .cfq-time{font-size:9px;color:#f0fff4}
+.cfq-nm{font-size:10px;font-weight:800;color:#241a0d;letter-spacing:.01em;line-height:1.15;
+  white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cfq-md{font-size:7.5px;font-weight:700;line-height:1.2;padding:1px 5px;border-radius:999px;letter-spacing:.01em;white-space:nowrap}
+.cfq-md.consign{background:rgba(38,84,120,.14);color:#1f4f73;box-shadow:inset 0 0 0 1px rgba(38,84,120,.36)}
+.cfq-md.direct{background:rgba(140,70,30,.12);color:#7a3510;box-shadow:inset 0 0 0 1px rgba(140,70,30,.32)}
+
+/* 하단 [전부 수령] 버튼 */
+#app#app #v-craft .cfq-foot{flex:none!important;display:flex!important;flex-direction:column!important;gap:4px;
+  padding:2px 1px 1px;margin-top:2px}
+.cfq-footn{text-align:center;font-size:9.5px;line-height:1.3;color:#f1e4c6;letter-spacing:.02em;
+  text-shadow:0 1px 2px rgba(0,0,0,.7)}
+#app#app #v-craft .cfq-all{width:100%!important;flex:none!important;height:48px!important;min-height:48px!important;
+  padding:2px 12px!important;font-size:14px!important;letter-spacing:.03em!important;box-sizing:border-box!important}
+</style>
+
+<script id="v1337_js">
+/* =====================================================================
+   [v13.37-queue-night]
+   · 원석 시장 : 낮 → 밤 전환 시 재고를 낮 수량의 절반으로 새 원석 리롤 (그날 밤 고정)
+   · 경매 : 야간 전용 · 밤마다 1~3회 랜덤 생성 · 1회 완료마다 차감 · 0이면 숨김
+   ===================================================================== */
+(function(){
+  function N1(n){ return Math.max(1, Math.round(n/2)); }
+
+  /* ---------- 원석 시장 밤 리롤 (낮 재고 수량의 절반) ---------- */
+  function nightShopReroll(){
+    var cap=Math.max(10000, state.cap||10000), limit=cap*0.94, i, t, st, cand;
+    /* 소형 원석 : 낮 25점 → 밤 13점 */
+    var nSmall=N1(25), pool=[];
+    for(i=0;i<nSmall;i++){
+      st=null;
+      for(t=0;t<16;t++){
+        cand=makeStone(t>=9, undefined, TIERS_BY_BAND[(i+1)%TIERS_BY_BAND.length]);
+        if(!cand) continue;
+        fitWeight(cand, 80, 980);
+        if(cand.price<=limit){ st=cand; break; }
+      }
+      if(!st){
+        st=makeStone(true, undefined, 0); fitWeight(st, 80, 460);
+        if(st.price>limit) st.price=Math.max(10000, Math.round(limit*0.92/500)*500);
+      }
+      pool.push(st);
+    }
+    pool.sort(function(a,b){ return a.price-b.price; });
+    state.pool=pool;
+    /* 밀봉 원석 : 낮 20점 → 밤 10점 */
+    var nBlind=N1(20), bp=[];
+    for(var k=0;k<nBlind;k++){
+      var bs=null;
+      for(var t2=0;t2<20;t2++){
+        var bc=makeStone(false, undefined, undefined, true);
+        if(!bc) continue;
+        fitWeight(bc, 110, 1400);
+        if(bc.price<=limit){ bs=bc; break; }
+      }
+      if(!bs){
+        bs=makeStone(false, undefined, undefined, true); fitWeight(bs, 110, 600);
+        if(bs.price>limit) bs.price=Math.max(10000, Math.round(limit*0.9/500)*500);
+      }
+      bp.push(bs);
+    }
+    bp.sort(function(a,b){ return a.price-b.price; });
+    state.blindPool=bp;
+    /* 대형 원석 : 낮 15점 → 밤 8점 (seed·아틀라스 인덱스 유일) */
+    var nBig=N1(15), used={}, out=[];
+    for(var q3=0;q3<nBig;q3++){
+      var st3=null;
+      for(var t3=0;t3<120;t3++){
+        var sd=Math.floor(Math.random()*1e9)+17;
+        var ai=(((sd>>>3)%ATLAS_N)+ATLAS_N)%ATLAS_N;
+        if(used['s'+sd] || used['a'+ai]) continue;
+        var c3=makeStone(t3>=28, sd, TIERS_BY_BAND[(q3+1)%TIERS_BY_BAND.length]);
+        if(!c3) continue;
+        fitWeight(c3, 1050, 1850);
+        st3=c3; used['s'+sd]=1; used['a'+ai]=1; break;
+      }
+      if(!st3){
+        var sd3=Math.floor(Math.random()*1e9)+17;
+        st3=makeStone(true, sd3, 0); fitWeight(st3, 1050, 1400);
+      }
+      out.push(st3);
+    }
+    out.sort(function(a,b){ return a.price-b.price; });
+    state.pool3=out;
+    state.night={ day:Math.round(state.day||1), at:Date.now(), small:nSmall, blind:nBlind, p3:nBig };
+    try{ if(typeof prepBuildList==='function') prepBuildList(); }catch(eP1){}
+    try{ if(typeof _PREP!=='undefined' && _PREP && _PREP.on && typeof prepWake==='function') prepWake(); }catch(eP2){}
+    try{ window.__NIGHT_SHOP_LAST={day:state.night.day, small:nSmall, blind:nBlind, p3:nBig}; }catch(e3){}
+  }
+  window.nightShopReroll=nightShopReroll;
+
+  /* ---------- 야간 경매 시작 (1~3회 랜덤) ---------- */
+  function aucNightStart(){
+    var day=Math.round(state.day||1);
+    var left=1+Math.floor(Math.random()*3);          /* aucNightLeft = 1~3 */
+    var seed=((Math.floor(Math.random()*1e9)+17)>>>0) || 1;
+    state.aucNightLeft=left;
+    state.auction={ day:day, night:1, open:true, seed:seed, done:false, phase:'light', lightUsed:false,
+      spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
+    try{ AUC.st=null; AUC.V=0; AUC.specKey=''; }catch(e){}
+    try{ aucSyncEntry(); }catch(e){}
+    try{ window.__AUC_NIGHT_LAST={day:day, left:left, seed:seed}; }catch(e){}
+    return left;
+  }
+  window.aucNightStart=aucNightStart;
+
+  /* ---------- 낮 → 밤 진입 훅 ---------- */
+  window.nightEnter=function(){
+    try{ nightShopReroll(); }catch(e1){ try{ console.warn('[nightShop]', e1); }catch(e){ } }
+    try{ aucNightStart(); }catch(e2){ try{ console.warn('[aucNight]', e2); }catch(e){ } }
+    try{ if(typeof renderShop==='function' && state.view==='shop') renderShop(); }catch(e3){}
+    try{ if(typeof updateHud==='function') updateHud(); }catch(e4){}
+  };
+})();
+</script>
+
+<style id="v1337b_css">
+/* =====================================================================
+   [v13.37-queue-night · 실기기 추가 4건]
+   · 완성 화면 = 감정서 1장 + 하단 [소장하기 | 판매하기]만 (군더더기 제거)
+   · 재단 테두리·중복 [감정하기] 없음
+   ===================================================================== */
+#app#app #v-craft.craftdone .cf-path,
+#app#app #v-craft.craftdone #jcFeeLb,
+#app#app #v-craft.craftdone #jcSel,
+#app#app #v-craft.craftdone .cf-cost,
+#app#app #v-craft.craftdone #jcWhy,
+#app#app #v-craft.craftdone #jcComm,
+#app#app #v-craft.craftdone #jcQchip{display:none!important}
+#app#app #v-craft.craftdone #jcAppraise{display:none!important}
+#app#app #v-craft.craftdone .cf-botcard{padding-top:4px!important;gap:0!important}
+#app#app #v-craft.craftdone .cf-acts{margin-top:0!important}
+</style>
 </body>
 </html>
 
