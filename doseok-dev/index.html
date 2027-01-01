@@ -33256,7 +33256,7 @@ var _qActorKey='';
 function qApplyActor(npc){
   var actor=document.getElementById('npcActor'), img=document.getElementById('npcImg');
   if(!actor||!img) return;
-  if(_qActorKey!==npc.img){ _qActorKey=npc.img; img.src='./assets/npc/'+npc.img+'.webp?v=1333'; img.alt=npc.name; }
+  if(_qActorKey!==npc.img){ _qActorKey=npc.img; img.src='./assets/npc/'+npc.img+'.webp?v=1334h'; img.alt=npc.name; }
   actor.style.bottom=npc.y+'%';
   actor.style.transform='translateX(calc(-50% + '+npc.x+'%)) scale('+npc.scale+')';
   var badge=document.getElementById('npcBadge');
@@ -33332,7 +33332,7 @@ function vnOpen(qid){
   var layer=vnEl('vnLayer'); if(!layer) return;
   VN.qid=qid;
   var st=qDone(qid)?'done':(qAccepted(qid)?'acc':'new');
-  var ch=vnEl('vnChar'); if(ch){ ch.src='./assets/npc/'+npc.img+'.webp?v=1333'; ch.alt=npc.name; }
+  var ch=vnEl('vnChar'); if(ch){ ch.src='./assets/npc/'+npc.img+'.webp?v=1334h'; ch.alt=npc.name; }
   var nm=vnEl('vnName'); if(nm) nm.textContent=npc.name;
   var tg=vnEl('vnTag'); if(tg){ tg.textContent=q.role||''; tg.className='tg'+(q.cls?(' '+q.cls):''); }
   /* [v13.34] 완료 의뢰 수에 따른 3단계 단골 기억 인사(1줄) — ask/acc/done 위 서브 줄 */
