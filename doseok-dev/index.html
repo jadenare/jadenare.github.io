@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20270102-dev-v1341-torch-offset-buff
+  BUILD: 20270102-dev-v1342-auc-fame-cut
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -5019,7 +5019,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.41-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.42-개발판 · © 2026</span>
   </div>
 
 
@@ -5111,7 +5111,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20270102-dev-v1341-torch-offset-buff</span>
+      <span class="sh-bid">판본 20270102-dev-v1342-auc-fame-cut</span>
     </div>
   </div>
 </div>
@@ -5367,6 +5367,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
   <div class="cf-head">
     <button class="cf-back bu-back" id="jcBack" aria-label="공방으로">←</button>
     <div class="cf-title">원석 가공<span>옥 가공</span></div>
+    <span class="cf-night" id="cfNightBadge" style="display:none">야간 버프 · 속도 +20%</span>
     <div class="cf-fee" id="jcFeeLb" style="display:none">가공비</div>
   </div>
   <!-- [v13.36] 제단 2칸 분리 : 절단면 선택 | 제작 대기창 -->
@@ -6040,7 +6041,8 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <div class="auc-res-rows" id="aucResRows"></div>
       <div class="auc-res-note" id="aucResNote"></div>
       <div class="auc-res-acts">
-        <button type="button" class="bu-sec" id="aucResStore" style="display:none">소장함 보기</button>
+        <button type="button" class="bu-sec" id="aucResStore" style="display:none">보관함 보기</button>
+        <button type="button" class="bu-pri" id="aucResConsign" style="display:none">위탁 절단</button>
         <button type="button" class="bu-pri" id="aucResOk">확인</button>
       </div>
     </div>
@@ -15913,6 +15915,14 @@ function bankruptGo(){
    매대 자리은 구매 즉시 품절 처리되었으므로 되돌리지 않고, 자본도 환불하지 않는다. */
 function discardOpeningStone(){
   var st=state.stone; if(!st) return false;
+  if(st._aucRec){
+    /* [v13.42] 경매 낙찰석 — 개창을 그만둬도 보관함의 미개창 낙찰석은 그대로 남는다 */
+    state.stone=null; G=null; state.pendingIdx=-1;
+    try{ $('crOverlay').classList.remove('on'); }catch(e){}
+    try{ saveWorld(); }catch(e){}
+    try{ toast('미개창 낙찰석은 보관함에 그대로 남아 있습니다'); }catch(e){}
+    return true;
+  }
   state.stone=null; G=null; state.pendingIdx=-1;
   state.soldPoolIdx=-1; state.soldArr=null;
   try{ saveWorld(); updateHud(); }catch(e){}
@@ -15921,6 +15931,14 @@ function discardOpeningStone(){
 }
 function afterDeal(){
   try{ var _i=state.pendingIdx; if(_i>=0&&DEX[_i]) nbLog(DEX[_i]); }catch(e){}
+  /* [v13.42] 직접 개창한 낙찰석을 판매로 정산했으면 보관함의 낙찰 레코드를 제거 (소장 시엔 keepToColl 에서 갱신) */
+  try{
+    var _ast=state.stone;
+    if(_ast && _ast._aucRec && !_ast._aucKept){
+      var _ar=_ast._aucRec, _ai=COLL.indexOf(_ar);
+      if(_ai>=0){ COLL.splice(_ai,1); saveCOLL(); }
+    }
+  }catch(eAU){}
   state.stone=null; G=null; state.pendingIdx=-1;
   try{ $('crOverlay').classList.remove('on'); }catch(e){}
   try{ if(window.CUT){ CUT.rec=null; CUT.done=false; CUT.st=null; CUT.i=-1; } }catch(e){}
@@ -15980,6 +15998,30 @@ function keepToColl(rec){
       imgPeel=pv.toDataURL('image/png');
     }
   }catch(e){ imgPeel=''; }
+  /* [v13.42-auc-fame-cut] 보관함의 미개창 낙찰석을 직접 개창 → 낙찰 레코드를 개창 완료로 갱신(중복 레코드 0) */
+  var _aucR = (rec && rec.stone && rec.stone._aucRec) ? rec.stone._aucRec : null;
+  if(_aucR && COLL.indexOf(_aucR)>=0){
+    try{
+      _aucR.n = rec.n; _aucR.name = rec.name; _aucR.cn = rec.cn;
+      _aucR.value = rec.value; _aucR.price = rec.price; _aucR.pnl = rec.pnl; _aucR.valueFull = (rec.valueFull||rec.value||0);
+      _aucR.verdict = rec.verdict; _aucR.act = '소장';
+      _aucR.img = rec.img; _aucR.vg = rec.vg; _aucR.t = rec.t;
+      _aucR.colorTxt = rec.colorTxt; _aucR.hazTxt = rec.hazTxt; _aucR.sizeTxt = rec.sizeTxt;
+      _aucR.seed = rec.seed; _aucR.tier = rec.tier; _aucR.blind = rec.blind?1:0; _aucR.revFrac = rec.revFrac;
+      _aucR.colorKey = rec.colorKey||''; _aucR.originKey = rec.originKey||'';
+      _aucR.crackIdx = rec.crackIdx; _aucR.cov = rec.cov||0;
+      _aucR.cutDone = 0; _aucR.cutNote = ''; _aucR.sectNote = ''; _aucR.imgPeel = imgPeel;
+      _aucR.cert = rec.cert||null;
+      _aucR.aucRevealed = 1; _aucR.aucOpened = 1; _aucR.consignCut = 0;
+      try{ Object.defineProperty(_aucR,'_stoneLive',{value:rec.stone,enumerable:false,writable:true,configurable:true}); }catch(eD){}
+      rec.stone._aucKept = true;
+      saveCOLL();
+      keepSound();
+      try{ toast('개창 완료 · 낙찰석을 보관함에 반영했습니다'); }catch(eT){}
+      afterDeal();
+      return;
+    }catch(eK){ try{ console.warn('[keepAuc]', eK); }catch(e2){} }
+  }
   var collRec={
     n:rec.n, name:rec.name, cn:rec.cn, value:rec.value, price:rec.price, pnl:rec.pnl,
     verdict:rec.verdict, act:'소장', img:rec.img, vg:rec.vg, t:rec.t, colorTxt:rec.colorTxt,
@@ -16715,8 +16757,53 @@ var CQ_BASE={bead:40,cab:40,pea:70,leaf:70,pingan:110,ruyi:110,wushi:110,buddha:
 var CQ_CONSIGN={bead:45,cab:45,pea:50,leaf:50,pingan:50,ruyi:50,wushi:50,buddha:60,bangle:60};
 /* [v13.36] 공예 시간 배율 */
 function cqSpd(){ try{ var v=wsLv().spd; return (typeof v==='number'&&v>0)?v:1; }catch(e){ return 1; } }
-function cqItemDur(type,mode){ var b=CQ_BASE[type]||60; return Math.max(1, Math.round(b*cqSpd())) + (mode==='consign'?(CQ_CONSIGN[type]||50):0); }
-function cqItemBase(type){ return Math.max(1, Math.round((CQ_BASE[type]||60)*cqSpd())); }
+/* [v13.42-auc-fame-cut] 야간 버프 — 밤에는 절단 · 재단(제작) 속도 +20% (소요 시간 ÷ 1.20). 낮은 100% 그대로.
+   · 절단 : CutMotion 톱 통과 시간 = 단계별 기본 초 ÷ 1.20 (예: 상급 8초 → 6.7초)
+   · 제단 : 제작 1칸 소요 시간(기본 × 공예 배율 + 위탁 추가분) ÷ 1.20 → Math.round(초)
+   · 이미 대기 중인 항목은 날/밤이 바뀌는 순간 남은 작업량 기준으로 한 번만 환산(cqQueueNightSync) — 반복 토글로 줄어들지 않는다. */
+var CQ_NIGHT_MUL=1.2;
+function cqNightOn(){ try{ return (typeof todIsNight==='function') && todIsNight(); }catch(e){ return false; } }
+function cqItemDurRaw(type,mode){ var b=CQ_BASE[type]||60; return Math.max(1, Math.round(b*cqSpd())) + (mode==='consign'?(CQ_CONSIGN[type]||50):0); }
+function cqDurWithNight(base){ base=Math.max(1, base||1); return cqNightOn() ? Math.max(1, Math.round(base/CQ_NIGHT_MUL)) : Math.max(1, Math.round(base)); }
+function cqItemDur(type,mode){ return cqDurWithNight(cqItemDurRaw(type,mode)); }
+function cqItemBase(type){ return cqDurWithNight(Math.max(1, Math.round((CQ_BASE[type]||60)*cqSpd()))); }
+/* 날/밤 전환 시 대기열 1회 환산 — 남은 '작업 초'는 그대로 두고 현재 속도 배율만 바꾼다 (어뷰징 없음) */
+function cqQueueNightSync(now){
+  now=(typeof now==='number')?now:Date.now();
+  var nOn=cqNightOn()?1:0;
+  try{ if(!window.WS || WS.qnight===nOn) return false; }catch(e){ return false; }
+  WS.qnight=nOn;
+  var q=(WS.queue||[]);
+  if(!q.length) return false;
+  try{ if(window.CQ && window.CQ.normalize) window.CQ.normalize(now, true); }catch(e){}
+  var fNew=nOn?(1/CQ_NIGHT_MUL):1, cursor=null, changed=false;
+  for(var i=0;i<q.length;i++){
+    var it=q[i]; if(!it) continue;
+    if(it.state==='ready'){ cursor=(cursor==null)?(it.end||now):Math.max(cursor, (it.end||now)); continue; }
+    var fOld=it.nbuff?(1/CQ_NIGHT_MUL):1;
+    var base=(it.baseDur!=null)?it.baseDur:(it.dur/fOld);
+    it.baseDur=base;
+    var st=(cursor==null)?now:cursor;
+    var remDur=(it.state==='run') ? Math.max(0, ((it.end||now)-Math.max(now,st))/1000) : it.dur;
+    var remWork=remDur/fOld;
+    it.nbuff=nOn;
+    it.dur=Math.max(0.05, Math.round(remWork*fNew*1000)/1000);
+    it.start=st;
+    it.end=it.start+Math.round(it.dur*1000);
+    it.state=(now>=it.end)?'ready':(now<it.start?'wait':'run');
+    cursor=it.end;
+    changed=true;
+  }
+  try{ if(typeof wsSave==='function') wsSave(); }catch(e){}
+  try{ if(window.CQ && window.CQ.normalize) window.CQ.normalize(now, true); }catch(e){}
+  return changed;
+}
+function syncNightBadges(){
+  var nb=false; try{ nb=cqNightOn(); }catch(e){}
+  var cf=document.getElementById('cfNightBadge'); if(cf) cf.style.display=nb?'inline-block':'none';
+  var wsN=document.getElementById('wcsNight'); if(wsN) wsN.style.display=nb?'block':'none';
+  return nb;
+}
 /* 형틀 개방 등급 인덱스 : 옥구슬 0 / 무사패 1 / 평안구·여의 2 / 완두콩·나뭇잎 3 / 포대화상 4 / 뱅글 5 */
 var WFOPEN={bead:0,wushi:1,pingan:2,ruyi:2,pea:3,leaf:3,buddha:4,bangle:5,cab:0};
 /* 제작 기본 시간(분) : 옥알 60 · 무사패 90 · 평안구 120 · 뱅글 180 */
@@ -16916,11 +17003,12 @@ function wsFillShelf(g, arr, emptyTxt){
   if(!arr.length){ g.innerHTML='<div class="ws-empty">'+emptyTxt+'</div>'; return; }
   arr.slice().reverse().forEach(function(o){
     var rec=o.rec, d=document.createElement('div');
+    var _sd=!!(rec && rec.auction && !rec.aucRevealed);
     d.className='shcard'+(wsIsSel(rec)?' sel':'')+(rec.cutDone?' cut':'');
     d.innerHTML='<div class="th">'+(rec.cutDone?'<i class="cuttag">절단면</i>':'')+
       '<img src="'+(rec.img||'')+'" alt="">'+
-      '<s>'+won(rec.value)+'</s></div>'+
-      '<b>'+(rec.vg||rec.name||'원석')+'</b>';
+      '<s>'+(_sd?'미공개':won(rec.value))+'</s></div>'+
+      '<b>'+(_sd?'미개창 낙찰석':(rec.vg||rec.name||'원석'))+'</b>';
     d.addEventListener('click',function(){ wsObserve(o.i); });
     g.appendChild(d);
   });
@@ -17046,9 +17134,10 @@ function storeRender(){
     if(!arr.length){ g.innerHTML='<div class="st-empty">'+empty+'</div>'; return; }
     arr.slice().reverse().forEach(function(o){
       var rec=o.rec, d=document.createElement('div');
+      var _sd=!!(rec && rec.auction && !rec.aucRevealed);
       d.className='st-card'+(isScrap?' scrap':'')+(wsIsSel(rec)?' on':'');
       d.innerHTML='<img src="'+(rec.img||'')+'" alt=""><b>'+
-        (isScrap?'짜투리':(rec.vg||rec.name||'원석'))+'</b><s>'+won(rec.value)+'</s>';
+        (isScrap?'짜투리':(_sd?'미개창 낙찰석':(rec.vg||rec.name||'원석')))+'</b><s>'+(_sd?'미공개':won(rec.value))+'</s>';
       d.addEventListener('click',function(){
         try{ uiClick(); }catch(e){}
         if(isScrap){ wsScrapInfo(rec,o.i); return; }
@@ -17286,7 +17375,8 @@ function wsOpenPick(){
 /* 절단 선택 : 표피가 남아 있고 아직 자르지 않은 원석만 */
 function wsOpenCutPick(){
   uiClick();
-  var list=wsStoneList('cut').filter(function(o){ return !(o.rec && o.rec.auction); });   /* [v13.35] 경매 낙찰석은 개창 불가 */
+  /* [v13.42-auc-fame-cut] 경매 낙찰석 잠금 해제 — 미개창 낙찰석도 직접 절단할 수 있다 */
+  var list=wsStoneList('cut');
   if(!list.length){
     wsSheetOpen('<h3>절단할 원석 선택</h3><div class="sub">절단할 원석 고르기</div>'+
       '<div class="wtip">절단 가능한 원석이 없습니다.<br>개창(감정)을 완료하고 아직 절단하지 않은 원석만 선택할 수 있습니다.</div>'+
@@ -17298,10 +17388,11 @@ function wsOpenCutPick(){
   h+='<div class="stgrid">';
   list.slice().reverse().forEach(function(o){
     var rec=o.rec;
+    var _sd=!!(rec && rec.auction && !rec.aucRevealed);
     h+='<div class="stcell" data-n="'+(rec.n||0)+'" data-t="'+(rec.savedAt||0)+'">'+
        '<img src="'+(rec.img||'')+'" alt="">'+
-       '<div class="nm">'+(rec.vg||rec.name||'원석')+'</div>'+
-       '<div class="vl">'+won(rec.value)+'</div></div>';
+       '<div class="nm">'+(_sd?'미개창 낙찰석':(rec.vg||rec.name||'원석'))+'</div>'+
+       '<div class="vl">'+(_sd?'미공개':won(rec.value))+'</div></div>';
   });
   h+='</div>';
   h+='<div class="wbtns2"><button class="wb2 bu-cancel" id="wsPkCloseC1">취소</button></div>';
@@ -17321,14 +17412,55 @@ function wsOpenCutPick(){
   }
   var cx2=$('wsPkCloseC1'); if(cx2) cx2.addEventListener('click',function(){ uiClick(); wsSheetClose(); });
 }
+/* [v13.42-auc-fame-cut] 미개창 낙찰석 — 개창 전까지 속(종·색·품질·하자·가치)을 보여 주지 않는다.
+   [절단하기] 로 바로 단면을 확인하거나 [개창하기] 로 개창 開窗 화면에서 직접 표피를 벗긴다. */
+function aucSealedInfo(rec, mode, idx){
+  var C5=window.C5;
+  var esc=(C5&&C5.esc)?C5.esc:function(x){ return String(x==null?'':x); };
+  var h='<div class="c5z" data-c5card data-auc-sealed="1">';
+  h+='<div class="c5z-photo"><img src="'+esc(rec.img||'')+'" alt="" draggable="false"></div>';
+  h+='<div class="c5z-list">';
+  if(C5){
+    h+=C5.row('상태','미개창 · 겉껍질');
+    h+=C5.row('종','개창 후 확인');
+    h+=C5.row('색','개창 후 확인');
+    h+=C5.row('크기 · 무게', esc(rec.sizeTxt||'—'));
+    h+=C5.row('품질 · 하자','개창 후 확인');
+  }
+  h+='</div><div class="c5z-sep"></div><div class="c5z-sum">';
+  if(C5) h+=C5.row('낙찰가', won(rec.price||0), 'c5z-val');
+  h+='</div></div>';
+  h+='<div class="wtip"><b>경매 낙찰 · 미개창 원석</b> — 아직 속(종 · 색 · 품질 · 하자 · 추정 가치)을 모릅니다.<br>'+
+     '「개창하기」로 표피를 직접 벗기거나, 「절단하기」로 단면을 바로 확인하세요.</div>';
+  h+='<div class="wbtns2">'+
+     '<button class="wb2 bu-sec" id="wsPiCut">절단하기</button>'+
+     '<button class="wb2 gold bu-pri" id="wsPiOpen">개창하기</button></div>';
+  wsSheetOpen(h);
+  var bk=$('wsPiCut');
+  if(bk) bk.addEventListener('click',function(){
+    if(typeof uiClick==='function') uiClick();
+    var ci=(idx!=null?idx:COLL.indexOf(rec));
+    if(ci<0) return;
+    wsSheetClose(); wsPickSrc='';
+    wsAutoCut(ci);
+  });
+  var op=$('wsPiOpen');
+  if(op) op.addEventListener('click',function(){
+    if(typeof uiClick==='function') uiClick();
+    wsSheetClose(); wsPickSrc='';
+    if(typeof aucOpenFromStore==='function') aucOpenFromStore(rec);
+    else toast('개창 모듈을 찾을 수 없습니다');
+  });
+}
 function wsPickInfo(rec, mode, idx){
   rec=rec||{};
   mode=mode||'form';
+  if(rec.auction && !rec.aucRevealed){ aucSealedInfo(rec, mode, idx); return; }
   var crafted=rec.crafted||rec.craftDone||rec.kind==='prod';
   var notCut=!rec.cutDone;
   var skinTxt=(rec.peeled||(rec.revFrac!=null&&rec.revFrac>=0.999))?'제거됨':'잔존';
-  var acq = !!rec.auction;   /* [v13.35] 경매 낙찰석 · 개창 불가 */
-  var blocked = crafted || acq || (mode==='form' ? notCut : rec.cutDone);
+  var acq = false;   /* [v13.42-auc-fame-cut] 경매 낙찰석 개창·절단 잠금 해제 (미개창은 aucSealedInfo 에서 처리) */
+  var blocked = crafted || (mode==='form' ? notCut : rec.cutDone);
   var cert=rec.cert||null;
   var verdict=(cert&&cert.verdict)?cert.verdict:(rec.vg||rec.name||'원석');
   var rows=(cert&&cert.rows&&cert.rows.length)?cert.rows:null;
@@ -17362,7 +17494,7 @@ function wsPickInfo(rec, mode, idx){
     else if(rec.cutDone) h+='<div class="wtip"><b style="color:#a8402a">이미 절단한 원석입니다.</b></div>';
     else h+='<div class="wtip">아직 절단하지 않은 원석입니다. 표피 잔존·제거 여부와 무관하게 절단할 수 있습니다.</div>';
   }
-  var goLabel = acq ? '개창 불가' : (mode==='cut' ? '절단하기' : '제단하기');
+  var goLabel = (mode==='cut' ? '절단하기' : '제단하기');
   h+='<div class="wbtns2">'+
      (canSell ? '<button class="wb2 bu-sec" id="wsPiSell">판매하기</button>' : '<button class="wb2 bu-cancel" id="wsPiBack">취소</button>')+
      '<button class="wb2 gold bu-pri" id="wsPiGo"'+(blocked?' disabled style="opacity:.45"':'')+'>'+goLabel+'</button></div>';
@@ -17528,6 +17660,10 @@ function wsCutStone(rec){
   try{
     if(rec.stone && rec.stone.shape && rec.stone.jade && rec.stone.masks) return rec.stone;
   }catch(e){}
+  /* [v13.42-auc-fame-cut] 경매 낙찰석 — 경매 스펙(시드·등급) + 맞춤 치수(aucFit)로 복원 */
+  try{
+    if(rec && rec.auction && typeof aucStoneFromRec==='function'){ var _as=aucStoneFromRec(rec); if(_as) return _as; }
+  }catch(eAS){}
   /* 소장 시 비열거로 보관한 같은 세션 원석(마스크/옥면/통계 포함) */
   try{
     var live=rec._stoneLive;
@@ -17786,7 +17922,10 @@ function cutLvlStop(){ CUT_LVL=null; if(CUT_LVL_RAF){ cancelAnimationFrame(CUT_L
 function wsCutSawBadge(n){
   var el=$('wcsSaw'); if(!el) return;
   var t=cutLvlTier(Math.max(0,Math.min(3,(n|0)-1)));
-  el.textContent=t.name+' · '+Math.round(t.sec)+'초 · '+t.zoneCm.toFixed(1)+'cm';
+  var nb=false; try{ nb=(typeof cqNightOn==='function') && cqNightOn(); }catch(e){}
+  var sec=nb ? (t.sec/((typeof CQ_NIGHT_MUL!=='undefined')?CQ_NIGHT_MUL:1.2)) : t.sec;
+  var secTxt=nb ? (Math.round(sec*10)/10)+'초' : Math.round(sec)+'초';
+  el.textContent=t.name+' · '+secTxt+' · '+t.zoneCm.toFixed(1)+'cm';
 }
 function cutLvlZoneHalf(){
   try{
@@ -17933,6 +18072,9 @@ function wsCutStageEnsure(){
    '.wcs-cert-r.sec{grid-template-columns:1fr;color:#e8d9b4;font-weight:600;border-bottom:none;padding-top:6px}'+
    '.wcs-cert-r.tot{border-bottom:none;padding-top:5px}'+
    '.wcs-cert-r.tot em{color:#ffe9b8;font-weight:700}'+
+   '.wcs-night{display:none;flex:none;align-self:center;margin:0 auto 3px;padding:2px 10px;border-radius:999px;'+
+   'background:rgba(255,240,206,.86);border:1px solid rgba(150,102,44,.55);color:#7a3510;'+
+   'font-family:"Noto Serif KR",serif;font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1.35;white-space:nowrap}'+
    '.up{color:#7ee2a8!important}.down{color:#f08a8a!important}.flat{color:#c9bd9c!important}';
   document.head.appendChild(st);
   var ov=document.createElement('div'); ov.id='wsCutStage';
@@ -17943,6 +18085,7 @@ function wsCutStageEnsure(){
     '<button class="wcs-onehand" id="wcsOneHand" type="button">한손 보조</button>'+
     '<span class="wcs-saw" id="wcsSaw">—</span>'+
     '</span></div>'+
+    '<div class="wcs-night" id="wcsNight">야간 버프 · 절단 속도 +20%</div>'+
     '<div class="wcs-prog" id="wcsProg">'+
       '<div class="wcs-pb"><i id="wcsProgFill"></i></div>'+
       '<b class="wcs-pp" id="wcsProgPct">0%</b>'+
@@ -18294,6 +18437,7 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
   }
 
   rec.value=val; rec.pnl=val-(rec.price||0); rec.cutDone=1; rec.revFrac=newRev;
+  try{ if(rec.auction){ rec.aucRevealed=1; rec.aucOpened=0; rec.verdict=rec.verdict||'경매 낙찰 · 직접 절단'; } }catch(eAR){}   /* [v13.42] 셀프 절단 → 속 공개 */
   rec.cutCount=(rec.cutCount||0)+1;
   /* [v13.20] 절단 후에도 균열 등급을 계승 — 제단 화면 배지가 '균열 없음'으로 오표기하던 문제(rec.crackIdx 미갱신) */
   try{ rec.crackIdx=Math.max(0, crackIdxOf(stone||{})); }catch(eCK2){}
@@ -18331,6 +18475,7 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
 
   wsCutStageEnsure();
   var ov=$('wsCutStage'), wrap=$('wcsWrap'), bottom=$('wcsBottom'), title=$('wcsTitle');
+  try{ syncNightBadges(); }catch(eNB3){}
   wrap.innerHTML=''; wrap.classList.remove('done'); bottom.classList.remove('on'); bottom.innerHTML='';
   title.textContent='톱으로 절단하는 중…';
   ov.classList.add('on');
@@ -18366,8 +18511,13 @@ function wsRunCut(i,rec,img,jadeImg,crackCv,crackInfo,crackMode,cutCtx){
     /* [v13.22] 양손 수평계 절단 — 절단기 단계별 시간(기본 15·하급 12·중급 10·상급 8초)과
        gate(양손 그립 + 기포 안전 구간)로 기존 톱 통과 진행(0→1)을 제어한다. 기존 치수·레이어·파편·onReveal 은 그대로. */
     var _sawLv=Math.max(0,Math.min(3,GEAR.saw||0)), _lvlT=cutLvlTier(_sawLv);
+    /* [v13.42-auc-fame-cut] 야간 버프 — 밤에는 절단 속도 +20% : 톱 통과 시간 = 기본 초 × 1000 ÷ 1.20 */
+    var _cutNb=false; try{ _cutNb=(typeof cqNightOn==='function') && cqNightOn(); }catch(eCN){}
+    var _cutMul=(_cutNb && typeof CQ_NIGHT_MUL!=='undefined')?CQ_NIGHT_MUL:1;
+    var _cutDurMs=Math.round(_lvlT.sec*1000/_cutMul);
+    try{ window.__CUT_LAST={night:_cutNb?1:0, mul:_cutMul, secBase:_lvlT.sec, durMs:_cutDurMs, tier:_lvlT.name}; }catch(eCDBG){}
     mot=window.__CUT_PORT.CutMotion.create({
-      size:S, cut:plan, stage:_sawLv+1, dur:Math.round(_lvlT.sec*1000), sound:true, fit:cutFit, sceneCX:sceneCX, sceneCY:sceneCY,
+      size:S, cut:plan, stage:_sawLv+1, dur:_cutDurMs, sound:true, fit:cutFit, sceneCX:sceneCX, sceneCY:sceneCY,
       stoneMm:stoneMm,
       gate:function(){ return !!(CUT_LVL && CUT_LVL.ok && CUT_LVL.ok()); },
       under:function(c){ wsCutCover(c,img,S); },
@@ -24806,6 +24956,16 @@ function fitWs(){ /* v3.7 : 배경은 CSS cover로 처리 */ }
   var o=$('btnOpenHome'); if(o) o.addEventListener('click',function(){
     uiClick();
     /* 개창 중 홈 이동 : 환불 없이 원석을 버릴지 확인한다. 취소 시 개창 화면 유지. */
+    if(state.stone && state.stone._aucRec){
+      askDialog('개창 그만두기','개창을 그만두시겠습니까?\n낙찰석은 보관함에 미개창 상태로 남습니다.',function(){
+        try{ grindAudioStop(); resetGrindShake(); }catch(e){}
+        discardOpeningStone();
+        show('home');
+      },function(){
+        /* 취소 : 개창 화면 유지 */
+      },'확인','취소');
+      return;
+    }
     if(state.stone){
       askDialog('원석 버리기','구매한 원석을 버리겠습니까?\n버리면 환불되지 않습니다.',function(){
         try{ grindAudioStop(); resetGrindShake(); }catch(e){}
@@ -27205,7 +27365,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20270102-dev-v1341-torch-offset-buff';
+var DOSE_BUILD='20270102-dev-v1342-auc-fame-cut';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -39006,23 +39166,40 @@ body.auc-mode #app#app .sc-top .pf-ava{background:radial-gradient(circle at 50% 
 body.auc-mode #app#app .sc-top .pf-ava span{color:#f6e2b4!important}
 
 /* ---------- [v13.38] 원석 시장 타이틀 우측 경매 배지 (야간 경매 활성 시에만 · 기존 매대 위 고정 배지 폐기) ---------- */
-#app#app #v-shop #shopHead #aucEntry.auc-entry{position:static;flex:none;display:inline-flex;align-items:center;gap:3px;
-  min-height:34px;padding:5px 8px 5px 6px;margin:0 0 0 -3px;box-sizing:border-box;
-  background:url("./assets/opt/ink_tag.webp") center/100% 100% no-repeat!important;
-  border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;
-  font-family:"Noto Serif KR",serif;cursor:pointer;-webkit-tap-highlight-color:transparent;text-shadow:none;
-  transform:none;animation:none;-webkit-tap-highlight-color:transparent}
+/* [v13.42-auc-fame-cut] 경매 배지 = 원석시장 타이틀 명패(#v-shop .shophead .t)와 같은 수묵 card_rect 테두리 규격
+   (border-image-source var(--su-cardrect) · slice 56 60 fill · width 10px 14px · outset 0 · stretch · radius 10px · shadow none) */
+#app#app #v-shop #shopHead #aucEntry.auc-entry{position:static;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  min-height:36px;height:36px;padding:0 8px 0 5px;margin:0 0 0 -2px;box-sizing:border-box;
+  background:none!important;background-color:transparent!important;
+  border-style:solid!important;border-color:transparent!important;border-width:0!important;
+  border-image-source:var(--su-cardrect)!important;
+  border-image-slice:56 60 fill!important;
+  border-image-width:10px 14px!important;
+  border-image-outset:0!important;border-image-repeat:stretch!important;
+  border-radius:10px!important;box-shadow:none!important;
+  font-family:"Noto Serif KR",serif!important;cursor:pointer;-webkit-tap-highlight-color:transparent;text-shadow:none!important;
+  transform:none;animation:none;white-space:nowrap}
 #app#app #v-shop #shopHead #aucEntry.auc-entry.off{display:none!important}
 body.auc-mode #app#app #v-shop #shopHead #aucEntry{display:none!important}
 #app#app #v-shop #shopHead #aucEntry:active{transform:translateY(1px)}
-#app#app #v-shop #shopHead #aucEntry .auc-entry-bang{flex:none;width:16px;height:16px;border-radius:50%;
+#app#app #v-shop #shopHead #aucEntry .auc-entry-bang{flex:none;width:15px;height:15px;border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;background:#b83b2a;color:#fff8ef;
-  font-family:"Noto Serif KR",serif;font-size:11px;font-weight:900;line-height:1;text-shadow:none;
+  font-family:"Noto Serif KR",serif;font-size:10.8px;font-weight:900;line-height:1;text-shadow:none;
   box-shadow:0 0 0 1.3px rgba(255,246,228,.92),0 1px 3px rgba(0,0,0,.45);animation:aucBangPulse 1.35s ease-in-out infinite}
-#app#app #v-shop #shopHead #aucEntry .auc-entry-t{display:inline-block;font-size:11px;font-weight:900;color:#1f1409;letter-spacing:.02em;line-height:1;white-space:nowrap}
+#app#app #v-shop #shopHead #aucEntry .auc-entry-t{display:inline-block;font-family:"Noto Serif KR",serif;font-size:11.5px;font-weight:800;color:#221607;letter-spacing:.03em;line-height:1;white-space:nowrap}
 #app#app #v-shop #shopHead #aucEntry .auc-entry-n{display:inline-block;margin-left:1px;font-style:normal;color:#8c2f1c;
-  font-family:"Noto Sans KR",sans-serif;font-size:10.5px;font-weight:900;line-height:1;letter-spacing:0}
+  font-family:"Noto Sans KR",sans-serif;font-size:11.5px;font-weight:900;line-height:1;letter-spacing:0}
 #app#app #v-shop #shopHead #aucEntry .auc-entry-n.one{display:none}
+/* [v13.42] 좁은 높이(390×693 등)에서 원석 시장 머리글이 두 줄로 접히지 않게 — 배지 · 보조 버튼 · 명패 여백만 압축(테두리 규격은 그대로) */
+@media (max-height:760px){
+  #app#app #v-shop #shopHead .topRow{gap:6px!important}
+  #app#app #v-shop #shopHead .topRow .t{padding:8px 13px 8px 17px!important;min-width:98px!important}
+  #app#app #v-shop #shopHead .optrow .optbtn:not(.bu-back){padding:2px 8px!important;font-size:11px!important;min-height:36px!important}
+  /* 절단 머리글: 야간 소요 초(예 6.7초)까지 잘리지 않게 배지 여백만 압축 */
+  body #wsCutStage .wcs-top .wcs-r{gap:4px!important}
+  body #wsCutStage .wcs-saw{padding:0 8px!important;font-size:10.5px!important}
+  body #wsCutStage .wcs-onehand{padding:0 9px!important;font-size:11px!important}
+}
 @keyframes aucBangPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 
 /* ---------- [v13.38] 홈 '원석 시장' 버튼 ! 배지 — 밤이고 남은 경매 횟수(aucNightLeft) > 0 일 때만 ---------- */
@@ -39193,6 +39370,13 @@ body.auc-mode #app#app #v-shop #shopHead #aucEntry{display:none!important}
 .auc-res-acts{display:flex;gap:7px}
 #app#app #aucOverlay .auc-res-acts button{flex:1 1 0!important;min-height:42px!important;height:42px!important;font-size:13px!important;padding:0 10px!important}
 #aucOverlay.res-on .auc-bottom{display:none!important}
+/* [v13.42-auc-fame-cut] 야간 버프 배지(제단 화면 머리글) · 결과 카드 버튼 */
+#app#app #v-craft .cf-night{display:none;flex:none;align-self:center;padding:2px 8px;border-radius:999px;
+  background:rgba(255,240,206,.90);border:1px solid rgba(150,102,44,.55);color:#7a3510!important;
+  font-family:"Noto Serif KR",serif;font-size:10px;font-weight:800;letter-spacing:.01em;line-height:1.3;white-space:nowrap;text-shadow:none!important}
+#app#app #aucOverlay .auc-res-acts #aucResConsign{font-size:12px!important;letter-spacing:-.01em!important}
+#app#app #aucOverlay .auc-res-acts button[disabled]{opacity:.42!important;filter:grayscale(.55)!important}
+.auc-res-rows .r b small{font-size:9.5px;font-weight:700;color:#6b5327}
 </style>
 
 <script id="v1335_auction_js">
@@ -39482,7 +39666,7 @@ function aucEnsureSpec(){
     var key = nkeys[k], tier = tiers[k];
     specs.push({ key:key, tier:tier, budget:B[tier], limit:LIM[tier] });
   }
-  A.spec = { ver:1340, ref:st.price, S:S, stoneSeed:st.seed, stoneTier:(st.tier==null?1:st.tier), npcs:specs,
+  A.spec = { ver:1340, ref:st.price, S:S, stoneSeed:st.seed, stoneTier:(st.tier==null?1:st.tier), aucFit:aucFitOf(st), npcs:specs,
     calib:((typeof apprCalib==='function')?apprCalib():20), lightTier:_ltf.key, lightN:_ltf.n, lightSec:_ltf.sec, calibBuff:_lb };
   if(!A.cur) A.cur = S;
   if(!Array.isArray(A.out) || A.out.length !== 3) A.out = [0,0,0];
@@ -39496,6 +39680,7 @@ function aucStone(){
   var sp = A.spec, key = A.day+':'+sp.stoneSeed+':'+sp.stoneTier;
   if(AUC.st && AUC.specKey === key) return AUC.st;
   var st = makeStone(false, sp.stoneSeed, sp.stoneTier);
+  if(sp.aucFit) aucApplyFit(st, sp.aucFit);   /* [v13.42] 새로고침 후에도 경매 당시 맞춤 치수 · 가격 그대로 복원 */
   try{ ensureStoneBuilt(st); }catch(e){}
   AUC.st = st; AUC.specKey = key; AUC.V = 0;
   return st;
@@ -40018,11 +40203,74 @@ function aucCertRows(st, V, price){
   rows.push(['색', colParts.length ? colParts.join(' + ') : '무색', '']);
   rows.push(['품질', st.rawQ.name+' '+st.rawQ.cn+' · 등급 '+st.rawQ.grade+'/5', '×'+r1(qFactor(st.rawQ.grade))]);
   rows.push(['하자', aucHazTxt(st), '']);
-  rows.push(['개창', '개창 불가 · 경매 낙찰석', '']);
+  rows.push(['개창', '미개창 · 겉껍질(직접 개창 또는 위탁 절단)', '']);
   rows.push(['감정가', '경매 낙찰석 추정 가치', aucWon(V)]);
   return rows;
 }
-function aucBuildCollRec(st, price, V){
+/* ---------- [v13.42-auc-fame-cut] 낙찰품 처리 : 셀프 개창·절단 vs 위탁 절단(낙찰가 5%) ---------- */
+var AUC_CUT_FEE_RATE = 0.05;
+function aucCutFee(price){ return Math.round((price||0) * AUC_CUT_FEE_RATE); }
+function aucFitOf(st){
+  if(!st) return null;
+  return { L:st.L, Wd:st.Wd, T:st.T, weight:st.weight, baseV:(st.baseV||0), price:(st.price||0) };
+}
+function aucApplyFit(st, fit){
+  if(!st || !fit) return st;
+  if(fit.L){ st.L=fit.L; st.Wd=fit.Wd; st.T=fit.T; st.vol=Math.round(fit.L*fit.Wd*fit.T*0.60); }
+  if(fit.weight!=null) st.weight=fit.weight;
+  if(fit.baseV) st.baseV=fit.baseV;
+  if(fit.price) st.price=fit.price;
+  return st;
+}
+/* 낙찰석 재구성 — 시드 · 등급 + 경매 당시 맞춤 치수(aucFit)로 aucStone() 과 같은 원석을 되살린다 */
+function aucStoneFromRec(rec){
+  if(!rec) return null;
+  try{
+    var st = makeStone(false, (rec.seed||1)>>>0, (rec.tier==null?1:rec.tier));
+    if(rec.aucFit) aucApplyFit(st, rec.aucFit);
+    try{ ensureStoneBuilt(st); }catch(eB){}
+    return st;
+  }catch(e){ return null; }
+}
+function aucSealedRec(rec){ return !!(rec && rec.auction && !rec.aucRevealed); }
+function aucRecById(id){
+  if(!id) return null;
+  for(var i=0;i<COLL.length;i++){ if(COLL[i] && COLL[i].aucId===id) return COLL[i]; }
+  return null;
+}
+function aucJadeURL(st){
+  try{
+    if(!st) return '';
+    var jd = st.jade; if(!jd) return '';
+    var jw = jd.width||W, jh = jd.height||W, S = (jw>=512)?jw:512;
+    var cv = document.createElement('canvas'); cv.width=S; cv.height=S;
+    var c = cv.getContext('2d'); c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
+    c.drawImage(jd, 0, 0, jw, jh, 0, 0, S, S);
+    var wu=''; try{ wu=cv.toDataURL('image/webp',0.94); }catch(eW){}
+    return (wu && wu.indexOf('data:image/webp')===0) ? wu : cv.toDataURL('image/png');
+  }catch(e){ return ''; }
+}
+function aucRevealedCertRows(st, V, price, fee){
+  var rows = [];
+  rows.push(['기본가', BASE_PER_G+'원/g × '+fmtWeight(st.weight)+' · '+st.L+'×'+st.Wd+'×'+st.T+'mm', aucWon(st.baseV||0)]);
+  rows.push(['산지', st.chang.name, '']);
+  rows.push(['종', st.variety.name+' '+st.variety.cn+' · 배율 ×'+st.variety.mult, '×'+st.variety.mult]);
+  var colParts = [];
+  if(st.color && st.color.key !== 'none') colParts.push(colorNameOf(st)+' '+st.color.cn);
+  if(st.color2) colParts.push(st.color2.name+' '+st.color2.cn);
+  if(st.color3) colParts.push(st.color3.name+' '+st.color3.cn);
+  (st.surf||[]).forEach(function(sf){ colParts.push(sf.name); });
+  rows.push(['색', colParts.length ? colParts.join(' + ') : '무색', '']);
+  rows.push(['품질', st.rawQ.name+' '+st.rawQ.cn+' · 등급 '+st.rawQ.grade+'/5', '×'+r1(qFactor(st.rawQ.grade))]);
+  rows.push(['하자', aucHazTxt(st), '']);
+  rows.push(['처리', '위탁 절단 완료 · 낙찰가의 5%', '']);
+  rows.push(['감정가', '경매 낙찰석 추정 가치', aucWon(V)]);
+  rows.push(['낙찰가', '경매 낙찰가', aucWon(price)]);
+  rows.push(['위탁 절단비', '낙찰가의 5%', '−'+aucWon(fee)]);
+  rows.push(['순손익', '감정가 − 낙찰가 − 위탁 절단비', ((V-price-fee)>=0?'+':'−')+aucWon(Math.abs(V-price-fee))]);
+  return rows;
+}
+function aucBuildCollRec(st, price, V, aucId){
   var img = '';
   try{
     var cv = document.createElement('canvas'); cv.width = 192; cv.height = 192;
@@ -40047,7 +40295,9 @@ function aucBuildCollRec(st, price, V){
     savedAt:Date.now(), seed:st.seed, tier:st.tier, blind:0, revFrac:0,
     originKey:st.chang.key, colorKey:st.color.key, crackIdx:crackIdxOf(st), cov:st.cov||0,
     cutDone:0, cutNote:'', sectNote:'', imgPeel:'', cert:cert, valueFull:V,
-    auction:1, noOpen:1
+    /* [v13.42-auc-fame-cut] noOpen 잠금 제거 — 낙찰 직후엔 미개창(aucRevealed:0) 상태로만 두고
+       직접 개창·절단(보관함) 또는 위탁 절단(낙찰가 5%)으로 속을 확인한다. */
+    auction:1, aucId:(aucId||''), aucRevealed:0, consignCut:0, aucFee:0, aucFit:aucFitOf(st)
   };
 }
 function aucResolveWin(){
@@ -40056,11 +40306,12 @@ function aucResolveWin(){
   var st = aucStone(), V = aucV();
   state.cap = Math.max(0, (state.cap||0) - price);
   try{ saveCap(); }catch(e){}
-  var rec = aucBuildCollRec(st, price, V);
+  var aucId = Math.round(A.day||0)+':'+A.seed+':'+((st&&st.seed)||0);
+  var rec = aucBuildCollRec(st, price, V, aucId);
   COLL.push(rec);
   try{ saveCOLL(); }catch(e){}
   A.done = true; A.phase = 'done';
-  A.result = { type:'win', price:price, winner:'p', value:V, at:Date.now() };
+  A.result = { type:'win', price:price, winner:'p', value:V, at:Date.now(), aucId:aucId };
   /* [v13.37] 경매 1회 완료 → 오늘 밤 남은 횟수 1 차감 */
   state.aucNightLeft = Math.max(0, (state.aucNightLeft||0) - 1);
   try{ keepSound(); }catch(e){}
@@ -40096,62 +40347,166 @@ function aucShowResult(){
   var R = A.result, st = aucStone();
   var V = (R.value != null && R.value > 0) ? R.value : aucV();
   var win = (R.type === 'win');
+  var consign = win && !!R.consign;
+  var sealed = win && !consign;
+  var fee = aucCutFee(R.price||0);
   var img = document.getElementById('aucResImg');
   try{
     var cv = document.createElement('canvas'); cv.width = 192; cv.height = 192;
     var ctx = cv.getContext('2d');
     try{ ensureStoneBuilt(st); }catch(eSB){}
     var jd = st && st.jade;
-    if(jd){
+    if(!sealed && jd){
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(jd, 0, 0, jd.width||W, jd.height||W, 0, 0, 192, 192);
     } else {
+      /* [v13.42] 미개창 낙찰 — 내부(st.jade) 대신 겉껍질만 보여 준다 */
       var sh = ensureShellCvHD(st) || ensureShellCv(st);
-      if(sh) ctx.drawImage(sh, 0, 0, sh.width||W, sh.height||W, 0, 0, 192, 192);
+      if(sh){ ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(sh, 0, 0, sh.width||W, sh.height||W, 0, 0, 192, 192); }
     }
     img.src = cv.toDataURL('image/png');
   }catch(e){ try{ img.src = ''; }catch(e2){} }
   var wn = aucNpcName(R.winner);
   var tEl = document.getElementById('aucResTitle'), sEl = document.getElementById('aucResSub');
   var fl = document.getElementById('aucResFlavor');
-  var diff = V - R.price;
-  if(win){
+  var rows = '', note = '';
+  var btnConsign = document.getElementById('aucResConsign');
+  var btnStore = document.getElementById('aucResStore');
+  var btnOk = document.getElementById('aucResOk');
+  var colTxt = (st.color && st.color.key !== 'none') ? (colorNameOf(st)+' '+st.color.cn) : '무색';
+  if(st.surf && st.surf.length) colTxt += ' + '+st.surf.map(function(s){ return s.name; }).join(' + ');
+  if(sealed){
+    /* ---------- 낙찰 직후 · 미개창(겉껍질만) ---------- */
     tEl.textContent = '낙찰 落札';
     sEl.textContent = aucWon(R.price)+'에 낙찰받았습니다';
-    if(V > R.price*1.25){ fl.textContent = '제값 이상을 건졌습니다!'; fl.className = 'auc-res-fl'; }
-    else if(V >= R.price*0.90){ fl.textContent = '본전 근처, 무난한 승부.'; fl.className = 'auc-res-fl dim'; }
-    else { fl.textContent = '조금 비싸게 샀습니다…'; fl.className = 'auc-res-fl dim'; }
+    fl.textContent = '아직 겉껍질 속을 모릅니다 — 직접 개창하거나 위탁 절단해 확인하세요.';
+    fl.className = 'auc-res-fl dim';
+    rows += aucResRow('상태', '미개창 · 겉껍질');
+    rows += aucResRow('낙찰가', aucWon(R.price));
+    rows += aucResRow('위탁 절단 수수료', '낙찰가의 5% · <span class="gold">'+aucWon(fee)+'</span>', true);
+    var lack = Math.max(0, fee - (state.cap||0));
+    if(lack > 0){
+      note = '<b style="color:#a8402a">자본이 부족해 위탁 절단을 진행할 수 없습니다</b> · '+aucWon(lack)+' 부족 (보유 '+aucWon(state.cap||0)+').<br>보관함으로 가져가 직접 개창하거나 절단하세요.';
+    } else {
+      note = '종 · 색 · 품질 · 하자 · 추정 가치는 개창 또는 위탁 절단 후에 확인됩니다.<br>위탁 절단은 낙찰가의 5%(수수료 '+aucWon(fee)+') · 즉시 속을 공개합니다.';
+    }
+    if(btnConsign){
+      btnConsign.style.display = '';
+      btnConsign.textContent = '위탁 절단 · '+aucWon(fee);
+      btnConsign.disabled = (lack > 0);
+      btnConsign.classList.toggle('dis', lack > 0);
+    }
+    if(btnStore){ btnStore.style.display = ''; btnStore.textContent = '보관함으로'; }
+    if(btnOk) btnOk.style.display = 'none';
+  } else if(consign){
+    /* ---------- 위탁 절단 완료 · 내부 공개 ---------- */
+    var net = V - R.price - fee;
+    var ncls = (net >= 0) ? 'wt' : 'tl';
+    var nTxt = (net >= 0 ? '+' : '−')+aucWon(Math.abs(net));
+    tEl.textContent = '낙찰 落札';
+    sEl.textContent = aucWon(R.price)+'에 낙찰 · 위탁 절단 완료';
+    if(net > R.price*0.25){ fl.textContent = '위탁 절단 완료 · 제값 이상을 건졌습니다!'; fl.className = 'auc-res-fl'; }
+    else if(net >= 0){ fl.textContent = '위탁 절단 완료 · 본전 근처, 무난한 승부.'; fl.className = 'auc-res-fl dim'; }
+    else { fl.textContent = '위탁 절단 완료 · 수수료를 빼면 조금 손해입니다…'; fl.className = 'auc-res-fl dim'; }
+    rows += aucResRow('종', st.variety.name+' '+st.variety.cn);
+    rows += aucResRow('색', colTxt);
+    rows += aucResRow('품질 등급', st.rawQ.name+' '+st.rawQ.cn+' ('+st.rawQ.grade+'/5)');
+    rows += aucResRow('하자', aucHazTxt(st));
+    rows += aucResRow('추정 가치', '<span class="gold">'+aucWon(V)+'</span>', true);
+    rows += aucResRow('낙찰가', aucWon(R.price));
+    rows += aucResRow('위탁 절단비', '−'+aucWon(fee)+' <small>(낙찰가 5%)</small>', true);
+    rows += aucResRow('순손익', '<span class="'+ncls+'">'+nTxt+'</span> <small>(감정가 − 낙찰가 − 수수료)</small>', true);
+    note = '위탁 절단을 마쳤습니다 · 절단면 원석으로 보관함에 저장했습니다.<br>보관함에서 확인 · 제단(가공) · 판매할 수 있습니다.';
+    if(btnConsign) btnConsign.style.display = 'none';
+    if(btnStore){ btnStore.style.display = ''; btnStore.textContent = '보관함 보기'; }
+    if(btnOk){ btnOk.style.display = ''; btnOk.textContent = '확인'; }
   } else {
+    /* ---------- 패찰 : 정체 · 가치 즉시 공개 유지 ---------- */
+    var diff = V - R.price;
     tEl.textContent = '패찰';
     sEl.textContent = (wn ? wn+'님이 ' : '')+aucWon(R.price)+'에 가져갔습니다';
     if(V > R.price*1.10){ fl.textContent = '아, 살걸!'; fl.className = 'auc-res-fl'; }
     else if(V < R.price*0.90){ fl.textContent = '휴, 피했다!'; fl.className = 'auc-res-fl ok'; }
     else { fl.textContent = '아깝게 놓쳤다.'; fl.className = 'auc-res-fl dim'; }
+    var cls = (diff >= 0) ? 'wt' : 'tl';
+    var diffTxt = (diff >= 0 ? '+' : '−')+aucWon(Math.abs(diff));
+    rows += aucResRow('종', st.variety.name+' '+st.variety.cn);
+    rows += aucResRow('색', colTxt);
+    rows += aucResRow('품질 등급', st.rawQ.name+' '+st.rawQ.cn+' ('+st.rawQ.grade+'/5)');
+    rows += aucResRow('하자', aucHazTxt(st));
+    rows += aucResRow('추정 가치', '<span class="gold">'+aucWon(V)+'</span>', true);
+    rows += aucResRow('낙찰가', aucWon(R.price));
+    rows += aucResRow('가치 차이', '<span class="'+cls+'">'+diffTxt+'</span>', true);
+    note = '이 원석은 오늘 다시 경매에 나오지 않습니다.';
+    if(btnConsign) btnConsign.style.display = 'none';
+    if(btnStore) btnStore.style.display = 'none';
+    if(btnOk){ btnOk.style.display = ''; btnOk.textContent = '확인'; }
   }
-  var colTxt = (st.color && st.color.key !== 'none') ? (colorNameOf(st)+' '+st.color.cn) : '무색';
-  if(st.surf && st.surf.length) colTxt += ' + '+st.surf.map(function(s){ return s.name; }).join(' + ');
-  var cls = (diff >= 0) ? 'wt' : 'tl';
-  var diffTxt = (diff >= 0 ? '+' : '−')+aucWon(Math.abs(diff));
-  var rows = '';
-  rows += aucResRow('종', st.variety.name+' '+st.variety.cn);
-  rows += aucResRow('색', colTxt);
-  rows += aucResRow('품질 등급', st.rawQ.name+' '+st.rawQ.cn+' ('+st.rawQ.grade+'/5)');
-  rows += aucResRow('하자', aucHazTxt(st));
-  rows += aucResRow('추정 가치', '<span class="gold">'+aucWon(V)+'</span>', true);
-  rows += aucResRow(win ? '낙찰가' : '낙찰가', aucWon(R.price));
-  rows += aucResRow(win ? '손익' : '가치 차이', '<span class="'+cls+'">'+diffTxt+'</span>', true);
   document.getElementById('aucResRows').innerHTML = rows;
-  var note = document.getElementById('aucResNote');
-  note.innerHTML = win
-    ? '원석 보관함(소장함)에 보관했습니다.<br>개창 불가 · 소장함에서 감정가로 판매할 수 있습니다.'
-    : '이 원석은 오늘 다시 경매에 나오지 않습니다.';
-  var sb = document.getElementById('aucResStore');
-  if(sb) sb.style.display = win ? '' : 'none';
+  document.getElementById('aucResNote').innerHTML = note;
   var ov = document.getElementById('aucOverlay');
   if(ov){ ov.classList.add('res-on'); }
   var res = document.getElementById('aucRes'); if(res) res.classList.add('on');
   AUC.res = R; AUC.busy = false;
   try{ aucRenderTags(); aucRenderTop(); aucRenderBottom(); }catch(e){}
+}
+/* [v13.42-auc-fame-cut] 위탁 절단 실행 — 낙찰가의 5% 수수료 차감(1회 잠금) · 결과 화면 즉시 전환 · 보관함 레코드 갱신 */
+function aucDoConsign(){
+  var A = aucToday();
+  if(!A || !A.result || A.result.type !== 'win' || A.result.consign) return false;
+  var R = A.result;
+  var price = R.price||0, fee = aucCutFee(price);
+  if((state.cap||0) < fee){ try{ errSound(); toast('자본이 부족합니다 · 수수료 '+aucWon(fee)); }catch(e){} return false; }
+  var st = aucStone(); if(!st) return false;
+  var V = (R.value != null && R.value > 0) ? R.value : aucV();
+  var net = V - price - fee;
+  /* 1) 수수료 1회만 차감 — R.consign 잠금 */
+  R.consign = { fee:fee, price:price, value:V, net:net, at:Date.now() };
+  state.cap = Math.max(0, (state.cap||0) - fee);
+  try{ saveCap(); }catch(e){}
+  /* 2) 보관함의 낙찰 레코드 → 절단 완료 · 내부 공개로 갱신 */
+  try{
+    var rec = aucRecById(R.aucId);
+    if(!rec){ for(var i=COLL.length-1;i>=0;i--){ var r=COLL[i]; if(r && r.auction && !r.aucRevealed){ rec=r; break; } } }
+    if(rec){
+      var jimg = aucJadeURL(st);
+      rec.aucRevealed = 1; rec.consignCut = 1; rec.aucFee = fee;
+      rec.cutDone = 1; rec.revFrac = 1;
+      rec.value = V; rec.price = price; rec.pnl = net; rec.valueFull = V;
+      rec.img = jimg || rec.img;
+      rec.verdict = '경매 낙찰 · 위탁 절단';
+      rec.cutNote = '위탁 절단 · 속 전면 공개';
+      rec.sectNote = '위탁 절단 완료';
+      rec.hazTxt = aucHazTxt(st);
+      rec.colorTxt = (st.color && st.color.key!=='none') ? (colorNameOf(st)+' '+st.color.cn) : '없음';
+      rec.cert = { verdict:'경매 낙찰 · 위탁 절단', price:price, value:V, pnl:net, conf:0, crackStrands:0, crackPen:0,
+        colorText:rec.colorTxt, hazText:rec.hazTxt, consignFee:fee, rows:aucRevealedCertRows(st, V, price, fee) };
+      rec.certCut = null;
+      try{ saveCOLL(); }catch(eS){}
+    }
+  }catch(eR){ try{ console.warn('[aucConsign]', eR); }catch(_e){} }
+  try{ updateHud(); }catch(eU){}
+  try{ saveWorld(); }catch(eW){}
+  try{ keepSound(); }catch(eK){}
+  try{ toast('위탁 절단 완료 · 수수료 −'+aucWon(fee)); }catch(eT){}
+  try{ window.__AUC_CONSIGN_LAST={fee:fee, price:price, value:V, net:net, at:Date.now()}; }catch(eX){}
+  aucShowResult();
+  return true;
+}
+/* [v13.42-auc-fame-cut] 보관함의 미개창 낙찰석 → 직접 개창(개창 開窗 화면으로) */
+function aucOpenFromStore(rec){
+  if(!rec || !rec.auction) return false;
+  var st=null;
+  try{ st = (typeof aucStoneFromRec==='function') ? aucStoneFromRec(rec) : null; }catch(e){ st=null; }
+  if(!st || !st.shape || !st.jade){ try{ toast('낙찰 원석을 복원하지 못했습니다'); }catch(e){} return false; }
+  st.price = rec.price||0;
+  try{ Object.defineProperty(st,'_aucRec',{value:rec, enumerable:false, writable:true, configurable:true}); }catch(eD){ st._aucRec=rec; }
+  try{ state.stone = st; }catch(e){}
+  try{ G=null; }catch(e){}
+  try{ state.pendingIdx = -1; }catch(e){}
+  try{ state.soldArr=null; state.soldPoolIdx=-1; }catch(e){}
+  try{ openGrind(st); }catch(e2){ try{ toast('개창 화면을 열지 못했습니다'); }catch(e3){} return false; }
+  return true;
 }
 /* [v13.37] 경매 1회 종료 후처리 — 남은 횟수가 있으면 새 원석·새 NPC 3명으로 다음 경매 준비, 0이면 ! 숨김 */
 function aucAfterEnd(){
@@ -40197,6 +40552,7 @@ function aucResStore(){
     if((e=document.getElementById('aucStone'))) e.addEventListener('click', function(){ aucStartLight(); });
     if((e=document.getElementById('aucResOk'))) e.addEventListener('click', function(){ try{ uiClick(); }catch(err){} aucResOk(); });
     if((e=document.getElementById('aucResStore'))) e.addEventListener('click', function(){ try{ uiClick(); }catch(err){} aucResStore(); });
+    if((e=document.getElementById('aucResConsign'))) e.addEventListener('click', function(){ if(this && this.disabled) return; try{ uiClick(); }catch(err){} aucDoConsign(); });
     if((e=document.getElementById('smAucDone'))) e.addEventListener('click', function(){ try{ uiClick(); }catch(err){} aucEndLight(); });
     window.addEventListener('resize', function(){ try{ aucSyncEntry(); }catch(err){} });
     window.addEventListener('orientationchange', function(){ setTimeout(function(){ try{ aucSyncEntry(); }catch(err){} }, 200); });
@@ -40380,7 +40736,9 @@ AUC.dbg = function(){
   /* ---------- FIFO 정규화 : Date.now 기준으로 체인 재계산 ---------- */
   function normalize(now, silent){
     now = (typeof now==='number') ? now : Date.now();
-    var q=qlist(); if(!q.length) return false;
+    var _nch=false;
+    try{ if(typeof cqQueueNightSync==='function' && cqQueueNightSync(now)) _nch=true; }catch(eNQ){}
+    var q=qlist(); if(!q.length) { try{ syncNightBadges(); }catch(eNB){} return _nch; }
     var changed=false, newly=0, cursor=null;
     for(var i=0;i<q.length;i++){
       var it=q[i]; if(!it) continue;
@@ -40402,7 +40760,8 @@ AUC.dbg = function(){
     if(newly && !silent){
       try{ toast('제작 완료 · '+newly+'개 회수 대기'); }catch(e){}
     }
-    return changed;
+    try{ syncNightBadges(); }catch(eNB2){}
+    return changed || _nch;
   }
 
   /* ---------- 형틀 잘린 썸네일 (v13.37 · 오프스크린 캔버스 생성 · 캐시) ---------- */
@@ -40616,12 +40975,14 @@ AUC.dbg = function(){
       }
       recCopy.cutDone=1;
       WS.qrec[gid]=recCopy;
+      var _qnb=(typeof cqNightOn==='function' && cqNightOn())?1:0;
       frames.forEach(function(f,idx){
         var t=SH2T[f.shape]||'wushi';
-        var dur=(typeof cqItemDur==='function')?cqItemDur(t,mode):60;
+        var baseDur=(typeof cqItemDurRaw==='function')?cqItemDurRaw(t,mode):60;
+        var dur=(typeof cqDurWithNight==='function')?cqDurWithNight(baseDur):baseDur;
         WS.qseq=(WS.qseq||0)+1;
         WS.queue.push({ id:'q'+now.toString(36)+'_'+(WS.qseq||0), gid:gid, idx:idx, n:frames.length,
-          frames:[f], type:t, mode:mode, dur:dur, state:'wait', start:0, end:0, enq:now, xp:gxp, given:0 });
+          frames:[f], type:t, mode:mode, dur:dur, baseDur:baseDur, nbuff:_qnb, state:'wait', start:0, end:0, enq:now, xp:gxp, given:0 });
       });
       /* 원석을 보관함에서 대기열로 이동 */
       try{
@@ -41025,17 +41386,31 @@ AUC.dbg = function(){
   }
   window.nightShopReroll=nightShopReroll;
 
-  /* ---------- 야간 경매 시작 (1~3회 랜덤) ---------- */
+  /* ---------- [v13.42-auc-fame-cut] 명성 등급(1~10) → 야간 경매 참여 가능 횟수 (고정) ----------
+     1~2등급 2회 · 3~4등급 3회 · 5~6등급 4회 · 7~8등급 5회 · 9등급 6회 · 10등급 이상 7회 */
+  function aucMaxByFame(grade){
+    var g=Math.max(1,Math.min(10,Math.round(grade||1)));
+    if(g<=2) return 2;
+    if(g<=4) return 3;
+    if(g<=6) return 4;
+    if(g<=8) return 5;
+    if(g===9) return 6;
+    return 7;
+  }
+  window.aucMaxByFame=aucMaxByFame;
+
+  /* ---------- 야간 경매 시작 (명성 등급별 횟수 · 밤에만) ---------- */
   function aucNightStart(){
     var day=Math.round(state.day||1);
-    var left=1+Math.floor(Math.random()*3);          /* aucNightLeft = 1~3 */
+    var grade=1; try{ grade=(typeof galPrestige==='function')?Math.round(galPrestige().grade||1):1; }catch(eG){ grade=1; }
+    var left=aucMaxByFame(grade);                      /* [v13.42] 명성 등급별 고정 횟수 */
     var seed=((Math.floor(Math.random()*1e9)+17)>>>0) || 1;
     state.aucNightLeft=left;
     state.auction={ day:day, night:1, open:true, seed:seed, done:false, phase:'light', lightUsed:false, lightLeft:null,
       spec:null, cur:0, holder:'', out:[0,0,0], seq:0, result:null };
     try{ AUC.st=null; AUC.V=0; AUC.specKey=''; }catch(e){}
     try{ aucSyncEntry(); }catch(e){}
-    try{ window.__AUC_NIGHT_LAST={day:day, left:left, seed:seed}; }catch(e){}
+    try{ window.__AUC_NIGHT_LAST={day:day, grade:grade, left:left, seed:seed, max:aucMaxByFame(grade)}; }catch(e){}
     return left;
   }
   window.aucNightStart=aucNightStart;
