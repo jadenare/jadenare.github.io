@@ -5,7 +5,7 @@
   도석의 길 · JADENARE  (c) 2026 JADENARE. All rights reserved.
   이 파일의 코드·일러스트·밸런스 데이터는 무단 복제·재배포·재판매를 금합니다.
   무단 사용 적발 시 이 빌드 지문으로 출처를 추적합니다.
-  BUILD: 20270102-dev-v1340-rank-info-notes
+  BUILD: 20270102-dev-v1341-torch-offset-buff
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -5019,7 +5019,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
     </div>
   </div>
   <div class="sc-bottom">
-    <span class="sb-ver">JADENARE · 도석의 길 v13.40-개발판 · © 2026</span>
+    <span class="sb-ver">JADENARE · 도석의 길 v13.41-개발판 · © 2026</span>
   </div>
 
 
@@ -5111,7 +5111,7 @@ body.op-reveal #v-home #panoTrack > .npc-badge:not(.off){animation:opFade .6s ea
       <b>도석의 길 · JADENARE</b>
       <span>© 2026 JADENARE · 모든 권리 보유</span>
       <span>무단 복제·재배포·재판매 금지</span>
-      <span class="sh-bid">판본 20270102-dev-v1340-rank-info-notes</span>
+      <span class="sh-bid">판본 20270102-dev-v1341-torch-offset-buff</span>
     </div>
   </div>
 </div>
@@ -27205,7 +27205,7 @@ syncRankBar();
 
 
 /* [v6.9] 저작권 / 빌드 지문 */
-var DOSE_BUILD='20270102-dev-v1340-rank-info-notes';
+var DOSE_BUILD='20270102-dev-v1341-torch-offset-buff';
 (function(){
   try{
     window.__DOSE_BUILD=DOSE_BUILD;
@@ -27285,7 +27285,7 @@ if(location.search.indexOf('dbg')>=0){
 /* =========================================================
    14. 盲包料 · 손전등 투광 · 절단
    ========================================================= */
-var SM={st:null, glowT:null, lampLv:0, lightOn:false, lx:0, ly:0, lightEnd:0, battTick:null, raf:0, dim:false};
+var SM={st:null, glowT:null, lampLv:0, lightOn:false, lx:0, ly:0, lightEnd:0, battTick:null, raf:0, dim:false, fadeEnd:0, fadeMul:1, lightPtrId:null};
 var LIGHT_SECONDS=10;
 var CUT={st:null,rec:null,i:-1,shell:null,p1:null,p2:null,anim:0,done:false};
 var LIGHT_FAM={green:'짙은 녹',yanglu:'선명한 녹',lalu:'진한 녹',bocai:'짙은 초록',pingguo:'연두',
@@ -27773,7 +27773,7 @@ function updateSmBatt(){
     else if(SM.auction){ var _alcA=aucToday(), _alcL=_alcA?aucLightLeft(_alcA):0; hint.textContent='경매 투광 · 남은 시간 '+Math.max(0,Math.ceil(((SM.lightEnd||0)-performance.now())/1000))+'초 · 남은 투광 '+_alcL+'회 (전지 소모 없음)'; }
     else if(b<=0) hint.textContent='전지가 없습니다 · 도구에서 전지를 구입하세요.';
     else if(SM.lightOn) hint.textContent='빛이 켜져 있습니다 · 남은 시간 '+Math.max(0,Math.ceil((SM.lightEnd-performance.now())/1000))+'초';
-    else hint.textContent='원석을 누르면 10초간 빛이 켜집니다. 켜진 시간만큼 전지가 차감됩니다.'+(battEffPct()>0?(' · 감별력 '+apprCalib()+' · 전지 소모 −'+battEffPct()+'%'):'');
+    else hint.textContent='원석을 누르는 동안 빛이 켜집니다 · 손을 떼면 0.8초 잔상 뒤 꺼짐(누른 만큼 전지 차감).'+(battEffPct()>0?(' · 감별력 '+apprCalib()+' · 전지 소모 −'+battEffPct()+'%'):'');
   }
 }
 
@@ -27783,6 +27783,7 @@ function startLightSession(x,y,sec){
   if(SM.lightOn){ SM.lx=x; SM.ly=y; return; }
   SM.lx=x; SM.ly=y;
   SM.lightOn=true;
+  SM.fadeEnd=0; SM.fadeMul=1;   /* [v13.41] 새 점등은 잔상 타이머 해제 */
   /* [v13.40] 경매 투광은 감별력 구간별 지속시간(sec)을 넘긴다 — 일반 투광은 기존 10초 */
   SM.lightEnd=performance.now()+((sec||LIGHT_SECONDS)*1000);
   SM.battAcc=0;
@@ -27805,6 +27806,7 @@ function stopLightSession(){
   if(typeof SM==='undefined'||!SM) return;
   SM.lightOn=false;
   SM.lightEnd=0;
+  SM.fadeEnd=0; SM.fadeMul=1; SM.lightPtrId=null;   /* [v13.41] 잔상까지 즉시 해제 */
   if(SM.battTick){ clearInterval(SM.battTick); SM.battTick=null; }
   if(SM.raf){ cancelAnimationFrame(SM.raf); SM.raf=0; }
   var gl=$('smGlow');
@@ -27825,8 +27827,9 @@ function skinPassOf(st, lv){
 }
 function zhongKOf(st){
   var v=st&&st.variety; var ti=(v&&typeof v.ti==='number')?v.ti:0;
-  /* 두종 0.12 · 나종 0.29 · 나화종 0.56 · 나빙종 0.68 · 정빙종 0.82 · 고빙종 0.95 · 유리종 1.07 */
-  return 0.12+0.85*ti+0.10*ti*ti;
+  /* [v13.41-torch-offset-buff] 두종 하한 상향(0.12→0.26)
+     두종 0.26 · 나종 0.39 · 세나종 0.49 · 나화종 0.60 · 나빙종 0.71 · 정빙종 0.83 · 고빙종 0.94 · 유리종 1.08 */
+  return 0.26+0.72*ti+0.10*ti*ti;
 }
 function shellTransmission(st, lv){
   if(!st) return 0;
@@ -27838,12 +27841,15 @@ function lightProfile(st, lv){
   var range=gearLampRangeLv(lv);
   var skinPass=skinPassOf(st,lv), zhongK=zhongKOf(st);
   var tr=Math.max(0,Math.min(1,skinPass*zhongK));
-  /* [v13.39] 최대 반경 50% 축소 — v13.38 최대(전문가 · tr=1 → (10+84)×0.75=70.5 → 71px/192)의 약 절반(35px/192).
-     조기 만땅 클램프 제거: tr이 낮을수록 반경도 완만하게 줄어든다. */
-  var maxD=Math.max(6,Math.min(Math.round(W*0.29),Math.round((10+Math.pow(tr,0.78)*87.3)*range*0.50)));
-  var coreAmp=0.14+0.80*tr;        /* 중심 코어 밝기 연동(고정 0.92 폐기) */
-  var falloffK=Math.pow(tr,0.85);  /* 퍼짐 세기 연동(0.22+tr*1.12 만땅 클램프 폐기) */
-  var brightK=0.35+0.65*tr;        /* 전체 광량 연동 */
+  /* [v13.41-torch-offset-buff] 투광 2배+ 버프 — v13.39의 ×0.50 축소를 제거하고 ×1.05(2.1배)로 상향.
+     · 반경: (10 + tr^0.63 × 87.3) × range × 1.05, 상한 W×0.42(81px/192) 클램프 — 전문가용 회카×유리종 실측 75px(70~76px).
+     · 저tr 반경 회복을 위해 지수 0.78→0.63: 모완지×두종 6→23px(식별 가능) · 회카×두종 9→35px · 후장×나빙종 18→45px.
+     · 밝기·퍼짐 하한 상향 — 낮은 tr에서도 불 꺼진 것처럼 보이지 않게: coreAmp 0.34+0.64tr · brightK 0.60+0.40tr · falloffK 0.22+0.78·tr^0.75.
+     · 2단계 모델(skinPass × zhongK)과 4조합 서열(회카×유리 > 모완지×유리 > 회카×두종 > 모완지×두종)은 그대로 유지. */
+  var maxD=Math.max(6,Math.min(Math.round(W*0.42),Math.round((10+Math.pow(tr,0.63)*87.3)*range*1.05)));
+  var coreAmp=0.34+0.64*tr;                  /* 중심 코어 밝기 연동(하한 0.34) */
+  var falloffK=0.22+0.78*Math.pow(tr,0.75);  /* 퍼짐 세기 연동(하한 0.22) */
+  var brightK=0.60+0.40*tr;                  /* 전체 광량 연동(하한 0.60) */
   var coreR2=12+24*tr;
   return {lv:lv, range:range, skinPass:skinPass, zhongK:zhongK, tr:tr, maxD:maxD, coreAmp:coreAmp, falloffK:falloffK, brightK:brightK, coreR2:coreR2};
 }
@@ -27879,6 +27885,18 @@ function lightFrame(now){
   if(st.blind && !st.revealed && !SM.free){ stopLightSession(); return; }
   var rem=Math.max(0,(SM.lightEnd-now)/1000);
   if(rem<=0||(!SM.free&&(GEAR.batt||0)<=0)){ stopLightSession(); return; }
+  /* [v13.41-torch-offset-buff] 손 뗀 뒤 0.8초 잔상 — 마지막 0.2초 부드러운 페이드아웃.
+     경매 투광은 타이머(10/8/6초) 종료 시 잔상 없이 즉시 해제(위 rem<=0 경로). */
+  var fadeMul=1;
+  if(SM.fadeEnd>0){
+    if(SM.auction){ SM.fadeEnd=0; }
+    else{
+      var fRem=SM.fadeEnd-now;
+      if(fRem<=0){ stopLightSession(); return; }
+      if(fRem<LIGHT_FADE_MS){ var _ft=fRem/LIGHT_FADE_MS; fadeMul=_ft*_ft*(3-2*_ft); }
+    }
+  }
+  SM.fadeMul=fadeMul;
   var ctx=gl.getContext('2d');
   var _gk=(gl.width||W)/W;
   ctx.setTransform(_gk,0,0,_gk,0,0);
@@ -27897,7 +27915,7 @@ function lightFrame(now){
   /* [v13.39] 색맥 형상은 그리지 않고, 손전등 원 안 가중 밀도 → 라이트 전체 색 진하기(tk) */
   var veinDens=hasVein?lightVeinDensity(st,lx,ly,maxD,shMask):0;
   var tk=hasVein?Math.max(0,Math.min(0.88,Math.pow(veinDens/0.40,0.85))):0;
-  _LF_LAST={lv:lv, skinPass:LP.skinPass, zhongK:LP.zhongK, tr:tr, range:range, maxD:maxD, coreAmp:coreAmp, falloffK:falloffK, brightK:brightK, coreR2:coreR2, veinDens:veinDens, tk:tk, lx:lx, ly:ly};
+  _LF_LAST={lv:lv, skinPass:LP.skinPass, zhongK:LP.zhongK, tr:tr, range:range, maxD:maxD, coreAmp:coreAmp, falloffK:falloffK, brightK:brightK, coreR2:coreR2, veinDens:veinDens, tk:tk, lx:lx, ly:ly, fade:fadeMul, fadeEnd:SM.fadeEnd||0};
   SM.lampDbg=_LF_LAST;
   if(!_LF_BUF.cv){ _LF_BUF.cv=document.createElement('canvas'); _LF_BUF.cv.width=W; _LF_BUF.cv.height=W; _LF_BUF.ctx=_LF_BUF.cv.getContext('2d'); _LF_BUF.im=_LF_BUF.ctx.createImageData(W,W); }
   var out=_LF_BUF.im.data;
@@ -27934,7 +27952,7 @@ function lightFrame(now){
       /* [v13.39] 색은 픽셀별 색맥 형상 없이 전체 라이트에 같은 색(tk)으로 번진다 */
       var o=i*4;
       out[o]=cr; out[o+1]=cg; out[o+2]=cb;
-      out[o+3]=Math.round(inten*(hitEdge?245:220));
+      out[o+3]=Math.round(inten*(hitEdge?245:220)*fadeMul);
     }
   }
   _LF_BUF.ctx.putImageData(_LF_BUF.im,0,0);
@@ -27943,10 +27961,10 @@ function lightFrame(now){
   ctx.globalCompositeOperation='screen';
   ctx.drawImage(_LF_BUF.cv,0,0);
   ctx.restore();
-  /* 표피 밀착 손전등 코어 + 남은 시간 아크 */
+  /* 표피 밀착 손전등 코어 + 남은 시간 아크 ([v13.41] 잔상 페이드 배율 반영) */
   ctx.beginPath(); ctx.arc(lx,ly,4,0,6.2832);
-  ctx.fillStyle='rgba(255,255,248,.96)'; ctx.fill();
-  ctx.strokeStyle='rgba(255,226,160,.75)'; ctx.lineWidth=1.5;
+  ctx.fillStyle='rgba(255,255,248,'+(0.96*fadeMul).toFixed(3)+')'; ctx.fill();
+  ctx.strokeStyle='rgba(255,226,160,'+(0.75*fadeMul).toFixed(3)+')'; ctx.lineWidth=1.5;
   ctx.beginPath(); ctx.arc(lx,ly,Math.max(8,maxD*0.90),-Math.PI/2,-Math.PI/2+Math.PI*2*(rem/LIGHT_SECONDS)); ctx.stroke();
   SM.raf=requestAnimationFrame(lightFrame);
 }
@@ -28008,6 +28026,7 @@ function openStone(st){
   stopLightSession();
   /* [v13.39] 원석 전환 시 투광 상태 완전 초기화 — 이전 원석 점등이 밀봉 원석으로 넘어가지 않는다 */
   SM.lightOn=false; SM.lightEnd=0; SM.free=false; SM.auction=false; SM.battAcc=0;
+  SM.fadeEnd=0; SM.fadeMul=1; SM.lightPtrId=null;   /* [v13.41] 이전 원석 잔상까지 즉시 소거 */
   if(st.blind){
     SM.dim=false;
     try{
@@ -28112,7 +28131,7 @@ function fitSmStage(){
   }
   applyStoneFit(stage,cv,bb,gl);
 }
-function closeStone(){ stopLightSession(); SM.free=false; SM.auction=false; SM.lightOn=false; SM.lightEnd=0; $('stoneModal').classList.remove('on');
+function closeStone(){ stopLightSession(); SM.free=false; SM.auction=false; SM.lightOn=false; SM.lightEnd=0; SM.fadeEnd=0; SM.lightPtrId=null; $('stoneModal').classList.remove('on');
   var tp=$('smTip'); if(tp){ tp.style.display='none'; tp.innerHTML=''; }
   try{ if(typeof window.__aucOnStoneClose==='function') window.__aucOnStoneClose(); }catch(eAUC){} }
 
@@ -28141,15 +28160,81 @@ function drawLightGlow(x,y,rgb){
   if(SM.glowT) clearTimeout(SM.glowT);
   SM.glowT=setTimeout(function(){ try{ ctx.clearRect(0,0,W,W); }catch(e){} },1500);
 }
-function lightTap(x,y){
+/* [v13.41-torch-offset-buff] 터치 가림 해결 — 손가락 위 40px 오프셋 + 손 뗄 때 0.8초 잔상 */
+var LIGHT_OFFSET_CSS=40;      /* 화면 CSS 기준 빛 중심을 터치 지점보다 위로 띄우는 거리(px) */
+var LIGHT_AFTERGLOW_MS=800;   /* 손 뗀 뒤 잔상 유지 시간(ms) */
+var LIGHT_FADE_MS=200;        /* 잔상 마지막 페이드아웃 시간(ms) */
+function isTouchLightPtr(e){ return !e || e.pointerType!=='mouse'; }
+function lightOffsetCanvas(){
+  /* CSS 40px → 내부 캔버스 좌표계(W=192) 환산 : 40 × W / 캔버스 표시 높이 */
+  try{ var r=$('smCv').getBoundingClientRect(); if(r&&r.height>0) return LIGHT_OFFSET_CSS*W/r.height; }catch(e){}
+  return LIGHT_OFFSET_CSS;
+}
+function lightPointFor(x,y,e,touchY){
+  /* 터치 지점(캔버스 좌표) → 실제 빛 중심. 터치 입력이면 위로 40px(CSS) 띄우고,
+     상단 가장자리에서 원석/캔버스 밖으로 사라지지 않도록 안전 클램프한다. */
+  var st=SM.st, xi=x, yi=y, isTouch=isTouchLightPtr(e), clamped=false;
+  var rh=0; try{ var rr=$('smCv').getBoundingClientRect(); rh=(rr&&rr.height>0)?rr.height:W; }catch(eR){ rh=W; }
+  var offC=isTouch?(LIGHT_OFFSET_CSS*W/rh):0;
+  if(isTouch) yi=y-offC;
+  var x1=Math.max(0,Math.min(W-1,xi)), y1=Math.max(0,Math.min(W-1,yi));
+  if(x1!==xi || y1!==yi) clamped=true;
+  xi=x1; yi=y1;
+  var bb=null; try{ if(st&&st.shape) bb=shapeBBox(st.shape); }catch(eBB){}
+  if(bb){
+    var bx=xi, by=yi;
+    if(yi<bb.y0) yi=bb.y0; if(yi>bb.y0+bb.h-1) yi=bb.y0+bb.h-1;
+    if(xi<bb.x0) xi=bb.x0; if(xi>bb.x0+bb.w-1) xi=bb.x0+bb.w-1;
+    if(bx!==xi || by!==yi) clamped=true;
+  }
+  /* 상단 끝 클램프: 띄운 지점이 원석 실루엣 밖(위)이면 같은 열의 실루엣 안쪽 첫 픽셀까지 내린다 */
+  var mask=st&&st.shape&&st.shape.mask;
+  if(mask){
+    var ix=Math.round(xi), iy=Math.round(yi);
+    if(iy>=0 && iy<W && ix>=0 && ix<W && !mask[iy*W+ix]){
+      var downTo=touchY!=null?Math.round(touchY):(bb?(bb.y0+bb.h-1):W-1);
+      var found=-1;
+      for(var yy=iy+1; yy<=Math.min(W-1,downTo); yy++){ if(mask[yy*W+ix]){ found=yy; break; } }
+      if(found<0){ for(var yy2=iy-1; yy2>=0; yy2--){ if(mask[yy2*W+ix]){ found=yy2; break; } } }
+      if(found>=0){ yi=found; clamped=true; }
+    }
+  }
+  /* [v13.41] 검증용 오프셋 기록 — 이벤트 시점 좌표 그대로 */
+  SM.lightOffInfo={rawX:+x.toFixed(2), rawY:+y.toFixed(2), outX:+xi.toFixed(2), outY:+yi.toFixed(2), touch:!!isTouch,
+                   offCanvas:+offC.toFixed(3), rectH:+rh.toFixed(2), clamped:clamped,
+                   cssDy:+(((y-yi)*rh/W)).toFixed(2)};
+  return {x:xi, y:yi};
+}
+function lightRelease(e){
+  /* pointerup / pointercancel : 즉시 끄지 않고 마지막 위치에서 0.8초 잔상(마지막 0.2초 페이드) 뒤 소등.
+     경매 투광은 타이머(10/8/6초)가 끝날 때까지 유지 — 만료 시 잔상 없이 즉시 해제. */
+  if(e && e.pointerId!=null && SM.lightPtrId!=null && e.pointerId!==SM.lightPtrId) return;
+  if(e && e.pointerId!=null) SM.lightPtrId=null;
+  if(!SM.lightOn) return;
+  if(SM.auction) return;
+  if(SM.fadeEnd>0) return;
+  var now=performance.now();
+  if((SM.lightEnd||0)-now<=0.5){ stopLightSession(); return; }
+  SM.fadeEnd=now+LIGHT_AFTERGLOW_MS;
+  if(!SM.raf) SM.raf=requestAnimationFrame(lightFrame);
+}
+function lightTap(x,y,e){
   var st=SM.st;
   if(!st||(st.blind&&!st.revealed&&!SM.free)) return;
   if(!SM.free&&(GEAR.batt||0)<=0){ errSound(); toast('전지가 없습니다 · 도구에서 구입하세요'); return; }
   var xi=Math.round(x), yi=Math.round(y);
   if(xi<0||yi<0||xi>=W||yi>=W) return;
   if(!st.shape||!st.shape.mask[yi*W+xi]) return;
-  if(SM.lightOn){ SM.lx=xi; SM.ly=yi; return; }
-  startLightSession(xi,yi);
+  var q=lightPointFor(x,y,e,yi);
+  if(SM.lightOn){
+    SM.lx=q.x; SM.ly=q.y;
+    /* [v13.41] 잔상 중 다시 터치 → 즉시 재점등 · 잔상/세션 타이머 리셋 (경매 타이머는 연장하지 않는다) */
+    if(!SM.auction && SM.fadeEnd>0){
+      SM.fadeEnd=0; SM.lightEnd=performance.now()+LIGHT_SECONDS*1000;
+    }
+    return;
+  }
+  startLightSession(q.x,q.y);
 }
 
 function smPos(e){
@@ -29011,14 +29096,22 @@ $('smOther').addEventListener('click',function(){ try{ uiClick(); }catch(e){} cl
 $('stoneModal').addEventListener('click',function(e){ if(e.target===$('stoneModal')) closeStone(); });
 $('smCv').addEventListener('pointerdown',function(e){
   e.preventDefault();
+  SM.lightPtrId=e.pointerId;
   var p=smPos(e);
-  lightTap(p.x,p.y);
+  lightTap(p.x,p.y,e);
 });
 $('smCv').addEventListener('pointermove',function(e){
   if(!SM.lightOn) return;
   var p=smPos(e);
-  SM.lx=p.x; SM.ly=p.y;
+  var q=lightPointFor(p.x,p.y,e);
+  SM.lx=q.x; SM.ly=q.y;
+  if(SM.fadeEnd>0 && !SM.auction) SM.fadeEnd=0;   /* 잔상 중 다시 누른 채 움직이면 즉시 재점등 */
 });
+$('smCv').addEventListener('pointerup',function(e){ lightRelease(e); });
+$('smCv').addEventListener('pointercancel',function(e){ lightRelease(e); });
+/* 캔버스 밖에서 손을 떼도 잔상 타이머가 시작되도록 window 에서도 포인터 해제를 받는다 */
+window.addEventListener('pointerup',function(e){ if(SM.lightOn) lightRelease(e); });
+window.addEventListener('pointercancel',function(e){ if(SM.lightOn) lightRelease(e); });
 (function(){
   /* [v13.11] 손전등 변경 버튼 제거 — 투광은 보유 최고 단계 손전등으로 자동 고정 */
   var dimBtn=$('smDim');
